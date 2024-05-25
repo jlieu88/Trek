@@ -1,3 +1,14 @@
+# Setup Steps:
+
+```zsh
+nvm use stable
+npm create vite@latest # Select React for framework, JavaScript as variant
+cd frontend
+npm install
+npm run dev
+```
+
+
 # React + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.

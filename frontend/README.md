@@ -8,6 +8,12 @@ npm install
 npm run dev
 ```
 
+# Setup TailwindCSS
+```zsh
+npm install -D tailwindcss postcss autoprefixer
+npx tailwindcss init -p
+```
+PostCSS is included in here since Mantine also utilizes PostCSS
 
 # React + Vite
 

@@ -1,15 +1,18 @@
 import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
+import LandingPage from './pages/LandingPage'
+import AboutPage from './pages/AboutPage'
 import './App.css'
 
 function App() {
 
   return (
     <>
-      <h1 className="flex justify-center ">
-        Test H1 tag
-      </h1>
+      <section id="landingPage">
+        <LandingPage />
+      </section>
+      <section id="aboutPage">
+        <AboutPage />
+      </section>
     </>
   )
 }

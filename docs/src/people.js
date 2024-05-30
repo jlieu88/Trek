@@ -30,8 +30,8 @@ export const developmentTeam = [
     {
         name: "William Xiao",
         roles: ["Developer"],
-        pictureLink: "",
-        websiteLink: "",
+        pictureLink: "https://wyfx.ca/assets/WX.jpg",
+        websiteLink: "https://wyfx.ca",
         linkedInLink: "",
     }
 ];

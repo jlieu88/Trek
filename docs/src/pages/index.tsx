@@ -22,8 +22,8 @@ function HomepageHeader() {
             <div className={styles.buttons}>
               <Link
                 className="button button--secondary button--lg"
-                to="/docs/intro">
-                See Newest Pre-Release
+                to="/team">
+                About Us
               </Link>
             </div>
           </div>

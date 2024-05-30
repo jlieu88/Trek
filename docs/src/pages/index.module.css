@@ -89,6 +89,10 @@
   .heroBanner {
     padding: 2rem;
   }
+
+  .trekPhoneImage {
+    display: none;
+  }
 }
 
 

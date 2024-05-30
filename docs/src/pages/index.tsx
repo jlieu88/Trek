@@ -8,20 +8,26 @@ import Heading from '@theme/Heading';
 import styles from './index.module.css';
 
 function HomepageHeader() {
-  const {siteConfig} = useDocusaurusContext();
+  const { siteConfig } = useDocusaurusContext();
   return (
-    <header className={clsx('hero hero--primary', styles.heroBanner)}>
+    <header className={clsx('hero hero--primary', styles.heroBannerMain)}>
       <div className="container">
-        <Heading as="h1" className="hero__title">
-          {siteConfig.title}
-        </Heading>
-        <p className="hero__subtitle">{siteConfig.tagline}</p>
-        <div className={styles.buttons}>
-          <Link
-            className="button button--secondary button--lg"
-            to="/docs/intro">
-            Docusaurus Tutorial - 5min ⏱️
-          </Link>
+        <div className={styles.animationContainer}>
+          <div className={styles.headingDescriptor}>
+            <Heading as="h1" className={styles.heroBannerMainTitle}>
+              Building Industry-Grade Software <br />
+              With Industry-Leading Practices
+            </Heading>
+            <p className={styles.heroBannerMainSubtext}>We strive to achieve high quality in both the processes and products of professional work.</p>
+            <div className={styles.buttons}>
+              <Link
+                className="button button--secondary button--lg"
+                to="/docs/intro">
+                See Newest Pre-Release
+              </Link>
+            </div>
+          </div>
+          <img src="img/Trek_Phone.png" className={styles.trekPhoneImage} />
         </div>
       </div>
     </header>
@@ -29,11 +35,10 @@ function HomepageHeader() {
 }
 
 export default function Home(): JSX.Element {
-  const {siteConfig} = useDocusaurusContext();
+  const { siteConfig } = useDocusaurusContext();
   return (
     <Layout
-      title={`Hello from ${siteConfig.title}`}
-      description="Description will go into a meta tag in <head />">
+      description="We are Trekkers">
       <HomepageHeader />
       <main>
         <HomepageFeatures />

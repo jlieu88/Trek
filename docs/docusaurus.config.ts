@@ -56,7 +56,7 @@ const config: Config = {
 
   themeConfig: {
     // Replace with your project's social card
-    image: 'img/docusaurus-social-card.jpg',
+    image: 'img/trek-social-card.jpg',
     navbar: {
       title: '',
       logo: {
@@ -70,11 +70,12 @@ const config: Config = {
           type: 'docSidebar',
           sidebarId: 'tutorialSidebar',
           position: 'left',
-          label: 'Tutorial',
+          label: 'Development',
         },
+        {to: '/team', label: 'Team', position: 'left'},
         {to: '/blog', label: 'Blog', position: 'left'},
         {
-          href: 'https://github.com/facebook/docusaurus',
+          href: 'https://github.com/ubc-cpsc455-2024S/project-04_trekkers',
           label: 'GitHub',
           position: 'right',
         },
@@ -87,25 +88,25 @@ const config: Config = {
           title: 'Docs',
           items: [
             {
-              label: 'Tutorial',
-              to: '/docs/intro',
+              label: 'Release Notes',
+              to: '/docs/category/release-notes',
             },
           ],
         },
         {
-          title: 'Community',
+          title: 'Team',
           items: [
             {
-              label: 'Stack Overflow',
+              label: 'About Us',
               href: 'https://stackoverflow.com/questions/tagged/docusaurus',
             },
             {
-              label: 'Discord',
-              href: 'https://discordapp.com/invite/docusaurus',
+              label: 'CPSC 455 Course',
+              href: 'https://www.students.cs.ubc.ca/~cs-455/2024_S/',
             },
             {
-              label: 'Twitter',
-              href: 'https://twitter.com/docusaurus',
+              label: 'UBC CS',
+              href: 'https://cs.ubc.ca',
             },
           ],
         },
@@ -118,7 +119,7 @@ const config: Config = {
             },
             {
               label: 'GitHub',
-              href: 'https://github.com/facebook/docusaurus',
+              href: 'https://github.com/ubc-cpsc455-2024S/project-04_trekkers',
             },
           ],
         },

@@ -30,8 +30,8 @@ export const developmentTeam = [
     {
         name: "William Xiao",
         roles: ["Developer"],
-        pictureLink: "",
-        websiteLink: "",
+        pictureLink: "https://wyfx.ca/assets/WX.jpg",
+        websiteLink: "https://wyfx.ca",
         linkedInLink: "",
     }
 ];
@@ -50,6 +50,6 @@ export const courseTeam = [
         pictureLink: "https://www.cs.ubc.ca/sites/default/files/styles/profile_page/public/people/headshot_0.jpg?itok=IqrwYRWo",
     },
     {
-        name: "Justin Jiao",
+        name: "Justin Jao",
         roles: ["Teaching Assistant"],
     }];

@@ -10,9 +10,14 @@ const UserProfileCard = () => {
                 <div className="col-span-3 text-trek-green-dark content-center">
                     <p className="text-4xl font-bold my-2">Gregor Kiczales</p>
                     <p className="my-2"><span>gregor@cs.ubc.ca</span> • <span>He/Him</span></p>
-                    <button className="bg-trek-green-dark text-trek-green-light rounded-md px-8 py-1 my-2">
-                        Edit Profile
-                    </button>
+                    <div className="flex flex-row gap-2">
+                        <button className="bg-trek-green-dark text-trek-green-light rounded-md px-8 py-1 my-2">
+                            Edit Profile
+                        </button>
+                        <button className="bg-trek-green-dark text-trek-green-light rounded-md px-8 py-1 my-2">
+                            Share Profile / Invite
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>

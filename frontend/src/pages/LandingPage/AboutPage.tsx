@@ -1,4 +1,4 @@
-import TripCard from '../../components/TripCard'
+import TripCard from './components/TripCard'
 
 const AboutPage = () => {
   return (
@@ -13,15 +13,29 @@ const AboutPage = () => {
           </p>
 
         </div>
-        <div className="flex flex-row w-full max-w-lg mt-8 px-4">
-          <div className="px-10">
-          <TripCard />
+        <div className="flex flex-row justify-center w-full mt-8 px-4">
+          <div className="px-8">
+          <TripCard
+              image="https://www.grad.ubc.ca/sites/default/files/image/pane/40599822632_daa3fe1a34_k.jpg"
+              title="Vancouver, B.C."
+              description="Vancouver, British Columbia, is a vibrant coastal city located in the western part of Canada. Known for its stunning natural beauty, the city is surrounded by mountains and the Pacific Ocean, offering a unique blend of urban and outdoor lifestyles."
+          />
           </div>
-          <div className="px-10">
-          <TripCard />
+          <div className="px-8">
+          <TripCard
+            image="https://i.natgeofe.com/n/0652a07e-42ed-4f3d-b2ea-0538de0c5ba3/seattle-travel_3x2.jpg"
+            title="Seattle, Washington"
+            description="Seattle, Washington, is a vibrant city known for the Space Needle and its thriving tech industry. It's surrounded by beautiful landscapes like Puget Sound and the Cascade Mountains. Seattle is also famous for its coffee culture and rich arts scene."
+          />
+
           </div>
-          <div className="px-10">
-          <TripCard />
+          <div className="px-8">
+            <TripCard
+                image="https://media.istockphoto.com/id/1397763152/photo/oia-town-on-santorini-island-greece-traditional-and-famous-houses-and-churches-with-blue.webp?b=1&s=170667a&w=0&k=20&c=U1VRKuyUzuALBAYhhGg-dibcby5QweOS9YgFuc2Kfq0="
+                title="Santorini, Greece"
+                description="
+Santorini is a picturesque island in the Aegean Sea, known for its stunning sunsets and white-washed buildings. The island features beautiful beaches and charming villages like Oia and Fira. Santorini is also famous for its delicious cuisine and local wines."
+            />
           </div>
 
         </div>

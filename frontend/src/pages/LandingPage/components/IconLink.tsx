@@ -1,6 +1,12 @@
 import {ActionIcon} from "@mantine/core";
+import React, {ElementType} from "react";
 
-const IconLink = ({ href, LinkIcon }) => {
+interface IconLinkProps {
+	href: string,
+	LinkIcon: ElementType
+}
+
+const IconLink: React.FC<IconLinkProps> = ({ href, LinkIcon }) => {
 	return (
 		<div className="p-1">
 			<ActionIcon

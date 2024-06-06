@@ -13,17 +13,8 @@ const AboutPage = () => {
           </p>
 
         </div>
-        <div className="flex flex-row w-full max-w-lg mt-8 px-4">
-          <div className="px-10">
+        <div className="flex flex-row w-full mt-8 px-4">
           <TripCard />
-          </div>
-          <div className="px-10">
-          <TripCard />
-          </div>
-          <div className="px-10">
-          <TripCard />
-          </div>
-
         </div>
       </div>
     </>

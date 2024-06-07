@@ -78,7 +78,7 @@ export function HeaderUserDropdown() {
                 </Link>
 
                 <Menu.Label>Settings</Menu.Label>
-                <Link to="settings/profile">
+                <Link to="/settings/profile">
                     <Menu.Item
                         leftSection={
                             <IconUser style={{ width: rem(16), height: rem(16) }} stroke={1.5} />
@@ -87,7 +87,7 @@ export function HeaderUserDropdown() {
                         Profile Settings
                     </Menu.Item>
                 </Link>
-                <Link to="settings/account">
+                <Link to="/settings/account">
                     <Menu.Item
                         leftSection={
                             <IconSettings style={{ width: rem(16), height: rem(16) }} stroke={1.5} />

@@ -1,0 +1,12 @@
+.leftBox {
+    width: 12%;
+    height: 100%;
+    display: inline-block;
+}
+
+.rightBox {
+    width: 88%;
+    height: 20px;
+    display: inline-block;
+    background-color: red;
+}

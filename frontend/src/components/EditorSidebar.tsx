@@ -1,4 +1,4 @@
-import { useLocation } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { Box } from '@mantine/core';
 import classes from './EditorSidebar.module.css';
 
@@ -30,15 +30,17 @@ interface NavButtonProps {
 
 // React component for the individual buttons used to navigate between trip editor pages
 const SidebarNavigationButton = (props: NavButtonProps) : JSX.Element => {
-    const destination = props.destination;
+    const destination: string = props.destination;
     // Getting the current Route from react-router-dom
     const activePage: string = useLocation().pathname.replace("/", "");
+    const navigate = useNavigate();
 
     return (
         // Box for spacing
         <Box className={classes.sidebarButtonMargin}>
             {/* Choosing one of either an animated or permanently underlined button, depending on which page you're on */}
-            <button className={(activePage === destination) ? classes.sidebarButtonUnderlined : classes.sidebarButtonAnimated}>
+            <button className={(activePage === destination) ? classes.sidebarButtonUnderlined : classes.sidebarButtonAnimated}
+                onClick={() => navigate("/" + destination)}>
                 {destination.charAt(0).toUpperCase() + destination.slice(1)}
             </button>
         </Box>
@@ -50,12 +52,10 @@ const ProfileBanner = () : JSX.Element => {
     return (
         <Box className={classes.profileBanner}>
             <img src="https://www.cs.ubc.ca/sites/default/files/styles/profile_page/public/people/gregor-kiczales-2023-profile.jpg?h=8c577723&itok=HQl4iF8Z" />
-            <span className={classes.helper}>
-                <p>
-                    Gregor Kiczales <br/>
-                    gregor@cs.ubc.ca
-                </p>
-            </span>
+            <p>
+                Gregor Kiczales <br/>
+                gregor@cs.ubc.ca
+            </p>
         </Box>
     );
 }

@@ -8,10 +8,19 @@
     text-align: center;
 }
 
-.sidebarBox h1 {
-    font-size: 48px;
-    font-weight: 700;
-    padding: 0.25em 0em;
+.sidebarBox img {
+    margin: 0.5em;
+    border-radius: 10px;
+}
+
+.caption {
+    width: 80%;
+    position: relative;
+    bottom: 3em;
+    left: 1.5em;
+    text-align: left;
+    font-size: 14px;
+    color: white;
 }
 
 /* Mantine Box for spacing around sidebar buttons */

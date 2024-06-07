@@ -12,8 +12,8 @@ const EditorSidebar = (props: SidebarProps) : JSX.Element => {
     return (
         // Pulling the corresponding styling for the class from the CSS document
         <Box className={classes.sidebarBox}>
-            <h1>Trek</h1>
             {props.showImage ? <img src="https://upload.wikimedia.org/wikipedia/commons/4/4c/Shuswap_Lake_from_Sorrento%2C_B.C..jpg" /> : <></>}
+            {props.showImage ? <span className={classes.caption}>Schuswap Lake</span> : <></>}
             <SidebarNavigationButton destination={"overview"} />
             <SidebarNavigationButton destination={"details"} />
             <SidebarNavigationButton destination={"map"} />

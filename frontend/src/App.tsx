@@ -6,15 +6,15 @@ import TripMapApp from "./pages/TripMap/TripMapApp";
 import TripOverviewApp from "./pages/TripOverview/TripOverviewApp";
 import TripTimelineApp from "./pages/TripTimeline/TripTimelineApp";
 import UserProfileApp from "./pages/UserProfile/UserProfileApp";
+import './App.css';
 import '@mantine/core/styles.css';
 import { createTheme, MantineProvider } from '@mantine/core';
-import './App.css'
+import Error404App from "./pages/Error404Page/Error404App.tsx";
 import { ModalsProvider } from "@mantine/modals";
 import SettingsAppShell from "./components/appshells/SettingsAppShell";
 import ProfileSettingsApp from "./pages/ProfileSettings/ProfileSettingsApp";
 import ErrorBoundary from "./pages/FallBack/FallBackApp";
 
-/** This is the theme override for mantine */
 const theme = createTheme({
 
 });

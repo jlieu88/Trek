@@ -9,3 +9,10 @@
     width: 88%;
     height: 100%;
 }
+
+.pageBanner {
+    padding: 0.5em 1em;
+    font-size: 48px;
+    font-weight: 700;
+    background: linear-gradient(to left, #ecf5fd, #d1fae5);
+}

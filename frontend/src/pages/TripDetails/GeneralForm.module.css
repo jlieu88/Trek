@@ -1,0 +1,30 @@
+.spacer {
+    padding: 2em 5em;
+}
+
+.title {
+    display: inline-block;
+    padding: 0em 0.5em 0.1em;
+    border-bottom: 2px solid black;
+    font-size: 32px;
+}
+
+.submitButton {
+    float: right;
+}
+
+.leftBox {
+    float: left;
+    width: 50%;
+    padding: 1em;
+}
+
+.rightBox {
+    float: right;
+    width: 50%;
+    padding: 1em;
+}
+
+.input {
+    padding: 1em 1em;
+}

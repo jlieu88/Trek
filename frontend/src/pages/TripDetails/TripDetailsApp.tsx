@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Box, ScrollArea } from '@mantine/core';
 import EditorSidebar from "../../components/EditorSidebar";
 import classes from './TripDetailsApp.module.css'
+import GeneralForm from "./GeneralForm";
 
 // React component for Trip Details page
 const TripDetailsApp = () : JSX.Element => {  
@@ -19,9 +20,10 @@ const TripDetailsApp = () : JSX.Element => {
         </Box>
 
         <Box className={classes.rightBox}>
-          {/* <ScrollArea type="scroll">
+          <ScrollArea type="scroll">
             <PageBanner />
-          </ScrollArea> */}
+            <GeneralForm />
+          </ScrollArea>
         </Box>
       </Box>
     </>
@@ -32,7 +34,7 @@ const TripDetailsApp = () : JSX.Element => {
 const PageBanner = () : JSX.Element => {
   return (
     <Box className={classes.pageBanner}>
-      HELLO
+      Trip Details
     </Box>
   );
 }

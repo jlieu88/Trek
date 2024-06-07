@@ -1,5 +1,4 @@
-import { Avatar, Text, Group, Card, Title, Button } from '@mantine/core';
-import { IconPhoneCall, IconAt, IconUser } from '@tabler/icons-react';
+import { Text, Card, Button } from '@mantine/core';
 import classes from './UserInfoIcons.module.css';
 import { modals } from '@mantine/modals';
 

@@ -9,6 +9,7 @@ import UserProfileApp from "./pages/UserProfile/UserProfileApp";
 import './App.css';
 import '@mantine/core/styles.css';
 import { createTheme, MantineProvider } from '@mantine/core';
+import Error404App from "./pages/Error404Page/Error404App.tsx";
 
 const theme = createTheme({
 
@@ -27,6 +28,7 @@ function App() {
             <Route path="/overview" element={ <TripOverviewApp /> } />
             <Route path="/timeline" element={ <TripTimelineApp /> } />
             <Route path="/profile" element={ <UserProfileApp /> } />
+            <Route path="/404" element={ <Error404App /> } />
           </Routes>
         </BrowserRouter>
       </MantineProvider>

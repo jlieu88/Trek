@@ -12,6 +12,7 @@ import './App.css'
 import { ModalsProvider } from "@mantine/modals";
 import SettingsAppShell from "./components/appshells/SettingsAppShell";
 import ProfileSettingsApp from "./pages/ProfileSettings/ProfileSettingsApp";
+import ErrorBoundary from "./pages/FallBack/FallBackApp";
 
 /** This is the theme override for mantine */
 const theme = createTheme({
@@ -22,24 +23,25 @@ function App() {
 
   return (
     <MantineProvider theme={theme}>
-      <ModalsProvider>
-        <BrowserRouter basename="/">
-          <Routes>
-            <Route path="/" element={<LandingPageApp />} />
-            <Route path="/details" element={<TripDetailsApp />} />
-            <Route path="/timeline" element={<TripTimelineApp />} />
-            <Route path="/profile" element={<UserProfileApp />} />
+      <ErrorBoundary>
+        <ModalsProvider>
+          <BrowserRouter basename="/">
+            <Routes>
+              <Route path="/" element={<LandingPageApp />} />
+              <Route path="/details" element={<TripDetailsApp />} />
+              <Route path="/timeline" element={<TripTimelineApp />} />
+              <Route path="/profile" element={<UserProfileApp />} />
 
             /** Settings */
-            <Route path="/settings" element={<SettingsAppShell />}>
-              <Route index element={<ProfileSettingsApp />} />
-              <Route path="profile" element={<ProfileSettingsApp />} />
-              <Route path="account" element={<AccountSettingsApp />} />
-            </Route>
-
-          </Routes>
-        </BrowserRouter>
-      </ModalsProvider>
+              <Route path="/settings" element={<SettingsAppShell />}>
+                <Route index element={<ProfileSettingsApp />} />
+                <Route path="profile" element={<ProfileSettingsApp />} />
+                <Route path="account" element={<AccountSettingsApp />} />
+              </Route>
+            </Routes>
+          </BrowserRouter>
+        </ModalsProvider>
+      </ErrorBoundary>
     </MantineProvider>
   )
 }

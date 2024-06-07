@@ -1,9 +1,10 @@
 /* Spacing around the entire input form */
 .spacer {
     padding: 2em 5em;
+    overflow: auto;
 }
 
-/* Header at the top of the input form */
+/* Header at the top of the general input form */
 .title {
     display: inline-block;
     padding: 0em 0.5em 0.1em;
@@ -28,7 +29,7 @@
     padding: 1em;
 }
 
-/* Padding around each input */
+/* Styling for specific inputs */
 .input {
     padding: 1em;
 }
@@ -49,6 +50,11 @@
     justify-content: center;
     align-items: center;
     flex-wrap: wrap;
+}
+
+ul li {
+    display: list-item;
+    list-style-type: disc;
 }
 
 /* Styling for each icon from Tabler */

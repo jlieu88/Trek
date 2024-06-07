@@ -3,7 +3,7 @@ import { Box, Button, Group, NumberInput, Text, TextInput } from "@mantine/core"
 import { DatePickerInput } from '@mantine/dates';
 import { Dropzone } from '@mantine/dropzone';
 import { IconCurrencyDollar, IconUpload, IconPhoto, IconX } from '@tabler/icons-react';
-import classes from "./GeneralForm.module.css";
+import classes from "./Forms.module.css";
 import '@mantine/dates/styles.css';
 import '@mantine/dropzone/styles.css';
 
@@ -71,7 +71,7 @@ const BudgetPicker = (): JSX.Element => {
 // Mantine component for an image dropbox and image preview
 // Code attribution: Mantine documentation, https://mantine.dev/x/dropzone/
 const ImageSubmission = (): JSX.Element => {
-    const maxImageSize: number = 5 * (1024 ** 2);
+    const MAX_IMAGE_SIZE: number = 5 * (1024 ** 2);
 
     return (
         <Box className={classes.imageSubmissionSpacer}>
@@ -79,7 +79,7 @@ const ImageSubmission = (): JSX.Element => {
             <Dropzone
                 onDrop={(files) => console.log("accepted files", files)}
                 onReject={(files) => console.log("rejected files", files)}
-                maxSize={maxImageSize}
+                maxSize={MAX_IMAGE_SIZE}
                 accept={["image/png", "image/jpeg", "image/sgv+xml", "image/gif"]}
                 multiple={false}
                 className={classes.dropZone}

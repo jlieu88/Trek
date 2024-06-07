@@ -3,6 +3,8 @@ import { Box, ScrollArea } from '@mantine/core';
 import EditorSidebar from "../../components/EditorSidebar";
 import classes from './TripDetailsApp.module.css'
 import GeneralForm from "./GeneralForm";
+import PeopleForm from "./PeopleForm";
+import TodoForm from "./TodoForm";
 
 // Props for the TripDetailsApp component
 interface contextProps {
@@ -26,9 +28,11 @@ const TripDetailsApp = (props : contextProps) : JSX.Element => {
         </Box>
 
         <Box className={classes.rightBox}>
-          <ScrollArea type="scroll">
+          <ScrollArea type="scroll" h={"100%"}>
             <PageBanner />
             <GeneralForm isNewtrip={props.isNewtrip} />
+            <PeopleForm />
+            <TodoForm />
           </ScrollArea>
         </Box>
       </Box>

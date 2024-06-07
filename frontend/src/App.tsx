@@ -28,7 +28,7 @@ function App() {
             <Route path="/overview" element={ <TripOverviewApp /> } />
             <Route path="/timeline" element={ <TripTimelineApp /> } />
             <Route path="/profile" element={ <UserProfileApp /> } />
-            <Route path="/404" element={ <Error404App /> } />
+            <Route path="*" element={ <Error404App /> } />
           </Routes>
         </BrowserRouter>
       </MantineProvider>

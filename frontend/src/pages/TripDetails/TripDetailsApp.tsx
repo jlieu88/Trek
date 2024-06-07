@@ -4,8 +4,14 @@ import EditorSidebar from "../../components/EditorSidebar";
 import classes from './TripDetailsApp.module.css'
 import GeneralForm from "./GeneralForm";
 
+// Props for the TripDetailsApp component
+interface contextProps {
+  // True if the user is creating an entirely new trip, instead of updating a pre-existing one
+  isNewtrip?: boolean,
+}
+
 // React component for Trip Details page
-const TripDetailsApp = () : JSX.Element => {  
+const TripDetailsApp = (props : contextProps) : JSX.Element => {  
   // Setting the title of the page
 	useEffect(() => {
 		document.title = "Trip Details";
@@ -22,7 +28,7 @@ const TripDetailsApp = () : JSX.Element => {
         <Box className={classes.rightBox}>
           <ScrollArea type="scroll">
             <PageBanner />
-            <GeneralForm />
+            <GeneralForm isNewtrip={props.isNewtrip} />
           </ScrollArea>
         </Box>
       </Box>

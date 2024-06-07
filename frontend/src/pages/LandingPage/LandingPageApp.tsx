@@ -1,5 +1,6 @@
 import LandingPage from "./LandingPage";
 import AboutPage from "./AboutPage";
+import SignUpContactPage from "./SignUpContactPage.tsx";
 
 
 const LandingPageApp = () => {
@@ -11,6 +12,7 @@ const LandingPageApp = () => {
       <section id="aboutPage">
         <AboutPage />
       </section>
+        <SignUpContactPage />
     </>
   );
 }

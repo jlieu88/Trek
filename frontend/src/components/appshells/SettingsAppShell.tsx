@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { AppShell, Burger, Container, Group, ScrollArea, Image } from '@mantine/core';
+import { AppShell, Burger, Group, ScrollArea, Image } from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
 import TrekLogo from '../../assets/Trek.svg';
 import { IconUser, IconSparkles, IconSettings, IconLogout } from '@tabler/icons-react';

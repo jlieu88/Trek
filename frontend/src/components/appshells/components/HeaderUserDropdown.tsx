@@ -11,13 +11,7 @@ import {
 } from '@mantine/core';
 import {
     IconLogout,
-    IconHeart,
-    IconStar,
-    IconMessage,
     IconSettings,
-    IconPlayerPause,
-    IconTrash,
-    IconSwitchHorizontal,
     IconChevronDown,
     IconUser,
     IconUserCircle,

@@ -1,8 +1,7 @@
 /**
  * Source https://ui.mantine.dev/component/user-button/
  */
-import { UnstyledButton, Group, Avatar, Text, rem } from '@mantine/core';
-import { IconChevronRight } from '@tabler/icons-react';
+import { UnstyledButton, Group, Avatar, Text } from '@mantine/core';
 import classes from './UserButton.module.css';
 
 export function UserButton() {

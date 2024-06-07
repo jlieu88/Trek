@@ -1,4 +1,4 @@
-import { Card, Group, Switch, Text, Title } from '@mantine/core';
+import { Card, Group, Switch, Text } from '@mantine/core';
 import classes from './SwitchesCard.module.css';
 
 const EmailNotificationToggles = () => {

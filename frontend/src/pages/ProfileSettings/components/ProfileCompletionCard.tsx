@@ -1,4 +1,4 @@
-import { Text, Progress, Card, Container } from '@mantine/core';
+import { Text, Progress, Card } from '@mantine/core';
 
 function ProfileCompletionCard() {
     return (

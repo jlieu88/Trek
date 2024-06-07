@@ -1,5 +1,5 @@
-import { Avatar, Text, Group, Card, Title } from '@mantine/core';
-import { IconPhoneCall, IconAt, IconUser } from '@tabler/icons-react';
+import { Avatar, Text, Group, Card } from '@mantine/core';
+import { IconAt, IconUser } from '@tabler/icons-react';
 import classes from './UserInfoIcons.module.css';
 
 export function AccountProfileCard() {

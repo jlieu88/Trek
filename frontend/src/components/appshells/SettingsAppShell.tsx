@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { AppShell, Burger, Group, ScrollArea, Skeleton } from '@mantine/core';
+import { useState } from 'react';
+import { AppShell, Burger, Group, ScrollArea } from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
 import TrekLogo from '../../assets/Trek.svg';
 import { IconUser, IconSparkles, IconSettings, IconLogout } from '@tabler/icons-react';
@@ -25,7 +25,7 @@ const SettingsAppShell = () => {
             data-active={item.label === active || undefined}
             to={item.link}
             key={item.label}
-            onClick={(event) => {
+            onClick={(_event) => {
                 setActive(item.label);
             }}
         >

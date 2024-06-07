@@ -1,12 +1,11 @@
 .leftBox {
+    float: left;
     width: 12%;
     height: 100%;
-    display: inline-block;
 }
 
 .rightBox {
+    float: right;
     width: 88%;
-    height: 20px;
-    display: inline-block;
-    background-color: red;
+    height: 100%;
 }

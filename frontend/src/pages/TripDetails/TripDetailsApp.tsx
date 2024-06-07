@@ -12,18 +12,18 @@ const TripDetailsApp = () : JSX.Element => {
 
   return (
     <>
-      <div style={{position: "relative", height: "100vh"}}>
+      <Box style={{height: "100vh"}}>
         {/* TODO: Add navbar component when ready */}
         <Box className={classes.leftBox}>
           <EditorSidebar showImage={true} />
         </Box>
 
         <Box className={classes.rightBox}>
-          <ScrollArea type="scroll">
+          {/* <ScrollArea type="scroll">
             <PageBanner />
-          </ScrollArea>
+          </ScrollArea> */}
         </Box>
-      </div>
+      </Box>
     </>
   );
 }

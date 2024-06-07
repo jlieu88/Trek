@@ -20,23 +20,21 @@ const TripDetailsApp = (props : contextProps) : JSX.Element => {
 	}, []);
 
   return (
-    <>
-      <Box style={{height: "100vh"}}>
-        {/* TODO: Add navbar component when ready */}
-        <Box className={classes.leftBox}>
-          <EditorSidebar showImage={true} />
-        </Box>
-
-        <Box className={classes.rightBox}>
-          <ScrollArea type="scroll" h={"100%"}>
-            <PageBanner />
-            <GeneralForm isNewtrip={props.isNewtrip} />
-            <PeopleForm />
-            <TodoForm />
-          </ScrollArea>
-        </Box>
+    <Box style={{height: "100vh"}}>
+      {/* TODO: Add navbar component when ready */}
+      <Box className={classes.leftBox}>
+        <EditorSidebar showImage={true} />
       </Box>
-    </>
+
+      <Box className={classes.rightBox}>
+        <ScrollArea type="scroll" h={"100%"}>
+          <PageBanner />
+          <GeneralForm isNewtrip={props.isNewtrip} />
+          <PeopleForm />
+          <TodoForm />
+        </ScrollArea>
+      </Box>
+    </Box>
   );
 }
 

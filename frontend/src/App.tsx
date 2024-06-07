@@ -13,6 +13,7 @@ import Error404App from "./pages/Error404Page/Error404App.tsx";
 import { ModalsProvider } from "@mantine/modals";
 import SettingsAppShell from "./components/appshells/SettingsAppShell";
 import ProfileSettingsApp from "./pages/ProfileSettings/ProfileSettingsApp";
+import MainAppShell from "./components/appshells/MainAppShell.tsx";
 
 const theme = createTheme({
 
@@ -21,29 +22,35 @@ const theme = createTheme({
 function App() {
 
   return (
-      <MantineProvider theme={theme}>
+    <MantineProvider theme={theme}>
       <ModalsProvider>
-          <BrowserRouter basename="/">
-            <Routes>
-              <Route path="/" element={<LandingPageApp />} />
-              <Route path="/details" element={<TripDetailsApp />} />
-              <Route path="/timeline" element={<TripTimelineApp />} />
-            <Route path="/profile" element={<UserProfileApp />} />
+        <BrowserRouter basename="/">
+          <Routes>
+
+            /** Main Pages */
+            <Route path="/" element={<MainAppShell />}>
+              <Route index element={<LandingPageApp />} />
+              <Route path="/profile" element={<UserProfileApp />} />
+            </Route>
+
+            /** Trip App Pages */
+            <Route path="/details" element={<TripDetailsApp />} />
+            <Route path="/timeline" element={<TripTimelineApp />} />
+            <Route path="/map" element={<TripMapApp />} />
+            <Route path="/overview" element={<TripOverviewApp />} />
 
             /** Settings */
-              <Route path="/map" element={ <TripMapApp /> } />
-            <Route path="/overview" element={ <TripOverviewApp /> } />
             <Route path="/settings" element={<SettingsAppShell />}>
               <Route index element={<ProfileSettingsApp />} />
-                <Route path="profile" element={<ProfileSettingsApp />} />
+              <Route path="profile" element={<ProfileSettingsApp />} />
               <Route path="account" element={<AccountSettingsApp />} />
             </Route>
 
-              <Route path="*" element={ <Error404App /> } />
+            <Route path="*" element={<Error404App />} />
           </Routes>
-          </BrowserRouter>
+        </BrowserRouter>
       </ModalsProvider>
-      </MantineProvider>
+    </MantineProvider>
   )
 }
 

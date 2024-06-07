@@ -1,11 +1,12 @@
 import { useState } from 'react';
-import { AppShell, Burger, Group, ScrollArea } from '@mantine/core';
+import { AppShell, Burger, Container, Group, ScrollArea, Image } from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
 import TrekLogo from '../../assets/Trek.svg';
 import { IconUser, IconSparkles, IconSettings, IconLogout } from '@tabler/icons-react';
 import classes from './NavbarSimple.module.css';
 import UserButton from './components/UserButton';
 import { Outlet, Link } from 'react-router-dom';
+import { HeaderUserDropdown } from './components/HeaderUserDropdown';
 
 
 const SettingsAppShell = () => {
@@ -41,9 +42,16 @@ const SettingsAppShell = () => {
             padding="md"
         >
             <AppShell.Header>
-                <Group h="100%" px="md">
-                    <Burger opened={opened} onClick={toggle} hiddenFrom="sm" size="sm" />
-                    <img src={TrekLogo} style={{ height: "50%" }} />
+                <Group justify="space-between" h="100%">
+                    <Group h="100%" px="md">
+                        <Burger opened={opened} onClick={toggle} hiddenFrom="sm" size="sm" />
+                        <Link to="/">
+                            <Image src={TrekLogo} h="50%" />
+                        </Link>
+                    </Group>
+                    <Group>
+                        <HeaderUserDropdown />
+                    </Group>
                 </Group>
             </AppShell.Header>
             <AppShell.Navbar p="md">

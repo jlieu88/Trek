@@ -1,20 +1,12 @@
-import { Box, ScrollArea } from "@mantine/core";
-import classes from "./TripOverviewApp.module.css";
+import PageHero from "../../components/PageHero";
 
 const TripOverviewApp = () => {
   return (
-    <ScrollArea type="scroll" h={"100%"}>
-      <PageBanner />
-    </ScrollArea>
-  );
-}
-
-// React component for page header at top of screen
-const PageBanner = (): JSX.Element => {
-  return (
-    <Box className={classes.pageBanner}>
-      Trip Overview
-    </Box>
+    <>
+      <PageHero>
+        Trip Overview
+      </PageHero>
+    </>
   );
 }
 

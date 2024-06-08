@@ -47,7 +47,7 @@ export function HeaderUserDropdown() {
                 >
                     <Group gap={7}>
                         <Avatar src={user.image} alt={user.name} radius="xl" size={30} />
-                        <Text fw={500} size="sm" lh={1} mr={3}>
+                        <Text fw={500} size="sm" lh={1} mr={3} className='hidden md:block'>
                             {user.name}
                         </Text>
                         <IconChevronDown style={{ width: rem(12), height: rem(12) }} stroke={1.5} />

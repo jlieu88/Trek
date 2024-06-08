@@ -12,7 +12,7 @@ const LandingPageApp = () => {
       <section id="aboutPage">
         <AboutPage />
       </section>
-        <SignUpContactPage />
+      <SignUpContactPage />
     </>
   );
 }

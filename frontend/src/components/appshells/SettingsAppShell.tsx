@@ -39,7 +39,6 @@ const SettingsAppShell = () => {
         <AppShell
             header={{ height: 60 }}
             navbar={{ width: 300, breakpoint: 'sm', collapsed: { mobile: !opened } }}
-            padding="md"
         >
             <AppShell.Header>
                 <Group justify="space-between" h="100%">

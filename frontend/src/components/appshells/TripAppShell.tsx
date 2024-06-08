@@ -4,7 +4,6 @@ import { useDisclosure } from '@mantine/hooks';
 import TrekLogo from '../../assets/Trek.svg';
 import { IconChecklist, IconLogout, IconPencil, IconMap, IconClock } from '@tabler/icons-react';
 import classes from './NavbarSimple.module.css';
-import UserButton from './components/UserButton';
 import { Outlet, Link } from 'react-router-dom';
 import { HeaderUserDropdown } from './components/HeaderUserDropdown';
 
@@ -40,7 +39,6 @@ const TripAppShell = () => {
         <AppShell
             header={{ height: 60 }}
             navbar={{ width: 300, breakpoint: 'sm', collapsed: { mobile: !opened } }}
-            padding="md"
         >
             <AppShell.Header>
                 <Group justify="space-between" h="100%">
@@ -56,9 +54,16 @@ const TripAppShell = () => {
                 </Group>
             </AppShell.Header>
             <AppShell.Navbar p="md">
-                <AppShell.Section>
-                    <UserButton />
-                </AppShell.Section>
+                {/* <AppShell.Section>
+                    <Group>
+                        <Avatar.Group>
+                            <Avatar src="https://www.cs.ubc.ca/sites/default/files/styles/profile_page/public/people/gregor-kiczales-2023-profile.jpg?h=8c577723&itok=HQl4iF8Z" />
+                            <Avatar src="https://www.cs.ubc.ca/~rtholmes/img/photo_2017_vsaranphotodotcom-WEB-21_square.jpg" />
+                            <Avatar src="https://pwlconf.org/images/2017/ron_garcia_300.jpg" />
+                            <Avatar>+5</Avatar>
+                        </Avatar.Group>
+                    </Group>
+                </AppShell.Section> */}
                 <AppShell.Section grow my="md" component={ScrollArea}>
                     {links}
                 </AppShell.Section>

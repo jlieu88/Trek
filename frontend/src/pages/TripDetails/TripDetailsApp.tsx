@@ -1,9 +1,8 @@
 import { useEffect } from "react";
-import { Box, ScrollArea } from '@mantine/core';
-import classes from './TripDetailsApp.module.css'
 import GeneralForm from "./GeneralForm";
 import PeopleForm from "./PeopleForm";
 import TodoForm from "./TodoForm";
+import PageHero from "../../components/PageHero";
 
 // Props for the TripDetailsApp component
 interface contextProps {
@@ -19,22 +18,16 @@ const TripDetailsApp = (props: contextProps): JSX.Element => {
   }, []);
 
   return (
-    <ScrollArea type="scroll" h={"100%"}>
-      <PageBanner />
+    <>
+      <PageHero>
+        Trip Details
+      </PageHero>
       <GeneralForm isNewtrip={props.isNewtrip} />
       <PeopleForm />
       <TodoForm />
-    </ScrollArea>
+    </>
   );
 }
 
-// React component for page header at top of screen
-const PageBanner = (): JSX.Element => {
-  return (
-    <Box className={classes.pageBanner}>
-      Trip Details
-    </Box>
-  );
-}
 
 export default TripDetailsApp;

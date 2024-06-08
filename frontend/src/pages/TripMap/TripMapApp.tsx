@@ -1,8 +1,14 @@
- 
+import PageHero from "../../components/PageHero";
+
+
 const TripMapApp = () => {
   return (
-    <div>TripMapApp</div>
+    <>
+      <PageHero>
+        Trip Map
+      </PageHero>
+    </>
   )
-} 
+}
 
 export default TripMapApp;

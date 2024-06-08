@@ -1,8 +1,14 @@
- 
-const TripTimelineApp= () => {
+import PageHero from "../../components/PageHero";
+
+
+const TripTimelineApp = () => {
   return (
-    <div>TripTimelineApp</div>
+    <>
+      <PageHero>
+        Trip Timeline
+      </PageHero>
+    </>
   )
-} 
+}
 
 export default TripTimelineApp;

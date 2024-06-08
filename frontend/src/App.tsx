@@ -10,7 +10,11 @@ import { createTheme, MantineProvider } from '@mantine/core';
 import { ModalsProvider } from "@mantine/modals";
 import SettingsAppShell from "./components/appshells/SettingsAppShell";
 import ProfileSettingsApp from "./pages/ProfileSettings/ProfileSettingsApp";
+import MainAppShell from "./components/appshells/MainAppShell.tsx";
 import ErrorBoundary from "./pages/FallBack/FallBackApp";
+import TripMapApp from "./pages/TripMap/TripMapApp.tsx";
+import TripOverviewApp from "./pages/TripOverview/TripOverviewApp.tsx";
+import Error404App from "./pages/Error404Page/Error404App.tsx";
 
 const theme = createTheme({
 
@@ -24,10 +28,18 @@ function App() {
         <ModalsProvider>
           <BrowserRouter basename="/">
             <Routes>
-              <Route path="/" element={<LandingPageApp />} />
+
+            /** Main Pages */
+              <Route path="/" element={<MainAppShell />}>
+                <Route index element={<LandingPageApp />} />
+                <Route path="/profile" element={<UserProfileApp />} />
+              </Route>
+
+            /** Trip App Pages */
               <Route path="/details" element={<TripDetailsApp />} />
               <Route path="/timeline" element={<TripTimelineApp />} />
-              <Route path="/profile" element={<UserProfileApp />} />
+              <Route path="/map" element={<TripMapApp />} />
+              <Route path="/overview" element={<TripOverviewApp />} />
 
             /** Settings */
               <Route path="/settings" element={<SettingsAppShell />}>
@@ -35,6 +47,8 @@ function App() {
                 <Route path="profile" element={<ProfileSettingsApp />} />
                 <Route path="account" element={<AccountSettingsApp />} />
               </Route>
+
+              <Route path="*" element={<Error404App />} />
             </Routes>
           </BrowserRouter>
         </ModalsProvider>

@@ -1,6 +1,4 @@
 import SignUp from './components/SignUp';
-import IconLink from './components/IconLink';
-import { IconBrandGithub, IconFileDescription } from "@tabler/icons-react";
 
 const SignUpContactPage = () => {
 	return (

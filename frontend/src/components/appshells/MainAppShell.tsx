@@ -1,4 +1,4 @@
-import { AppShell, Group, Image, Space, Title } from '@mantine/core';
+import { AppShell, Group, Image, Space } from '@mantine/core';
 import { useHeadroom } from '@mantine/hooks';
 import TrekLogo from '../../assets/Trek.svg';
 import { Outlet } from 'react-router';

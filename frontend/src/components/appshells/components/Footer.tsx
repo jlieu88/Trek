@@ -1,5 +1,4 @@
-import { Text, Image, Container, ActionIcon, Group, rem, Flex } from '@mantine/core';
-import { IconBrandTwitter, IconBrandYoutube, IconBrandInstagram } from '@tabler/icons-react';
+import { Text, Image, Container, Flex } from '@mantine/core';
 import classes from './FooterLinks.module.css';
 import TrekLogo from '../../../assets/Trek.svg';
 import { Link } from 'react-router-dom';

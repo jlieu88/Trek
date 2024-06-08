@@ -9,28 +9,28 @@ const UserProfileApp = () => {
         <UserProfileCard />
         <div className="flex flex-col">
           <div className="flex flex-col my-4 gap-2 max-h-[540px] overflow-scroll">
-            <Link to="/overview">
+            <Link to="/trip/UUID/overview">
               <TripCard />
             </Link>
-            <Link to="/overview">
+            <Link to="/trip/UUID/overview">
               <TripCard />
             </Link>
-            <Link to="/overview">
+            <Link to="/trip/UUID/overview">
               <TripCard />
             </Link>
-            <Link to="/overview">
+            <Link to="/trip/UUID/overview">
               <TripCard />
             </Link>
-            <Link to="/overview">
+            <Link to="/trip/UUID/overview">
               <TripCard />
             </Link>
-            <Link to="/overview">
+            <Link to="/trip/UUID/overview">
               <TripCard />
             </Link>
-            <Link to="/overview">
+            <Link to="/trip/UUID/overview">
               <TripCard />
             </Link>
-            <Link to="/overview">
+            <Link to="/trip/UUID/overview">
               <TripCard />
             </Link>
           </div>

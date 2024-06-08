@@ -16,7 +16,7 @@ const UserProfileApp = () => {
       </div>
 
       <Flex>
-        <Container mt={-100} w={400} ml={50}>
+        <Container mt={-100} miw={{ base: "100%", sm: 400 }} ml={{ base: 0, md: 50}}>
           <UserProfileCard />
         </Container>
         <Container w={"100%"} mt={30}>

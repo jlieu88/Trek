@@ -1,16 +1,17 @@
-import { AppShell, Group, Image } from '@mantine/core';
+import { AppShell, Group, Image, Space } from '@mantine/core';
 import { useHeadroom } from '@mantine/hooks';
 import TrekLogo from '../../assets/Trek.svg';
 import { Outlet } from 'react-router';
 import { HeaderUserDropdown } from './components/HeaderUserDropdown';
 import { Link } from 'react-router-dom';
+import Footer from './components/Footer';
 
 
 function MainAppShell() {
     const pinned = useHeadroom({ fixedAt: 120 });
 
     return (
-        <AppShell header={{ height: 60, collapsed: !pinned, offset: false }} padding="md">
+        <AppShell header={{ height: 60, collapsed: !pinned, offset: false }}>
             <AppShell.Header>
                 <Group justify="space-between" h="100%">
                     <Group h="100%" px="md">
@@ -26,7 +27,11 @@ function MainAppShell() {
 
             <AppShell.Main>
                 <Outlet />
+
+                <Space h="xl" />
+                <Footer />
             </AppShell.Main>
+
         </AppShell>
     );
 }

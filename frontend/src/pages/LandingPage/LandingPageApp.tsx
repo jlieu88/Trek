@@ -6,13 +6,15 @@ import SignUpContactPage from "./SignUpContactPage.tsx";
 const LandingPageApp = () => {
   return (
     <>
-      <section id="landingPage">
+      <section className="min-h-screen w-full flex justify-center items-center">
         <LandingPage />
       </section>
-      <section id="aboutPage">
+      <section className="min-h-screen w-full flex justify-center items-center">
         <AboutPage />
       </section>
-      <SignUpContactPage />
+      <section className="min-h-screen w-full flex justify-center items-center">
+        <SignUpContactPage />
+      </section>
     </>
   );
 }

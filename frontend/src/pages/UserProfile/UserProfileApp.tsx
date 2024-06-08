@@ -2,10 +2,14 @@
 import { Link } from "react-router-dom";
 import TripCard from "../../components/TripCard";
 import UserProfileCard from "./components/UserProfileCard";
+import {ScrollArea} from "@mantine/core";
+import useSize from "./Helpers/UseSize.tsx";
 import { Container, Flex, Skeleton } from "@mantine/core";
 import PaginatedTrips from "./components/PaginatedTrips";
 
 const UserProfileApp = () => {
+  const windowSize = useSize();
+
   return (
     <>
       <div className="h-64 bg-trek-green-light">

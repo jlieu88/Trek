@@ -1,5 +1,4 @@
 import { Box, ScrollArea } from "@mantine/core";
-import EditorSidebar from "../../components/EditorSidebar";
 import classes from "./TripOverviewApp.module.css";
 
 const TripOverviewApp = () => {

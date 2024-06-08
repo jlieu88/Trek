@@ -1,6 +1,5 @@
 import { useEffect } from "react";
 import { Box, ScrollArea } from '@mantine/core';
-import EditorSidebar from "../../components/EditorSidebar";
 import classes from './TripDetailsApp.module.css'
 import GeneralForm from "./GeneralForm";
 import PeopleForm from "./PeopleForm";

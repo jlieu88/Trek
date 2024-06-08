@@ -1,8 +1,12 @@
+/**
+ * @deprecated use ./components/UserProfileCard.tsx instead
+ */
+
 import { Link } from "react-router-dom";
 
 const UserProfileCard = () => {
     return (
-        <div className="flex justify-center my-8 max-h-60 bg-trek-green-light rounded-md">
+        <div className="flex justify-center max-h-60 bg-trek-green-light">
             <div className="grid grid-cols-5 gap-5">
                 <img 
                 src="https://www.cs.ubc.ca/sites/default/files/styles/profile_page/public/people/gregor-kiczales-2023-profile.jpg?h=8c577723&itok=HQl4iF8Z"

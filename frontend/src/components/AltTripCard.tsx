@@ -1,5 +1,5 @@
-import { IconHeart, IconShare3 } from '@tabler/icons-react';
-import { Card, Image, Text, Group, Badge, Button, ActionIcon, Avatar } from '@mantine/core';
+import { IconShare3 } from '@tabler/icons-react';
+import { Card, Image, Text, Group, Button, ActionIcon, Avatar } from '@mantine/core';
 import classes from './BadgeCard.module.css';
 import { Link } from 'react-router-dom';
 

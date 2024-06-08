@@ -1,4 +1,4 @@
-import { Avatar, Text, Button, Paper, ActionIcon, rem, Group, Chip, Flex } from '@mantine/core';
+import { Avatar, Text, Paper, ActionIcon, rem, Group, Chip, Flex } from '@mantine/core';
 import { IconBrandTwitter, IconBrandYoutube, IconBrandInstagram, IconPencil, IconShare3 } from '@tabler/icons-react';
 import { Link } from 'react-router-dom';
 

@@ -12,7 +12,7 @@ const UserProfileApp = () => {
         <UserProfileCard/>
         <div className="flex flex-col">
           <ScrollArea h={windowSize.h - 60 - 240 - 40 - 35 - (windowSize.w < 640 ? 15 : 0)} type="always" pb={5}>
-            <p>{windowSize.h} - 60 - 240 - 40 - 35 - (windowSize.w {'<'} 640 ? 15 : 0) = {windowSize.h - 60 - 240 - 40 - 35 - (windowSize.w < 640 ? 15 : 0)} </p>
+            {/*<p>{windowSize.h} - 60 - 240 - 40 - 35 - (windowSize.w {'<'} 640 ? 15 : 0) = {windowSize.h - 60 - 240 - 40 - 35 - (windowSize.w < 640 ? 15 : 0)} </p>*/}
             <div className="lg:grid lg:grid-cols-2 lg:gap-2">
               <Link to="/trip/UUID/overview">
                 <TripCard/>

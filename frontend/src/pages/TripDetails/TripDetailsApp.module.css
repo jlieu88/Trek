@@ -1,0 +1,21 @@
+.leftBox {
+    float: left;
+    width: 12%;
+    height: 100%;
+}
+
+.rightBox {
+    float: right;
+    width: 88%;
+    height: 100%;
+}
+
+.pageBanner {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    padding: 0.5em 1em;
+    font-size: 48px;
+    font-weight: 700;
+    background: linear-gradient(to left, #ecf5fd, #d1fae5);
+}

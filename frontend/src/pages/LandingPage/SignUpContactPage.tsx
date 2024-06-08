@@ -11,16 +11,6 @@ const SignUpContactPage = () => {
 				</h1>
 				<SignUp/>
 			</div>
-			<footer className="bg-green-200 h-24">
-				<div className="flex flex-col justify-center items-center">
-					<div className="flex flex-row pt-2">
-						<IconLink href="https://github.com" LinkIcon={IconBrandGithub} />
-						<IconLink href="https://ubc-cpsc455-2024s.github.io/project-04_trekkers/" LinkIcon={IconFileDescription} />
-					</div>
-
-					<p>© 2024 Trekkers.</p>
-				</div>
-			</footer>
 		</>
 	);
 }

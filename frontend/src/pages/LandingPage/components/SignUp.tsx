@@ -3,7 +3,7 @@ import { IconArrowRight } from "@tabler/icons-react";
 
 const SignUp = () => {
 	return (
-		<div className="flex justify-center">
+		<div className="flex justify-center w-full">
 
 				<TextInput
 					className="w-96 pr-4"

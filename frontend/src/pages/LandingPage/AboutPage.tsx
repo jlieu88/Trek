@@ -4,9 +4,9 @@ import TripCard from './components/TripCard'
 const AboutPage = () => {
   return (
     <>
-      <div className="flex flex-wrap justify-center items-center">
+      <div className="flex flex-col justify-center items-center">
         <div className="flex-1 px-4 py-20 text-center">
-          <h1 className="text-6xl font-bold">Turn group plans into real adventures.</h1><br />
+          <h1 className="lg:text-6xl text-3xl font-bold">Turn group plans into real adventures.</h1><br />
           <p className="text-xl text-center text-balance max-w-5xl mx-auto">
             Struggling to plan a group trip that actually makes it out of the group chat? Trek makes
             planning a trip with your friends easy! Eliminate the need for messy Google Docs and centralize
@@ -15,7 +15,7 @@ const AboutPage = () => {
         </div>
         <Flex
           justify="center"
-          className='flex-2'
+          className='w-full'
           align="center"
           direction="row"
           wrap="wrap"

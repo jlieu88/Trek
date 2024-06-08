@@ -15,6 +15,7 @@ import ErrorBoundary from "./pages/FallBack/FallBackApp";
 import TripMapApp from "./pages/TripMap/TripMapApp.tsx";
 import TripOverviewApp from "./pages/TripOverview/TripOverviewApp.tsx";
 import Error404App from "./pages/Error404Page/Error404App.tsx";
+import TripAppShell from "./components/appshells/TripAppShell.tsx";
 
 const theme = createTheme({
 
@@ -36,11 +37,12 @@ function App() {
               </Route>
 
             /** Trip App Pages */
-              <Route path="/details" element={<TripDetailsApp />} />
-              <Route path="/timeline" element={<TripTimelineApp />} />
-              <Route path="/map" element={<TripMapApp />} />
-              <Route path="/overview" element={<TripOverviewApp />} />
-
+              <Route path="/trip/:uuid" element={<TripAppShell />}>
+                <Route path="details" element={<TripDetailsApp />} />
+                <Route path="timeline" element={<TripTimelineApp />} />
+                <Route path="map" element={<TripMapApp />} />
+                <Route path="overview" element={<TripOverviewApp />} />
+              </Route>
             /** Settings */
               <Route path="/settings" element={<SettingsAppShell />}>
                 <Route index element={<ProfileSettingsApp />} />

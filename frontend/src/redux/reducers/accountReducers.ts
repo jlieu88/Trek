@@ -6,7 +6,7 @@ const initialAccountState = {
     accountNewsletterNotifications: false,
 }
 
-const accountReducer = (state = initialAccountState, action: AccountActionTypes) => {
+const accountReducers = (state = initialAccountState, action: AccountActionTypes) => {
     switch(action.type) {
         case TOGGLE_LIMITED_DEALS: {
             return { ...state, accountLimitedDeals: !state.accountLimitedDeals };
@@ -17,4 +17,4 @@ const accountReducer = (state = initialAccountState, action: AccountActionTypes)
     }
 }
 
-export default accountReducer;
+export default accountReducers;

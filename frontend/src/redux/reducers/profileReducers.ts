@@ -26,7 +26,7 @@ const initialProfileState = {
     },
 }
 
-const profileReducer = (state = initialProfileState, action: ProfileActionTypes) => {
+const profileReducers = (state = initialProfileState, action: ProfileActionTypes) => {
     switch(action.type) {
         case ADD_PROFILE_PICTURE: {
             return { ...state, profilePicture: action.payload };
@@ -62,4 +62,4 @@ const profileReducer = (state = initialProfileState, action: ProfileActionTypes)
     }
 }
 
-export default profileReducer;
+export default profileReducers;

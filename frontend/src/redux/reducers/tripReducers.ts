@@ -19,7 +19,7 @@ const tripInitialState = {
     tripTodoList: [],
 }
 
-const tripReducer = (state = tripInitialState, action: TripActionTypes) => {
+const tripReducers = (state = tripInitialState, action: TripActionTypes) => {
     switch(action.type) {
         case ADD_TRIP_NAME: {
             return { ...state, tripName: action.payload };
@@ -45,4 +45,4 @@ const tripReducer = (state = tripInitialState, action: TripActionTypes) => {
     }
 }
 
-export default tripReducer;
+export default tripReducers;

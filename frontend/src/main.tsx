@@ -9,9 +9,9 @@ import { createStore } from "redux";
 const store = createStore(rootReducer);
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
-    <Provider store={store}>
         <React.StrictMode>
-            <App />
+            <Provider store={store}>
+                <App />
+            </Provider>
         </React.StrictMode>,
-    </Provider>
 )

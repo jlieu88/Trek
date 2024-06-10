@@ -42,7 +42,7 @@ export const toggleNewsletterNotifications = () => ({ type: TOGGLE_NEWSLETTER_NO
 export const addTripName = (name: string) => ({type: ADD_TRIP_NAME, payload: name});
 export const addTripDestination = (destination: string) => ({type: ADD_TRIP_DESTINATION, payload: destination});
 export const addTripDates = (dateRange: string) => ({type: ADD_TRIP_DATE_RANGE, payload: dateRange});
-export const addTripBudget = (low: number, high: number) => ({type: ADD_TRIP_BUDGET, payload: {low, high}});
+export const addTripBudget = (low: string, high: string) => ({type: ADD_TRIP_BUDGET, payload: {low, high}});
 export const updateTripImageStore = (image: string) => ({type: UPDATE_TRIP_IMAGE_STORE, payload: image});
 // maybe customized object?
 export const addTripTraveller = (traveller: string) => ({type: ADD_TRIP_TRAVELLER, payload: traveller});

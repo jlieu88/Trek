@@ -42,6 +42,8 @@ const tripReducers = (state = tripInitialState, action: TripActionTypes) => {
         case ADD_TODO_LIST: {
             return { ...state, tripTodoList: [...state.tripTodoList, action.payload] };
         }
+        default:
+            return state;
     }
 }
 

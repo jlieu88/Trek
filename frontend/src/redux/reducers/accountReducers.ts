@@ -14,6 +14,8 @@ const accountReducers = (state = initialAccountState, action: AccountActionTypes
         case TOGGLE_NEWSLETTER_NOTIFICATIONS: {
             return { ...state, accountNewsletterNotifications: !state.accountNewsletterNotifications };
         }
+        default:
+            return state;
     }
 }
 

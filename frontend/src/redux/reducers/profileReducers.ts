@@ -59,6 +59,8 @@ const profileReducers = (state = initialProfileState, action: ProfileActionTypes
         case ADD_PROFILE_SOCIAL_ACCOUNT: {
             return { ...state, [action.payload.accountType]: action.payload.url };
         }
+        default:
+            return state;
     }
 }
 

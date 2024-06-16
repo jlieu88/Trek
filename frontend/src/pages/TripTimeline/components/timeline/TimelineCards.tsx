@@ -1,11 +1,11 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import cx from 'clsx';
-import { Grid, Space, Text, Timeline } from '@mantine/core';
+import { Text } from '@mantine/core';
 import { useListState } from '@mantine/hooks';
 import { DragDropContext, Droppable, Draggable } from '@hello-pangea/dnd';
 import classes from './DndList.module.css';
 import moment, { Duration } from 'moment';
-import { IconPlaneInflight, IconTrain, IconCar, IconWalk, IconAB2, IconMapPin, IconRoad } from '@tabler/icons-react';
+import { IconPlaneInflight, IconTrain, IconCar, IconWalk, IconAB2 } from '@tabler/icons-react';
 
 /**
  * @typedef {Object} DestinationItem

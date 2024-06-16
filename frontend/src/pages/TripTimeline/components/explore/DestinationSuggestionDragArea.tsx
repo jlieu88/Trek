@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
 import cx from 'clsx';
 import { Flex, Text, Image } from '@mantine/core';
 import { useListState } from '@mantine/hooks';

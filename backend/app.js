@@ -3,9 +3,7 @@ var path = require('path');
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
 
-var usersRouter = require('./routes/api/v1/users');
-var tripsRouter = require('./routes/api/v1/trips');
-var destinationsRouter = require('./routes/api/v1/destination');
+var v1Router = require('./routes/api/apiV1');
 
 var app = express();
 
@@ -15,8 +13,6 @@ app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 
-app.use('/users', usersRouter);
-app.use('/trips', tripsRouter);
-app.use('/destination', destinationsRouter);
+app.use('/api/v1', v1Router);
 
 module.exports = app;

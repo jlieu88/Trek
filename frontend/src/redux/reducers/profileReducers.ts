@@ -12,12 +12,12 @@ import {
 import {ProfileActionTypes} from "../actions/ProfileActionType.ts";
 
 const initialProfileState = {
-    profilePicture: '',
-    profileName: '',
-    profileHome: '',
+    profilePicture: 'https://www.cs.ubc.ca/sites/default/files/styles/profile_page/public/people/gregor-kiczales-2023-profile.jpg?h=8c577723&itok=HQl4iF8Z',
+    profileName: 'Gregor Kiczales',
+    profileHome: 'Vancouver, BC',
     profileCurrentLocation: '',
-    profileBio: '',
-    profileInterests: [],
+    profileBio: 'Father of all CS students, king of the natural recursion, and the master of the AOP.',
+    profileInterests: ['Island', 'Ocean', 'Hiking', 'Nature', 'Recursion'],
     socialAccounts: {
         Facebook: '',
         Instagram: '',

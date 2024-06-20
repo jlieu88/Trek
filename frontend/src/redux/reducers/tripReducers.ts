@@ -10,13 +10,35 @@ import {
 import {TripActionTypes} from "../actions/TripActionTypes.ts";
 
 const tripInitialState = {
-    tripName: '',
+    tripName: 'Graduation Trip',
+    tripDescription: 'Graduation trip to LA and Vegas with friends and colleagues.',
     tripDestination: '',
     tripDateRange: '',
     tripBudget: { low: '', high: '' },
-    tripImageStore: [],
+    tripImageStore: ['https://media.tacdn.com/media/attractions-splice-spp-674x446/07/71/39/f1.jpg'],
     tripTravellers: [],
-    tripTodoList: [],
+    tripTodoList: [
+        'Stay at X hotel for 3 days',
+        'Visit Y memorial and check out the gift shop',
+        'Be present at Z during an alien invasion',
+        'Run from said aliens',
+        'Submit a pull request once you are done'
+    ],
+    // TODO move to tripMapReducer?
+    tripNotes: '',
+    tripLocations: [
+        {
+            title: 'ICICS Building',
+            address: '2366 Main Mall, Vancouver, BC V6T 1Z4',
+            date: {start: 0, end: 0},
+            transportation: {
+                type: 'bus',
+                distance: 2,
+                time: 5,
+                cost: 10
+            }
+        }
+    ]
 }
 
 const tripReducers = (state = tripInitialState, action: TripActionTypes) => {

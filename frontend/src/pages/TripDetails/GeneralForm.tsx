@@ -13,9 +13,14 @@ interface contextProps {
     isNewTrip?: boolean,
 }
 
+interface trip {
+    tripName: string,
+    tripDestination: string
+}
+
 // React component for the form accepting general information about a trip
 const GeneralForm = (props: contextProps): JSX.Element => {
-    const trip = useSelector(state => state.trip);
+    const trip = useSelector((state: {trip: trip}) => state.trip);
 
     return (
         <Box className={classes.spacer}>

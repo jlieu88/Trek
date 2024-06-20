@@ -1,9 +1,13 @@
+import { useEffect } from 'react';
 import { Text, Stack, Title } from '@mantine/core';
 import ExperienceSettingsForm from './components/ExperienceSettingsForm';
 
 
 const ExperienceSettingsApp = () => {
-
+  /** Set Page Title To "User Experience Settings" */
+  useEffect(() => {
+    document.title = "User Experience Settings";
+  }, []);
 
   return (
     <>

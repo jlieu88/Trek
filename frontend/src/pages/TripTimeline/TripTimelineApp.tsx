@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Autocomplete, Container, Grid, GridCol, Title } from "@mantine/core";
 import PageHero from "../../components/PageHero";
 import { TimelineCards } from "./components/timeline/TimelineCards";
@@ -6,6 +7,11 @@ import { DestinationSuggestionDragArea } from "./components/explore/DestinationS
 
 
 const TripTimelineApp = () => {
+  /** Set Page Title To "Trip Timeline" */
+  useEffect(() => {
+    document.title = "Trip Timeline";
+  }, []);
+
   return (
     <>
       <PageHero>

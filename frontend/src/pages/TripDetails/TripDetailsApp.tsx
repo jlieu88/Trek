@@ -12,7 +12,7 @@ interface contextProps {
 
 // React component for Trip Details page
 const TripDetailsApp = (props: contextProps): JSX.Element => {
-  // Setting the title of the page
+  /** Set Page Title To "Trip Details" */
   useEffect(() => {
     document.title = "Trip Details";
   }, []);

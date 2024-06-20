@@ -6,8 +6,8 @@ import classes from "./Overview.module.css"
 
 // React component for the Trip Overview page of the project
 const TripOverviewApp = () => {
-	// Setting the title of the page
-	useEffect(() => {
+	/** Set Page Title To "Trip Overview" */
+    useEffect(() => {
 		document.title = "Trip Overview";
 	}, []);
 

@@ -8,8 +8,9 @@ import {
     UPDATE_TRIP_IMAGE_STORE
 } from "../actions/actionTypes.ts";
 import {TripActionTypes} from "../actions/TripActionTypes.ts";
+import {Trip} from "../../../Interfaces.ts";
 
-const tripInitialState = {
+const tripInitialState: Trip = {
     tripName: 'Graduation Trip',
     tripDescription: 'Graduation trip to LA and Vegas with friends and colleagues.',
     tripDestination: '',
@@ -25,12 +26,12 @@ const tripInitialState = {
         'Submit a pull request once you are done'
     ],
     // TODO move to tripMapReducer?
-    tripNotes: '',
+    tripNotes: '<h3>Trip details</h3><br /><p>This is where I go into detail about all the fun we are going to have, etc.</p>',
     tripLocations: [
         {
             title: 'ICICS Building',
             address: '2366 Main Mall, Vancouver, BC V6T 1Z4',
-            date: {start: 0, end: 0},
+            date: {start: 1679716640000, end: 1679719640000},
             transportation: {
                 type: 'bus',
                 distance: 2,

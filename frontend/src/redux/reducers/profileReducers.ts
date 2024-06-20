@@ -10,10 +10,13 @@ import {
 } from "../actions/actionTypes.ts";
 
 import {ProfileActionTypes} from "../actions/ProfileActionType.ts";
+import {Profile} from "../../../Interfaces.ts";
 
-const initialProfileState = {
+const initialProfileState: Profile = {
+    profileUsername: 'gregork',
     profilePicture: 'https://www.cs.ubc.ca/sites/default/files/styles/profile_page/public/people/gregor-kiczales-2023-profile.jpg?h=8c577723&itok=HQl4iF8Z',
     profileName: 'Gregor Kiczales',
+    profileEmail: 'gregor@cs.ubc.ca',
     profileHome: 'Vancouver, BC',
     profileCurrentLocation: '',
     profileBio: 'Father of all CS students, king of the natural recursion, and the master of the AOP.',

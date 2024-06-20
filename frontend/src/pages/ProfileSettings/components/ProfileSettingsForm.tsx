@@ -1,21 +1,23 @@
 import { Button, Group, TextInput, Textarea, Title, TagsInput, Container } from '@mantine/core';
 import { useForm } from '@mantine/form';
+import {useSelector} from "react-redux";
+import {State} from "../../../../Interfaces.ts";
 
 
 const ProfileSettingsForm = () => {
-
+    const profile = useSelector((state: State) => state.profile);
 
     const form = useForm({
         mode: 'uncontrolled',
         initialValues: {
-            name: 'Gregor Kiczales',
-            bio: 'Father of all CS students at UBC.',
-            home: 'Vancouver, BC',
-            currentlyAt: '',
-            facebook: '',
-            instagram: '',
-            twitter: '',
-            youtube: '',
+            name: profile.profileName,
+            bio: profile.profileBio,
+            home: profile.profileHome,
+            currentlyAt: profile.profileCurrentLocation,
+            facebook: profile.socialAccounts.Facebook,
+            instagram: profile.socialAccounts.Instagram,
+            twitter: profile.socialAccounts.Twitter,
+            youtube: profile.socialAccounts.Youtube,
         },
     });
 

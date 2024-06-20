@@ -1,8 +1,9 @@
 import {TOGGLE_LIMITED_DEALS, TOGGLE_NEWSLETTER_NOTIFICATIONS} from "../actions/actionTypes.ts";
 import {AccountActionTypes} from "../actions/AccountActionTypes.ts";
+import {Account} from "../../../Interfaces.ts";
 
-const initialAccountState = {
-    accountLimitedDeals: false,
+const initialAccountState: Account = {
+    accountLimitedDeals: true,
     accountNewsletterNotifications: false,
 }
 

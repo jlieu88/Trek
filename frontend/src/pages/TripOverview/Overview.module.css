@@ -7,7 +7,8 @@
 /* Spacer around entire information section to center content */
 .spacer {
     padding: 3em 7em;
-    overflow: auto;
+    display: inline-flex;
+    flex-wrap: wrap;
 }
 
 /* Classes used to divide the information section into two columns */
@@ -16,6 +17,7 @@
     flex-direction: column;
     float: left;
     width: 70%;
+    min-width: 300px;
     padding-right: 3%;
     text-align: justify;
 }
@@ -25,6 +27,7 @@
     flex-direction: column;
     float: right;
     width: 30%;
+    min-width: 200px;
     padding-left: 3%;
 }
 

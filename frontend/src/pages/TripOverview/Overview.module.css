@@ -1,7 +1,6 @@
 /* Formatting for the scrollarea */
 .scrollarea {
     height: 84vh;
-    margin-bottom: calc(10%);
     overflow: hidden;
 }
 
@@ -30,6 +29,15 @@
 }
 
 /* Image bar at the bottom of the screen */
+.imageBarBackground {
+    position: fixed;
+    bottom: 0;
+    width: calc(100%);
+    height: calc(10%);
+    z-index: 10;
+    background-color: white;
+}
+
 .imageBar {
     position: fixed;
     bottom: 0;

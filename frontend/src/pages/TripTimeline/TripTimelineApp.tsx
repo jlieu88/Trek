@@ -18,7 +18,7 @@ const TripTimelineApp = () => {
         Trip Timeline
       </PageHero>
 
-      <Grid>
+      <Grid style={{position: "relative", top: "0.5em"}}>
         <Grid.Col span={6}>
           <Container ml="lg" maw="500px">
             <TimelineDatePicker />
@@ -36,9 +36,6 @@ const TripTimelineApp = () => {
           </Container>
         </GridCol>
       </Grid>
-
-
-
     </>
   )
 }

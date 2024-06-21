@@ -29,7 +29,7 @@ function UserProfileCard() {
             </Text>
 
             <Text ta="center" c="dimmed" mt={10} fz="sm">
-                Father of all CS students, king of the natural rcursion, and the master of the AOP.
+                Father of all CS students, king of the natural recursion, and the master of the AOP.
             </Text>
 
             <Group>

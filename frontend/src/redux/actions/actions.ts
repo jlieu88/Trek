@@ -30,7 +30,7 @@ export const addProfileName = (name: string) => ({type: ADD_PROFILE_NAME, payloa
 export const addProfileHome = (location: string) => ({type: ADD_PROFILE_HOME, payload: location});
 export const addProfileCurrentLocation = (location: string) => ({type: ADD_PROFILE_CURRENT_LOCATION, payload: location});
 export const addProfileBio = (bio: string) => ({type: ADD_PROFILE_BIO, payload: bio});
-export const addProfileInterest = (interest: string) => ({type: ADD_PROFILE_INTEREST, payload: interest});
+export const addProfileInterest = (interest: string[]) => ({type: ADD_PROFILE_INTEREST, payload: interest});
 export const removeProfileInterest = (interest: string) => ({type: REMOVE_PROFILE_INTEREST, payload: interest});
 export const addProfileSocialAccount = (accountType: SocialMediaAccounts, url: string) => ({ type: ADD_PROFILE_SOCIAL_ACCOUNT, payload: { accountType, url }});
 

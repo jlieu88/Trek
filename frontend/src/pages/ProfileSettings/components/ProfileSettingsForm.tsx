@@ -5,15 +5,17 @@ import {State} from "../../../../Interfaces.ts";
 import {
     addProfileBio,
     addProfileCurrentLocation,
-    addProfileHome,
+    addProfileHome, addProfileInterest,
     addProfileName,
     addProfileSocialAccount,
     SocialMediaAccounts
 } from "../../../redux/actions/actions.ts";
+import {useState} from "react";
 
 
 const ProfileSettingsForm = () => {
     const profile = useSelector((state: State) => state.profile);
+    const [interests, setInterests] = useState(profile.profileInterests);
 
     const form = useForm({
         mode: 'uncontrolled',
@@ -40,7 +42,7 @@ const ProfileSettingsForm = () => {
         dispatch(addProfileSocialAccount(SocialMediaAccounts.Twitter, values.twitter));
         dispatch(addProfileSocialAccount(SocialMediaAccounts.Youtube, values.youtube));
         dispatch(addProfileSocialAccount(SocialMediaAccounts.Instagram, values.instagram));
-        // dispatch(addProfileInterest(values.interests));
+        dispatch(addProfileInterest(interests));
     }
 
     return (
@@ -83,7 +85,8 @@ const ProfileSettingsForm = () => {
                         description="This is only used to show your interests to other users."
                         placeholder="Add your travel preferences"
                         data={['Island', 'BC', 'Ocean', 'Mountains', 'Hiking', 'Recursion', 'Cities', 'Desert']}
-                        value={profile.profileInterests}
+                        value={interests}
+                        onChange={(newInterests) => setInterests(newInterests)}
                     />
                 </Container>
 

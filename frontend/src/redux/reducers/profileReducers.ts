@@ -53,7 +53,7 @@ const profileReducers = (state = initialProfileState, action: ProfileActionTypes
         }
         case ADD_PROFILE_INTEREST: {
 
-            return { ...state, profileInterests: [...state.profileInterests, action.payload] };
+            return { ...state, profileInterests: action.payload };
         }
         case REMOVE_PROFILE_INTEREST: {
             return { ...state, profileInterests: state.profileInterests.filter(

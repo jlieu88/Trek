@@ -17,11 +17,11 @@ import {
     UPDATE_TRIP_IMAGE_STORE
 } from "./actionTypes.ts";
 
-interface SocialMediaAccounts {
-    Facebook: string;
-    Instagram: string;
-    Twitter: string;
-    Youtube: string;
+export enum SocialMediaAccounts {
+    Facebook,
+    Instagram,
+    Twitter,
+    Youtube
 }
 
 // profile related interactions

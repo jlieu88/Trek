@@ -5,6 +5,7 @@ import {
     ADD_PROFILE_NAME,
     ADD_PROFILE_PICTURE, ADD_PROFILE_SOCIAL_ACCOUNT, REMOVE_PROFILE_INTEREST
 } from "./actionTypes.ts";
+import {SocialMediaAccounts} from "./actions.ts";
 
 interface AddProfilePictureAction {
     type: typeof ADD_PROFILE_PICTURE;
@@ -44,7 +45,7 @@ interface RemoveProfileInterestAction {
 interface AddProfileSocialAccountAction {
     type: typeof ADD_PROFILE_SOCIAL_ACCOUNT;
     payload: {
-        accountType: string;
+        accountType: SocialMediaAccounts;
         url: string;
     };
 }

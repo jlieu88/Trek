@@ -11,6 +11,7 @@ import {
 
 import {ProfileActionTypes} from "../actions/ProfileActionType.ts";
 import {Profile} from "../../../Interfaces.ts";
+import {SocialMediaAccounts} from "../actions/actions.ts";
 
 const initialProfileState: Profile = {
     profileUsername: 'gregork',
@@ -60,7 +61,22 @@ const profileReducers = (state = initialProfileState, action: ProfileActionTypes
                 )};
         }
         case ADD_PROFILE_SOCIAL_ACCOUNT: {
-            return { ...state, [action.payload.accountType]: action.payload.url };
+            const accs = {...state.socialAccounts};
+            switch (action.payload.accountType) {
+                case SocialMediaAccounts.Facebook:
+                    accs.Facebook = action.payload.url;
+                    break;
+                case SocialMediaAccounts.Instagram:
+                    accs.Instagram = action.payload.url;
+                    break;
+                case SocialMediaAccounts.Twitter:
+                    accs.Twitter = action.payload.url;
+                    break;
+                case SocialMediaAccounts.Youtube:
+                    accs.Youtube = action.payload.url;
+                    break;
+            }
+            return { ...state, socialAccounts: accs};
         }
         default:
             return state;

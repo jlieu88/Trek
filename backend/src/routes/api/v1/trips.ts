@@ -24,9 +24,9 @@ router.get('/:uuid/map', function(req: Request, res: Response, next: NextFunctio
   res.send('Get a trip\'s map information given UUID if authorized');
 });
 
-/* GET a particular trip's map information given UUID if authorized. */
-router.get('/:uuid/map', function(req: Request, res: Response, next: NextFunction) {
-  res.send('Get a trip\'s map information given UUID if authorized');
+/* GET a particular trip's timeline given UUID if authorized. */
+router.get('/:uuid/timeline', function(req: Request, res: Response, next: NextFunction) {
+  res.send('Get the timeline information for a given trip.');
 });
 
 /* GET a particular trip's picture given UUID if authorized. */
@@ -47,6 +47,11 @@ router.put('/', function(req: Request, res: Response, next: NextFunction) {
 /* PUT (update) a trip's map information given uuid and if authorized. */
 router.put('/:uuid/map', function(req: Request, res: Response, next: NextFunction) {
   res.send('Update a trip\'s map information');
+});
+
+/* PUT (update) a trip's timeline given uuid and if authorized. */
+router.put('/:uuid/timeline', function(req: Request, res: Response, next: NextFunction) {
+  res.send("Update a trip's timeline under the authenticated user's ownership");
 });
 
 /* DELETE a trip's information given uuid and if authorized. */

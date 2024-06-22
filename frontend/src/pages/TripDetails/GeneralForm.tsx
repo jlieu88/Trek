@@ -6,14 +6,22 @@ import { IconCurrencyDollar, IconUpload, IconPhoto, IconX } from '@tabler/icons-
 import classes from "./Forms.module.css";
 import '@mantine/dates/styles.css';
 import '@mantine/dropzone/styles.css';
+import {useSelector} from "react-redux";
 
 // Props for the GeneralForm component
 interface contextProps {
-    isNewtrip?: boolean,
+    isNewTrip?: boolean,
+}
+
+interface trip {
+    tripName: string,
+    tripDestination: string
 }
 
 // React component for the form accepting general information about a trip
 const GeneralForm = (props: contextProps): JSX.Element => {
+    const trip = useSelector((state: {trip: trip}) => state.trip);
+
     return (
         <Box className={classes.spacer}>
             <Box className={classes.leftBox}>
@@ -26,8 +34,8 @@ const GeneralForm = (props: contextProps): JSX.Element => {
             </Box>
 
             <Box className={classes.leftBox}>
-                <TextInput label="Trip Name" placeholder="Our Awesome Trip!" className={classes.input} />
-                <TextInput label="Destination" placeholder="Where to?" className={classes.input} />
+                <TextInput label="Trip Name" placeholder={trip.tripName === "" ? "Our awesome trip!" : trip.tripName} className={classes.input} />
+                <TextInput label="Destination" placeholder={trip.tripDestination === "" ? "Where to?" : trip.tripDestination} className={classes.input} />
                 <DateRangePicker />
                 <BudgetPicker />
             </Box>

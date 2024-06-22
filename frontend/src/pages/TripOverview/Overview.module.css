@@ -1,14 +1,14 @@
 /* Formatting for the scrollarea */
 .scrollarea {
     height: 84vh;
-    margin-bottom: calc(10%);
     overflow: hidden;
 }
 
 /* Spacer around entire information section to center content */
 .spacer {
     padding: 3em 7em;
-    overflow: auto;
+    display: inline-flex;
+    flex-wrap: wrap;
 }
 
 /* Classes used to divide the information section into two columns */
@@ -17,6 +17,7 @@
     flex-direction: column;
     float: left;
     width: 70%;
+    min-width: 300px;
     padding-right: 3%;
     text-align: justify;
 }
@@ -26,10 +27,20 @@
     flex-direction: column;
     float: right;
     width: 30%;
+    min-width: 200px;
     padding-left: 3%;
 }
 
 /* Image bar at the bottom of the screen */
+.imageBarBackground {
+    position: fixed;
+    bottom: 0;
+    width: calc(100%);
+    height: calc(10%);
+    z-index: 10;
+    background-color: white;
+}
+
 .imageBar {
     position: fixed;
     bottom: 0;

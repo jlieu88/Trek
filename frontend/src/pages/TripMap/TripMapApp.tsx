@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { RichTextEditor, Link } from '@mantine/tiptap'
 import StarterKit from '@tiptap/starter-kit'
 import { useEditor } from '@tiptap/react';
@@ -10,6 +11,11 @@ const content = '<h3>Trip details</h3><br /><p>This is where I go into detail ab
 
 const TripMapApp = () => {
   const editor = useEditor({extensions: [StarterKit, Link], content: content}); 
+
+  /** Set Page Title To "Map" */
+  useEffect(() => {
+    document.title = "Map";
+  }, []);
 
   return (
     <>

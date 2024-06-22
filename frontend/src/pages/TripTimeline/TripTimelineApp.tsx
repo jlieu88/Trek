@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Autocomplete, Container, Grid, GridCol, Title } from "@mantine/core";
 import PageHero from "../../components/PageHero";
 import { TimelineDatePicker } from "./components/timeline/TimelineDatePicker";
@@ -21,6 +22,10 @@ interface TimelineInterfaceData {
 
 
 const TripTimelineApp = () => {
+  /** Set Page Title To "Trip Timeline" */
+  useEffect(() => {
+    document.title = "Trip Timeline";
+  }, []);
 
   const [timelineInterfaceData, setTimelineInterfaceData] = useState<TimelineInterfaceData>({ timelineData: exampleTimelineData, suggestionData: exampleSuggestionData });
 
@@ -97,18 +102,9 @@ const TripTimelineApp = () => {
 
     setTimelineInterfaceData(newState);
 
-
-
-
-
     console.log("end");
     return;
-
-
-
-
   }
-
 
   return (
     <>
@@ -116,10 +112,8 @@ const TripTimelineApp = () => {
         Trip Timeline
       </PageHero>
 
-      <DragDropContext
-        onDragEnd={handleDragEnd}
-      >
-        <Grid>
+      <DragDropContext onDragEnd={handleDragEnd}>
+        <Grid style={{position: "relative", top: "0.5em"}}>
           <Grid.Col span={6}>
             <Container ml="lg" maw="500px">
               <TimelineDatePicker />
@@ -137,11 +131,7 @@ const TripTimelineApp = () => {
             </Container>
           </GridCol>
         </Grid>
-
       </DragDropContext>
-
-
-
     </>
   )
 }

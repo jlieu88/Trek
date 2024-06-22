@@ -9,9 +9,11 @@ const TodoForm = (): JSX.Element => {
 
     return (
         <Box className={classes.spacer}>
-            <h2 className={classes.title}>Todo-list</h2><br/>
-            <TextInput label="Add a new attraction!" placeholder="What to do?" className={classes.input} style={{display: "inline-block", width: "50%"}} />
-            <Button variant="light" color="lime">Add item</Button>
+            <h2 className={classes.title}>Todo-list</h2>
+            <Box style={{width: "calc(100%)"}}>
+                <TextInput label="Add a new attraction!" placeholder="What to do?" className={classes.input} style={{display: "inline-block", width: "50%"}} />
+                <Button variant="light" color="lime">Add item</Button>
+            </Box>
             <List type="unordered" withPadding>
                 {todo.map((item) => <List.Item>{item}</List.Item>)}
             </List>

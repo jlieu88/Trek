@@ -29,7 +29,7 @@ const GeneralForm = (props: contextProps): JSX.Element => {
             </Box>
             <Box className={classes.rightBox}>
                 <Button variant="outline" color="teal" size="lg" className={classes.submitButton}>
-                    {props.isNewtrip ? <>Create Trip</> : <>Update Info</>}
+                    {props.isNewTrip ? <>Create Trip</> : <>Update Info</>}
                 </Button><br/>
             </Box>
 

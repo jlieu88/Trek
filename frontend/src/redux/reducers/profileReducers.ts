@@ -10,10 +10,14 @@ import {
 } from "../actions/actionTypes.ts";
 
 import {ProfileActionTypes} from "../actions/ProfileActionType.ts";
+import {Profile} from "../../../Interfaces.ts";
+import {SocialMediaAccounts} from "../actions/actions.ts";
 
-const initialProfileState = {
+const initialProfileState: Profile = {
+    profileUsername: 'gregork',
     profilePicture: 'https://www.cs.ubc.ca/sites/default/files/styles/profile_page/public/people/gregor-kiczales-2023-profile.jpg?h=8c577723&itok=HQl4iF8Z',
     profileName: 'Gregor Kiczales',
+    profileEmail: 'gregor@cs.ubc.ca',
     profileHome: 'Vancouver, BC',
     profileCurrentLocation: '',
     profileBio: 'Father of all CS students, king of the natural recursion, and the master of the AOP.',
@@ -49,7 +53,7 @@ const profileReducers = (state = initialProfileState, action: ProfileActionTypes
         }
         case ADD_PROFILE_INTEREST: {
 
-            return { ...state, profileInterests: [...state.profileInterests, action.payload] };
+            return { ...state, profileInterests: action.payload };
         }
         case REMOVE_PROFILE_INTEREST: {
             return { ...state, profileInterests: state.profileInterests.filter(
@@ -57,7 +61,22 @@ const profileReducers = (state = initialProfileState, action: ProfileActionTypes
                 )};
         }
         case ADD_PROFILE_SOCIAL_ACCOUNT: {
-            return { ...state, [action.payload.accountType]: action.payload.url };
+            const accs = {...state.socialAccounts};
+            switch (action.payload.accountType) {
+                case SocialMediaAccounts.Facebook:
+                    accs.Facebook = action.payload.url;
+                    break;
+                case SocialMediaAccounts.Instagram:
+                    accs.Instagram = action.payload.url;
+                    break;
+                case SocialMediaAccounts.Twitter:
+                    accs.Twitter = action.payload.url;
+                    break;
+                case SocialMediaAccounts.Youtube:
+                    accs.Youtube = action.payload.url;
+                    break;
+            }
+            return { ...state, socialAccounts: accs};
         }
         default:
             return state;

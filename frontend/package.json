@@ -24,6 +24,7 @@
     "@mantine/nprogress": "^7.10.1",
     "@mantine/spotlight": "^7.10.1",
     "@mantine/tiptap": "^7.10.1",
+    "@reduxjs/toolkit": "^2.2.5",
     "@tabler/icons-react": "^3.5.0",
     "@tiptap/extension-link": "^2.4.0",
     "@tiptap/react": "^2.4.0",

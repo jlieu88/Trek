@@ -1,8 +1,12 @@
 import { Box, Button, List, TextInput } from "@mantine/core";
 import classes from "./Forms.module.css";
+import {useSelector} from "react-redux";
 
 // React component for listing all the people already in the trip, and for adding more if necessary
 const TodoForm = (): JSX.Element => {
+    // TODO: better way to spec type?
+    const todo = useSelector((state: {trip: {tripTodoList: string[]}}) => state.trip.tripTodoList);
+
     return (
         <Box className={classes.spacer}>
             <h2 className={classes.title}>Todo-list</h2>
@@ -11,11 +15,7 @@ const TodoForm = (): JSX.Element => {
                 <Button variant="light" color="lime">Add item</Button>
             </Box>
             <List type="unordered" withPadding>
-                <List.Item>Stay at X hotel for 3 days</List.Item>
-                <List.Item>Visit Y memorial and check out the gift shop</List.Item>
-                <List.Item>Be present at Z during an alien invasion</List.Item>
-                <List.Item>Run from said aliens</List.Item>
-                <List.Item>Submit a pull request once you are done</List.Item>
+                {todo.map((item) => <List.Item>{item}</List.Item>)}
             </List>
         </Box>
     );

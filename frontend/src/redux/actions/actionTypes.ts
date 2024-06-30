@@ -1,4 +1,6 @@
 // profile related interactions
+const prefix = 'api/v1/';
+export const GET_PROFILE = prefix + 'users';
 export const ADD_PROFILE_PICTURE = 'ADD_PROFILE_PICTURE';
 export const ADD_PROFILE_NAME = 'ADD_PROFILE_NAME';
 export const ADD_PROFILE_HOME = 'ADD_PROFILE_HOME';

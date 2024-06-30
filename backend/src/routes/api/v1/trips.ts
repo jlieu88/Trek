@@ -10,13 +10,46 @@ router.get('/', function(req: Request, res: Response, next: NextFunction) {
 });
 
 /* GET list of trips associated with a particular user. */
-router.get('/:username', function(req: Request, res: Response, next: NextFunction) {
+router.get('/username/:username', function(req: Request, res: Response, next: NextFunction) {
   res.send('Get all the trips associated with a particular username. If auth token provided, more trips will be displayed (depending on privacy).');
 });
 
+const defaultTrip = {
+  tripName: 'Graduation Trip',
+  tripDescription: 'Graduation trip to LA and Vegas with friends and colleagues.',
+  tripDestination: '',
+  tripDateRange: '',
+  tripBudget: { low: '', high: '' },
+  tripImageStore: ['https://media.tacdn.com/media/attractions-splice-spp-674x446/07/71/39/f1.jpg'],
+  tripTravellers: [],
+  tripTodoList: [
+    'Stay at X hotel for 3 days',
+    'Visit Y memorial and check out the gift shop',
+    'Be present at Z during an alien invasion',
+    'Run from said aliens',
+    'Submit a pull request once you are done'
+  ],
+  // TODO move to tripMapReducer?
+  tripNotes: '<h3>Trip details</h3><br /><p>This is where I go into detail about all the fun we are going to have, etc.</p>',
+  tripLocations: [
+    {
+      title: 'ICICS Building',
+      address: '2366 Main Mall, Vancouver, BC V6T 1Z4',
+      date: {start: 1679716640000, end: 1679719640000},
+      transportation: {
+        type: 'bus',
+        distance: 2,
+        time: 5,
+        cost: 10
+      }
+    }
+  ]
+};
+
 /* GET a particular trip given UUID if authorized. */
-router.get('/:uuid', function(req: Request, res: Response, next: NextFunction) {
-  res.send('Get detailed trip information for the trip given UUID if user is authorized');
+router.get('/uuid/:uuid', function(req: Request, res: Response, next: NextFunction) {
+  // res.send('Get detailed trip information for the trip given UUID if user is authorized');
+  res.send({...defaultTrip});
 });
 
 /* GET a particular trip's map information given UUID if authorized. */

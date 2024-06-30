@@ -1,5 +1,5 @@
 import { configureStore } from "@reduxjs/toolkit";
-import rootReducer from "./reducers/rootReducer.ts";
+import rootReducer from "./rootReducer.ts";
 
 const store = configureStore({ reducer: rootReducer});
 

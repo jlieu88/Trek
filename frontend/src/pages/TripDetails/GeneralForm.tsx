@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import {useEffect, useState} from 'react';
 import { Box, Button, Group, NumberInput, Text, TextInput } from "@mantine/core";
 import { DatePickerInput } from '@mantine/dates';
 import { Dropzone } from '@mantine/dropzone';
@@ -6,7 +6,8 @@ import { IconCurrencyDollar, IconUpload, IconPhoto, IconX } from '@tabler/icons-
 import classes from "./Forms.module.css";
 import '@mantine/dates/styles.css';
 import '@mantine/dropzone/styles.css';
-import {useSelector} from "react-redux";
+import {useDispatch, useSelector} from "react-redux";
+import {getTripAsync} from "../../redux/trips/thunks.ts";
 
 // Props for the GeneralForm component
 interface contextProps {
@@ -20,7 +21,15 @@ interface trip {
 
 // React component for the form accepting general information about a trip
 const GeneralForm = (props: contextProps): JSX.Element => {
-    const trip = useSelector((state: {trip: trip}) => state.trip);
+    // const trip = useSelector((state: {trip: trip}) => state.trip);
+    const dispatch = useDispatch();
+
+    useEffect(() => {
+        dispatch(getTripAsync("temp"));
+    }, []);
+
+    const trip = useSelector((state: {trip: {current: trip}}) => state.trip.current);
+    // const trip = {};
 
     return (
         <Box className={classes.spacer}>

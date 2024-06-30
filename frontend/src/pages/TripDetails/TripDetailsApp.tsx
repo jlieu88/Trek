@@ -23,8 +23,8 @@ const TripDetailsApp = (props: contextProps): JSX.Element => {
         Trip Details
       </PageHero>
       <GeneralForm isNewTrip={props.isNewtrip} />
-      <PeopleForm />
-      <TodoForm />
+      {/*<PeopleForm />*/}
+      {/*<TodoForm />*/}
     </>
   );
 }

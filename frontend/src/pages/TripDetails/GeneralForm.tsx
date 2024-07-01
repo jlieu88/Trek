@@ -8,18 +8,13 @@ import '@mantine/dates/styles.css';
 import '@mantine/dropzone/styles.css';
 import {useSelector} from "react-redux";
 
-// Props for the GeneralForm component
-interface contextProps {
-    isNewTrip?: boolean,
-}
-
 interface trip {
     tripName: string,
     tripDestination: string
 }
 
 // React component for the form accepting general information about a trip
-const GeneralForm = (props: contextProps): JSX.Element => {
+const GeneralForm = (): JSX.Element => {
     const trip = useSelector((state: {trip: trip}) => state.trip);
 
     return (
@@ -29,7 +24,7 @@ const GeneralForm = (props: contextProps): JSX.Element => {
             </Box>
             <Box className={classes.rightBox}>
                 <Button variant="outline" color="teal" size="lg" className={classes.submitButton}>
-                    {props.isNewTrip ? <>Create Trip</> : <>Update Info</>}
+                    Update Info
                 </Button><br/>
             </Box>
 

@@ -4,14 +4,8 @@ import PeopleForm from "./PeopleForm";
 import TodoForm from "./TodoForm";
 import PageHero from "../../components/PageHero";
 
-// Props for the TripDetailsApp component
-interface contextProps {
-  // True if the user is creating an entirely new trip, instead of updating a pre-existing one
-  isNewtrip?: boolean,
-}
-
 // React component for Trip Details page
-const TripDetailsApp = (props: contextProps): JSX.Element => {
+const TripDetailsApp = (): JSX.Element => {
   /** Set Page Title To "Trip Details" */
   useEffect(() => {
     document.title = "Trip Details";
@@ -22,7 +16,7 @@ const TripDetailsApp = (props: contextProps): JSX.Element => {
       <PageHero>
         Trip Details
       </PageHero>
-      <GeneralForm isNewTrip={props.isNewtrip} />
+      <GeneralForm />
       <PeopleForm />
       <TodoForm />
     </>

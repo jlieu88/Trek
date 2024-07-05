@@ -8,8 +8,15 @@ const imageSchema = new mongoose.Schema({
 	picture: { type: String, required: true, default: "0" }, // TODO: add default string for default image - not sure how we're encoding them
 });
 
-// =============== USERS ===============
+// =============== AUTH0 ===============
+// Schema used for user authentication with Auth0
+const userAuthSchema = new mongoose.Schema({
+	_id: mongoose.Types.UUID,
+	subtoken: { type: String, required: true },
+	username: { type: String, required: true, unique: true, immutable: true },
+});
 
+// =============== USERS ===============
 // Schema for the social media links for a user
 const userLinksSchema = new mongoose.Schema({
 	type: { type: String, required: true },
@@ -22,6 +29,7 @@ const userLinksSchema = new mongoose.Schema({
 const userSettingsSchema = new mongoose.Schema({
 	accountLimitedDeals: { type: Boolean, required: true, default: false },
 	accountNewsletterNotifications: { type: Boolean, required: true, default: false },
+	privateAccount: { type: Boolean, required: true, default: false },
 }, {
 	_id: false,
 });
@@ -31,13 +39,12 @@ const userSchema = new mongoose.Schema({
 	_id: mongoose.Types.UUID,
 	name: { type: String, required: true },
 	username: { type: String, required: true, unique: true, immutable: true }, // Username is effectively another _id field
-	password_hash: { type: String, required: true },
 	image: imageSchema, 
 	description: String,
 	links: [userLinksSchema],
 	interests: [String],
 	settings: userSettingsSchema,
-	trips: { type: mongoose.Types.UUID, required: true, default: [] }, // Adding a list of trips UUIDs here, so that we can precompute some of the responses
+	trips: { type: [mongoose.Types.UUID], required: true, default: [] }, // Adding a list of trips UUIDs here, so that we can precompute some of the responses
 });
 
 // =============== TRIPS ===============
@@ -96,6 +103,7 @@ const destinationSchema = new mongoose.Schema({
 	url: String, // TODO: is this field redundant?
 });
 
+export const userAuth = mongoose.model("UserAuth", userAuthSchema);
 export const userModel = mongoose.model("User", userSchema);
 export const tripModel = mongoose.model("Trip", tripSchema);
 export const destinationModel = mongoose.model("Destination", destinationSchema);

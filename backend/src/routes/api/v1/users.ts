@@ -9,9 +9,10 @@ const router = express.Router();
 /* GET a user. */
 router.get('/:username', async function(req: Request, res: Response, next: NextFunction) {
   // res.send('Get publicly available information about a user');
-  const data = await userModel.findOne({"username": req.params.username}, "name username image description links interests");
+  const data = await userModel.findOne({"username": req.url}, "name username image description links interests");
   if (data === null) {
     res.status(404).send();
+    return;
   }
   res.json(data);
 });
@@ -19,9 +20,10 @@ router.get('/:username', async function(req: Request, res: Response, next: NextF
 /* GET a user's profile picture. */
 router.get('/:username/picture', async function(req: Request, res: Response, next: NextFunction) {
   // res.send('Get the profile picture of the given username.');
-  const data = await userModel.findOne({"username": req.params.username}, "image");
+  const data = await userModel.findOne({"username": req.url.split("/")[0]}, "image");
   if (data === null) {
     res.status(404).send();
+    return;
   }
   res.json(data);
 });
@@ -47,7 +49,7 @@ router.get('/settings', async function(req: Request, res: Response, next: NextFu
 router.post('/', async function(req: Request, res: Response, next: NextFunction) {
   // res.send('Create a new user');
   userModel.create({...req.body}).then(async () => {
-    const data = await userModel.findOne({"username": req.body["username"]}, "name username image description links interests");
+    const data = await userModel.findOne({"username": req.body["username"]}, "_id name username image description links interests");
     return res.json(data);
   }).catch(
     // TODO: check which type the error is
@@ -58,7 +60,13 @@ router.post('/', async function(req: Request, res: Response, next: NextFunction)
 /* TODO: discuss if based off username or authentication */
 /* PUT (update) a user's settings. */
 router.put('/:username/settings', async function(req: Request, res: Response, next: NextFunction) {
-  res.send('Update a user\'s settings.');
+  // res.send('Update a user\'s settings.');
+  const data = await userModel.findOne({"username": req.url.split("/")[0]}, "settings");
+  if (data === null) {
+    res.status(404).send();
+    return;
+  }
+
 });
 
 /* TODO: discuss if based off username or authentication */

@@ -5,7 +5,7 @@ import mongoose from 'mongoose';
 const imageSchema = new mongoose.Schema({
 	max_width: Number,
 	max_height: Number,
-	picture: { type: String, required: true, default: "0" }, // TODO: add default string for default image - not sure how we're encoding them
+	binData: { type: Buffer, required: true, default: Buffer.alloc(1, "0", "ascii") }, // TODO: add default string for default image - not sure how we're encoding them
 });
 
 // =============== AUTH0 ===============

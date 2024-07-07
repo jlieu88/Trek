@@ -27,8 +27,8 @@ const userLinksSchema = new mongoose.Schema({
 
 // Schema for user settings
 const userSettingsSchema = new mongoose.Schema({
-	accountLimitedDeals: { type: Boolean, required: true, default: false },
-	accountNewsletterNotifications: { type: Boolean, required: true, default: false },
+	accountLimitedDeals: { type: Boolean, required: true, default: true },
+	accountNewsletterNotifications: { type: Boolean, required: true, default: true },
 	privateAccount: { type: Boolean, required: true, default: false },
 }, {
 	_id: false,
@@ -39,11 +39,11 @@ const userSchema = new mongoose.Schema({
 	_id: mongoose.Types.UUID,
 	name: { type: String, required: true },
 	username: { type: String, required: true, unique: true, immutable: true }, // Username is effectively another _id field
-	image: imageSchema, 
+	image: {type: imageSchema, required: true, default: () => ({}) }, // Generating the default image according to the rules in imageSchema
 	description: String,
 	links: [userLinksSchema],
 	interests: [String],
-	settings: userSettingsSchema,
+	settings: { type: userSettingsSchema, required: true, default: () => ({}) },
 	trips: { type: [mongoose.Types.UUID], required: true, default: [] }, // Adding a list of trips UUIDs here, so that we can precompute some of the responses
 });
 
@@ -103,7 +103,7 @@ const destinationSchema = new mongoose.Schema({
 	url: String, // TODO: is this field redundant?
 });
 
-export const userAuth = mongoose.model("UserAuth", userAuthSchema);
+export const userAuthModel = mongoose.model("UserAuth", userAuthSchema);
 export const userModel = mongoose.model("User", userSchema);
 export const tripModel = mongoose.model("Trip", tripSchema);
 export const destinationModel = mongoose.model("Destination", destinationSchema);

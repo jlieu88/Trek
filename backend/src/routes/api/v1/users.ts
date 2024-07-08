@@ -11,7 +11,7 @@ const router = express.Router();
 /* GET a user. */
 router.get('/:username', async function(req: Request, res: Response, next: NextFunction) {
   // res.send('Get publicly available information about a user');
-  const data = await userModel.findOne({"username": req.url.replace("/", "")}, "name username image description links interests");
+  const data = await userModel.findOne({"username": req.params.username}, "name username image description links interests");
   if (data === null) {
     res.status(404).send();
     return;
@@ -25,7 +25,7 @@ router.get('/:username', async function(req: Request, res: Response, next: NextF
 /* GET a user's profile picture. */
 router.get('/:username/picture', async function(req: Request, res: Response, next: NextFunction) {
   // res.send('Get the profile picture of the given username.');
-  const data = await userModel.findOne({"username": req.url.split("/")[1]}, "image");
+  const data = await userModel.findOne({"username": req.params.username}, "image");
   if (data === null) {
     res.status(404).send();
     return;
@@ -71,7 +71,7 @@ router.post('/', async function(req: Request, res: Response, next: NextFunction)
 /* PUT (update) a user's settings. */
 router.put('/:username/settings', async function(req: Request, res: Response, next: NextFunction) {
   // res.send('Update a user\'s settings.');
-  const data = await userModel.findOne({"username": req.url.split("/")[1]}, "settings");
+  const data = await userModel.findOne({"username": req.params.username}, "settings");
   if (data === null) {
     res.status(404).send();
     return;
@@ -101,7 +101,7 @@ const isSettingEdited = (newSettings: any, originalSettings: any): boolean => {
 /* PUT (edit) a user's profile information. */
 router.put('/:username', async function(req: Request, res: Response, next: NextFunction) {
   // res.send('Edit user profile information');
-  const data = await userModel.findOne({"username": req.url.replace("/", "")});
+  const data = await userModel.findOne({"username": req.params.username});
   if (data === null) {
     res.status(404).send();
     return;
@@ -145,13 +145,13 @@ const isUserDataEdited = (current: any, original: any): boolean => {
 /* DELETE a user. */
 router.delete('/:username', async function(req: Request, res: Response, next: NextFunction) {
   // res.send('Delete a user with specified username.');
-  const data = await userModel.findOne({"username": req.url.split("/")[1]}, "settings");
+  const data = await userModel.findOne({"username": req.params.username}, "settings");
   if (data === null) {
     res.status(404).send();
     return;
   }
 
-  await userModel.deleteOne({"username": req.url.replace("/", "")});
+  await userModel.deleteOne({"username": req.params.username});
   res.status(204).send();
 });
 

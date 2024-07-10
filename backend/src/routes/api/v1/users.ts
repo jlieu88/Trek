@@ -114,7 +114,7 @@ router.put('/:username', async function(req: Request, res: Response, next: NextF
 
   // Updating various fields in the user data obtained from the database
   if (req.body.hasOwnProperty("image")) {
-    data["image"]["binData"] = req.body["image"];
+    data["image"]["source"] = req.body["image"];
     delete req.body.image;
   }
   let userData = Object(data);
@@ -135,7 +135,7 @@ const isUserDataEdited = (current: any, original: any): boolean => {
       return true
     }
   }
-  if (current["image"] !== undefined && current["image"] !== original["image"]["binData"]) {
+  if (current["image"] !== undefined && current["image"] !== original["image"]["source"]) {
     return true;
   }
   return false;

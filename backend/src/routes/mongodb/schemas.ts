@@ -5,7 +5,7 @@ import mongoose from 'mongoose';
 const imageSchema = new mongoose.Schema({
 	max_width: Number,
 	max_height: Number,
-	binData: { type: Buffer, required: true, default: Buffer.alloc(1, "0", "ascii") }, // TODO: add default string for default image - not sure how we're encoding them
+	source: { type: String, required: true, default: "https://www.amazon.<rest of aws s3 url for default image>" }, // TODO: add default string for default image - not sure how we're encoding them
 });
 
 // =============== AUTH0 ===============

@@ -23,7 +23,7 @@ const GeneralForm = (): JSX.Element => {
     }, []);
 
     const trip = useSelector((state: {trip: {current: trip}}) => state.trip.current);
-
+    console.log(trip);
     return (
         <Box className={classes.spacer}>
             <Box className={classes.leftBox}>

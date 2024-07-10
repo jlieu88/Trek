@@ -4,10 +4,15 @@ import StarterKit from '@tiptap/starter-kit'
 import { useEditor } from '@tiptap/react';
 import {Tabs} from '@mantine/core';
 import {IconBus, IconClock, IconMapPin, IconNotebook, IconReceipt} from '@tabler/icons-react';
-import {useSelector} from "react-redux";
-import {State} from "../../../Interfaces.ts";
+import {useDispatch, useSelector} from "react-redux";
+import {getTripAsync} from "../../redux/trips/thunks.ts";
 
 const apiKey = import.meta.env.VITE_GOOGLE_MAPS_API_KEY;
+
+interface trip {
+  tripLocations: any[], // TODO to be abstracted out at a later date
+  tripNotes: string
+}
 
 const TripMapApp = () => {
   /** Set Page Title To "Map" */
@@ -15,7 +20,14 @@ const TripMapApp = () => {
     document.title = "Map";
   }, []);
 
-  const trip = useSelector((state: State) => state.trip);
+  const dispatch = useDispatch();
+
+  useEffect(() => {
+    dispatch(getTripAsync("temp"));
+  }, []);
+
+  // const trip = useSelector((state: State) => state.trip);
+  const trip = useSelector((state: {trip: {current: trip}}) => state.trip.current);
   const tempLoc = trip.tripLocations[0];
   const editor = useEditor({extensions: [StarterKit], content: trip.tripNotes});
 

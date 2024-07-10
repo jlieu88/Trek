@@ -16,7 +16,6 @@ interface trip {
 
 // React component for the form accepting general information about a trip
 const GeneralForm = (): JSX.Element => {
-    // const trip = useSelector((state: {trip: trip}) => state.trip);
     const dispatch = useDispatch();
 
     useEffect(() => {
@@ -24,7 +23,6 @@ const GeneralForm = (): JSX.Element => {
     }, []);
 
     const trip = useSelector((state: {trip: {current: trip}}) => state.trip.current);
-    // const trip = {};
 
     return (
         <Box className={classes.spacer}>

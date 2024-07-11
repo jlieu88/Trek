@@ -1,24 +1,30 @@
 import express, {NextFunction, Request, Response} from "express";
 import { v4 as uuidv4 } from 'uuid';
-import { isDeepStrictEqual } from "util";
 import { userModel } from "../../mongodb/schemas";
+import { isEdited, stringifyUUID } from "./scripts";
+import { isDeepStrictEqual } from "util";
 
 const router = express.Router();
 
 /* NOTE: these endpoints are all /api/v1/ */
 
-/* TODO: Set up public/private account setting? Currently returning data as if all accounts were public */
 /* GET a user. */
 router.get('/:username', async function(req: Request, res: Response, next: NextFunction) {
   // res.send('Get publicly available information about a user');
-  const data = await userModel.findOne({"username": req.params.username}, "name username image description links interests");
+  const data = await userModel.findOne({"username": req.params.username}, "name username image description links interests settings");
   if (data === null) {
     res.status(404).send();
     return;
   }
 
-  let userData = Object(data);
-  userData["_doc"]["_id"] = String(userData["_id"]); // Replacing the buffered ID with the actual UUID
+  let userData = stringifyUUID(data);
+  // Removing all fields other than "name", "username", and "image" if the user account is private
+  if (data["settings"]["privateAccount"]) {
+    userData["description"] = undefined;
+    userData["links"] = undefined;
+    userData["interests"] = undefined;
+  }
+  userData["settings"] = undefined;
   res.json(userData);
 });
 
@@ -59,8 +65,7 @@ router.post('/', async function(req: Request, res: Response, next: NextFunction)
   // res.send('Create a new user');
   userModel.create({"_id": uuidv4(), ...req.body}).then(async () => {
     const data = Object(await userModel.findOne({"username": req.body["username"]}, "_id name username image description links interests"));
-    data["_doc"]["_id"] = String(data["_id"]);
-    return res.json(data);
+    return res.json(stringifyUUID(data));
   }).catch(error => {
     console.log(error);
     return res.status(403).send();
@@ -77,7 +82,8 @@ router.put('/:username/settings', async function(req: Request, res: Response, ne
     return;
   }
 
-  if (!isSettingEdited(req.body, data["settings"])) {
+  // Checking if the provided list of settings has any differences to the list in the database
+  if (!isEdited(req.body, data["settings"], ["accountLimitedDeals", "accountNewsletterNotifications", "privateAccount"])) {
     res.status(304).send();
     return;
   }
@@ -86,16 +92,6 @@ router.put('/:username/settings', async function(req: Request, res: Response, ne
   await data.save();
   res.json(data["settings"]);
 });
-
-// Helper function to detect if the provided list of settings has any differences to the list in the database
-const isSettingEdited = (newSettings: any, originalSettings: any): boolean => {
-  for (const prop of ["accountLimitedDeals", "accountNewsletterNotifications", "privateAccount"]) {
-    if (newSettings[prop] !== undefined && newSettings[prop] !== originalSettings[prop]) {
-      return true
-    }
-  }
-  return false;
-}
 
 /* TODO: discuss if based off username or authentication */
 /* PUT (edit) a user's profile information. */
@@ -107,39 +103,29 @@ router.put('/:username', async function(req: Request, res: Response, next: NextF
     return;
   }
 
-  if (!isUserDataEdited(req.body, data)) {
+  // Checking if the provided list of user data has any differences to the list in the database
+  let userData = stringifyUUID(data);
+  if (!isEdited(req.body, userData, ["name", "description", "links", "interests"]) 
+    && (req.body["image"] === undefined || isDeepStrictEqual(req.body["image"], userData["image"]["source"]))) {
     res.status(304).send();
     return;
   }
 
   // Updating various fields in the user data obtained from the database
-  if (req.body.hasOwnProperty("image")) {
-    data["image"]["source"] = req.body["image"];
-    delete req.body.image;
-  }
-  let userData = Object(data);
-  userData = new userModel({...userData["_doc"], ...req.body});
+  const tempImage = req.body["image"];
+  req.body["image"] = undefined;
+  userData = new userModel({...userData, ...req.body});
   userData.isNew = false;
+  userData["image"]["source"] = tempImage || userData["image"]["source"];
   await userData.save();
+
   // Removing "settings", "trips", and "__v" from the final object returned to the frontend
+  userData = stringifyUUID(userData);
   userData["settings"] = undefined;
   userData["trips"] = undefined;
   userData["__v"] = undefined;
   res.json(userData);
 });
-
-// Helper function to detect if the provided set of user data has any differences to the user data in the database
-const isUserDataEdited = (current: any, original: any): boolean => {
-  for (const setting of ["name", "description", "links", "interests"]) {
-    if (current[setting] !== undefined && !isDeepStrictEqual(current[setting], original[setting])) {
-      return true
-    }
-  }
-  if (current["image"] !== undefined && current["image"] !== original["image"]["source"]) {
-    return true;
-  }
-  return false;
-}
 
 /* TODO: discuss if based off username or authentication */
 /* DELETE a user. */

@@ -119,10 +119,9 @@ router.put('/:username', async function(req: Request, res: Response, next: NextF
   userData["image"]["source"] = tempImage || userData["image"]["source"];
   await userData.save();
 
-  // Removing "settings", "trips", and "__v" from the final object returned to the frontend
+  // Removing "settings", and "__v" from the final object returned to the frontend
   userData = stringifyUUID(userData);
   userData["settings"] = undefined;
-  userData["trips"] = undefined;
   userData["__v"] = undefined;
   res.json(userData);
 });

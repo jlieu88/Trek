@@ -44,7 +44,7 @@ const userSchema = new mongoose.Schema({
 	links: [userLinksSchema],
 	interests: [String],
 	settings: { type: userSettingsSchema, required: true, default: () => ({}) },
-	trips: { type: [mongoose.Types.UUID], required: true, default: [] }, // Adding a list of trips UUIDs here, so that we can precompute some of the responses
+	// trips: { type: [mongoose.Types.UUID], required: true, default: [] }, // Adding a list of trips UUIDs here, so that we can precompute some of the responses
 });
 
 // =============== TRIPS ===============
@@ -68,10 +68,38 @@ const expenditureSchema = new mongoose.Schema({
 	cost: { type: Number, required: true },
 });
 
-// Schema for the "date" field of a trip
+// Schema for the "date" field of a trip or location
 const dateSchema = new mongoose.Schema({
 	start: { type: Date, required: true },
 	end: { type: Date, required: true },
+}, {
+	_id: false,
+});
+
+// Schema for a "transportation" field of a location
+const transportationSchema = new mongoose.Schema({
+	type: { type: String, required: true, default: "" },
+	distance: { type: Number, required: true, default: 0 },
+	time: { type: Number, required: true, default: 0 },
+	cost: { type: Number, required: true, default: 0 },
+}, {
+	_id: false,
+});
+
+// Schema for a single "location" subdocument for a map element, with all relevant transportation and location data
+const locationSchema = new mongoose.Schema({
+	title: { type: String, required: true, default: "" },
+	address: { type: String, required: true, default: "" },
+	date: { type: dateSchema, required: true },
+	transportation: { type: transportationSchema, default: () => ({}) },
+}, {
+	_id: false,
+});
+
+// Schema for the "map" field of a trip, used in the Trip Maps page
+const mapSchema = new mongoose.Schema({
+	notes: String,
+	locationSchema: { type: [locationSchema], required: true, default: [] },
 }, {
 	_id: false,
 });
@@ -81,17 +109,18 @@ const tripSchema = new mongoose.Schema({
 	_id: mongoose.Types.UUID, // Overwriting the default _id field with a custom UUID
 	name: { type: String, required: true },
 	desc: { type: String, required: true },
-	destinations: [destSchema],
+	dest: [String],
 	budget: { type: budgetSchema, required: true },
 	expenditures: [expenditureSchema],
 	date: dateSchema,
 	todo: [String],
-	notes: String,
 	image: imageSchema,
 	url: { type: String, required: true },
 	owner: { type: String, required: true },
 	members: { type: [String], required: true },
 	private: { type: Boolean, required: true, default: true },
+	destinations: [destSchema],
+	map: mapSchema,
 });
 
 // =============== DESTINATIONS ===============

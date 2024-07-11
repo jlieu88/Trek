@@ -55,6 +55,7 @@ router.get('/', async function(req: Request, res: Response, next: NextFunction) 
 
   let userData = Object(data);
   userData["_doc"]["_id"] = String(userData["_id"]);
+  // console.log(userData);
   res.json(userData);
 });
 
@@ -75,7 +76,7 @@ router.post('/', async function(req: Request, res: Response, next: NextFunction)
 /* PUT (update) a user's settings. */
 router.put('/:username/settings', async function(req: Request, res: Response, next: NextFunction) {
   // res.send('Update a user\'s settings.');
-  const data = await userModel.findOne({"username": req.url.split("/")[1]}, "settings");
+  const data = await userModel.findOne({"username": req.params.username}, "settings");
   if (data === null) {
     res.status(404).send();
     return;
@@ -118,7 +119,7 @@ router.put('/:username', async function(req: Request, res: Response, next: NextF
 
   // Updating various fields in the user data obtained from the database
   if (req.body.hasOwnProperty("image")) {
-    data["image"]["picture"] = req.body["image"];
+    data["image"]["picture"] = req.body["image"]["picture"];
     delete req.body.image;
   }
   let userData = Object(data);

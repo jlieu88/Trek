@@ -17,9 +17,6 @@ const usersSlice = createSlice({
                 console.log("wahoo")
                 state.self = action.payload;
             })
-            .addCase(getAuthdUserAsync.typePrefix, (state, action) => {
-                console.log(action);
-            })
             .addCase(getUserSettingsAsync.fulfilled, (state, action) => {
                 state.settings = action.payload;
             })

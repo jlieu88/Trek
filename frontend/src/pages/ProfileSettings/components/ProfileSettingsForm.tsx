@@ -1,16 +1,8 @@
 import {Button, Container, Group, TagsInput, Textarea, TextInput, Title} from '@mantine/core';
 import {useForm} from '@mantine/form';
 import {useDispatch, useSelector} from "react-redux";
-import {
-    addProfileBio,
-    addProfileCurrentLocation,
-    addProfileHome, addProfileInterest,
-    addProfileName,
-    addProfileSocialAccount,
-    SocialMediaAccounts
-} from "../../../redux/actions/actions.ts";
 import {useEffect, useState} from "react";
-import {getAuthdUserAsync} from "../../../redux/users/thunks.ts";
+import {getAuthdUserAsync, putUserAsync} from "../../../redux/users/thunks.ts";
 
 interface user {
     _id: string,
@@ -81,15 +73,12 @@ const ProfileSettingsForm = () => {
     }
 
     function handleSubmit(values: {name: string, home: string, currentlyAt: string, bio: string, facebook: string, twitter: string, youtube: string, instagram: string}) {
-        dispatch(addProfileName(values.name));
-        dispatch(addProfileHome(values.home));
-        dispatch(addProfileCurrentLocation(values.currentlyAt));
-        dispatch(addProfileBio(values.bio));
-        // dispatch(addProfileSocialAccount(SocialMediaAccounts.Facebook, values.facebook));
-        // dispatch(addProfileSocialAccount(SocialMediaAccounts.Twitter, values.twitter));
-        // dispatch(addProfileSocialAccount(SocialMediaAccounts.Youtube, values.youtube));
-        // dispatch(addProfileSocialAccount(SocialMediaAccounts.Instagram, values.instagram));
-        dispatch(addProfileInterest(interests));
+        const links = [];
+        if (values.facebook.trim() !== '') links.push({ type: 'facebewk', url: values.facebook});
+        if (values.instagram.trim() !== '') links.push({ type: 'insta', url: values.instagram});
+        if (values.twitter.trim() !== '') links.push({ type: 'twitter', url: values.twitter});
+        if (values.youtube.trim() !== '') links.push({ type: 'youtube', url: values.youtube});
+        dispatch(putUserAsync({...profile, name:values.name, home:values.home, currentlyAt:values.currentlyAt, description:values.bio, links:links}));
     }
 
     return (

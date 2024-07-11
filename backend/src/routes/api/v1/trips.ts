@@ -17,7 +17,7 @@ router.get('/username/:username', function(req: Request, res: Response, next: Ne
 const defaultTrip = {
   tripName: 'Graduation Trip',
   tripDescription: 'Graduation trip to LA and Vegas with friends and colleagues.',
-  tripDestination: '',
+  tripDestination: 'LA and Vegas',
   tripDateRange: '',
   tripBudget: { low: '', high: '' },
   tripImageStore: ['https://media.tacdn.com/media/attractions-splice-spp-674x446/07/71/39/f1.jpg'],

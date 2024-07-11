@@ -34,3 +34,12 @@ export const stringifyUUID = (data: any): any => {
     toReturn["_doc"]["_id"] = String(toReturn["_id"]);
     return toReturn["_doc"];
 };
+
+// Helper function to remove fields from a retrieved model, for the purpose of limiting data sent by the endpoint
+export const removeFields = (data: any, fields: string[]): any => {
+    let toReturn = stringifyUUID(data);
+    for (const prop of fields) {
+        toReturn[prop] = undefined;
+    }
+    return toReturn;
+}

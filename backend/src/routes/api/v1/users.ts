@@ -1,7 +1,7 @@
 import express, {NextFunction, Request, Response} from "express";
 import { v4 as uuidv4 } from 'uuid';
 import { userModel } from "../../mongodb/schemas";
-import { isEdited, stringifyUUID } from "./scripts";
+import { isEdited, removeFields, stringifyUUID } from "./scripts";
 import { isDeepStrictEqual } from "util";
 
 const router = express.Router();
@@ -19,10 +19,8 @@ router.get('/:username', async function(req: Request, res: Response, next: NextF
 
   let userData = stringifyUUID(data);
   // Removing all fields other than "name", "username", and "image" if the user account is private
-  if (data["settings"]["privateAccount"]) {
-    userData["description"] = undefined;
-    userData["links"] = undefined;
-    userData["interests"] = undefined;
+  if (userData["settings"]["privateAccount"]) {
+    userData = removeFields(data, ["description", "links", "interests"]);
   }
   userData["settings"] = undefined;
   res.json(userData);
@@ -46,9 +44,7 @@ router.get('/', async function(req: Request, res: Response, next: NextFunction) 
   // TODO: implement authentication with passwords, change user Mongoose schema if necessary, and send 401 error code if not authenticated 
   const data = await userModel.findOne({"???": req.get("token")}, "_id name username image description links interests");
 
-  let userData = Object(data);
-  userData["_doc"]["_id"] = String(userData["_id"]);
-  res.json(userData);
+  res.json(stringifyUUID(data));
 });
 
 /* TODO: discuss if based off username or authentication */
@@ -64,7 +60,7 @@ router.get('/settings', async function(req: Request, res: Response, next: NextFu
 router.post('/', async function(req: Request, res: Response, next: NextFunction) {
   // res.send('Create a new user');
   userModel.create({"_id": uuidv4(), ...req.body}).then(async () => {
-    const data = Object(await userModel.findOne({"username": req.body["username"]}, "_id name username image description links interests"));
+    const data = await userModel.findOne({"username": req.body["username"]}, "_id name username image description links interests");
     return res.json(stringifyUUID(data));
   }).catch(error => {
     console.log(error);
@@ -120,9 +116,7 @@ router.put('/:username', async function(req: Request, res: Response, next: NextF
   await userData.save();
 
   // Removing "settings", and "__v" from the final object returned to the frontend
-  userData = stringifyUUID(userData);
-  userData["settings"] = undefined;
-  userData["__v"] = undefined;
+  userData = removeFields(userData, ["settings", "__v"]);
   res.json(userData);
 });
 

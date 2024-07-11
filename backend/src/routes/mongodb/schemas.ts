@@ -114,7 +114,7 @@ const tripSchema = new mongoose.Schema({
 	expenditures: [expenditureSchema],
 	date: dateSchema,
 	todo: [String],
-	image: imageSchema,
+	image: { type: imageSchema, default: () => ({}) },
 	url: { type: String, required: true },
 	owner: { type: String, required: true },
 	members: { type: [String], required: true },

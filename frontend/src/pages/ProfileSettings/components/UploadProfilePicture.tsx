@@ -1,9 +1,26 @@
 import { Paper, Avatar, Button, Title, Stack } from '@mantine/core';
-import {useSelector} from "react-redux";
-import {State} from "../../../../Interfaces.ts";
+import {useDispatch, useSelector} from "react-redux";
+import {useEffect} from "react";
+import {getAuthdUserAsync} from "../../../redux/users/thunks.ts";
+
+interface user {
+    image: {
+        picture: string,
+        _id: string
+
+    }
+}
 
 function UploadProfilePicture() {
-    const profile = useSelector((state: State) => state.profile);
+    const dispatch = useDispatch();
+
+    useEffect(() => {
+        console.log("dispatching");
+        dispatch(getAuthdUserAsync());
+        console.log("asd");
+    }, []);
+
+    const profile = useSelector((state: {user: {self: user}}) => state.user.self);
 
     return (
         <>
@@ -13,7 +30,7 @@ function UploadProfilePicture() {
                 <Paper radius="md" withBorder p="lg" bg="var(--mantine-color-body)">
 
                     <Avatar
-                        src={profile.profilePicture}
+                        src={profile.image && profile.image.picture}
                         size={120}
                         radius={120}
                         mx="auto"

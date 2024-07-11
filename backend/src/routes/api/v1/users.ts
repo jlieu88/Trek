@@ -5,8 +5,21 @@ import { userModel } from "../../mongodb/schemas";
 
 const router = express.Router();
 
+const sampleUser = {
+
+}
+
 /* NOTE: these endpoints are all /api/v1/ */
 
+
+/* TODO: discuss if based off username or authentication */
+/* GET authenticated user settings. */
+router.get('/settings', async function(req: Request, res: Response, next: NextFunction) {
+  // res.send('Get settings for a user');
+  // TODO: see above here...
+  const data = await userModel.findOne({"???": req.get("token")}, "settings");
+  res.json(data && data.settings);
+});
 /* TODO: Set up public/private account setting? Currently returning data as if all accounts were public */
 /* GET a user. */
 router.get('/:username', async function(req: Request, res: Response, next: NextFunction) {
@@ -37,21 +50,12 @@ router.get('/:username/picture', async function(req: Request, res: Response, nex
 /* GET the authenticated user. */
 router.get('/', async function(req: Request, res: Response, next: NextFunction) {
   // res.send('Get profile information about the currently authenticated user');
-  // TODO: implement authentication with passwords, change user Mongoose schema if necessary, and send 401 error code if not authenticated 
+  // TODO: implement authentication with passwords, change user Mongoose schema if necessary, and send 401 error code if not authenticated
   const data = await userModel.findOne({"???": req.get("token")}, "_id name username image description links interests");
 
   let userData = Object(data);
   userData["_doc"]["_id"] = String(userData["_id"]);
   res.json(userData);
-});
-
-/* TODO: discuss if based off username or authentication */
-/* GET authenticated user settings. */
-router.get('/settings', async function(req: Request, res: Response, next: NextFunction) {
-  res.send('Get the profile picture of the given username.');
-  // TODO: see above here...
-  const data = await userModel.findOne({"???": req.get("token")}, "settings");
-  res.json(data);
 });
 
 /* POST (create) a new user. */

@@ -1,11 +1,19 @@
 import { Card, Group, Switch, Text } from '@mantine/core';
 import classes from './SwitchesCard.module.css';
-import {useSelector} from "react-redux";
-import {State} from "../../../../Interfaces.ts";
+import {useDispatch, useSelector} from "react-redux";
+import {useEffect} from "react";
+import {getUserSettingsAsync} from "../../../redux/users/thunks.ts";
 
+interface settings {
+    accountLimitedDeals: boolean,
+    accountNewsletterNotifications: boolean
+}
 const EmailNotificationToggles = () => {
-    const account = useSelector((state: State) => state.account);
-
+    const dispatch = useDispatch();
+    useEffect(() => {
+        dispatch(getUserSettingsAsync());
+    }, []);
+    const account = useSelector((state: {user: {settings: settings}}) => state.user.settings);
     const data = [
         {
             title: 'Limited Time Travel Deals',

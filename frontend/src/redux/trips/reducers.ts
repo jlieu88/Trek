@@ -17,7 +17,6 @@ const tripsSlice = createSlice({
                 state.list = action.payload;
             })
             .addCase(getTripAsync.fulfilled, (state, action) => {
-                console.log("here");
                 state.current = action.payload;
             });
     }

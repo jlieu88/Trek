@@ -2,16 +2,28 @@ import { IconShare3 } from '@tabler/icons-react';
 import { Card, Image, Text, Group, Button, ActionIcon, Avatar } from '@mantine/core';
 import classes from './BadgeCard.module.css';
 import { Link } from 'react-router-dom';
-import {useSelector} from "react-redux";
-import {State} from "../../Interfaces.ts";
+import {useDispatch, useSelector} from "react-redux";
+import {useEffect} from "react";
+import {getTripAsync} from "../redux/trips/thunks.ts";
 
+interface trip {
+    tripName: string,
+    tripDescription: string,
+    tripImageStore: string[],
+    tripDestination: string
+}
 function AltTripCard() {
-    const trip = useSelector((state: State) => state.trip);
+    const dispatch = useDispatch();
 
+    useEffect(() => {
+        dispatch(getTripAsync("temp"));
+    }, []);
+
+    const trip = useSelector((state: {trip: {current: trip}}) => state.trip.current);
     return (
         <Card withBorder radius="md" p="md" className={classes.card}>
             <Card.Section>
-                <Image src={trip.tripImageStore[0]} alt={trip.tripName} height={180} />
+                <Image src={trip.tripImageStore && trip.tripImageStore[0]} alt={trip.tripName} height={180} />
             </Card.Section>
 
             <Card.Section className={classes.section} mt="md">

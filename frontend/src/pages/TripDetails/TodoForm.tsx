@@ -28,9 +28,7 @@ const TodoForm = (): JSX.Element => {
                 <Button variant="light" color="lime">Add item</Button>
             </Box>
             <List type="unordered" withPadding>
-                {/*{tripTodo.map((item) => <List.Item>{item}</List.Item>)}*/}
-                {/*above line is broken for some reason*/}
-                {tripTodo}
+                {tripTodo && tripTodo.map((item) => <List.Item>{item}</List.Item>)}
             </List>
         </Box>
     );

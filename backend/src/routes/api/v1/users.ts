@@ -51,11 +51,9 @@ router.get('/:username/picture', async function(req: Request, res: Response, nex
 router.get('/', async function(req: Request, res: Response, next: NextFunction) {
   // res.send('Get profile information about the currently authenticated user');
   // TODO: implement authentication with passwords, change user Mongoose schema if necessary, and send 401 error code if not authenticated
-  const data = await userModel.findOne({"???": req.get("token")}, "_id name username image description links interests");
-
+  const data = await userModel.findOne({"???": req.get("token")}, "_id name username image description links interests email");
   let userData = Object(data);
   userData["_doc"]["_id"] = String(userData["_id"]);
-  // console.log(userData);
   res.json(userData);
 });
 

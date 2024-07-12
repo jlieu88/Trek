@@ -23,7 +23,7 @@ interface user {
 export const getAuthdUserAsync = createAsyncThunk(
     userActions.GET_AUTHD_USER,
     async () => {
-        console.log("about");
+        // console.log("about");
         return await UsersService.getAuthdUser();
     }
 )
@@ -39,5 +39,13 @@ export const putUserAsync = createAsyncThunk(
     userActions.PUT_USER,
     async (user: user) => {
         return await UsersService.putUser(user);
+    }
+)
+
+export const putUserSettingsAsync = createAsyncThunk(
+    userActions.PUT_SETTINGS,
+    async (payload: {username: string, settings: settings}) => {
+        console.log(payload.settings);
+        return await UsersService.putUserSettings(payload.username, payload.settings);
     }
 )

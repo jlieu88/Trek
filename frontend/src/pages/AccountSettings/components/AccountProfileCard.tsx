@@ -33,6 +33,7 @@ export function AccountProfileCard() {
     }, []);
 
     const profile = useSelector((state: {user: {self: user}}) => state.user.self);
+    // console.log(profile);
     return (
         <div>
             <Card withBorder radius="md" p="xl" className={classes.card}>

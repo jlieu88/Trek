@@ -1,5 +1,5 @@
 import {createSlice} from "@reduxjs/toolkit";
-import {getAuthdUserAsync, getUserSettingsAsync} from "./thunks.ts";
+import {getAuthdUserAsync, getUserSettingsAsync, putUserSettingsAsync} from "./thunks.ts";
 
 const INITIAL_STATE = {
     self: {},
@@ -14,11 +14,17 @@ const usersSlice = createSlice({
     extraReducers: (builder) => {
         builder
             .addCase(getAuthdUserAsync.fulfilled, (state, action) => {
-                console.log("wahoo")
+                // console.log("wahoo")
                 state.self = action.payload;
             })
             .addCase(getUserSettingsAsync.fulfilled, (state, action) => {
+                // console.log(action.payload);
                 state.settings = action.payload;
+            })
+            .addCase(putUserSettingsAsync.fulfilled, (state, action) => {
+                console.log(action.payload);
+                if (action.payload.accountLimitedDeals !== undefined && action.payload.accountNewsletterNotifications !== undefined)
+                    state.settings = action.payload;
             })
     }
 });

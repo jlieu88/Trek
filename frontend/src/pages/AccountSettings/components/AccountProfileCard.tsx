@@ -4,26 +4,7 @@ import classes from './UserInfoIcons.module.css';
 import {useDispatch, useSelector} from "react-redux";
 import {useEffect} from "react";
 import {getAuthdUserAsync} from "../../../redux/users/thunks.ts";
-
-
-interface user {
-    _id: string,
-    name: string,
-    username: string,
-    interests: string[],
-    image: {
-        picture: string,
-        _id: string
-    },
-    links: {
-        type: string,
-        url: string
-    }[],
-    description: string,
-    currentlyAt: string,
-    home: string,
-    email: string
-}
+import {User} from "../../../interfaces.ts";
 
 export function AccountProfileCard() {
     const dispatch = useDispatch();
@@ -32,7 +13,7 @@ export function AccountProfileCard() {
         dispatch(getAuthdUserAsync());
     }, []);
 
-    const profile = useSelector((state: {user: {self: user}}) => state.user.self);
+    const profile = useSelector((state: {user: {self: User}}) => state.user.self);
     // console.log(profile);
     return (
         <div>

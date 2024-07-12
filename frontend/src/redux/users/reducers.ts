@@ -22,7 +22,7 @@ const usersSlice = createSlice({
                 state.settings = action.payload;
             })
             .addCase(putUserSettingsAsync.fulfilled, (state, action) => {
-                console.log(action.payload);
+                // console.log(action.payload);
                 if (action.payload.accountLimitedDeals !== undefined && action.payload.accountNewsletterNotifications !== undefined)
                     state.settings = action.payload;
             })

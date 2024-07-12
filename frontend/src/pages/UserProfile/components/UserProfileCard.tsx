@@ -2,35 +2,17 @@ import { Avatar, Text, Paper, ActionIcon, rem, Group, Chip, Flex } from '@mantin
 import { IconBrandTwitter, IconBrandYoutube, IconBrandInstagram, IconPencil, IconShare3 } from '@tabler/icons-react';
 import { Link } from 'react-router-dom';
 import {useDispatch, useSelector} from "react-redux";
-import {State} from "../../../../Interfaces.ts";
 import {useEffect} from "react";
 import {getAuthdUserAsync} from "../../../redux/users/thunks.ts";
+import {User} from "../../../interfaces.ts";
 
-interface user {
-    _id: string,
-    name: string,
-    username: string,
-    interests: string[],
-    image: {
-        picture: string,
-        _id: string
-    },
-    links: {
-        type: string,
-        url: string
-    }[],
-    description: string,
-    currentlyAt: string,
-    home: string,
-    email: string
-}
 function UserProfileCard() {
     const dispatch = useDispatch();
     useEffect(() => {
         dispatch(getAuthdUserAsync());
     }, []);
 
-    const profile = useSelector((state: {user: {self: user}}) => state.user.self);
+    const profile = useSelector((state: {user: {self: User}}) => state.user.self);
 
     return (
         <Paper radius="md" withBorder p="lg" bg="var(--mantine-color-body)">

@@ -2,25 +2,16 @@ import { Paper, Avatar, Button, Title, Stack } from '@mantine/core';
 import {useDispatch, useSelector} from "react-redux";
 import {useEffect} from "react";
 import {getAuthdUserAsync} from "../../../redux/users/thunks.ts";
-
-interface user {
-    image: {
-        picture: string,
-        _id: string
-
-    }
-}
+import {User} from "../../../interfaces.ts";
 
 function UploadProfilePicture() {
     const dispatch = useDispatch();
 
     useEffect(() => {
-        console.log("dispatching");
         dispatch(getAuthdUserAsync());
-        console.log("asd");
     }, []);
 
-    const profile = useSelector((state: {user: {self: user}}) => state.user.self);
+    const profile = useSelector((state: {user: {self: User}}) => state.user.self);
 
     return (
         <>

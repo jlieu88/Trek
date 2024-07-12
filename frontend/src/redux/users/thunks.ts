@@ -1,25 +1,8 @@
 import {createAsyncThunk} from "@reduxjs/toolkit";
 import {userActions} from "./actionTypes.ts";
 import UsersService from "./service.ts";
+import {User, Settings} from "../../interfaces.ts";
 
-interface settings {
-    accountLimitedDeals: boolean,
-    accountNewsletterNotifications: boolean,
-    privateAccount: boolean
-}
-interface user {
-    name: string,
-    username: string,
-    interests: string[],
-    trips: [],
-    image: {
-        picture: string,
-    },
-    links: {type: string, url: string}[],
-    settings: settings,
-    description: string,
-    email: string
-}
 export const getAuthdUserAsync = createAsyncThunk(
     userActions.GET_AUTHD_USER,
     async () => {
@@ -37,15 +20,14 @@ export const getUserSettingsAsync = createAsyncThunk(
 
 export const putUserAsync = createAsyncThunk(
     userActions.PUT_USER,
-    async (user: user) => {
+    async (user: User) => {
         return await UsersService.putUser(user);
     }
 )
 
 export const putUserSettingsAsync = createAsyncThunk(
     userActions.PUT_SETTINGS,
-    async (payload: {username: string, settings: settings}) => {
-        console.log(payload.settings);
+    async (payload: {username: string, settings: Settings}) => {
         return await UsersService.putUserSettings(payload.username, payload.settings);
     }
 )

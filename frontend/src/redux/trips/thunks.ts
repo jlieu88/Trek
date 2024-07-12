@@ -12,8 +12,6 @@ export const getTripsAsync = createAsyncThunk(
 export const getTripAsync = createAsyncThunk(
     tripActions.GET_TRIP,
     async (uuid: string) => {
-        const tmp = await TripsService.getTrip(uuid);
-        console.log(tmp);
-        return tmp;
+        return await TripsService.getTrip(uuid);
     }
 )

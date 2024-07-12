@@ -3,36 +3,16 @@ import {useForm} from '@mantine/form';
 import {useDispatch, useSelector} from "react-redux";
 import {useEffect, useState} from "react";
 import {getAuthdUserAsync, putUserAsync} from "../../../redux/users/thunks.ts";
-
-interface user {
-    _id: string,
-    name: string,
-    username: string,
-    interests: string[],
-    image: {
-        picture: string,
-        _id: string
-    },
-    links: {
-        type: string,
-        url: string
-    }[],
-    description: string,
-    currentlyAt: string,
-    home: string
-}
+import {User} from "../../../interfaces.ts";
 
 const ProfileSettingsForm = () => {
     const dispatch = useDispatch();
 
     useEffect(() => {
-        console.log("dispatching");
         dispatch(getAuthdUserAsync());
-        console.log("asd");
     }, []);
 
-    const profile = useSelector((state: {user: {self: user}}) => state.user.self);
-    console.log(profile);
+    const profile = useSelector((state: {user: {self: User}}) => state.user.self);
     const [interests, setInterests] = useState(profile.interests);
 
     const form = useForm({
@@ -65,7 +45,7 @@ const ProfileSettingsForm = () => {
         }
     }, [profile]); // Run this effect whenever profile changes
 
-    function getSocialLink(profile: user | undefined, type: string): string | undefined {
+    function getSocialLink(profile: User | undefined, type: string): string | undefined {
         if (!profile) return undefined;
         if (!profile.links) return undefined;
         const link = profile.links.find(link => link.type === type);

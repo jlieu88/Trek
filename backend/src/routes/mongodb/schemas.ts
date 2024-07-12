@@ -98,8 +98,8 @@ const locationSchema = new mongoose.Schema({
 
 // Schema for the "map" field of a trip, used in the Trip Maps page
 const mapSchema = new mongoose.Schema({
-	notes: String,
-	locationSchema: { type: [locationSchema], required: true, default: [] },
+	notes: { type: String, required: true, default: "" },
+	locations: { type: [locationSchema], required: true, default: [] },
 }, {
 	_id: false,
 });
@@ -120,7 +120,7 @@ const tripSchema = new mongoose.Schema({
 	members: { type: [String], required: true },
 	private: { type: Boolean, required: true, default: true },
 	destinations: [destSchema],
-	map: mapSchema,
+	map: { type: mapSchema, default: () => ({}) },
 });
 
 // =============== DESTINATIONS ===============

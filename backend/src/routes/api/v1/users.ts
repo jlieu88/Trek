@@ -1,6 +1,6 @@
 import express, {NextFunction, Request, Response} from "express";
 import { v4 as uuidv4 } from 'uuid';
-import { userModel } from "../../mongodb/schemas";
+import { tripModel, userModel } from "../../mongodb/schemas";
 import { isEdited, removeFields, stringifyUUID } from "./scripts";
 import { isDeepStrictEqual } from "util";
 
@@ -22,7 +22,7 @@ router.get('/:username', async function(req: Request, res: Response, next: NextF
   if (userData["settings"]["privateAccount"]) {
     userData = removeFields(data, ["description", "links", "interests"]);
   }
-  userData["settings"] = undefined;
+  delete userData["settings"];
   res.json(userData);
 });
 
@@ -38,13 +38,26 @@ router.get('/:username/picture', async function(req: Request, res: Response, nex
   res.json(data["image"]);
 });
 
+/* GET list of trips associated with a particular user. */
+router.get('/:username/trips', async function(req: Request, res: Response, next: NextFunction) {
+  // res.send('Get all the trips associated with a particular username. If auth token provided, more trips will be displayed (depending on privacy).');
+  if (await userModel.findOne({"username": req.params.username}) === null) {
+    res.status(404).send();
+    return;
+  }
+
+  const data = await tripModel.find({"owner": req.params.username}, "_id name desc image");
+  res.json(data.map(trip => stringifyUUID(trip)));
+});
+
 /* GET the authenticated user. */
 router.get('/', async function(req: Request, res: Response, next: NextFunction) {
   // res.send('Get profile information about the currently authenticated user');
-  // TODO: implement authentication with passwords, change user Mongoose schema if necessary, and send 401 error code if not authenticated 
-  const data = await userModel.findOne({"???": req.get("token")}, "_id name username image description links interests");
+  // TODO: implement authentication with passwords, change user Mongoose schema if necessary, and send 401 error code if not authenticated
+  /* const data = await userModel.findOne({"???": req.get("token")}, "_id name username image description links interests");
 
-  res.json(stringifyUUID(data));
+  res.json(stringifyUUID(data)); */
+  res.status(404).send();
 });
 
 /* TODO: discuss if based off username or authentication */
@@ -52,20 +65,30 @@ router.get('/', async function(req: Request, res: Response, next: NextFunction) 
 router.get('/settings', async function(req: Request, res: Response, next: NextFunction) {
   res.send('Get the profile picture of the given username.');
   // TODO: see above here...
-  const data = await userModel.findOne({"???": req.get("token")}, "settings");
-  res.json(data);
+  /* const data = await userModel.findOne({"???": req.get("token")}, "settings");
+  res.json(data); */
+  res.status(404).send();
 });
 
 /* POST (create) a new user. */
 router.post('/', async function(req: Request, res: Response, next: NextFunction) {
   // res.send('Create a new user');
-  userModel.create({"_id": uuidv4(), ...req.body}).then(async () => {
-    const data = await userModel.findOne({"username": req.body["username"]}, "_id name username image description links interests");
-    return res.json(stringifyUUID(data));
-  }).catch(error => {
-    console.log(error);
-    return res.status(403).send();
-  });
+  try {
+    await userModel.create({"_id": uuidv4(), ...req.body});
+  } catch (error: any) {
+    console.error(error);
+    if (error?.errorResponse?.code === 11000) {
+      // Duplicate username
+      res.status(403).send();
+    } else {
+      // Bad request
+      res.status(400).send();
+    }
+    return;
+  }
+
+  const data = await userModel.findOne({"username": req.body["username"]}, "_id name username image description links interests");
+  return res.json(stringifyUUID(data));
 });
 
 /* TODO: discuss if based off username or authentication */
@@ -85,7 +108,13 @@ router.put('/:username/settings', async function(req: Request, res: Response, ne
   }
 
   data["settings"] = {...data["settings"], ...req.body};
-  await data.save();
+  try {
+    await data.save();
+  } catch (error: any) {
+    console.error(error);
+    res.status(400).send();
+    return;
+  }
   res.json(data["settings"]);
 });
 
@@ -109,15 +138,20 @@ router.put('/:username', async function(req: Request, res: Response, next: NextF
 
   // Updating various fields in the user data obtained from the database
   const tempImage = req.body["image"];
-  req.body["image"] = undefined;
+  delete req.body["image"];
   userData = new userModel({...userData, ...req.body});
   userData.isNew = false;
   userData["image"]["source"] = tempImage || userData["image"]["source"];
-  await userData.save();
+  try {
+    await userData.save();
+  } catch (error: any) {
+    console.error(error);
+    res.status(400).send();
+    return;
+  }
 
   // Removing "settings", and "__v" from the final object returned to the frontend
-  userData = removeFields(userData, ["settings", "__v"]);
-  res.json(userData);
+  res.json(removeFields(userData, ["settings", "__v"]));
 });
 
 /* TODO: discuss if based off username or authentication */

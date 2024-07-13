@@ -6,8 +6,14 @@ import {Tabs} from '@mantine/core';
 import {IconBus, IconClock, IconMapPin, IconNotebook, IconReceipt} from '@tabler/icons-react';
 import {useSelector} from "react-redux";
 import {State} from "../../../Interfaces.ts";
+import Collaboration from '@tiptap/extension-collaboration';
+import * as Y from 'yjs';
+import {HocuspocusProvider} from '@hocuspocus/provider';
+import {CollaborationCursor} from '@tiptap/extension-collaboration-cursor';
 
+const doc = new Y.Doc();
 const apiKey = import.meta.env.VITE_GOOGLE_MAPS_API_KEY;
+
 
 const TripMapApp = () => {
   /** Set Page Title To "Map" */
@@ -15,9 +21,29 @@ const TripMapApp = () => {
     document.title = "Map";
   }, []);
 
+  const provider = new HocuspocusProvider({
+    name: encodeURIComponent('document.name'),
+    url: 'ws://localhost:3000/collaboration',
+    document: doc
+  });
+
+
   const trip = useSelector((state: State) => state.trip);
   const tempLoc = trip.tripLocations[0];
-  const editor = useEditor({extensions: [StarterKit], content: trip.tripNotes});
+  const user = useSelector((state: State) => state.profile.profileName);
+  const editor = useEditor({
+    extensions: [
+      StarterKit,
+      Collaboration.configure({ document: doc, }),
+      CollaborationCursor.configure({
+        provider,
+        user: {
+          name: user,
+          color: '#f783ac'
+        }
+      })
+    ],
+    content: trip.tripNotes});
 
   return (
     <>
@@ -72,28 +98,30 @@ const TripMapApp = () => {
                 <span><b>Estimated Time: </b>{tempLoc.transportation.time}</span><br />
                 <span><b>Total Cost: </b>{tempLoc.transportation.cost}</span>
               </Tabs.Panel>
+              <Tabs.Panel value="notes" className="py-2">
+              <h1 className="font-bold text-2xl">Notes</h1>
+                <RichTextEditor editor={editor} className="border">
+                  <RichTextEditor.Toolbar sticky stickyOffset={60}>
+                    <RichTextEditor.ControlsGroup>
+                      <RichTextEditor.Bold />
+                      <RichTextEditor.Italic />
+                    </RichTextEditor.ControlsGroup>
+                    <RichTextEditor.ControlsGroup>
+                      <RichTextEditor.H1 />
+                      <RichTextEditor.H2 />
+                      <RichTextEditor.H3 />
+                    </RichTextEditor.ControlsGroup>
+                    <RichTextEditor.ControlsGroup>
+                      <RichTextEditor.Link />
+                      <RichTextEditor.Unlink />
+                    </RichTextEditor.ControlsGroup>
+                  </RichTextEditor.Toolbar>
+                  <RichTextEditor.Content />
+                </RichTextEditor>
+              </Tabs.Panel>
             </div>
 
             <div className="px-10 py-3">
-              <h1 className="font-bold text-2xl">Notes</h1>
-              <RichTextEditor editor={editor} className="border">
-                <RichTextEditor.Toolbar sticky stickyOffset={60}>
-                  <RichTextEditor.ControlsGroup>
-                    <RichTextEditor.Bold />
-                    <RichTextEditor.Italic />
-                  </RichTextEditor.ControlsGroup>
-                  <RichTextEditor.ControlsGroup>
-                    <RichTextEditor.H1 />
-                    <RichTextEditor.H2 />
-                    <RichTextEditor.H3 />
-                  </RichTextEditor.ControlsGroup>
-                  <RichTextEditor.ControlsGroup>
-                    <RichTextEditor.Link />
-                    <RichTextEditor.Unlink />
-                  </RichTextEditor.ControlsGroup>
-                </RichTextEditor.Toolbar>
-                <RichTextEditor.Content />
-              </RichTextEditor>
             </div>
           </Tabs>
         </div>

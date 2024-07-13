@@ -8,6 +8,7 @@ import '@mantine/dates/styles.css';
 import '@mantine/dropzone/styles.css';
 import {useSelector} from "react-redux";
 
+
 interface trip {
     tripName: string,
     tripDestination: string

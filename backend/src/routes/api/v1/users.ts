@@ -12,6 +12,7 @@ const router = express.Router();
 /* GET a user. */
 router.get('/:username', async function(req: Request, res: Response, next: NextFunction) {
   // res.send('Get publicly available information about a user');
+
   let data = null;
   try {
     data = await userModel.findOne({"username": req.params.username}, "name username image description links interests settings");
@@ -20,6 +21,7 @@ router.get('/:username', async function(req: Request, res: Response, next: NextF
     res.status(500).send();
     return;
   }
+
   if (data === null) {
     res.status(404).send();
     return;
@@ -37,6 +39,7 @@ router.get('/:username', async function(req: Request, res: Response, next: NextF
 /* GET a user's profile picture. */
 router.get('/:username/picture', async function(req: Request, res: Response, next: NextFunction) {
   // res.send('Get the profile picture of the given username.');
+
   let data = null;
   try {
     data = await userModel.findOne({"username": req.params.username}, "image");
@@ -45,6 +48,7 @@ router.get('/:username/picture', async function(req: Request, res: Response, nex
     res.status(500).send();
     return;
   }
+
   if (data === null) {
     res.status(404).send();
     return;
@@ -69,6 +73,7 @@ router.get('/:username/trips', async function(req: Request, res: Response, next:
     res.status(500).send();
     return;
   }
+
 });
 
 /* GET the authenticated user. */
@@ -123,6 +128,7 @@ router.post('/', async function(req: Request, res: Response, next: NextFunction)
 /* PUT (update) a user's settings. */
 router.put('/:username/settings', async function(req: Request, res: Response, next: NextFunction) {
   // res.send('Update a user\'s settings.');
+
   let data = null;
   try {
     data = await userModel.findOne({"username": req.params.username}, "settings");
@@ -131,6 +137,7 @@ router.put('/:username/settings', async function(req: Request, res: Response, ne
     res.status(500).send();
     return;
   }
+
   if (data === null) {
     res.status(404).send();
     return;
@@ -157,6 +164,7 @@ router.put('/:username/settings', async function(req: Request, res: Response, ne
 /* PUT (edit) a user's profile information. */
 router.put('/:username', async function(req: Request, res: Response, next: NextFunction) {
   // res.send('Edit user profile information');
+
   let data = null;
   try {
     data = await userModel.findOne({"username": req.params.username});
@@ -165,6 +173,7 @@ router.put('/:username', async function(req: Request, res: Response, next: NextF
     res.status(500).send();
     return;
   }
+
   if (data === null) {
     res.status(404).send();
     return;
@@ -200,6 +209,7 @@ router.put('/:username', async function(req: Request, res: Response, next: NextF
 /* DELETE a user. */
 router.delete('/:username', async function(req: Request, res: Response, next: NextFunction) {
   // res.send('Delete a user with specified username.');
+
   let data = null;
   try {
     data = await userModel.findOne({"username": req.params.username}, "settings");
@@ -208,6 +218,7 @@ router.delete('/:username', async function(req: Request, res: Response, next: Ne
     res.status(500).send();
     return;
   }
+
   if (data === null) {
     res.status(404).send();
     return;

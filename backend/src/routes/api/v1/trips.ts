@@ -26,6 +26,7 @@ router.get('/:uuid', async function(req: Request, res: Response, next: NextFunct
     res.status(500).send();
     return;
   }
+
   if (data === null) {
     res.status(404).send();
     return;
@@ -47,6 +48,7 @@ router.get('/:uuid/map', async function(req: Request, res: Response, next: NextF
     res.status(500).send();
     return;
   }
+
   if (data === null) {
     res.status(404).send();
     return;
@@ -66,6 +68,7 @@ router.get('/:uuid/timeline', async function(req: Request, res: Response, next: 
 router.get('/:uuid/picture', async function(req: Request, res: Response, next: NextFunction) {
   // res.send('Get a trip\'s picture given UUID if authorized');
   // TODO: integrate with Auth0
+
   let data = null;
   try {
     data = await tripModel.findById(req.params.uuid, "image");
@@ -74,6 +77,7 @@ router.get('/:uuid/picture', async function(req: Request, res: Response, next: N
     res.status(500).send();
     return;
   }
+
   if (data === null) {
     res.status(404).send();
     return;
@@ -101,6 +105,7 @@ router.post('/', async function(req: Request, res: Response, next: NextFunction)
     return;
   }
 
+
   let data = null;
   try {
     data = await tripModel.findById(uuid);
@@ -109,11 +114,13 @@ router.post('/', async function(req: Request, res: Response, next: NextFunction)
     res.status(500).send();
     return;
   }
+
   return res.json(removeFields(data, ["map", "timeline", "destinations", "__v"]));
 });
 
 /* PUT (update) a trip's information given uuid and if authorized. */
 router.put('/:uuid', async function(req: Request, res: Response, next: NextFunction) {
+
   let data = null;
   try {
     data = await tripModel.findById(req.params.uuid);
@@ -122,6 +129,7 @@ router.put('/:uuid', async function(req: Request, res: Response, next: NextFunct
     res.status(500).send();
     return;
   }
+
   if (data === null) {
     res.status(404).send();
     return;
@@ -169,6 +177,7 @@ router.put('/:uuid/timeline', async function(req: Request, res: Response, next: 
 /* DELETE a trip's information given uuid and if authorized. */
 router.delete('/:uuid', async function(req: Request, res: Response, next: NextFunction) {
   // res.send('Delete a trip\'s information');
+
   let data = null;
   try {
     data = await tripModel.findById(req.params.uuid);
@@ -177,6 +186,7 @@ router.delete('/:uuid', async function(req: Request, res: Response, next: NextFu
     res.status(500).send();
     return;
   }
+
   if (data === null) {
     res.status(404).send();
     return;

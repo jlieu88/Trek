@@ -6,9 +6,10 @@ import {useDispatch, useSelector} from "react-redux";
 import {useEffect} from "react";
 import {getTripAsync} from "../redux/trips/thunks.ts";
 import {Trip} from "../interfaces.ts";
+import {AppDispatch} from '../redux/store.ts';
 
 function AltTripCard() {
-    const dispatch = useDispatch();
+    const dispatch = useDispatch<AppDispatch>();
 
     useEffect(() => {
         dispatch(getTripAsync("temp"));

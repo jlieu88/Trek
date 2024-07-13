@@ -13,7 +13,7 @@ export const getAuthdUserAsync = createAsyncThunk(
 export const getUserAsync = createAsyncThunk(
     userActions.GET_USER,
     async() => {
-        return await UsersService.getUser();
+        return await UsersService.getUser("hello");
     }
 )
 

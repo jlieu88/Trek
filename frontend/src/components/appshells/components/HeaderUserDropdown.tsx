@@ -21,6 +21,7 @@ import { Link } from 'react-router-dom';
 import {useDispatch, useSelector} from "react-redux";
 import {getAuthdUserAsync} from "../../../redux/users/thunks.ts";
 import { useAuth0 } from "@auth0/auth0-react";
+import {AppDispatch} from '../../../redux/store.ts';
 
 // const user = {
 //     name: 'Gregor Kiczales',
@@ -41,7 +42,7 @@ export function HeaderUserDropdown() {
     const [userMenuOpened, setUserMenuOpened] = useState(false);
     const { logout } = useAuth0();
 
-    const dispatch = useDispatch();
+    const dispatch = useDispatch<AppDispatch>();
     useEffect(() => {
         dispatch(getAuthdUserAsync());
     }, []);

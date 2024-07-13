@@ -4,9 +4,10 @@ import {useDispatch, useSelector} from "react-redux";
 import {useEffect, useState} from "react";
 import {getAuthdUserAsync, putUserAsync} from "../../../redux/users/thunks.ts";
 import {User} from "../../../interfaces.ts";
+import {AppDispatch} from '../../../redux/store.ts';
 
 const ProfileSettingsForm = () => {
-    const dispatch = useDispatch();
+    const dispatch = useDispatch<AppDispatch>();
 
     useEffect(() => {
         dispatch(getAuthdUserAsync());

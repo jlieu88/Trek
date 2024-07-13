@@ -12,6 +12,7 @@ import * as Y from 'yjs';
 import {HocuspocusProvider} from '@hocuspocus/provider';
 import {CollaborationCursor} from '@tiptap/extension-collaboration-cursor';
 import { State } from '../../../Interfaces.ts';
+import {AppDispatch} from '../../redux/store.ts';
 
 const doc = new Y.Doc();
 const apiKey = import.meta.env.VITE_GOOGLE_MAPS_API_KEY;
@@ -29,7 +30,7 @@ const TripMapApp = () => {
     document: doc
   });
 
-  const dispatch = useDispatch();
+  const dispatch = useDispatch<AppDispatch>();
 
   useEffect(() => {
     dispatch(getTripAsync("temp"));

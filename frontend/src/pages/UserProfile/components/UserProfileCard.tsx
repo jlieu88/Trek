@@ -5,9 +5,10 @@ import {useDispatch, useSelector} from "react-redux";
 import {useEffect} from "react";
 import {getAuthdUserAsync} from "../../../redux/users/thunks.ts";
 import {User} from "../../../interfaces.ts";
+import {AppDispatch} from '../../../redux/store.ts';
 
 function UserProfileCard() {
-    const dispatch = useDispatch();
+    const dispatch = useDispatch<AppDispatch>();
     useEffect(() => {
         dispatch(getAuthdUserAsync());
     }, []);

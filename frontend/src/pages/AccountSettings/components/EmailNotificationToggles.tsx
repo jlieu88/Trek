@@ -4,9 +4,10 @@ import {useDispatch, useSelector} from "react-redux";
 import {useEffect} from "react";
 import {getUserSettingsAsync, putUserSettingsAsync} from "../../../redux/users/thunks.ts";
 import {Settings, User} from '../../../interfaces.ts';
+import {AppDispatch} from '../../../redux/store.ts';
 
 const EmailNotificationToggles = () => {
-    const dispatch = useDispatch();
+    const dispatch = useDispatch<AppDispatch>();
 
     useEffect(() => {
         dispatch(getUserSettingsAsync());
@@ -29,6 +30,7 @@ const EmailNotificationToggles = () => {
 
     function handleSwitchChange(stateKey: string) {
         const newSettings: Settings = {
+            privateAccount: false,
             accountLimitedDeals: account.accountLimitedDeals,
             accountNewsletterNotifications: account.accountNewsletterNotifications
         }

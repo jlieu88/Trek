@@ -4,7 +4,7 @@ import {getAuthdUserAsync, getUserAsync, getUserSettingsAsync, putUserAsync, put
 const INITIAL_STATE = {
     self: {},
     settings: {},
-    requestedUsers: [],
+    requestedUsers: new Array<string>(),
     error: null
 };
 

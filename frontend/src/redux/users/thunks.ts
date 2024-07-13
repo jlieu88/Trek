@@ -17,6 +17,13 @@ export const getUserAsync = createAsyncThunk(
     }
 )
 
+export const getUserByUsernameAsync = createAsyncThunk(
+    userActions.GET_USERNAME,
+    async (username: string) => {
+        return await UsersService.getUser(username);
+    }
+)
+
 export const getUserSettingsAsync = createAsyncThunk(
     userActions.GET_SETTINGS,
     async () => {

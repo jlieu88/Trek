@@ -28,7 +28,7 @@ function UserProfileCard() {
                 </ActionIcon>
             </Flex>
             <Avatar
-                src={profile.image && profile.image.picture}
+                src={profile.image && profile.image.source}
                 size={120}
                 radius={120}
                 mx="auto"

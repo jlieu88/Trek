@@ -1,17 +1,29 @@
 import {createSlice} from "@reduxjs/toolkit";
-import {getAuthdUserAsync, getUserAsync, getUserSettingsAsync, putUserAsync, putUserSettingsAsync} from "./thunks.ts";
+import {
+    getAuthdUserAsync,
+    getUserAsync,
+    getUserByUsernameAsync,
+    getUserSettingsAsync,
+    putUserAsync,
+    putUserSettingsAsync
+} from "./thunks.ts";
+import {User} from "../../interfaces.ts";
 
 const INITIAL_STATE = {
     self: {},
     settings: {},
-    requestedUsers: new Array<string>(),
+    requestedUsers: new Array<User>(),
     error: null
 };
 
 const usersSlice = createSlice({
     name: 'users',
     initialState: INITIAL_STATE,
-    reducers: {},
+    reducers: {
+        clearRequested: (state) => {
+            state.requestedUsers = [];
+        }
+    },
     extraReducers: (builder) => {
         builder
             .addCase(getAuthdUserAsync.fulfilled, (state, action) => {
@@ -33,7 +45,18 @@ const usersSlice = createSlice({
             .addCase(getUserAsync.fulfilled, (state, action) => {
                 state.requestedUsers.push(action.payload);
             })
+            .addCase(getUserByUsernameAsync.fulfilled, (state, action) => {
+                // console.log(action.payload);
+                const existingUserIndex = state.requestedUsers.findIndex(user => user._id === action.payload._id);
+
+                if (existingUserIndex !== -1) {
+                    state.requestedUsers[existingUserIndex] = action.payload;
+                } else {
+                    state.requestedUsers.push(action.payload);
+                }
+            })
     }
 });
 
+export const { clearRequested } = usersSlice.actions;
 export default usersSlice.reducer;

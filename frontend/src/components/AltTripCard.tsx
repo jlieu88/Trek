@@ -19,7 +19,7 @@ function AltTripCard() {
     return (
         <Card withBorder radius="md" p="md" className={classes.card}>
             <Card.Section>
-                <Image src={trip.image && trip.image.source} alt={trip.name} height={180} />
+                <Image src={trip.image} alt={trip.name} height={180} />
             </Card.Section>
 
             <Card.Section className={classes.section} mt="md">

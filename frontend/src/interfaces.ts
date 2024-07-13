@@ -10,7 +10,7 @@ interface User {
     username: string,
     interests: string[],
     image: {
-        picture: string,
+        source: string,
         _id: string
     },
     links: {
@@ -23,11 +23,36 @@ interface User {
     email: string
 }
 
+interface Date {
+    start: number,
+    end: number
+}
+
+interface Transportation {
+    type: string,
+    distance: number,
+    time: number,
+    cost: number
+}
+
+interface Location {
+    title: string,
+    address: string,
+    date: Date,
+    transportation: Transportation
+}
+
+interface Map {
+    notes: string,
+    locations: Location[]
+}
+
 interface Trip {
     _id: string,
     name: string,
     desc: string,
     destination: string,
+    dest: string[],
     notes: string,
     budget: {low: number, high: number},
     date: {start: number, end: number},
@@ -37,10 +62,7 @@ interface Trip {
     members: string[],
     private: boolean,
     expenditures: [],
-    image: {
-       source: string,
-       _id: string,
-    },
+    image: string | {_id: string, source: string},
     destinations: {
         title: string,
         address: string,
@@ -51,7 +73,8 @@ interface Trip {
             time: number,
             cost: number
         }
-    }[] // TODO define destinations
+    }[], // TODO define destinations
+    map: Map
 }
 
 export type {Settings, User, Trip}

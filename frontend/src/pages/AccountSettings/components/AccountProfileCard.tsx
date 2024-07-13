@@ -21,7 +21,7 @@ export function AccountProfileCard() {
             <Card withBorder radius="md" p="xl" className={classes.card}>
                 <Group wrap="nowrap">
                     <Avatar
-                        src={profile.image && profile.image.picture}
+                        src={profile.image && profile.image.source}
                         size={120}
                         radius={120}
                         mx="auto"

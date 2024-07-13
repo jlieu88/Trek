@@ -1,5 +1,5 @@
 import {useEffect, useState} from 'react';
-import { Box, Button, Group, NumberInput, Text, TextInput } from "@mantine/core";
+import {Box, Button, Group, NumberInput, TagsInput, Text, TextInput} from "@mantine/core";
 import { DatePickerInput } from '@mantine/dates';
 import { Dropzone } from '@mantine/dropzone';
 import { IconCurrencyDollar, IconUpload, IconPhoto, IconX } from '@tabler/icons-react';
@@ -11,6 +11,8 @@ import {getTripAsync} from "../../redux/trips/thunks.ts";
 import {Trip} from "../../interfaces.ts";
 import {AppDispatch} from '../../redux/store.ts';
 
+const megaList = ["Vancouver, BC", "Toronto, ON", "Shanghai, China", "São Pãulo, Brazil", "Seoul, South Korean", "Paris, France", "Barcelona, Spain", "Milan, Italy", "Luxembourg"];
+
 // React component for the form accepting general information about a trip
 const GeneralForm = (): JSX.Element => {
     const dispatch = useDispatch<AppDispatch>();
@@ -20,6 +22,12 @@ const GeneralForm = (): JSX.Element => {
     }, []);
 
     const trip = useSelector((state: {trip: {current: Trip}}) => state.trip.current);
+    const [dests, setDests] = useState(trip.dest);
+
+    useEffect(() => {
+        setDests(trip.dest);
+    }, [trip]);
+
     return (
         <Box className={classes.spacer}>
             <Box className={classes.leftBox}>
@@ -32,8 +40,15 @@ const GeneralForm = (): JSX.Element => {
             </Box>
 
             <Box className={classes.leftBox}>
-                <TextInput label="Trip Name" placeholder={trip.name === "" ? "Our awesome trip!" : trip.name} className={classes.input} />
-                <TextInput label="Destination" placeholder={trip.destination === "" ? "Where to?" : trip.destination} className={classes.input} />
+                <TextInput label="Trip Name" placeholder={trip.name === "" ? "Our awesome trip!" : ""} value={trip.name} className={classes.input} />
+                {/*<TextInput label="Destination" placeholder={trip.destination === "" ? "Where to?" : trip.destination} className={classes.input} />*/}
+                <TagsInput
+                    label="Destinations"
+                    placeholder={dests && dests.length > 0 ? "" : "Where would you like to go?"}
+                    data={megaList}
+                    value={dests}
+                    onChange={(newDests) => {setDests(newDests)}}
+                    />
                 <DateRangePicker />
                 <BudgetPicker />
             </Box>

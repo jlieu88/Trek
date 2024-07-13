@@ -59,7 +59,7 @@ const ProfileSettingsForm = () => {
         if (values.instagram.trim() !== '') links.push({ type: 'insta', url: values.instagram});
         if (values.twitter.trim() !== '') links.push({ type: 'twitter', url: values.twitter});
         if (values.youtube.trim() !== '') links.push({ type: 'youtube', url: values.youtube});
-        dispatch(putUserAsync({...profile, name:values.name, home:values.home, currentlyAt:values.currentlyAt, description:values.bio, links:links}));
+        dispatch(putUserAsync({...profile, name:values.name, home:values.home, currentlyAt:values.currentlyAt, description:values.bio, links:links, interests:interests}));
     }
 
     return (

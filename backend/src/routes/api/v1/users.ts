@@ -28,7 +28,7 @@ router.get('/:username', async function(req: Request, res: Response, next: NextF
 
   let data = null;
   try {
-    data = await userModel.findOne({"username": req.params.username}, "name username image description links interests settings");
+    data = await userModel.findOne({"username": req.params.username});
   } catch (error: any) {
     console.log(error);
     res.status(500).send();
@@ -78,7 +78,7 @@ router.get('/:username/trips', async function(req: Request, res: Response, next:
       res.status(404).send();
       return;
     }
-  
+
     const data = await tripModel.find({"owner": req.params.username}, "_id name desc image");
     res.json(data.map(trip => stringifyUUID(trip)));
   } catch (error: any) {
@@ -194,7 +194,7 @@ router.put('/:username', async function(req: Request, res: Response, next: NextF
 
   // Checking if the provided list of user data has any differences to the list in the database
   let userData = stringifyUUID(data);
-  if (!isEdited(req.body, userData, ["name", "description", "links", "interests"]) 
+  if (!isEdited(req.body, userData, ["name", "description", "links", "interests"])
     && (req.body["image"] === undefined || isDeepStrictEqual(req.body["image"], userData["image"]["source"]))) {
     res.status(304).send();
     return;

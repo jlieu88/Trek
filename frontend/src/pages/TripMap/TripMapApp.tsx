@@ -5,13 +5,12 @@ import { useEditor } from '@tiptap/react';
 import {Tabs} from '@mantine/core';
 import {IconBus, IconClock, IconMapPin, IconNotebook, IconReceipt} from '@tabler/icons-react';
 import {useDispatch, useSelector} from "react-redux";
-import {getTripAsync} from "../../redux/trips/thunks.ts";
+import {getMapAsync, getTripAsync} from "../../redux/trips/thunks.ts";
 import {Trip} from "../../interfaces.ts";
 import Collaboration from '@tiptap/extension-collaboration';
 import * as Y from 'yjs';
 import {HocuspocusProvider} from '@hocuspocus/provider';
 import {CollaborationCursor} from '@tiptap/extension-collaboration-cursor';
-// import { State } from '../../../Interfaces.ts';
 import {AppDispatch} from '../../redux/store.ts';
 
 const doc = new Y.Doc();
@@ -27,18 +26,27 @@ const TripMapApp = () => {
   const provider = new HocuspocusProvider({
     name: encodeURIComponent('document.name'),
     url: 'ws://localhost:3000/collaboration',
-    document: doc
+    document: doc,
+
+    onSynced() {
+      if (!doc.getMap('config').get('initialContentLoaded') && editor) {
+        doc.getMap('config').set('initialContentLoaded', true)
+
+        editor.commands.setContent(trip.map ? trip.map.notes : "");
+      }
+    }
   });
 
   const dispatch = useDispatch<AppDispatch>();
 
   useEffect(() => {
     dispatch(getTripAsync("960e5cd5-c783-4c02-a4b4-3579a674a2d0"));
+    dispatch(getMapAsync("960e5cd5-c783-4c02-a4b4-3579a674a2d0"));
   }, [dispatch]);
 
   // const trip = useSelector((state: State) => state.trip);
   const trip = useSelector((state: {trip: {current: Trip}}) => state.trip.current);
-  const tempLoc = trip.destinations && trip.destinations[0];
+  const tempLoc = useSelector((state: {trip: {current: Trip}}) => state.trip.current.map && state.trip.current.map.locations && state.trip.current.map.locations[0]);
   // const user = useSelector((state: State) => state.profile.profileName);
   const user = "hello";
   const editor = useEditor({
@@ -53,7 +61,10 @@ const TripMapApp = () => {
         }
       })
     ],
-    content: trip.notes});
+  });
+  useEffect(() => {
+    editor && editor.commands.setContent(trip.map && trip.map.notes);
+  }, [trip]);
 
   return (
     <>

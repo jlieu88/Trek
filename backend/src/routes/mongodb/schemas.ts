@@ -44,6 +44,8 @@ const userSchema = new mongoose.Schema({
 	description: String,
 	links: [userLinksSchema],
 	interests: [String],
+	home: String,
+	currentlyAt: String,
 	settings: { type: userSettingsSchema, required: true, default: () => ({}) },
 	trips: { type: [mongoose.Types.UUID], required: true, default: [] }, // Adding a list of trips UUIDs here, so that we can precompute some of the responses
 });

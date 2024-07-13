@@ -1,5 +1,5 @@
 import {createSlice} from "@reduxjs/toolkit";
-import {getAuthdUserAsync, getUserSettingsAsync, putUserSettingsAsync} from "./thunks.ts";
+import {getAuthdUserAsync, getUserSettingsAsync, putUserAsync, putUserSettingsAsync} from "./thunks.ts";
 
 const INITIAL_STATE = {
     self: {},
@@ -25,6 +25,9 @@ const usersSlice = createSlice({
                 // console.log(action.payload);
                 if (action.payload.accountLimitedDeals !== undefined && action.payload.accountNewsletterNotifications !== undefined)
                     state.settings = action.payload;
+            })
+            .addCase(putUserAsync.fulfilled, (state, action) => {
+                state.self = action.payload;
             })
     }
 });

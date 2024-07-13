@@ -51,7 +51,7 @@ router.get('/:username/picture', async function(req: Request, res: Response, nex
 router.get('/', async function(req: Request, res: Response, next: NextFunction) {
   // res.send('Get profile information about the currently authenticated user');
   // TODO: implement authentication with passwords, change user Mongoose schema if necessary, and send 401 error code if not authenticated
-  const data = await userModel.findOne({"???": req.get("token")}, "_id name username image description links interests email");
+  const data = await userModel.findOne({"???": req.get("token")});
   let userData = Object(data);
   userData["_doc"]["_id"] = String(userData["_id"]);
   res.json(userData);
@@ -104,7 +104,13 @@ const isSettingEdited = (newSettings: any, originalSettings: any): boolean => {
 /* PUT (edit) a user's profile information. */
 router.put('/:username', async function(req: Request, res: Response, next: NextFunction) {
   // res.send('Edit user profile information');
-  const data = await userModel.findOne({"username": req.url.replace("/", "")});
+  let data = null;
+  try {
+    data = await userModel.findOne({"username": req.url.replace("/", "")});
+  } catch (e) {
+    res.status(500).send();
+    return;
+  }
   if (data === null) {
     res.status(404).send();
     return;
@@ -121,7 +127,7 @@ router.put('/:username', async function(req: Request, res: Response, next: NextF
     delete req.body.image;
   }
   let userData = Object(data);
-  userData = new userModel({...userData["_doc"], ...req.body});
+  userData = new userModel({...userData["_doc"], ...req.body, _id:userData["_doc"]["_id"]});
   userData.isNew = false;
   await userData.save();
   // Removing "settings", "trips", and "__v" from the final object returned to the frontend

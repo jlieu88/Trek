@@ -3,10 +3,7 @@ import classes from "./Forms.module.css";
 import {useDispatch, useSelector} from "react-redux";
 import {useEffect} from "react";
 import {getTripAsync} from "../../redux/trips/thunks.ts";
-
-interface trip {
-    tripTodoList: string[]
-}
+import {Trip} from "../../interfaces.ts";
 
 // React component for listing all the people already in the trip, and for adding more if necessary
 const TodoForm = (): JSX.Element => {
@@ -16,7 +13,7 @@ const TodoForm = (): JSX.Element => {
         dispatch(getTripAsync("temp"));
     }, []);
 
-    const tripTodo = useSelector((state: {trip: {current: trip}}) => state.trip.current.tripTodoList);
+    const tripTodo = useSelector((state: {trip: {current: Trip}}) => state.trip.current.todo);
 
     return (
         <Box className={classes.spacer}>

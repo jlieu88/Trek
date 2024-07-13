@@ -6,7 +6,6 @@ import {User, Settings} from "../../interfaces.ts";
 export const getAuthdUserAsync = createAsyncThunk(
     userActions.GET_AUTHD_USER,
     async () => {
-        // console.log("about");
         return await UsersService.getAuthdUser();
     }
 )

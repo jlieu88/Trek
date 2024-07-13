@@ -1,3 +1,5 @@
+import {Trip} from "../../../Interfaces.ts";
+
 const API_URL = 'http://localhost:3000/api/v1/';
 const getTrips = async() => {
     const response = await fetch(`${API_URL}trips`, {
@@ -16,9 +18,19 @@ const getTrip = async(uuid: string) => {
     return await response.json();
 }
 
-// const put
+const putTrip = async(uuid: string, trip: Trip) => {
+    const response = await fetch(`${API_URL}trips/${uuid}`, {
+        method: 'PUT',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(trip)
+    });
+    return await response.json();
+}
 
 export default {
     getTrips,
-    getTrip
+    getTrip,
+    putTrip
 }

@@ -5,13 +5,8 @@ import { Link } from 'react-router-dom';
 import {useDispatch, useSelector} from "react-redux";
 import {useEffect} from "react";
 import {getTripAsync} from "../redux/trips/thunks.ts";
+import {Trip} from "../interfaces.ts";
 
-interface trip {
-    tripName: string,
-    tripDescription: string,
-    tripImageStore: string[],
-    tripDestination: string
-}
 function AltTripCard() {
     const dispatch = useDispatch();
 
@@ -19,21 +14,21 @@ function AltTripCard() {
         dispatch(getTripAsync("temp"));
     }, []);
 
-    const trip = useSelector((state: {trip: {current: trip}}) => state.trip.current);
+    const trip = useSelector((state: {trip: {current: Trip}}) => state.trip.current);
     return (
         <Card withBorder radius="md" p="md" className={classes.card}>
             <Card.Section>
-                <Image src={trip.tripImageStore && trip.tripImageStore[0]} alt={trip.tripName} height={180} />
+                <Image src={trip.image && trip.image.source} alt={trip.name} height={180} />
             </Card.Section>
 
             <Card.Section className={classes.section} mt="md">
                 <Group justify="apart">
                     <Text fz="lg" fw={500}>
-                        {trip.tripName}
+                        {trip.name}
                     </Text>
                 </Group>
                 <Text fz="sm" mt="xs">
-                    {trip.tripDescription}
+                    {trip.desc}
                 </Text>
             </Card.Section>
 

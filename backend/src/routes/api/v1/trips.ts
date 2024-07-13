@@ -15,14 +15,17 @@ router.get('/username/:username', function(req: Request, res: Response, next: Ne
 });
 
 const defaultTrip = {
-  tripName: 'Graduation Trip',
-  tripDescription: 'Graduation trip to LA and Vegas with friends and colleagues.',
-  tripDestination: 'LA and Vegas',
-  tripDateRange: '',
-  tripBudget: { low: '', high: '' },
-  tripImageStore: ['https://media.tacdn.com/media/attractions-splice-spp-674x446/07/71/39/f1.jpg'],
-  tripTravellers: [],
-  tripTodoList: [
+  name: 'Graduation Trip',
+  desc: 'Graduation trip to LA and Vegas with friends and colleagues.',
+  destination: 'LA and Vegas',
+  date: {start: 0, end: 0},
+  budget: { low: 0, high: 0 },
+  image: {
+    source: 'https://media.tacdn.com/media/attractions-splice-spp-674x446/07/71/39/f1.jpg',
+    _id: 'temp'
+  },
+  members: [],
+  todo: [
     'Stay at X hotel for 3 days',
     'Visit Y memorial and check out the gift shop',
     'Be present at Z during an alien invasion',
@@ -30,8 +33,8 @@ const defaultTrip = {
     'Submit a pull request once you are done'
   ],
   // TODO move to tripMapReducer?
-  tripNotes: '<h3>Trip details</h3><br /><p>This is where I go into detail about all the fun we are going to have, etc.</p>',
-  tripLocations: [
+  notes: '<h3>Trip details</h3><br /><p>This is where I go into detail about all the fun we are going to have, etc.</p>',
+  destinations: [
     {
       title: 'ICICS Building',
       address: '2366 Main Mall, Vancouver, BC V6T 1Z4',
@@ -73,7 +76,7 @@ router.post('/', function(req: Request, res: Response, next: NextFunction) {
 });
 
 /* PUT (update) a trip's information given uuid and if authorized. */
-router.put('/', function(req: Request, res: Response, next: NextFunction) {
+router.put('/:uuid', function(req: Request, res: Response, next: NextFunction) {
   res.send('Create a new trip under the authenticated users ownership ');
 });
 

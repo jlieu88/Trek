@@ -1,5 +1,5 @@
 import {createSlice} from "@reduxjs/toolkit";
-import {getTripAsync, getTripsAsync} from "./thunks.ts";
+import {getTripAsync, getTripsAsync, putTripAsync} from "./thunks.ts";
 
 const INITIAL_STATE = {
     list: [],
@@ -18,7 +18,10 @@ const tripsSlice = createSlice({
             })
             .addCase(getTripAsync.fulfilled, (state, action) => {
                 state.current = action.payload;
-            });
+            })
+            .addCase(putTripAsync.fulfilled, (state, action) => {
+                state.current = action.payload;
+            })
     }
 });
 

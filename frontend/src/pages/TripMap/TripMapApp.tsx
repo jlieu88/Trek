@@ -11,7 +11,7 @@ import Collaboration from '@tiptap/extension-collaboration';
 import * as Y from 'yjs';
 import {HocuspocusProvider} from '@hocuspocus/provider';
 import {CollaborationCursor} from '@tiptap/extension-collaboration-cursor';
-import { State } from '../../../Interfaces.ts';
+// import { State } from '../../../Interfaces.ts';
 import {AppDispatch} from '../../redux/store.ts';
 
 const doc = new Y.Doc();
@@ -39,7 +39,8 @@ const TripMapApp = () => {
   // const trip = useSelector((state: State) => state.trip);
   const trip = useSelector((state: {trip: {current: Trip}}) => state.trip.current);
   const tempLoc = trip.destinations && trip.destinations[0];
-  const user = useSelector((state: State) => state.profile.profileName);
+  // const user = useSelector((state: State) => state.profile.profileName);
+  const user = "hello";
   const editor = useEditor({
     extensions: [
       StarterKit,

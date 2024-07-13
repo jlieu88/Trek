@@ -40,9 +40,12 @@ const userSchema = new mongoose.Schema({
 	name: { type: String, required: true },
 	username: { type: String, required: true, unique: true, immutable: true }, // Username is effectively another _id field
 	image: {type: imageSchema, required: true, default: () => ({}) }, // Generating the default image according to the rules in imageSchema
+	email: String,
 	description: String,
 	links: [userLinksSchema],
 	interests: [String],
+	home: String,
+	currentlyAt: String,
 	settings: { type: userSettingsSchema, required: true, default: () => ({}) },
 	// trips: { type: [mongoose.Types.UUID], required: true, default: [] }, // Adding a list of trips UUIDs here, so that we can precompute some of the responses
 });

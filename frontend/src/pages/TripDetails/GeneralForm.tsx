@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import {useEffect, useState} from 'react';
 import { Box, Button, Group, NumberInput, Text, TextInput } from "@mantine/core";
 import { DatePickerInput } from '@mantine/dates';
 import { Dropzone } from '@mantine/dropzone';
@@ -6,18 +6,19 @@ import { IconCurrencyDollar, IconUpload, IconPhoto, IconX } from '@tabler/icons-
 import classes from "./Forms.module.css";
 import '@mantine/dates/styles.css';
 import '@mantine/dropzone/styles.css';
-import {useSelector} from "react-redux";
-
-
-interface trip {
-    tripName: string,
-    tripDestination: string
-}
+import {useDispatch, useSelector} from "react-redux";
+import {getTripAsync} from "../../redux/trips/thunks.ts";
+import {Trip} from "../../interfaces.ts";
 
 // React component for the form accepting general information about a trip
 const GeneralForm = (): JSX.Element => {
-    const trip = useSelector((state: {trip: trip}) => state.trip);
+    const dispatch = useDispatch();
 
+    useEffect(() => {
+        dispatch(getTripAsync("temp"));
+    }, []);
+
+    const trip = useSelector((state: {trip: {current: Trip}}) => state.trip.current);
     return (
         <Box className={classes.spacer}>
             <Box className={classes.leftBox}>
@@ -30,8 +31,8 @@ const GeneralForm = (): JSX.Element => {
             </Box>
 
             <Box className={classes.leftBox}>
-                <TextInput label="Trip Name" placeholder={trip.tripName === "" ? "Our awesome trip!" : trip.tripName} className={classes.input} />
-                <TextInput label="Destination" placeholder={trip.tripDestination === "" ? "Where to?" : trip.tripDestination} className={classes.input} />
+                <TextInput label="Trip Name" placeholder={trip.name === "" ? "Our awesome trip!" : trip.name} className={classes.input} />
+                <TextInput label="Destination" placeholder={trip.destination === "" ? "Where to?" : trip.destination} className={classes.input} />
                 <DateRangePicker />
                 <BudgetPicker />
             </Box>

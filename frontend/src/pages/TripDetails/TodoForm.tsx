@@ -1,11 +1,19 @@
 import { Box, Button, List, TextInput } from "@mantine/core";
 import classes from "./Forms.module.css";
-import {useSelector} from "react-redux";
+import {useDispatch, useSelector} from "react-redux";
+import {useEffect} from "react";
+import {getTripAsync} from "../../redux/trips/thunks.ts";
+import {Trip} from "../../interfaces.ts";
 
 // React component for listing all the people already in the trip, and for adding more if necessary
 const TodoForm = (): JSX.Element => {
-    // TODO: better way to spec type?
-    const todo = useSelector((state: {trip: {tripTodoList: string[]}}) => state.trip.tripTodoList);
+    const dispatch = useDispatch();
+
+    useEffect(() => {
+        dispatch(getTripAsync("temp"));
+    }, []);
+
+    const tripTodo = useSelector((state: {trip: {current: Trip}}) => state.trip.current.todo);
 
     return (
         <Box className={classes.spacer}>
@@ -15,7 +23,7 @@ const TodoForm = (): JSX.Element => {
                 <Button variant="light" color="lime">Add item</Button>
             </Box>
             <List type="unordered" withPadding>
-                {todo.map((item) => <List.Item>{item}</List.Item>)}
+                {tripTodo && tripTodo.map((item) => <List.Item>{item}</List.Item>)}
             </List>
         </Box>
     );

@@ -6,8 +6,21 @@ import { isDeepStrictEqual } from "util";
 
 const router = express.Router();
 
+const sampleUser = {
+
+}
+
 /* NOTE: these endpoints are all /api/v1/ */
 
+
+/* TODO: discuss if based off username or authentication */
+/* GET authenticated user settings. */
+router.get('/settings', async function(req: Request, res: Response, next: NextFunction) {
+  // res.send('Get settings for a user');
+  // TODO: see above here...
+  const data = await userModel.findOne({"???": req.get("token")}, "settings");
+  res.json(data && data.settings);
+});
 /* TODO: Set up public/private account setting? Currently returning data as if all accounts were public */
 /* GET a user. */
 router.get('/:username', async function(req: Request, res: Response, next: NextFunction) {
@@ -123,7 +136,13 @@ router.put('/:username/settings', async function(req: Request, res: Response, ne
 /* PUT (edit) a user's profile information. */
 router.put('/:username', async function(req: Request, res: Response, next: NextFunction) {
   // res.send('Edit user profile information');
-  const data = await userModel.findOne({"username": req.params.username});
+  let data = null;
+  try {
+    data = await userModel.findOne({"username": req.params.username});
+  } catch (e) {
+    res.status(500).send();
+    return;
+  }
   if (data === null) {
     res.status(404).send();
     return;

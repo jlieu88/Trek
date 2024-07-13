@@ -18,7 +18,15 @@ router.get('/', async function(req: Request, res: Response, next: NextFunction) 
 router.get('/:uuid', async function(req: Request, res: Response, next: NextFunction) {
   // res.send('Get detailed trip information for the trip given UUID if user is authorized');
   // TODO: integrate with Auth0
-  const data = await tripModel.findById(req.params.uuid);
+  let data = null;
+  try {
+    data = await tripModel.findById(req.params.uuid);
+  } catch (error: any) {
+    console.log(error);
+    res.status(500).send();
+    return;
+  }
+
   if (data === null) {
     res.status(404).send();
     return;
@@ -32,7 +40,15 @@ router.get('/:uuid', async function(req: Request, res: Response, next: NextFunct
 router.get('/:uuid/map', async function(req: Request, res: Response, next: NextFunction) {
   // res.send('Get a trip\'s map information given UUID if authorized');
   // TODO: integrate with Auth0
-  const data = await tripModel.findById(req.params.uuid, "map")
+  let data = null;
+  try {
+    data = await tripModel.findById(req.params.uuid, "map");
+  } catch (error: any) {
+    console.log(error);
+    res.status(500).send();
+    return;
+  }
+
   if (data === null) {
     res.status(404).send();
     return;
@@ -52,7 +68,16 @@ router.get('/:uuid/timeline', async function(req: Request, res: Response, next: 
 router.get('/:uuid/picture', async function(req: Request, res: Response, next: NextFunction) {
   // res.send('Get a trip\'s picture given UUID if authorized');
   // TODO: integrate with Auth0
-  const data = await tripModel.findById(req.params.uuid, "image")
+
+  let data = null;
+  try {
+    data = await tripModel.findById(req.params.uuid, "image");
+  } catch (error: any) {
+    console.log(error);
+    res.status(500).send();
+    return;
+  }
+
   if (data === null) {
     res.status(404).send();
     return;
@@ -79,13 +104,32 @@ router.post('/', async function(req: Request, res: Response, next: NextFunction)
     res.status(400).send();
     return;
   }
-  const data = await tripModel.findById(uuid);
+
+
+  let data = null;
+  try {
+    data = await tripModel.findById(uuid);
+  } catch (error: any) {
+    console.log(error);
+    res.status(500).send();
+    return;
+  }
+
   return res.json(removeFields(data, ["map", "timeline", "destinations", "__v"]));
 });
 
 /* PUT (update) a trip's information given uuid and if authorized. */
 router.put('/:uuid', async function(req: Request, res: Response, next: NextFunction) {
-  const data = await tripModel.findById(req.params.uuid)
+
+  let data = null;
+  try {
+    data = await tripModel.findById(req.params.uuid);
+  } catch (error: any) {
+    console.log(error);
+    res.status(500).send();
+    return;
+  }
+
   if (data === null) {
     res.status(404).send();
     return;
@@ -133,7 +177,16 @@ router.put('/:uuid/timeline', async function(req: Request, res: Response, next: 
 /* DELETE a trip's information given uuid and if authorized. */
 router.delete('/:uuid', async function(req: Request, res: Response, next: NextFunction) {
   // res.send('Delete a trip\'s information');
-  const data = await tripModel.findById(req.params.uuid)
+
+  let data = null;
+  try {
+    data = await tripModel.findById(req.params.uuid);
+  } catch (error: any) {
+    console.log(error);
+    res.status(500).send();
+    return;
+  }
+
   if (data === null) {
     res.status(404).send();
     return;

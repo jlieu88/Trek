@@ -9,6 +9,13 @@ const getAuthdUser = async() => {
     return response.json();
 }
 
+const getUser = async(username: string) => {
+    const response = await fetch(`${API_URL}users/${username}`, {
+        method: 'GET'
+    });
+    return response.json();
+}
+
 const getUserSettings = async() => {
     const response = await fetch(`${API_URL}users/settings`, {
         method: 'GET'
@@ -40,6 +47,7 @@ const putUserSettings = async(username: string, settings: Settings) => {
 
 export default {
     getAuthdUser,
+    getUser,
     getUserSettings,
     putUser,
     putUserSettings

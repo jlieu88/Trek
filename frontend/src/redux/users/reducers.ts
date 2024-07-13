@@ -1,9 +1,10 @@
 import {createSlice} from "@reduxjs/toolkit";
-import {getAuthdUserAsync, getUserSettingsAsync, putUserAsync, putUserSettingsAsync} from "./thunks.ts";
+import {getAuthdUserAsync, getUserAsync, getUserSettingsAsync, putUserAsync, putUserSettingsAsync} from "./thunks.ts";
 
 const INITIAL_STATE = {
     self: {},
     settings: {},
+    requestedUsers: [],
     error: null
 };
 
@@ -28,6 +29,9 @@ const usersSlice = createSlice({
             })
             .addCase(putUserAsync.fulfilled, (state, action) => {
                 state.self = action.payload;
+            })
+            .addCase(getUserAsync.fulfilled, (state, action) => {
+                state.requestedUsers.push(action.payload);
             })
     }
 });

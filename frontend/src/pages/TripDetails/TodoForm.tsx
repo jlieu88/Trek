@@ -11,7 +11,7 @@ const TodoForm = (): JSX.Element => {
     const dispatch = useDispatch<AppDispatch>();
 
     useEffect(() => {
-        dispatch(getTripAsync("temp"));
+        dispatch(getTripAsync("960e5cd5-c783-4c02-a4b4-3579a674a2d0"));
     }, []);
 
     const tripTodo = useSelector((state: {trip: {current: Trip}}) => state.trip.current.todo);

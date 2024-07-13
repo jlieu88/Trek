@@ -9,7 +9,7 @@ const getTrips = async() => {
 };
 
 const getTrip = async(uuid: string) => {
-    const response = await fetch(`${API_URL}trips/uuid/${uuid}`, {
+    const response = await fetch(`${API_URL}trips/${uuid}`, {
         method: 'GET',
         headers: {
             'Content-Type': 'application/json'

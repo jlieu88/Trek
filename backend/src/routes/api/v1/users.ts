@@ -25,7 +25,16 @@ router.get('/settings', async function(req: Request, res: Response, next: NextFu
 /* GET a user. */
 router.get('/:username', async function(req: Request, res: Response, next: NextFunction) {
   // res.send('Get publicly available information about a user');
-  const data = await userModel.findOne({"username": req.params.username}, "name username image description links interests settings");
+
+  let data = null;
+  try {
+    data = await userModel.findOne({"username": req.params.username}, "name username image description links interests settings");
+  } catch (error: any) {
+    console.log(error);
+    res.status(500).send();
+    return;
+  }
+
   if (data === null) {
     res.status(404).send();
     return;
@@ -43,7 +52,16 @@ router.get('/:username', async function(req: Request, res: Response, next: NextF
 /* GET a user's profile picture. */
 router.get('/:username/picture', async function(req: Request, res: Response, next: NextFunction) {
   // res.send('Get the profile picture of the given username.');
-  const data = await userModel.findOne({"username": req.params.username}, "image");
+
+  let data = null;
+  try {
+    data = await userModel.findOne({"username": req.params.username}, "image");
+  } catch (error: any) {
+    console.log(error);
+    res.status(500).send();
+    return;
+  }
+
   if (data === null) {
     res.status(404).send();
     return;
@@ -55,13 +73,20 @@ router.get('/:username/picture', async function(req: Request, res: Response, nex
 /* GET list of trips associated with a particular user. */
 router.get('/:username/trips', async function(req: Request, res: Response, next: NextFunction) {
   // res.send('Get all the trips associated with a particular username. If auth token provided, more trips will be displayed (depending on privacy).');
-  if (await userModel.findOne({"username": req.params.username}) === null) {
-    res.status(404).send();
+  try {
+    if (await userModel.findOne({"username": req.params.username}) === null) {
+      res.status(404).send();
+      return;
+    }
+  
+    const data = await tripModel.find({"owner": req.params.username}, "_id name desc image");
+    res.json(data.map(trip => stringifyUUID(trip)));
+  } catch (error: any) {
+    console.log(error);
+    res.status(500).send();
     return;
   }
 
-  const data = await tripModel.find({"owner": req.params.username}, "_id name desc image");
-  res.json(data.map(trip => stringifyUUID(trip)));
 });
 
 /* GET the authenticated user. */
@@ -101,7 +126,14 @@ router.post('/', async function(req: Request, res: Response, next: NextFunction)
     return;
   }
 
-  const data = await userModel.findOne({"username": req.body["username"]}, "_id name username image description links interests");
+  let data = null;
+  try {
+    data = await userModel.findOne({"username": req.body["username"]}, "_id name username image description links interests");
+  } catch (error: any) {
+    console.log(error);
+    res.status(500).send();
+    return;
+  }
   return res.json(stringifyUUID(data));
 });
 
@@ -109,7 +141,16 @@ router.post('/', async function(req: Request, res: Response, next: NextFunction)
 /* PUT (update) a user's settings. */
 router.put('/:username/settings', async function(req: Request, res: Response, next: NextFunction) {
   // res.send('Update a user\'s settings.');
-  const data = await userModel.findOne({"username": req.params.username}, "settings");
+
+  let data = null;
+  try {
+    data = await userModel.findOne({"username": req.params.username}, "settings");
+  } catch (error: any) {
+    console.log(error);
+    res.status(500).send();
+    return;
+  }
+
   if (data === null) {
     res.status(404).send();
     return;
@@ -136,13 +177,16 @@ router.put('/:username/settings', async function(req: Request, res: Response, ne
 /* PUT (edit) a user's profile information. */
 router.put('/:username', async function(req: Request, res: Response, next: NextFunction) {
   // res.send('Edit user profile information');
+
+
   let data = null;
   try {
     data = await userModel.findOne({"username": req.params.username});
-  } catch (e) {
+  } catch (error: any) {
     res.status(500).send();
     return;
   }
+
   if (data === null) {
     res.status(404).send();
     return;
@@ -178,7 +222,16 @@ router.put('/:username', async function(req: Request, res: Response, next: NextF
 /* DELETE a user. */
 router.delete('/:username', async function(req: Request, res: Response, next: NextFunction) {
   // res.send('Delete a user with specified username.');
-  const data = await userModel.findOne({"username": req.params.username}, "settings");
+
+  let data = null;
+  try {
+    data = await userModel.findOne({"username": req.params.username}, "settings");
+  } catch (error: any) {
+    console.log(error);
+    res.status(500).send();
+    return;
+  }
+
   if (data === null) {
     res.status(404).send();
     return;

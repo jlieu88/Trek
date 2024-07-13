@@ -18,8 +18,6 @@ const TodoForm = (): JSX.Element => {
 
     const tripTodo = useSelector((state: {trip: {current: trip}}) => state.trip.current.tripTodoList);
 
-    console.log(tripTodo);
-    // tripTodo.map((item) => console.log(item));
     return (
         <Box className={classes.spacer}>
             <h2 className={classes.title}>Todo-list</h2>

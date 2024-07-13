@@ -16,6 +16,8 @@ const getTrip = async(uuid: string) => {
     return await response.json();
 }
 
+// const put
+
 export default {
     getTrips,
     getTrip

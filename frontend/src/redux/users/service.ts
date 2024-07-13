@@ -3,7 +3,7 @@ import {User, Settings} from "../../interfaces.ts";
 const API_URL = 'http://localhost:3000/api/v1/';
 
 const getAuthdUser = async() => {
-    const response = await fetch(`${API_URL}users`, {
+    const response = await fetch(`${API_URL}users/hello`, {
         method: 'GET'
     });
     return response.json();

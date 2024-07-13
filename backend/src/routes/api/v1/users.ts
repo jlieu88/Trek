@@ -8,6 +8,7 @@ const router = express.Router();
 
 /* NOTE: these endpoints are all /api/v1/ */
 
+/* TODO: Set up public/private account setting? Currently returning data as if all accounts were public */
 /* GET a user. */
 router.get('/:username', async function(req: Request, res: Response, next: NextFunction) {
   // res.send('Get publicly available information about a user');

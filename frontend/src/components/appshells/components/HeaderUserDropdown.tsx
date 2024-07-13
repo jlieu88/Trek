@@ -20,6 +20,7 @@ import classes from './HeaderTabs.module.css';
 import { Link } from 'react-router-dom';
 import {useDispatch, useSelector} from "react-redux";
 import {getAuthdUserAsync} from "../../../redux/users/thunks.ts";
+import { useAuth0 } from "@auth0/auth0-react";
 
 // const user = {
 //     name: 'Gregor Kiczales',
@@ -38,6 +39,7 @@ interface user {
 export function HeaderUserDropdown() {
     const theme = useMantineTheme();
     const [userMenuOpened, setUserMenuOpened] = useState(false);
+    const { logout } = useAuth0();
 
     const dispatch = useDispatch();
     useEffect(() => {
@@ -112,6 +114,7 @@ export function HeaderUserDropdown() {
                     leftSection={
                         <IconLogout style={{ width: rem(16), height: rem(16) }} stroke={1.5} />
                     }
+                    onClick={() => logout({ logoutParams: { returnTo: window.location.origin }})}
                 >
                     Logout
                 </Menu.Item>

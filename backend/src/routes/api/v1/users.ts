@@ -1,7 +1,8 @@
 import express, {NextFunction, Request, Response} from "express";
 import { v4 as uuidv4 } from 'uuid';
+import { tripModel, userModel } from "../../mongodb/schemas";
+import { isEdited, removeFields, stringifyUUID } from "./scripts";
 import { isDeepStrictEqual } from "util";
-import { userModel } from "../../mongodb/schemas";
 
 const router = express.Router();
 
@@ -11,21 +12,25 @@ const router = express.Router();
 /* GET a user. */
 router.get('/:username', async function(req: Request, res: Response, next: NextFunction) {
   // res.send('Get publicly available information about a user');
-  const data = await userModel.findOne({"username": req.url.replace("/", "")}, "name username image description links interests");
+  const data = await userModel.findOne({"username": req.params.username}, "name username image description links interests settings");
   if (data === null) {
     res.status(404).send();
     return;
   }
 
-  let userData = Object(data);
-  userData["_doc"]["_id"] = String(userData["_id"]); // Replacing the buffered ID with the actual UUID
+  let userData = stringifyUUID(data);
+  // Removing all fields other than "name", "username", and "image" if the user account is private
+  if (userData["settings"]["privateAccount"]) {
+    userData = removeFields(data, ["description", "links", "interests"]);
+  }
+  delete userData["settings"];
   res.json(userData);
 });
 
 /* GET a user's profile picture. */
 router.get('/:username/picture', async function(req: Request, res: Response, next: NextFunction) {
   // res.send('Get the profile picture of the given username.');
-  const data = await userModel.findOne({"username": req.url.split("/")[1]}, "image");
+  const data = await userModel.findOne({"username": req.params.username}, "image");
   if (data === null) {
     res.status(404).send();
     return;
@@ -34,15 +39,26 @@ router.get('/:username/picture', async function(req: Request, res: Response, nex
   res.json(data["image"]);
 });
 
+/* GET list of trips associated with a particular user. */
+router.get('/:username/trips', async function(req: Request, res: Response, next: NextFunction) {
+  // res.send('Get all the trips associated with a particular username. If auth token provided, more trips will be displayed (depending on privacy).');
+  if (await userModel.findOne({"username": req.params.username}) === null) {
+    res.status(404).send();
+    return;
+  }
+
+  const data = await tripModel.find({"owner": req.params.username}, "_id name desc image");
+  res.json(data.map(trip => stringifyUUID(trip)));
+});
+
 /* GET the authenticated user. */
 router.get('/', async function(req: Request, res: Response, next: NextFunction) {
   // res.send('Get profile information about the currently authenticated user');
-  // TODO: implement authentication with passwords, change user Mongoose schema if necessary, and send 401 error code if not authenticated 
-  const data = await userModel.findOne({"???": req.get("token")}, "_id name username image description links interests");
+  // TODO: implement authentication with passwords, change user Mongoose schema if necessary, and send 401 error code if not authenticated
+  /* const data = await userModel.findOne({"???": req.get("token")}, "_id name username image description links interests");
 
-  let userData = Object(data);
-  userData["_doc"]["_id"] = String(userData["_id"]);
-  res.json(userData);
+  res.json(stringifyUUID(data)); */
+  res.status(404).send();
 });
 
 /* TODO: discuss if based off username or authentication */
@@ -50,108 +66,106 @@ router.get('/', async function(req: Request, res: Response, next: NextFunction) 
 router.get('/settings', async function(req: Request, res: Response, next: NextFunction) {
   res.send('Get the profile picture of the given username.');
   // TODO: see above here...
-  const data = await userModel.findOne({"???": req.get("token")}, "settings");
-  res.json(data);
+  /* const data = await userModel.findOne({"???": req.get("token")}, "settings");
+  res.json(data); */
+  res.status(404).send();
 });
 
 /* POST (create) a new user. */
 router.post('/', async function(req: Request, res: Response, next: NextFunction) {
   // res.send('Create a new user');
-  userModel.create({"_id": uuidv4(), ...req.body}).then(async () => {
-    const data = Object(await userModel.findOne({"username": req.body["username"]}, "_id name username image description links interests"));
-    data["_doc"]["_id"] = String(data["_id"]);
-    return res.json(data);
-  }).catch(error => {
-    console.log(error);
-    return res.status(403).send();
-  });
+  try {
+    await userModel.create({"_id": uuidv4(), ...req.body});
+  } catch (error: any) {
+    console.error(error);
+    if (error?.errorResponse?.code === 11000) {
+      // Duplicate username
+      res.status(403).send();
+    } else {
+      // Bad request
+      res.status(400).send();
+    }
+    return;
+  }
+
+  const data = await userModel.findOne({"username": req.body["username"]}, "_id name username image description links interests");
+  return res.json(stringifyUUID(data));
 });
 
 /* TODO: discuss if based off username or authentication */
 /* PUT (update) a user's settings. */
 router.put('/:username/settings', async function(req: Request, res: Response, next: NextFunction) {
   // res.send('Update a user\'s settings.');
-  const data = await userModel.findOne({"username": req.url.split("/")[1]}, "settings");
+  const data = await userModel.findOne({"username": req.params.username}, "settings");
   if (data === null) {
     res.status(404).send();
     return;
   }
 
-  if (!isSettingEdited(req.body, data["settings"])) {
+  // Checking if the provided list of settings has any differences to the list in the database
+  if (!isEdited(req.body, data["settings"], ["accountLimitedDeals", "accountNewsletterNotifications", "privateAccount"])) {
     res.status(304).send();
     return;
   }
 
   data["settings"] = {...data["settings"], ...req.body};
-  await data.save();
+  try {
+    await data.save();
+  } catch (error: any) {
+    console.error(error);
+    res.status(400).send();
+    return;
+  }
   res.json(data["settings"]);
 });
-
-// Helper function to detect if the provided list of settings has any differences to the list in the database
-const isSettingEdited = (newSettings: any, originalSettings: any): boolean => {
-  for (const prop of ["accountLimitedDeals", "accountNewsletterNotifications", "privateAccount"]) {
-    if (newSettings[prop] !== undefined && newSettings[prop] !== originalSettings[prop]) {
-      return true
-    }
-  }
-  return false;
-}
 
 /* TODO: discuss if based off username or authentication */
 /* PUT (edit) a user's profile information. */
 router.put('/:username', async function(req: Request, res: Response, next: NextFunction) {
   // res.send('Edit user profile information');
-  const data = await userModel.findOne({"username": req.url.replace("/", "")});
+  const data = await userModel.findOne({"username": req.params.username});
   if (data === null) {
     res.status(404).send();
     return;
   }
 
-  if (!isUserDataEdited(req.body, data)) {
+  // Checking if the provided list of user data has any differences to the list in the database
+  let userData = stringifyUUID(data);
+  if (!isEdited(req.body, userData, ["name", "description", "links", "interests"]) 
+    && (req.body["image"] === undefined || isDeepStrictEqual(req.body["image"], userData["image"]["source"]))) {
     res.status(304).send();
     return;
   }
 
   // Updating various fields in the user data obtained from the database
-  if (req.body.hasOwnProperty("image")) {
-    data["image"]["picture"] = req.body["image"];
-    delete req.body.image;
-  }
-  let userData = Object(data);
-  userData = new userModel({...userData["_doc"], ...req.body});
+  const tempImage = req.body["image"];
+  delete req.body["image"];
+  userData = new userModel({...userData, ...req.body});
   userData.isNew = false;
-  await userData.save();
-  // Removing "settings", "trips", and "__v" from the final object returned to the frontend
-  userData["settings"] = undefined;
-  userData["trips"] = undefined;
-  userData["__v"] = undefined;
-  res.json(userData);
-});
+  userData["image"]["source"] = tempImage || userData["image"]["source"];
+  try {
+    await userData.save();
+  } catch (error: any) {
+    console.error(error);
+    res.status(400).send();
+    return;
+  }
 
-// Helper function to detect if the provided set of user data has any differences to the user data in the database
-const isUserDataEdited = (current: any, original: any): boolean => {
-  for (const setting of ["name", "description", "links", "interests"]) {
-    if (current[setting] !== undefined && !isDeepStrictEqual(current[setting], original[setting])) {
-      return true
-    }
-  }
-  if (current["image"] !== undefined && current["image"] !== original["image"]["picture"]) {
-    return true;
-  }
-  return false;
-}
+  // Removing "settings", and "__v" from the final object returned to the frontend
+  res.json(removeFields(userData, ["settings", "__v"]));
+});
 
 /* TODO: discuss if based off username or authentication */
 /* DELETE a user. */
 router.delete('/:username', async function(req: Request, res: Response, next: NextFunction) {
   // res.send('Delete a user with specified username.');
-  const data = await userModel.findOne({"username": req.url.split("/")[1]}, "settings");
+  const data = await userModel.findOne({"username": req.params.username}, "settings");
   if (data === null) {
     res.status(404).send();
     return;
   }
 
-  await userModel.deleteOne({"username": req.url.replace("/", "")});
+  await userModel.deleteOne({"username": req.params.username});
   res.status(204).send();
 });
 

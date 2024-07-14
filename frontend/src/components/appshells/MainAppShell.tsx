@@ -2,7 +2,7 @@ import {AppShell, Group, Image, Space} from '@mantine/core';
 import { useHeadroom } from '@mantine/hooks';
 import TrekLogo from '../../assets/Trek.svg';
 import { Outlet } from 'react-router';
-import { HeaderUserDropdown } from './components/HeaderUserDropdown';
+import { UserDropdown } from './components/UserDropdown.tsx';
 import { Link } from 'react-router-dom';
 import Footer from './components/Footer';
 import { useAuth0 } from "@auth0/auth0-react";
@@ -24,7 +24,7 @@ function MainAppShell() {
                     </Group>
                     <Group>
                         {!error && isLoading && <p>Loading...</p>}
-                        {!error && !isLoading && isAuthenticated && <HeaderUserDropdown />}
+                        {!error && !isLoading && isAuthenticated && <UserDropdown />}
                         { !error && !isLoading && !isAuthenticated &&
                             <div className="pr-4">
                                 <LoginButton />

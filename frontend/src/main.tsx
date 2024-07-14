@@ -5,7 +5,9 @@ import './index.css'
 import { Provider } from "react-redux";
 import store from "./redux/store.ts";
 import DeploymentEnv from './components/DeploymentEnv.tsx';
-import {Auth0Provider} from "@auth0/auth0-react";
+import { Auth0Provider } from "@auth0/auth0-react";
+import '@mantine/carousel/styles.css';
+import '@mantine/charts/styles.css';
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
     <Auth0Provider
@@ -14,7 +16,7 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
         authorizationParams={{
             redirect_uri: "http://localhost:5173"
         }}
-        >
+    >
         <React.StrictMode>
             <Provider store={store}>
                 <DeploymentEnv />

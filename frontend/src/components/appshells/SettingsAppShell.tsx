@@ -6,7 +6,7 @@ import { IconUser, IconSparkles, IconSettings, IconLogout } from '@tabler/icons-
 import classes from './NavbarSimple.module.css';
 import UserButton from './components/UserButton';
 import { Outlet, Link } from 'react-router-dom';
-import { HeaderUserDropdown } from './components/HeaderUserDropdown';
+import { UserDropdown } from './components/UserDropdown';
 
 
 const SettingsAppShell = () => {
@@ -26,7 +26,7 @@ const SettingsAppShell = () => {
             data-active={item.label === active || undefined}
             to={item.link}
             key={item.label}
-            onClick={(_event) => {
+            onClick={() => {
                 setActive(item.label);
             }}
         >
@@ -49,7 +49,7 @@ const SettingsAppShell = () => {
                         </Link>
                     </Group>
                     <Group>
-                        <HeaderUserDropdown />
+                        <UserDropdown />
                     </Group>
                 </Group>
             </AppShell.Header>

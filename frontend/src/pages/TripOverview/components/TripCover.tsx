@@ -1,16 +1,35 @@
 import { Box, Stack, Group, Avatar, Text } from "@mantine/core"
 import { BasicUser } from "../../../types/user";
 import UserAvatarList from "../../../components/user-info/UserAvatarList";
+import {useEffect, useState} from "react";
 
 export interface TripCoverProps {
     tripName: string;
-    tripOwner: BasicUser;
+    tripOwner: string;
     tripMembers: BasicUser[];
     photoUrl?: string;
 }
 
 
 const TripCover = ({ tripName, tripOwner, tripMembers, photoUrl }: TripCoverProps) => {
+    const [ownerName, setOwnerName] = useState<string>("");
+    const [ownerEmail, setOwnerEmail] = useState<string>("");
+    const [ownerPfp, setOwnerPfp] = useState<string>("");
+    useEffect(() => {
+        (async () => {
+            console.log(tripOwner);
+            const response = await fetch(`http://localhost:3000/api/v1/users/id/${tripOwner}`, {
+                method:"GET",
+            }  );
+            const data = await response.json();
+            console.log(data);
+            setOwnerName(data.name);
+            setOwnerEmail(data.email);
+            setOwnerPfp(data.image);
+        })();
+
+
+    }, [tripOwner])
 
     return (<>
         <Box w={"100%"} h={"400px"} pos="relative">
@@ -26,23 +45,24 @@ const TripCover = ({ tripName, tripOwner, tripMembers, photoUrl }: TripCoverProp
 
                     <Group>
                         <Avatar
-                            src="https://www.cs.ubc.ca/sites/default/files/styles/profile_page/public/people/gregor-kiczales-2023-profile.jpg?h=8c577723&itok=HQl4iF8Z"
+                            // TODO: change to amazon s3 link from db once set up
+                            src={ownerPfp}
                             radius="xl"
                         />
 
                         <div style={{ flex: 1 }}>
                             <Text size="sm" fw={500}>
-                                {tripOwner.name}
+                                {ownerName}
                             </Text>
 
                             <Text c="dimmed" size="xs">
-                                {tripOwner.email}
+                                {ownerEmail}
                             </Text>
                         </div>
                     </Group>
 
                     <Group>
-                        <UserAvatarList users={tripMembers} limit={3} />
+                        {tripMembers ? (<UserAvatarList users={tripMembers} limit={3} />) : (<></>)}
                     </Group>
                 </Group>
             </Stack>

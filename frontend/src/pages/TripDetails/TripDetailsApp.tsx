@@ -3,6 +3,8 @@ import GeneralForm from "./GeneralForm";
 import PeopleForm from "./PeopleForm";
 import TodoForm from "./TodoForm";
 import PageHero from "../../components/PageHero";
+import BudgetForm from "./BudgetForm.tsx";
+import DeleteTrip from "./components/DeleteTrip.tsx";
 
 // React component for Trip Details page
 const TripDetailsApp = (): JSX.Element => {
@@ -43,15 +45,17 @@ const TripDetailsApp = (): JSX.Element => {
   // }, []);
 
   return (
-    <>
-      <PageHero>
-        Trip Details
-      </PageHero>
-      <GeneralForm />
-      <PeopleForm />
-      <TodoForm />
-    </>
-  );
+        <>
+            <PageHero>
+                Trip Details
+            </PageHero>
+            <GeneralForm />
+            <BudgetForm />
+            <PeopleForm />
+            <TodoForm />
+            <DeleteTrip />
+        </>
+    );
 }
 
 

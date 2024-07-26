@@ -6,7 +6,9 @@ import mobileClasses from './NavbarSimple.module.css';
 import { Outlet, Link } from 'react-router-dom';
 import { UserDropdown } from './components/UserDropdown';
 import TrekLogo from '@assets/Trek.svg';
-
+import { useParams } from 'react-router-dom';
+import {useAuth0} from "@auth0/auth0-react";
+import LoginButton from "../LoginButton";
 
 
 const TripAppShell = () => {
@@ -14,6 +16,8 @@ const TripAppShell = () => {
     const [active, setActive] = useState(0);
     const theme = useMantineTheme();
     const isSm = useMediaQuery(`(max-width: ${theme.breakpoints.sm})`);
+    const {uuid} = useParams();
+    const {isAuthenticated, isLoading, error} = useAuth0();
 
 
     interface NavbarLinkProps {
@@ -27,7 +31,6 @@ const TripAppShell = () => {
     function NavbarLink({ icon: Icon, link, label, active, onClick }: NavbarLinkProps) {
         return (
             <Center>
-
                 <Link to={link}>
                     <Tooltip label={label} position="right" transitionProps={{ duration: 0 }}>
                         <UnstyledButton onClick={onClick} data-active={active || undefined}>
@@ -36,16 +39,15 @@ const TripAppShell = () => {
                         </UnstyledButton>
                     </Tooltip>
                 </Link>
-
             </Center>
         );
     }
 
     const data = [
-        { link: '/trip/UUID/overview', label: 'Overview', icon: IconChecklist },
-        { link: '/trip/UUID/details', label: 'Details', icon: IconPencil },
-        { link: '/trip/UUID/map', label: 'Map', icon: IconMap },
-        { link: '/trip/UUID/timeline', label: 'Timeline', icon: IconClock }
+        { link: `/trip/${uuid}/overview`, label: 'Overview', icon: IconChecklist },
+        { link: `/trip/${uuid}/details`, label: 'Details', icon: IconPencil },
+        { link: `/trip/${uuid}/map`, label: 'Map', icon: IconMap },
+        { link: `/trip/${uuid}/timeline`, label: 'Timeline', icon: IconClock }
     ];
 
 
@@ -89,7 +91,14 @@ const TripAppShell = () => {
                         </Link>
                     </Group>
                     <Group>
-                        <UserDropdown />
+                        {!error && isLoading && <p>Loading...</p>}
+                        {!error && !isLoading && isAuthenticated && <UserDropdown />}
+                        { !error && !isLoading && !isAuthenticated &&
+                            <div className="pr-4">
+                                <LoginButton />
+                            </div>
+                        }
+
                     </Group>
                 </Group>
             </AppShell.Header>

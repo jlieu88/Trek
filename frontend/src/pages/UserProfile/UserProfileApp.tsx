@@ -1,26 +1,15 @@
 
-import { useEffect } from "react";
-// import { Link } from "react-router-dom";
-// import TripCard from "../../components/TripCard";
 import UserProfileCard from "./components/UserProfileCard";
-// import {ScrollArea} from "@mantine/core";
-// import useSize from "./Helpers/UseSize.tsx";
 import { Container, Flex, Skeleton } from "@mantine/core";
 import PaginatedTrips from "./components/PaginatedTrips";
 
 const UserProfileApp = () => {
   // const windowSize = useSize();
-
-  /** Set Page Title To "User Profile" */
-  useEffect(() => {
-    document.title = "User Profile";
-  }, []);
-
   return (
     <>
       <div className="h-64 bg-trek-green-light">
-      </div>
 
+      </div>
       <Flex>
         <Container mt={-100} miw={{ base: "100%", sm: 400 }} ml={{ base: 0, md: 50}}>
           <UserProfileCard />
@@ -71,9 +60,9 @@ const UserProfileApp = () => {
       {/*    </button>*/}
       {/*  </div>*/}
       {/*</div>*/}
+
+
     </>
-
-
   )
 }
 

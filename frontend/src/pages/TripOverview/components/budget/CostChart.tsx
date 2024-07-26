@@ -1,7 +1,7 @@
 import { Group, Text, List, rem, ThemeIcon, Title, Tooltip } from '@mantine/core';
 import { DonutChart } from '@mantine/charts';
-import { BudgetCategory } from '../../../../types/trip';
-import { getColorForCategory, getIconForCategory } from '../../../../utils/budget';
+import { BudgetCategory } from '@trek-types/trip.ts';
+import { getColorForCategory, getIconForCategory } from '@utils/budget.ts';
 
 export interface CostChartProps {
     chartName: string;
@@ -15,7 +15,7 @@ export interface CostChartProps {
 
 const CostChart = ({ chartName, legendTitle, data, currency }: CostChartProps) => {
 
-    const chartData = data.map((item) => {
+    const chartData = data && data.map((item) => {
         return {
             name: item.name,
             value: item.value,

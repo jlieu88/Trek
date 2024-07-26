@@ -1,5 +1,5 @@
 import cx from 'clsx';
-import { useState } from 'react';
+import {useState} from 'react';
 import {
     Avatar,
     UnstyledButton,
@@ -19,12 +19,8 @@ import {
 import classes from './UserDropdown.module.css';
 import { Link } from 'react-router-dom';
 import { useAuth0 } from "@auth0/auth0-react";
-
-const user = {
-    name: 'Gregor Kiczales',
-    email: 'gregor@cs.ubc.ca',
-    image: 'https://www.cs.ubc.ca/sites/default/files/styles/profile_page/public/people/gregor-kiczales-2023-profile.jpg?h=8c577723&itok=HQl4iF8Z',
-};
+import {useSelector} from "react-redux";
+import {User} from "@trek-types/user.ts";
 
 interface UserDropdownProps {
     isNavbar?: boolean;
@@ -34,9 +30,10 @@ export function UserDropdown({ isNavbar = false }: UserDropdownProps) {
     const theme = useMantineTheme();
     const [userMenuOpened, setUserMenuOpened] = useState(false);
     const { logout } = useAuth0();
+    const profile = useSelector((state: {user: {self: User}}) => state.user.self);
 
 
-    console.log(isNavbar);
+
 
     return (<>
         <Menu
@@ -51,15 +48,15 @@ export function UserDropdown({ isNavbar = false }: UserDropdownProps) {
             <Menu.Target>
                 {isNavbar ? (<UnstyledButton
                     className={cx(classes.user)}>
-                    <Avatar src={user.image} alt={user.name} />
+                    <Avatar src={profile.image} alt={profile.name} />
                 </UnstyledButton>) :
 
                     (<UnstyledButton
                         className={cx(classes.user, { [classes.userActive]: userMenuOpened })}>
                         <Group gap={7}>
-                            <Avatar src={user.image} alt={user.name} radius="xl" size={30} />
+                            <Avatar src={profile.image} alt={profile.name} radius="xl" size={30} />
                             <Text fw={500} size="sm" lh={1} mr={3} className='hidden md:block'>
-                                {user.name}
+                                {profile.name}
                             </Text>
                             <IconChevronDown style={{ width: rem(12), height: rem(12) }} stroke={1.5} />
                         </Group>

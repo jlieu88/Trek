@@ -5,21 +5,31 @@ import { UserUploadedImage } from "./userUploadedImage";
 
 
 export interface BasicTrip {
+    _id: string;
     name: string;
-    tripId: string;
-    description: string;
+    desc: string;
+    photos: string[],
+    mainImage: string,
 }
 
 export interface Trip extends BasicTrip {
-    owenerUser: BasicUser;
-    nonOwnerUsers: BasicUser[];
-    startDate?: Date;
-    endDate?: Date;
-    tripBudget: TripBudget;
-    items: TripItem[];
+    dest: string[],
+    budget: TripBudget,
+    expenditures: Expenditure[],
+    date: {start: Date, end: Date},
+    todo: string[],
+    image: string,
+    url: string,
+    /** Owner UUID */
+    owner: string,
+    /** Members' UUIDs */
+    members: string[],
+    ownerUser: BasicUser,
+    nonOwnerUsers: BasicUser[],
+    trip_items: TripItem[],
+    map: Map,
     /** General Areas for Overview */
-    areas: Area[];
-    photos: UserUploadedImage[];
+    areas: Area[],
 }
 
 export interface TripBudget {
@@ -39,8 +49,8 @@ export interface TripBudget {
 
 
 export interface TripItem {
-    tripItemId: string;
-    tripItemType: 'destination' | 'transportation';
+    item_id: string;
+    item_type: 'destination' | 'transportation';
     /** 0-based trip-item index (0th activity, 1st activity, etc) */
     index: number;
     /** 0-based day (day 0, day 1, ...) */
@@ -75,6 +85,29 @@ export interface GroupMemberBudget {
     cost: number;
     paidValue: number;
     paymentDate: Date;
-    paymentMethod: string;
     paymentBaseCurrencyValue: number;
+}
+
+interface Expenditure {
+    expenditure: string,
+    cost: number
+}
+
+interface Map {
+    locations: Location[],
+    notes?: string
+}
+
+interface Location {
+    title: string,
+    address: string,
+    date: {start: Date, end: Date},
+    transportation: Transportation
+}
+
+interface Transportation {
+    type: string,
+    distance: number,
+    time: number,
+    cost: number
 }

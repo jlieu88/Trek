@@ -3,7 +3,7 @@ import { useHeadroom } from '@mantine/hooks';
 import TrekLogo from '../../assets/Trek.svg';
 import { Outlet } from 'react-router';
 import { UserDropdown } from './components/UserDropdown.tsx';
-import { Link } from 'react-router-dom';
+import {Link} from 'react-router-dom';
 import Footer from './components/Footer';
 import { useAuth0 } from "@auth0/auth0-react";
 import LoginButton from "../LoginButton.tsx";
@@ -14,7 +14,7 @@ function MainAppShell() {
 
 
     return (
-        <AppShell header={{ height: 60, collapsed: !pinned, offset: false }}>
+        <AppShell header={{ height: 60, collapsed: !pinned, offset: true }}>
             <AppShell.Header>
                 <Group justify="space-between" h="100%">
                     <Group h="100%" px="md">

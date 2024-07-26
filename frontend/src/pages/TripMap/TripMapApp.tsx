@@ -1,38 +1,50 @@
-import { useEffect } from 'react';
+import { useContext, useEffect } from 'react';
 import { RichTextEditor } from '@mantine/tiptap'
 import StarterKit from '@tiptap/starter-kit'
 import { useEditor } from '@tiptap/react';
 import {Tabs} from '@mantine/core';
 import {IconBus, IconClock, IconMapPin, IconNotebook, IconReceipt} from '@tabler/icons-react';
 import {useDispatch, useSelector} from "react-redux";
-import {getMapAsync, getTripAsync} from "../../redux/trips/thunks.ts";
-import {Trip} from "../../interfaces.ts";
+import {getTripAsync} from "../../redux/trips/thunks.ts";
+import {Trip} from "@trek-types/trip.ts";
 import Collaboration from '@tiptap/extension-collaboration';
 import * as Y from 'yjs';
 import {HocuspocusProvider} from '@hocuspocus/provider';
 import {CollaborationCursor} from '@tiptap/extension-collaboration-cursor';
 import {AppDispatch} from '../../redux/store.ts';
+import {tripUUID} from "@trek-types/examples/sampleUUIDS.ts";
+import { useAuth0 } from '@auth0/auth0-react';
+import { UserContext } from '../../App.tsx';
 
 const doc = new Y.Doc();
 const apiKey = import.meta.env.VITE_GOOGLE_MAPS_API_KEY;
 
+const uri = import.meta.env.PROD ? "wss://" + window.location.hostname : "ws://localhost:3000";
 
+// TODO: Refactor to use Mapbox
+// possibly also use destinations (consolidate locations and destinations?)
 const TripMapApp = () => {
   /** Set Page Title To "Map" */
   useEffect(() => {
     document.title = "Map";
   }, []);
 
+  const { isAuthenticated } = useAuth0();
+  const userContext = useContext(UserContext);
+
   const provider = new HocuspocusProvider({
-    name: encodeURIComponent('document.name'),
-    url: 'ws://localhost:3000/collaboration',
+    name: "0e971cb5-af41-4e39-a531-cb30309203e5", // TODO this should depend on URI param/redux
+    url: `${uri}/collaboration`,
     document: doc,
+    parameters: {
+      index: 0 // TODO this should be based on the trip item index we are currently displaying
+    },
 
     onSynced() {
       if (!doc.getMap('config').get('initialContentLoaded') && editor) {
         doc.getMap('config').set('initialContentLoaded', true)
 
-        editor.commands.setContent(trip.map ? trip.map.notes : "");
+        editor.commands.setContent(trip.map && trip.map.notes ? trip.map.notes : "");
       }
     }
   });
@@ -40,15 +52,18 @@ const TripMapApp = () => {
   const dispatch = useDispatch<AppDispatch>();
 
   useEffect(() => {
-    dispatch(getTripAsync("960e5cd5-c783-4c02-a4b4-3579a674a2d0"));
-    dispatch(getMapAsync("960e5cd5-c783-4c02-a4b4-3579a674a2d0"));
-  }, [dispatch]);
+    if (isAuthenticated) {
+      dispatch(getTripAsync({ uuid: tripUUID, token: userContext.token }));
+    }
+  }, [dispatch, isAuthenticated, userContext]);
 
   // const trip = useSelector((state: State) => state.trip);
   const trip = useSelector((state: {trip: {current: Trip}}) => state.trip.current);
+  void trip;
   const tempLoc = useSelector((state: {trip: {current: Trip}}) => state.trip.current.map && state.trip.current.map.locations && state.trip.current.map.locations[0]);
-  // const user = useSelector((state: State) => state.profile.profileName);
-  const user = "hello";
+
+  const {user} = useAuth0();
+  // const user = "hello";
   const editor = useEditor({
     extensions: [
       StarterKit,
@@ -56,15 +71,12 @@ const TripMapApp = () => {
       CollaborationCursor.configure({
         provider,
         user: {
-          name: user,
+          name: user?.name,
           color: '#f783ac'
         }
       })
     ],
   });
-  useEffect(() => {
-    editor && editor.commands.setContent(trip.map && trip.map.notes);
-  }, [trip]);
 
   return (
     <>

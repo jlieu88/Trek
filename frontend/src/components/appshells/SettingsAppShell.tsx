@@ -7,11 +7,14 @@ import classes from './NavbarSimple.module.css';
 import UserButton from './components/UserButton';
 import { Outlet, Link } from 'react-router-dom';
 import { UserDropdown } from './components/UserDropdown';
+import LoginButton from "@components/LoginButton.tsx";
+import {useAuth0} from "@auth0/auth0-react";
 
 
 const SettingsAppShell = () => {
     const [opened, { toggle }] = useDisclosure();
     const [active, setActive] = useState('Billing');
+    const { isAuthenticated, isLoading, error} = useAuth0();
 
 
     const data = [
@@ -49,7 +52,13 @@ const SettingsAppShell = () => {
                         </Link>
                     </Group>
                     <Group>
-                        <UserDropdown />
+                        {!error && isLoading && <p>Loading...</p>}
+                        {!error && !isLoading && isAuthenticated && <UserDropdown />}
+                        { !error && !isLoading && !isAuthenticated &&
+                            <div className="pr-4">
+                                <LoginButton />
+                            </div>
+                        }
                     </Group>
                 </Group>
             </AppShell.Header>

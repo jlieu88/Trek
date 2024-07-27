@@ -4,9 +4,19 @@ import classes from "./../Forms.module.css";
 import {useDispatch} from "react-redux";
 import {AppDispatch} from "../../../redux/store.ts";
 import {deleteTripAsync} from "../../../redux/trips/thunks.ts";
+import {useContext} from 'react';
+import {UserContext} from '../../../App.tsx';
+import {useAuth0} from '@auth0/auth0-react';
+import {useNavigate, useParams} from 'react-router-dom';
+
+
 
 function DeleteTrip() {
     const dispatch = useDispatch<AppDispatch>();
+    const userContext = useContext(UserContext);
+    const {isAuthenticated} = useAuth0();
+    const uuid = useParams().uuid as string;
+    const navigation = useNavigate();
 
     const openDeleteModal = () =>
         modals.openConfirmModal({
@@ -20,9 +30,12 @@ function DeleteTrip() {
             labels: { confirm: 'Delete this trip', cancel: "No don't delete it" },
             confirmProps: { color: 'red' },
             onCancel: () => console.log('Cancel'),
-            onConfirm: () => {
-                dispatch(deleteTripAsync("0e971cb5-af41-4e39-a531-cbffffffffff"));
-                console.log('Confirmed');
+            onConfirm: async () => {
+                if (isAuthenticated) {
+                    dispatch(deleteTripAsync({token: userContext.token, tripUUID: uuid})).unwrap()
+                    .then(() => navigation("/profile"));
+                }
+                console.log("Confirmed");
             },
         });
 

@@ -1,6 +1,6 @@
 import { Button, Center, Container, Flex, Pagination } from "@mantine/core";
 import AltTripCard from "../../../components/AltTripCard";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import {useEffect, useState, useContext} from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { getTripsAsync } from "../../../redux/trips/thunks";
@@ -9,6 +9,7 @@ import { AppDispatch } from "../../../redux/store";
 import {getAuthdUserAsync} from "../../../redux/users/thunks.ts";
 import {UserContext} from "../../../App.tsx";
 import {State} from "@trek-types/redux.ts";
+import {resetStatus} from "../../../redux/trips/reducers.ts";
 
 let attempts = 0;
 
@@ -21,6 +22,12 @@ const PaginatedTrips = () => {
     let altTrips: JSX.Element[] = [];
     const userContext = useContext(UserContext);
     const status = useSelector((state: {trip: {status: string}}) => state.trip.status);
+    const location = useLocation();
+
+    useEffect(() => {
+        attempts = 0;
+        dispatch(resetStatus());
+    }, [location, dispatch]);
 
     useEffect(() => {
         console.log("authenticated: " + isAuthenticated);
@@ -37,7 +44,8 @@ const PaginatedTrips = () => {
                   attempts++;
                   dispatch(getAuthdUserAsync({ token, subtoken, name, email, picture }));
 
-              if (user?.sub && status != "fulfilled") {
+              if (user?.sub && status != "fulfilled" && attempts < 10) {
+                attempts++;
                 console.log("PaginatedTrips - Subtoken: " + subtoken);
                 dispatch(getTripsAsync({ token: token }));
               }
@@ -52,8 +60,6 @@ const PaginatedTrips = () => {
         })();
     }, [basicUUIDS, userContext, status, dispatch, isAuthenticated]);
 
-    useEffect(() => {
-    }, [])
     return (
         <>
             <Container mt={100}>

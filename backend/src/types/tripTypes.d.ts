@@ -49,6 +49,7 @@ export interface Trip extends Document {
     desc: string,
     dest: Array<string>,
     areas: Array<string>,
+    start: string,
     budget: TripBudget,
     expenditures: Array<ExpenditureInterface>,
     date: DateInterface,

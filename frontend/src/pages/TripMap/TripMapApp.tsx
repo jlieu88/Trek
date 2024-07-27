@@ -15,8 +15,8 @@ import {AppDispatch} from '../../redux/store.ts';
 import {tripUUID} from "@trek-types/examples/sampleUUIDS.ts";
 import { useAuth0 } from '@auth0/auth0-react';
 import { UserContext } from '../../App.tsx';
+import {useParams} from 'react-router-dom';
 
-const doc = new Y.Doc();
 const apiKey = import.meta.env.VITE_GOOGLE_MAPS_API_KEY;
 
 const uri = import.meta.env.PROD ? "wss://" + window.location.hostname : "ws://localhost:3000";
@@ -24,30 +24,11 @@ const uri = import.meta.env.PROD ? "wss://" + window.location.hostname : "ws://l
 // TODO: Refactor to use Mapbox
 // possibly also use destinations (consolidate locations and destinations?)
 const TripMapApp = () => {
-  /** Set Page Title To "Map" */
-  useEffect(() => {
-    document.title = "Map";
-  }, []);
+  const doc = new Y.Doc();
 
   const { isAuthenticated } = useAuth0();
   const userContext = useContext(UserContext);
-
-  const provider = new HocuspocusProvider({
-    name: "0e971cb5-af41-4e39-a531-cb30309203e5", // TODO this should depend on URI param/redux
-    url: `${uri}/collaboration`,
-    document: doc,
-    parameters: {
-      index: 0 // TODO this should be based on the trip item index we are currently displaying
-    },
-
-    onSynced() {
-      if (!doc.getMap('config').get('initialContentLoaded') && editor) {
-        doc.getMap('config').set('initialContentLoaded', true)
-
-        editor.commands.setContent(trip.map && trip.map.notes ? trip.map.notes : "");
-      }
-    }
-  });
+  const uuid = useParams().uuid;
 
   const dispatch = useDispatch<AppDispatch>();
 
@@ -59,17 +40,40 @@ const TripMapApp = () => {
 
   // const trip = useSelector((state: State) => state.trip);
   const trip = useSelector((state: {trip: {current: Trip}}) => state.trip.current);
-  void trip;
   const tempLoc = useSelector((state: {trip: {current: Trip}}) => state.trip.current.map && state.trip.current.map.locations && state.trip.current.map.locations[0]);
 
   const {user} = useAuth0();
   // const user = "hello";
+
+  const provider = new HocuspocusProvider({
+      name: uuid ?? "",
+      url: `${uri}/collaboration`,
+      document: doc,
+      parameters: {
+        index: 0 // TODO this should be based on the trip item index we are currently displaying
+      },
+
+      onSynced() {
+        if (!doc.getMap('config').get('initialContentLoaded') && editor) {
+          doc.getMap('config').set('initialContentLoaded', true)
+
+          editor.commands.setContent(trip.map && trip.map.notes ? trip.map.notes : "");
+        }
+      }
+    });
+
+    useEffect(() => {
+      if (provider) {
+        provider.connect();
+      }
+    }, [provider]);
+
   const editor = useEditor({
     extensions: [
       StarterKit,
       Collaboration.configure({ document: doc, }),
       CollaborationCursor.configure({
-        provider,
+        provider: provider ?? null,
         user: {
           name: user?.name,
           color: '#f783ac'
@@ -77,6 +81,13 @@ const TripMapApp = () => {
       })
     ],
   });
+
+  /** Set Page Title To "Map" */
+  useEffect(() => {
+    document.title = "Map";
+  });
+
+
 
   return (
     <>
@@ -133,7 +144,7 @@ const TripMapApp = () => {
               </Tabs.Panel>
               <Tabs.Panel value="notes" className="py-2">
               <h1 className="font-bold text-2xl">Notes</h1>
-                <RichTextEditor editor={editor} className="border">
+                {editor ? <RichTextEditor editor={editor} className="border">
                   <RichTextEditor.Toolbar sticky stickyOffset={60}>
                     <RichTextEditor.ControlsGroup>
                       <RichTextEditor.Bold />
@@ -150,7 +161,7 @@ const TripMapApp = () => {
                     </RichTextEditor.ControlsGroup>
                   </RichTextEditor.Toolbar>
                   <RichTextEditor.Content />
-                </RichTextEditor>
+                </RichTextEditor> : <h1>Loading...</h1>}
               </Tabs.Panel>
             </div>
 

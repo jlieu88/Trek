@@ -1,7 +1,7 @@
 import { ActionIcon, Box, Card, Container, Flex, Group, Image, Text, Tooltip } from "@mantine/core";
 import { IconBookmark, IconBookmarkFilled, IconHeart, IconHeartFilled } from "@tabler/icons-react";
 import { useState } from "react";
-import { Area } from "../../types/destination";
+import { Area } from "../../../types/destination";
 
 export interface AreaCardProps {
     area: Area;

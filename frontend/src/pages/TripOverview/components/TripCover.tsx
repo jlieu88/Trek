@@ -1,6 +1,7 @@
 import { Box, Stack, Group, Avatar, Text } from "@mantine/core"
 import { BasicUser } from "../../../types/user";
 import UserAvatarList from "../../../components/user-info/UserAvatarList";
+import DefaultPhoto from "@assets/default-trip-cover.jpg"
 import {useEffect, useState} from "react";
 
 export interface TripCoverProps {
@@ -9,7 +10,6 @@ export interface TripCoverProps {
     tripMembers: BasicUser[];
     photoUrl?: string;
 }
-
 
 const TripCover = ({ tripName, tripOwner, tripMembers, photoUrl }: TripCoverProps) => {
     const [ownerName, setOwnerName] = useState<string>("");
@@ -30,6 +30,18 @@ const TripCover = ({ tripName, tripOwner, tripMembers, photoUrl }: TripCoverProp
 
 
     }, [tripOwner])
+
+    if (!photoUrl) {
+        console.log("No photo url provided, using default");
+        photoUrl = DefaultPhoto;
+        console.log(photoUrl);
+    }
+
+    if (!photoUrl) {
+        console.log("No photo url provided, using default");
+        photoUrl = DefaultPhoto;
+        console.log(photoUrl);
+    }
 
     return (<>
         <Box w={"100%"} h={"400px"} pos="relative">

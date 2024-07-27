@@ -1,4 +1,5 @@
 import { Feature, Point } from 'geojson';
+import { Media } from './payload-types';
 
 
 interface TrekGeoJSONProperties {
@@ -7,12 +8,9 @@ interface TrekGeoJSONProperties {
     destination_type: 'poi' | 'address' | 'area';
     name: string;
     description?: string;
+    display_name?: string;
     address: string;
-    main_photo?: {
-        photo_url: string;
-        attributions?: string;
-        license?: string;
-    };
+    main_photo?: Media;
     slug?: string;
     poi_category?: PlaceCategory;
 }

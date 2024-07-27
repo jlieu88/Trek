@@ -2,6 +2,8 @@ import payload from "payload";
 import { Trip } from "../../../types/tripTypes";
 import { S3FileModel } from "../../mongodb/schemas/s3FileModel";
 import { isDeepStrictEqual } from "util";
+import { userModel } from "../../mongodb/schemas/userModel";
+import { Where } from "payload/types";
 
 // Function to detect if any of the provided props in "newData" have a different value than those in "originalData"
 export const isEdited = (newData: any, originalData: any, fields: string[]): boolean => {
@@ -44,8 +46,8 @@ const isEqual = (newData: any, originalData: any): boolean => {
 
 // Helper function to convert MongoDB objects into normal JS objects, if the input is a MongoDB object
 const reduceMongoObject = (data: any): any => {
-    if ({...data}.hasOwnProperty("_doc")) {
-        return {...data}.hasOwnProperty("_doc");
+    if ({ ...data }.hasOwnProperty("_doc")) {
+        return { ...data }.hasOwnProperty("_doc");
     }
     return data;
 };
@@ -133,6 +135,138 @@ export const formatUsers = async (data: any): Promise<any> => {
     } catch (error: any) {
         console.error("Error processing user data for response: " + error);
     }
-
-    return data;
 };
+
+
+// Helper function to pull relevant user data from database for use in trips
+const getUserData = async (data: any): Promise<any> => {
+    const user = await userModel.findOne({ sub: data })
+        .select('sub name username image');
+
+    return user;
+}
+
+// Helper function to get & format destination information for use in trips
+const formatDestinations = async (data: any): Promise<any> => {
+    const destinations = [];
+    for (const objectid of data) {
+        const destination = await payload.findByID({
+            collection: "destinations",
+            id: objectid
+        });
+        if (destination === null) {
+            console.error("area for trip not found: ObjectID = " + objectid);
+        } else {
+            destinations.push(destination);
+        }
+    }
+
+    console.log("destinations formatted ", destinations);
+
+    return destinations;
+};
+
+/**
+ * Stores the feature in the database as a Database if it does not already exist.
+ * @param osm_id - The OpenStreetMap ID of the destination.
+ * @param osm_type - The OpenStreetMap type of the destination.
+ * @returns {mongoose.Types.ObjectId} - The ID of the stored destination.
+ */
+export async function storeAreaIfNotExists(osm_id: string, osm_type: string): Promise<any> {
+
+    /** Look up Areas with same OSM_ID in DB */
+    const query = {
+        and: [
+            {
+                'properties.osm_id': {
+                    equals: osm_id
+                },
+                'properties.osm_type': {
+                    equals: osm_type
+                }
+            }
+        ]
+    }
+
+    const destination = await payload.find<'destinations'>({
+        collection: 'destinations',
+        where: query
+    });
+
+    if ((destination.docs as any).length > 0) {
+        console.log("Area found in DB");
+        console.log(destination.docs[0]);
+        return destination.docs[0].id;
+    }
+
+    console.log("Area not found in DB, looking up in OSM");
+
+    /** Look up Area Details in OSM (nominatim) if not found */
+    const nominatimResult = await fetch(`https://nominatim.openstreetmap.org/lookup?osm_ids=${osm_type}${osm_id}&format=json&extratags=1`);
+    const areas = await nominatimResult.json();
+    const area = areas[0];
+
+    console.log("Area found in OSM");
+
+    /** Look up Timezone */
+    const timezoneResult = await fetch(`https://api.geotimezone.com/public/timezone?latitude=${area.lat}&longitude=${area.lon}`);
+    const timezone = await timezoneResult.json();
+
+    console.log("Timezone found");
+
+    /** Create Area in DB if not found */
+    const newDestination = await payload.create<'destinations'>({
+        collection: 'destinations',
+        data: {
+            type: 'Feature',
+            geometry: {
+                type: 'Point',
+                coordinates: [area.lon, area.lat]
+            },
+            properties: {
+                osm_id: osm_id,
+                osm_type: osm_type,
+                wikidata_id: area.extratags?.wikidata,
+                wikipedia: area.extratags?.wikipedia,
+                destination_type: 'area',
+                name: area.name,
+                display_name: area.display_name,
+                ...(timezone && {
+                    timezone: timezone.iana_timezone
+                }),
+                ...(area.boundingbox && {
+                    bbox: {
+                        min_latitude: area.boundingbox[0],
+                        max_latitude: area.boundingbox[1],
+                        min_longitude: area.boundingbox[2],
+                        max_longitude: area.boundingbox[3]
+                    }
+                })
+            }
+        }
+    });
+
+    console.log("Area created in DB");
+
+    return newDestination.id;
+}
+
+/**
+ * Gets the char osm_type to string osm_type
+ * for example 'n' -> 'node'
+ */
+export function getOsmTypeString(osm_type: string): string {
+
+    osm_type = osm_type.toLowerCase();
+
+    switch (osm_type) {
+        case 'n':
+            return 'node';
+        case 'w':
+            return 'way';
+        case 'r':
+            return 'relation';
+        default:
+            return 'unknown';
+    }
+}

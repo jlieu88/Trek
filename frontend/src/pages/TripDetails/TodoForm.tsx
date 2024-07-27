@@ -7,16 +7,18 @@ import {Trip} from "@trek-types/trip.ts";
 import {AppDispatch} from "../../redux/store.ts";
 import { UserContext } from "../../App.tsx";
 import { useAuth0 } from "@auth0/auth0-react";
+import { useParams } from "react-router-dom";
 
 // React component for listing all the people already in the trip, and for adding more if necessary
 const TodoForm = (): JSX.Element => {
+    const tripUUID = useParams().uuid as string;
     const dispatch = useDispatch<AppDispatch>();
     const userContext = useContext(UserContext);
     const { isAuthenticated } = useAuth0();
 
     useEffect(() => {
       if (isAuthenticated) {
-        dispatch(getTripAsync({ uuid: "0e971cb5-af41-4e39-a531-cb30309203e6", token: userContext.token }));
+        dispatch(getTripAsync({ uuid: tripUUID, token: userContext.token }));
       }
     }, []);
 

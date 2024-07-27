@@ -16,7 +16,9 @@ export default function addSockets(origApp: Application) {
         extensions: [
             new Database({
               fetch: async (data: fetchPayload) => {
+                console.log("Fetching from db");
                 const dbData = await tripModel.findOne({ _id: data.documentName });
+                console.log(dbData);
                 const index = Number(data.requestParameters.get("index"));
                 if (dbData && !isNaN(index)) {
                   const item = dbData.trip_items[index];

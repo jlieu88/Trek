@@ -5,7 +5,8 @@ export interface State {
     trip: {
         current: Trip,
         basicUUIDS: string[],
-        basicTrips: BasicTrip[]
+        basicTrips: BasicTrip[],
+        status: string,
     },
     user: {
         self: User,

@@ -13,7 +13,7 @@ interface User {
     profilePicture: string;
 }
 
-interface SuggestionItemCardProps {
+interface DestinationCardProps {
     destination: Destination;
     /** Rest of the Props should be from Redux Store */
     // isLiked: boolean;
@@ -28,7 +28,7 @@ interface SuggestionItemCardProps {
 
 
 
-const SuggestionItemCard: React.FC<SuggestionItemCardProps> = ({ destination, isWishlist }) => {
+const DestinationCard: React.FC<DestinationCardProps> = ({ destination, isWishlist }) => {
 
     /** @todo These should be from the Redux store */
     const [isLiked, setIsLiked] = useState(false);
@@ -112,7 +112,7 @@ const SuggestionItemCard: React.FC<SuggestionItemCardProps> = ({ destination, is
 
                         <Box flex={1}>
                             <Text size="xs" c="dimmed" lineClamp={3}>
-                                {destination.properties.description}
+                                {destination.properties.description || destination.properties.display_name}
                             </Text>
                         </Box>
 
@@ -168,4 +168,4 @@ const SuggestionItemCard: React.FC<SuggestionItemCardProps> = ({ destination, is
 
 }
 
-export default SuggestionItemCard;
+export default DestinationCard;

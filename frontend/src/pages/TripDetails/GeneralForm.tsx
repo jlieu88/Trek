@@ -10,14 +10,15 @@ import {useDispatch, useSelector} from "react-redux";
 import {getTripAsync, /*putTripAsync*/} from "../../redux/trips/thunks.ts";
 import {Trip} from "@trek-types/trip.ts";
 import {AppDispatch} from '../../redux/store.ts';
-import {tripUUID} from "@trek-types/examples/sampleUUIDS.ts";
+import {useParams} from "react-router-dom";
 import { useAuth0 } from '@auth0/auth0-react';
 import { UserContext } from '../../App.tsx';
 
-const megaList = ["Vancouver, BC", "Toronto, ON", "Shanghai, China", "São Pãulo, Brazil", "Seoul, South Korean", "Paris, France", "Barcelona, Spain", "Milan, Italy", "Luxembourg"];
+const megaList = ["Vancouver, BC", "Toronto, ON", "Shanghai, China", "São Pãulo, Brazil", "Seoul, South Korea", "Paris, France", "Barcelona, Spain", "Milan, Italy", "Luxembourg"];
 
 // React component for the form accepting general information about a trip
 const GeneralForm = (): JSX.Element => {
+    const tripUUID = useParams().uuid as string;
     const dispatch = useDispatch<AppDispatch>();
     const { isAuthenticated } = useAuth0();
     const userContext = useContext(UserContext);
@@ -31,13 +32,17 @@ const GeneralForm = (): JSX.Element => {
 
     const trip = useSelector((state: {trip: {current: Trip}}) => state.trip.current);
     const [dests, setDests] = useState(trip.dest);
-    const [value, setValue] = useState<[Date | null, Date | null]>([new Date(trip.date.start), new Date(trip.date.end)]);
+    const [value, setValue] = useState<[Date | null, Date | null]>(
+        trip.date ?
+            [new Date(trip.date.start), new Date(trip.date.end)]
+            : [null, null]
+    );
     // const [budgetLow, setBudgetLow] = useState<string | number>(trip.budget.low);
     // const [budgetHigh, setBudgetHigh] = useState<string | number>(trip.budget.high);
 
     useEffect(() => {
         setDests(trip.dest);
-        setValue([new Date(trip.date.start), new Date(trip.date.end)]);
+        setValue([new Date(trip.date ? trip.date.start : 0), new Date(trip.date ? trip.date.end : 0)]);
         // setBudgetLow(trip.budget.low);
         // setBudgetHigh(trip.budget.high);
     }, [trip]);

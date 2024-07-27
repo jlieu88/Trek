@@ -9,3 +9,9 @@ export function getColorForCategory(categoryName: string) {
     const color = placeCategoryColorMap[categoryName as keyof typeof placeCategoryColorMap];
     return color || "gray.6";
 }
+
+export const getCountryFlagEmoji = (countryCode: string) => {
+    return countryCode.toUpperCase().replace(/./g, char =>
+        String.fromCodePoint(char.charCodeAt(0) + 127397)
+    );
+};

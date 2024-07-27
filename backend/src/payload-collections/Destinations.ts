@@ -1,4 +1,6 @@
+import payload from "payload";
 import { CollectionConfig } from "payload/types";
+import { upsertDestination } from "../utils/destinations";
 
 const Destinations: CollectionConfig = {
     slug: 'destinations',
@@ -40,12 +42,20 @@ const Destinations: CollectionConfig = {
                     type: 'text',
                 },
                 {
+                    name: 'osm_type',
+                    type: 'text',
+                },
+                {
                     name: 'wikidata_id',
                     type: 'text',
                 },
                 {
                     name: 'geonames_id',
                     type: 'number',
+                },
+                {
+                    name: 'wikipedia',
+                    type: 'text',
                 },
                 {
                     name: 'wikipedia_url',
@@ -65,6 +75,10 @@ const Destinations: CollectionConfig = {
                     name: 'name',
                     type: 'text',
                     required: true,
+                },
+                {
+                    name: 'display_name',
+                    type: 'text',
                 },
                 {
                     name: 'description',
@@ -118,6 +132,32 @@ const Destinations: CollectionConfig = {
             ],
         },
     ],
+    endpoints: [
+        {
+            path: "/upsert/osm",
+            method: "post",
+            handler: async (req, res, next) => {
+                // get the osm_id and osm_type from the request body
+                const { osm_id, osm_type } = req.body;
+                if (!osm_id || !osm_type) {
+                    return res.status(400).send("osm_id and osm_type required");
+                }
+                try {
+                    const destinationId = await upsertDestination(osm_id, osm_type);
+                    console.log("destinationId: ", destinationId);
+                    const destination = await payload.findByID({
+                        collection: 'destinations',
+                        id: destinationId,
+                        depth: 4,
+                    });
+                    console.log("destination: ", destination);
+                    res.status(200).send(destination);
+                } catch {
+                    res.status(500).send("Error upserting destination");
+                }
+            }
+        }
+    ]
 }
 
 export default Destinations

@@ -1,13 +1,11 @@
 import { Container, ScrollAreaAutosize } from "@mantine/core";
-import SuggestionItemCard from "../cards/SuggestionItemCard";
+import DestinationCard from "../../../../../components/cards/destination-card/DestinationCard";
 import { Destination } from "@trek-types/destination";
 import { Draggable, Droppable } from "@hello-pangea/dnd";
 import { useListState } from "@mantine/hooks";
 import { p11, p12, p13, ar1 } from "@trek-types/examples/destinationExamples";
 import classes from '../DndList.module.css';
 import cx from 'clsx';
-import { AttributionControl, FullscreenControl, Map, Marker } from 'react-map-gl';
-import { IconPin } from "@tabler/icons-react";
 
 
 const WishlistInterface = () => {
@@ -28,7 +26,7 @@ const WishlistInterface = () => {
                         {...provided.dragHandleProps}
                         ref={provided.innerRef}
                     >
-                        <SuggestionItemCard destination={destination} isWishlist={true} />
+                        <DestinationCard destination={destination} isWishlist={true} />
                     </div>
                 )}
             </Draggable>
@@ -39,7 +37,7 @@ const WishlistInterface = () => {
         <>
             {/** Map Area */}
             <Container pt={25} h={"40%"}>
-                <Map
+                {/* <Map
                     reuseMaps
                     mapboxAccessToken={import.meta.env.VITE_MAPBOX_ACCESS_TOKEN}
                     initialViewState={{
@@ -60,7 +58,7 @@ const WishlistInterface = () => {
 
 
                     <FullscreenControl />
-                </Map>
+                </Map> */}
 
             </Container>
 

@@ -5,14 +5,14 @@ import { S3FileModel } from './s3FileModel';
 // =============== TRIPS ===============
 // Schema for a single expenditure on a trip, comprising part of the budget
 const expenditureSchema = new mongoose.Schema<TripTypes.Expenditure>({
-	expenditure: {type: String, required: true},
-	cost: {type: Number, required: true},
+	expenditure: { type: String, required: true },
+	cost: { type: Number, required: true },
 });
 
 // Schema for the "date" field of a trip or location
 const dateSchema = new mongoose.Schema<TripTypes.Date>({
-	start: {type: Date, required: true},
-	end: {type: Date, required: true},
+	start: { type: Date, required: true },
+	end: { type: Date, required: true },
 }, {
 	_id: false,
 });
@@ -24,10 +24,10 @@ const budgetCategory = ["Activities", "Accommodation", "Food and Restaurants", "
 
 // Schema for the budget of a member's contribution to a tripItem
 const memberBudgetSchema = new mongoose.Schema<TripTypes.MemberBudget>({
-	member_id: {type: String, ref: 'user', required: true},
-	estimated_cost: {type: Number, required: true, default: 0},
-	cost: {type: Number, required: true, default: 0},
-	paid_cost: {type: Number, required: true, default: 0},
+	member_id: { type: String, ref: 'user', required: true },
+	estimated_cost: { type: Number, required: true, default: 0 },
+	cost: { type: Number, required: true, default: 0 },
+	paid_cost: { type: Number, required: true, default: 0 },
 	payment_date: Date,
 	payment_base_currency_amount: Number,
 }, {
@@ -36,11 +36,11 @@ const memberBudgetSchema = new mongoose.Schema<TripTypes.MemberBudget>({
 
 // Schema for the budget of a single TripItem
 const budgetSchema = new mongoose.Schema<TripTypes.Budget>({
-	currency: {type: String, required: true, default: "CAD"},
-	category: {type: String, enum: budgetCategory, required: true},
-	totalEstimatedCost: {type: Number, required: true, default: 0},
-	totalCost: {type: Number, required: true, default: 0},
-	totalPaidCost: {type: Number, required: true, default: 0},
+	currency: { type: String, required: true, default: "CAD" },
+	category: { type: String, enum: budgetCategory, required: true },
+	totalEstimatedCost: { type: Number, required: true, default: 0 },
+	totalCost: { type: Number, required: true, default: 0 },
+	totalPaidCost: { type: Number, required: true, default: 0 },
 	membersBudget: [memberBudgetSchema],
 }, {
 	_id: false,
@@ -51,18 +51,18 @@ const budgetSchema = new mongoose.Schema<TripTypes.Budget>({
  */
 // Schema for a single item in a trip's itinerary
 const TripItemSchema = new mongoose.Schema<TripTypes.TripItem>({
-	item_type: {type: String, enum: ['destinations', 'transportations'], required: true},
-	item_id: {type: mongoose.Schema.Types.ObjectId, required: true, refPath: 'item_type'},
-	index: {type: Number, required: true},
-	date: {type: dateSchema, required: true},
-	duration: {type: Number, required: true, default: 0},
-	budget: {type: budgetSchema, required: true, default: () => ({})},
+	item_type: { type: String, enum: ['destinations', 'transportations'], required: true },
+	item_id: { type: mongoose.Schema.Types.ObjectId, required: true, refPath: 'item_type' },
+	index: { type: Number, required: true },
+	date: { type: dateSchema, required: true },
+	duration: { type: Number, required: true, default: 0 },
+	budget: { type: budgetSchema, required: false },
 	notes: Buffer,
 });
 
 // Schema for a trip budget
 const tripBudgetSchema = new mongoose.Schema<TripTypes.TripBudget>({
-	baseCurrency: {type: String, required: true, default: "CAD"},
+	baseCurrency: { type: String, required: true, default: "CAD" },
 	tripBudgetCategoriesGroupCost: [{
 		category: {
 			type: String,
@@ -70,9 +70,9 @@ const tripBudgetSchema = new mongoose.Schema<TripTypes.TripBudget>({
 		},
 		value: Number,
 	}],
-	tripTotalGroupCost: {type: Number},
-	tripTotalPayments: {type: Number},
-	tripMemberPayments: [{memberId: String, memberName: String, value: Number}],
+	tripTotalGroupCost: { type: Number },
+	tripTotalPayments: { type: Number },
+	tripMemberPayments: [{ memberId: String, memberName: String, value: Number }],
 }, {
 	_id: false,
 });
@@ -80,21 +80,22 @@ const tripBudgetSchema = new mongoose.Schema<TripTypes.TripBudget>({
 // Schema for an individual trip, which can be shared with friends
 const tripSchema = new mongoose.Schema<TripTypes.Trip>({
 	_id: mongoose.Types.UUID, // Overwriting the default _id field with a custom UUID
-	name: {type: String, required: true},
-	desc: {type: String, required: true, default: ""},
-	areas: [mongoose.Types.ObjectId],
-	budget: {type: tripBudgetSchema, required: true, default: () => ({})},
+	name: { type: String, required: true },
+	desc: { type: String, required: true, default: " " },
+	budget: { type: tripBudgetSchema, required: true, default: () => ({}) },
 	expenditures: [expenditureSchema],
 	date: dateSchema,
 	todo: [String],
-	mainImage: {type: mongoose.Types.ObjectId, ref: 'S3File'},
-	url: {type: String, required: true},
-	owner: {type: String, required: true},
-	members: {type: [String], required: true},
-	private: {type: Boolean, required: true, default: true},
-	trip_items: {type: [TripItemSchema], required: true, default: []},
+	mainImage: { type: mongoose.Types.ObjectId, ref: 'S3File' },
+	url: { type: String, required: true },
+	owner: { type: String, required: true },
+	members: { type: [String], required: true },
+	private: { type: Boolean, required: true, default: true },
+	trip_items: { type: [TripItemSchema], required: true, default: [] },
 	// TODO decide with team what to do, currently array of s3 file keys
-	photos: [{type: mongoose.Types.ObjectId, ref: 'S3File'}],
+	photos: [{ type: mongoose.Types.ObjectId, ref: 'S3File' }],
+	areas: { type: [mongoose.Types.ObjectId], required: true, default: [] },
+	start: { type: String, required: false },
 });
 
 // Additional validation for tripSchemas, to check that "mainImage" and "photos" point to valid S3Files, if they exist

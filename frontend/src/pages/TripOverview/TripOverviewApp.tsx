@@ -4,10 +4,8 @@ import { Carousel } from "@mantine/carousel";
 import classes from "./Overview.module.css"
 import { IconMapPin, IconMapPinFilled } from "@tabler/icons-react";
 import Autoplay from 'embla-carousel-autoplay';
-import { AttributionControl, FullscreenControl, Map, Marker } from 'react-map-gl';
-import { IconPin } from "@tabler/icons-react";
-import StartAreaCard from "../../components/area-card/StartAreaCard";
-import AreaCard from "../../components/area-card/AreaCard";
+import StartAreaCard from "../../components/cards/area-card/StartAreaCard.tsx";
+import AreaCard from "../../components/cards/area-card/AreaCard.tsx";
 import CostChart, { CostChartProps } from "./components/budget/CostChart";
 import PaymentChart from "./components/budget/PaymentChart";
 import TripCover from "./components/TripCover";
@@ -133,28 +131,7 @@ const TripOverviewApp = () => {
 
                 <Grid.Col span={"auto"} p={0}>
                     <Box w={"100%"} h={"400px"}>
-                        <Map
-                            reuseMaps
-                            mapboxAccessToken={import.meta.env.VITE_MAPBOX_ACCESS_TOKEN}
-                            initialViewState={{
-                                longitude: -123.1207,
-                                latitude: 49.2827,
-                                zoom: 14
-                            }}
-                            style={{ width: "100%", height: "100%" }}
-                            mapStyle="mapbox://styles/mapbox/streets-v9"
-                            attributionControl={false}
-                        >
 
-
-                            <Marker longitude={-123.1207} latitude={49.2827} anchor="bottom" >
-                                <IconPin style={{ width: "30px", height: "30px" }} />
-                            </Marker>
-                            <AttributionControl customAttribution="Trek" />
-
-
-                            <FullscreenControl />
-                        </Map>
                     </Box>
 
                     <Box pt={20} px={30} pb={30}>

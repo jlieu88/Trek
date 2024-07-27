@@ -11,9 +11,11 @@ export interface PaymentChartProps {
 }
 
 const PaymentChart = ({ data, currency }: PaymentChartProps) => {
+    const filteredPaid = (data.filter(item => item.name === "Paid") || [{ name: "Paid", value: 0 }])[0];
+    const filteredUnpaidData = (data.filter(item => item.name === "Unpaid") || [{ name: "Unpaid", value: 0 }])[0];
 
-    const paidData = (data.filter(item => item.name === "Paid") || [{ name: "Paid", value: 0 }])[0];
-    const unpaidData = (data.filter(item => item.name === "Unpaid") || [{ name: "Unpaid", value: 0 }])[0];
+    const paidData = filteredPaid.value ? filteredPaid : {name: "", value: 0};
+    const unpaidData = filteredUnpaidData.value ? filteredUnpaidData : {name: "", value: 0};
 
     const chartData = data
         .map((item) => {
@@ -26,7 +28,7 @@ const PaymentChart = ({ data, currency }: PaymentChartProps) => {
         });
 
     // total cost
-    const totalCost = paidData.value + unpaidData.value;
+    const totalCost = (paidData ? paidData.value : 0) + (unpaidData ? unpaidData.value : 0);
     // to string up to 2 decimal places
     const totalCostString = totalCost.toFixed(2) + " " + currency;
 
@@ -47,7 +49,7 @@ const PaymentChart = ({ data, currency }: PaymentChartProps) => {
                             </ThemeIcon>
                         </Tooltip>}>
                         <div style={{ display: "flex", justifyContent: "space-between" }}>
-                            <Text>{paidData.value.toFixed(2) + " " + currency}</Text>
+                            <Text>{(paidData.value).toFixed(2) + " " + currency}</Text>
                         </div>
                     </List.Item>
                     <List.Item

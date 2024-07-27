@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Container, Paper, Stack, Text } from "@mantine/core";
-import SuggestionItemCard from "../../cards/SuggestionItemCard";
+import DestinationCard from "../../../../../../components/cards/destination-card/DestinationCard";
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import classes from './markdownRenderer.module.css';
@@ -64,7 +64,7 @@ const BotMessageBubble: React.FC<BotMessageBubbleProps> = ({ stream, setIsInputD
                 <Container p={0} mt={10}>
                     <Stack>
                         {destinations.slice(0, currentCardIndex + 1).map((destination, index) => (
-                            <SuggestionItemCard key={index} destination={destination} isWishlist={false} />
+                            <DestinationCard key={index} destination={destination} isWishlist={false} />
                         ))}
                     </Stack>
                 </Container>

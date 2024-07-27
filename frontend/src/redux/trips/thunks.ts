@@ -15,36 +15,50 @@ export const getTripAsync = createAsyncThunk(
   async ({ uuid, token }: {uuid: string, token: string}) => {
     return await TripsService.getTrip({ uuid, token });
     }
-)
+);
 
 export const getMapAsync = createAsyncThunk(
     tripActions.GET_TRIP_MAP,
   async ({ uuid, token }: { uuid: string, token: string }) => {
     return await TripsService.getMap({ uuid, token });
     }
-)
+);
 
 export const putTripAsync = createAsyncThunk(
     tripActions.PUT_TRIP,
-    async(payload: {uuid: string, trip: Trip}) => {
+    async (payload: {uuid: string, trip: Trip}) => {
         // console.log(payload.trip);
         return await TripsService.putTrip(payload.uuid, payload.trip);
     }
-)
+);
 
 export const populateTripUsersAsync = createAsyncThunk(
     tripActions.POPULATE_TRIP_USERS,
-    async(payload: {userSub: string, tripUUID: string}) => {
+    async (payload: {userSub: string, tripUUID: string}) => {
         return await TripsService.populateTripUsers(payload.userSub, payload.tripUUID);
     }
-)
+);
+
+// export const getPhotoAsync = createAsyncThunk(
+//     tripActions.GET_PICTURE,
+//     async (payload: {s3Key: string, tripUUID: string}) => {
+//         return await TripsService.getPhoto(payload.s3Key, payload.tripUUID);
+//     }
+// );
+
+export const createTripAsync = createAsyncThunk(
+    tripActions.POST_TRIP,
+    async (payload: {token: string, data: object}) => {
+        return await TripsService.postTrip(payload.token, payload.data);
+    }
+);
 
 export const deleteTripAsync = createAsyncThunk(
-tripActions.DELETE_TRIP,
-    async (uuid: string) => {
-    return await TripsService.deleteTrip(uuid);
+    tripActions.DELETE_TRIP,
+    async (payload: {token: string, tripUUID: string}) => {
+        return await TripsService.deleteTrip(payload.token, payload.tripUUID);
     }
-)
+);
 
 // export const getPhotoAsync = createAsyncThunk(
 //     tripActions.GET_PICTURE,

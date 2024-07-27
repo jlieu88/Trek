@@ -1,5 +1,6 @@
 import {createSlice} from "@reduxjs/toolkit";
 import {
+    createTripAsync,
     deleteTripAsync,
     getMapAsync,
     // getPhotoAsync,
@@ -59,6 +60,9 @@ const tripsSlice = createSlice({
     name: 'trips',
     initialState: INITIAL_STATE,
     reducers: {
+        resetStatus: (state) => {
+            state.status = "idle"
+        }
     },
     extraReducers: (builder) => {
         builder
@@ -105,6 +109,13 @@ const tripsSlice = createSlice({
                 void action;
                 state.current = emptyTrip;
             })
+            .addCase(createTripAsync.pending, (state) => {
+                state.status = 'pending';
+            })
+            .addCase(createTripAsync.fulfilled, (state, action) => {
+                state.current = action.payload;
+                state.status = 'idle';
+            })
             // .addCase(getPhotoAsync.fulfilled, (state, action) => {
             //     if (!state.current.photos) {
             //         state.current.photos = [action.payload.photo];
@@ -125,4 +136,5 @@ function isOwner(user: BasicUser, trip: Trip) {
     return trip.owner === user._id;
 }
 
+export const {resetStatus} = tripsSlice.actions;
 export default tripsSlice.reducer;

@@ -20,9 +20,9 @@ export interface Trip extends BasicTrip {
     todo: string[],
     image: string,
     url: string,
-    /** Owner UUID */
-    owner: string,
-    /** Members' UUIDs */
+    /** Owner subtoken */
+    owner: string | {sub: string},
+    /** Members' subtoken */
     members: string[],
     ownerUser: BasicUser,
     nonOwnerUsers: BasicUser[],

@@ -40,11 +40,12 @@ const getMap = async ({ uuid, token }: { uuid: string, token: string }) => {
     return await response.json();
 };
 
-const putTrip = async(uuid: string, trip: Trip) => {
+const putTrip = async(uuid: string, token: string, trip: Trip) => {
     const response = await fetch(`${API_URL}trips/${uuid}`, {
         method: 'PUT',
         headers: {
-            'Content-Type': 'application/json'
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
         },
         body: JSON.stringify(trip)
     });

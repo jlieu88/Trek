@@ -1,13 +1,13 @@
 import {useContext, useEffect, useState} from 'react';
-import {Box, Button, Group, /*NumberInput*/ TagsInput, Text, Textarea, TextInput} from "@mantine/core";
+import {Box, Button, Group, TagsInput, Text, Textarea, TextInput} from "@mantine/core";
 import { DatePickerInput } from '@mantine/dates';
 import { Dropzone } from '@mantine/dropzone';
-import { /*IconCurrencyDollar*/ IconUpload, IconPhoto, IconX } from '@tabler/icons-react';
+import { IconUpload, IconPhoto, IconX } from '@tabler/icons-react';
 import classes from "./Forms.module.css";
 import '@mantine/dates/styles.css';
 import '@mantine/dropzone/styles.css';
 import {useDispatch, useSelector} from "react-redux";
-import {getTripAsync, /*putTripAsync*/} from "../../redux/trips/thunks.ts";
+import {getTripAsync, putTripAsync} from "../../redux/trips/thunks.ts";
 import {Trip} from "@trek-types/trip.ts";
 import {AppDispatch} from '../../redux/store.ts';
 import {useParams} from "react-router-dom";
@@ -31,35 +31,36 @@ const GeneralForm = (): JSX.Element => {
     }, [dispatch, isAuthenticated, token]);
 
     const trip = useSelector((state: {trip: {current: Trip}}) => state.trip.current);
+    const [name, setName] = useState(trip.name);
+    const [desc, setDesc] = useState(trip.desc);
     const [dests, setDests] = useState(trip.dest);
     const [value, setValue] = useState<[Date | null, Date | null]>(
         trip.date ?
             [new Date(trip.date.start), new Date(trip.date.end)]
             : [null, null]
     );
-    // const [budgetLow, setBudgetLow] = useState<string | number>(trip.budget.low);
-    // const [budgetHigh, setBudgetHigh] = useState<string | number>(trip.budget.high);
 
     useEffect(() => {
+        setName(trip.name);
+        setDesc(trip.desc);
         setDests(trip.dest);
         setValue([new Date(trip.date ? trip.date.start : 0), new Date(trip.date ? trip.date.end : 0)]);
-        // setBudgetLow(trip.budget.low);
-        // setBudgetHigh(trip.budget.high);
     }, [trip]);
 
     function handleSubmit() {
-    //     const toPut: Trip = {
-    //         ...trip,
-    //         dest:dests,
-    //         // budget: {low: Number(budgetLow), high: Number(budgetHigh)},
-    //         // date: {
-    //             // start: value[0] === null ? 0 : Math.floor(value[0].getTime() / 1000),
-    //             // end: value[1] === null ? 0 : Math.floor(value[1].getTime() / 1000)
-    //         // }
-    //     };
-    //     // console.log(toPut);
-    //     void toPut;
-    //     // dispatch(putTripAsync({uuid: trip._id, trip: toPut}));
+        const toPut: Trip = {
+            ...trip,
+            name:name,
+            desc:desc,
+            dest:dests,
+            date: {
+                start: value[0] || new Date(0),
+                end: value[1] || new Date(0)
+            }
+        };
+        toPut.owner = trip.owner.sub as string;
+        void toPut;
+        dispatch(putTripAsync({uuid: trip._id, token: token, trip: toPut}));
     }
 
     return (
@@ -74,11 +75,17 @@ const GeneralForm = (): JSX.Element => {
             </Box>
 
             <Box className={classes.leftBox}>
-                <TextInput label="Trip Name" placeholder={trip.name === "" ? "Our awesome trip!" : ""} value={trip.name} className={classes.input} />
+                <TextInput
+                    label="Trip Name"
+                    placeholder={name === "" ? "Our awesome trip!" : ""}
+                    value={name}
+                    onChange={(event) => {setName(event.currentTarget.value)}}
+                    className={classes.input} />
                 <Textarea
                     label="Trip Description"
-                    placeholder={trip.desc === "" ? "Our trip that goes to..." : ""}
-                    value={trip.desc}
+                    placeholder={desc === "" ? "Our trip that goes to..." : ""}
+                    value={desc}
+                    onChange={(event) => {setDesc(event.currentTarget.value)}}
                     className={classes.input} />
                 <TagsInput
                     // TODO: change how this works once Destinations API is implemented
@@ -90,7 +97,6 @@ const GeneralForm = (): JSX.Element => {
                     className={classes.input}
                     />
                 <DateRangePicker value={value} setValue={setValue} />
-                {/*<BudgetPicker low={budgetLow} high={budgetHigh} setLow={setBudgetLow} setHigh={setBudgetHigh} />*/}
             </Box>
             <Box className={classes.rightBox}>
                 <ImageSubmission />
@@ -107,42 +113,6 @@ const DateRangePicker = ({value, setValue}: {
 }): JSX.Element => {
     return <DatePickerInput label="Trip Dates" placeholder="Pick a date range" type="range" value={value} onChange={setValue} className={classes.input} />;
 }
-
-// React component for picking price ranges
-// const BudgetPicker = ({low, high, setLow, setHigh}: {
-//     low: string | number,
-//     high: string | number,
-//     setLow: React.Dispatch<React.SetStateAction<string | number>>,
-//     setHigh: React.Dispatch<React.SetStateAction<string | number>>
-// }): JSX.Element => {
-//     const dollarIcon = <IconCurrencyDollar className={classes.dollarSignIcon} />;
-//     return (
-//         <Box className={classes.imageSubmissionSpacer}>
-//             Total Budget <br/>
-//             <NumberInput
-//                 leftSectionPointerEvents="none"
-//                 leftSection={dollarIcon}
-//                 placeholder="Low estimate"
-//                 value={low}
-//                 onChange={setLow}
-//                 className={classes.input}
-//                 style={{ display: "inline-block", width: "calc(50% - 5px)", padding: "0em 1em 1em 0em" }}
-//                 hideControls
-//             />
-//             -
-//             <NumberInput
-//                 leftSectionPointerEvents="none"
-//                 leftSection={dollarIcon}
-//                 placeholder="High estimate"
-//                 value={high}
-//                 onChange={setHigh}
-//                 className={classes.input}
-//                 style={{ display: "inline-block", width: "calc(50% - 5px)", padding: "0em 0em 1em 1em" }}
-//                 hideControls
-//             />
-//         </Box>
-//     );
-// }
 
 // Mantine component for an image dropbox and image preview
 // Code attribution: Mantine documentation, https://mantine.dev/x/dropzone/

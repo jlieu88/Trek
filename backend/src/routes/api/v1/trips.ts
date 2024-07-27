@@ -70,9 +70,6 @@ router.get('/', jwtCheck, async function (req: Request, res: Response, next: Nex
   } catch (error) {
     return res.status(500).send("Error occurred: " + error);
   }
-  // res.send('Get all the trips associated with the authenticated user');
-  // TODO: integrate with Auth0
-  return res.status(404).send();
 });
 
 
@@ -92,7 +89,7 @@ async function returnTripIfPublic(req: Request, res: Response, next: NextFunctio
   }
 
   if (!data.private) {
-    return res.json(removeFields(data, ["trip_items", "__v"]));
+    return res.json(await formatTrips(removeFields(data, ["trip_items", "__v"])));
   } else {
     return jwtCheck(req, res, next);
   }
@@ -178,7 +175,6 @@ router.post('/', [upload.single("mainImage"), jwtCheck], async function(req: Req
   // get the sub token
   const payload = (req as any).auth.payload;
   const sub = payload.sub;
-
   if (!sub) {
     res.status(400).json({ error: { message: "The sub token is missing!" } });
     return;
@@ -309,7 +305,7 @@ router.put('/:uuid/trip_items', jwtCheck, async function (req: Request, res: Res
 });
 
 /* PUT (update) a trip's budget information given uuid and if authorized. */
-router.put('/:uuid/budget', async function (req: Request, res: Response, _next: NextFunction) {
+router.put('/:uuid/budget', jwtCheck, async function (req: Request, res: Response, _next: NextFunction) {
   // TODO: implement alongside sockets?
   let data = null;
   try {
@@ -380,6 +376,13 @@ router.put('/:uuid/management', jwtCheck, async function (req: Request, res: Res
 /* PUT (update) a trip's picture fields given uuid and if authorized. */
 // Expects a field "mainImage" in the request body with the file data
 router.put("/:uuid/picture", [upload.single("mainImage"), jwtCheck], async function(req: Request, res: Response, _next: NextFunction) {
+  const payload = (req as any).auth.payload;
+  const sub = payload.sub;
+  if (!sub) {
+    res.status(400).json({ error: { message: "The sub token is missing!" } });
+    return;
+  }
+
   let data = null;
   try {
     data = await tripModel.findById(req.params.uuid, "mainImage");
@@ -399,7 +402,7 @@ router.put("/:uuid/picture", [upload.single("mainImage"), jwtCheck], async funct
     "key": (req.file as Express.MulterS3.File)?.key,
     "bucket": (req.file as Express.MulterS3.File)?.bucket,
     "url": (req.file as Express.MulterS3.File)?.location,
-    "uploaded_by": "0", // TODO: Get user UUID from Auth0?
+    "uploaded_by": sub,
     "uploaded_at": Date.now(),
   });
   
@@ -422,6 +425,14 @@ router.put("/:uuid/picture", [upload.single("mainImage"), jwtCheck], async funct
 
 /* PUT (update) a trip's information given uuid and if authorized. */
 router.put('/:uuid', jwtCheck, async function (req: Request, res: Response, _next: NextFunction) {
+  // get the sub token
+  const payload = (req as any).auth.payload;
+  const sub = payload.sub;
+  if (!sub) {
+    res.status(400).json({ error: { message: "The sub token is missing!" } });
+    return;
+  }
+
   let data = null;
   try {
     data = await tripModel.findById(req.params.uuid);
@@ -438,10 +449,16 @@ router.put('/:uuid', jwtCheck, async function (req: Request, res: Response, _nex
 
   // Checking if the provided list of fields has any differences compared to the trip from the database
   let tripData = stringifyUUID(data);
-  if (!isEdited(req.body, tripData, ["name", "desc", "dest", "areas", "expenditures", "date", "todo", "image", "photoKeys"])) {
+  if (!isEdited(req.body, tripData, ["name", "desc", "areas", "expenditures", "date", "todo", "photos"])) {
     res.status(304).send();
     return;
   }
+  delete req.body["mainImage"];
+
+  // Updating the "areas" field of the trip and adding locations to database if they don't already exist
+  const areas = await Promise.all(
+    (req.body["areas"] as any[]).map(area => storeAreaIfNotExists(area["OsmId"], area["OsmType"])
+  ));
 
   // Updating the trip in the database
   tripData = new tripModel({
@@ -450,7 +467,8 @@ router.put('/:uuid', jwtCheck, async function (req: Request, res: Response, _nex
       end: new Date(req.body.date.end * 1000)
     },
     ...tripData,
-    ...req.body
+    ...req.body,
+    areas: areas.map(OsmId => new mongoose.Types.ObjectId(OsmId))
   });
   tripData.isNew = false;
   try {
@@ -462,7 +480,7 @@ router.put('/:uuid', jwtCheck, async function (req: Request, res: Response, _nex
   }
 
   // Removing the "trip_items", "owner", and other unchanged fields before responding with the trip data
-  res.json(removeFields(tripData, ["budget", "owner", "members", "private", "trip_items", "__v"]))
+  res.json(formatTrips(removeFields(tripData, ["budget", "owner", "members", "private", "trip_items", "__v"])));
 });
 
 /* DELETE a trip's information given uuid and if authorized. */

@@ -99,20 +99,14 @@ export const formatTrips = async (data: any): Promise<any> => {
             return data;
         }
 
+        data.owner = await getUserData(data.owner);
+
+        data.members = await Promise.all(data.members.map(async (member: any) => {
+            return await getUserData(member);
+        }));
+        
         // Replacing each ObjectID in the "areas" field with the corresponding Destination's name
-        const areas = [];
-        for (const objectid of data["areas"]) {
-            const destination: any = await payload.findByID({
-                collection: "Destinations",
-                id: objectid
-            });
-            if (destination === null) {
-                console.error("area for trip not found: ObjectID = " + objectid);
-            } else {
-                areas.push(destination.properties?.name);
-            }
-        }
-        data["areas"] = areas;
+        data.areas = await formatDestinations(data.areas);
     } catch (error: any) {
         console.error("Error processing trip data for response: " + error);
     }
@@ -150,18 +144,21 @@ const getUserData = async (data: any): Promise<any> => {
 const formatDestinations = async (data: any): Promise<any> => {
     const destinations = [];
     for (const objectid of data) {
-        const destination = await payload.findByID({
-            collection: "destinations",
-            id: objectid
-        });
-        if (destination === null) {
-            console.error("area for trip not found: ObjectID = " + objectid);
-        } else {
-            destinations.push(destination);
+        try {
+            const destination = await payload.findByID({
+                collection: "destinations",
+                id: objectid
+            });
+            // console.log(destination);
+            if (destination === null) {
+                console.error("area for trip not found: ObjectID = " + objectid);
+            } else {
+                destinations.push((destination as any)["properties"]["name"]);
+            }
+        } catch (error: any) {
+            console.error("Error finding destination data for ObjectId: " + objectid + "\nError: " +error)
         }
     }
-
-    console.log("destinations formatted ", destinations);
 
     return destinations;
 };

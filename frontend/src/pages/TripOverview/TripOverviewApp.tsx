@@ -78,86 +78,94 @@ const TripOverviewApp = () => {
     ));
 
 
-    return (
-        <>
-            <Grid m={0} p={0} align="stretch">
-                <Grid.Col span={6} p={0}>
-                    <Paper shadow="xl" h={"100%"} withBorder p={0}>
+    if(trip.owner != "") {
+        return (
+            <>
+                <Grid m={0} p={0} align="stretch">
+                    <Grid.Col span={6} p={0}>
+                        <Paper shadow="xl" h={"100%"} withBorder p={0}>
 
-                        <TripCover tripName={trip.name} tripOwner={trip.owner} tripMembers={trip.nonOwnerUsers ? [trip.ownerUser, ...trip.nonOwnerUsers] : [trip.ownerUser]} photoUrl={trip.mainImage} />
+                            <TripCover tripName={trip.name} tripOwner={trip.owner.sub as string} tripMembers={trip.nonOwnerUsers ? [trip.ownerUser, ...trip.nonOwnerUsers] : [trip.ownerUser]} photoUrl={trip.mainImage} />
 
-                        <Box pt={20} px={30}>
-                            <Spoiler maxHeight={60} showLabel="Show more" hideLabel="Hide">
-                                <Text mt={10} size="md">
-                                    {trip.desc}
-                                </Text>
-                            </Spoiler>
+                            <Box pt={20} px={30}>
+                                <Spoiler maxHeight={60} showLabel="Show more" hideLabel="Hide">
+                                    <Text mt={10} size="md">
+                                        {trip.desc}
+                                    </Text>
+                                </Spoiler>
+                            </Box>
+
+                            <Box pt={20} px={30}>
+                                <Title order={3} pb={10}>Trip Budget</Title>
+
+                                <CostChart {...costChartData} />
+                                <PaymentChart
+                                    currency="CAD"
+                                    data={[
+                                        { name: 'Paid', value: trip.budget.tripTotalPayments },
+                                        { name: 'Unpaid', value: trip.budget.tripTotalGroupCost - trip.budget.tripTotalPayments },
+                                    ]}
+                                />
+                            </Box>
+
+                            {trip.photos && trip.photos.length !== 0 &&
+                                (<Box pt={20} px={30}>
+                                    <Title order={3} pb={10}>Photos</Title>
+
+                                    <Carousel
+                                        withIndicators
+                                        slideSize={{ base: '100%', sm: '50%', md: '33.333333%' }}
+                                        loop
+                                        align="start"
+                                        plugins={[autoplay.current]}
+                                        onMouseEnter={autoplay.current.stop}
+                                        onMouseLeave={autoplay.current.reset}
+                                    >
+                                        {slides}
+                                    </Carousel>
+                                </Box>)}
+
+                        </Paper>
+
+
+                    </Grid.Col>
+
+                    <Grid.Col span={"auto"} p={0}>
+                        <Box w={"100%"} h={"400px"}>
+
                         </Box>
 
-                        <Box pt={20} px={30}>
-                            <Title order={3} pb={10}>Trip Budget</Title>
+                        <Box pt={20} px={30} pb={30}>
+                            <Title order={3}>Trip Locations</Title>
 
-                            <CostChart {...costChartData} />
-                            <PaymentChart
-                                currency="CAD"
-                                data={[
-                                    { name: 'Paid', value: trip.budget.tripTotalPayments },
-                                    { name: 'Unpaid', value: trip.budget.tripTotalGroupCost - trip.budget.tripTotalPayments },
-                                ]}
-                            />
+                            <ScrollArea.Autosize mah={700} scrollbars="y" mx="auto">
+
+
+                                <Timeline bulletSize={36} lineWidth={2} className={classes.timeline}>
+
+                                    <Timeline.Item bullet={<IconMapPinFilled size={20} />} lineVariant="dashed">
+                                        <StartAreaCard />
+                                    </Timeline.Item>
+
+                                    {areaCards}
+
+                                </Timeline>
+                            </ScrollArea.Autosize>
                         </Box>
 
-                        {trip.photos && trip.photos.length !== 0 &&
-                            (<Box pt={20} px={30}>
-                                <Title order={3} pb={10}>Photos</Title>
 
-                                <Carousel
-                                    withIndicators
-                                    slideSize={{ base: '100%', sm: '50%', md: '33.333333%' }}
-                                    loop
-                                    align="start"
-                                    plugins={[autoplay.current]}
-                                    onMouseEnter={autoplay.current.stop}
-                                    onMouseLeave={autoplay.current.reset}
-                                >
-                                    {slides}
-                                </Carousel>
-                            </Box>)}
+                    </Grid.Col>
+                </Grid >
 
-                    </Paper>
+            </>
+        );
 
+    } else {
+        return (
+            <div className="flex h-screen items-center justify-center text-center text-7xl font-bold text-red-800">Either you are not authenticated, or this trip is private!</div>
+        );
+    }
 
-                </Grid.Col>
-
-                <Grid.Col span={"auto"} p={0}>
-                    <Box w={"100%"} h={"400px"}>
-
-                    </Box>
-
-                    <Box pt={20} px={30} pb={30}>
-                        <Title order={3}>Trip Locations</Title>
-
-                        <ScrollArea.Autosize mah={700} scrollbars="y" mx="auto">
-
-
-                            <Timeline bulletSize={36} lineWidth={2} className={classes.timeline}>
-
-                                <Timeline.Item bullet={<IconMapPinFilled size={20} />} lineVariant="dashed">
-                                    <StartAreaCard />
-                                </Timeline.Item>
-
-                                {areaCards}
-
-                            </Timeline>
-                        </ScrollArea.Autosize>
-                    </Box>
-
-
-                </Grid.Col>
-            </Grid >
-
-        </>
-    );
 }
 
 export default TripOverviewApp;

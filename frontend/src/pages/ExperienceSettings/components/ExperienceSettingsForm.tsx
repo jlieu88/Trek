@@ -69,7 +69,7 @@ const ExperienceSettingsForm = () => {
         travelFrequency: "",
         travelStyle: [],
         tripDuration: "",
-        visas: []
+        visas: [],
     });
     useEffect(() => {
         if(profile && profile.experience) {
@@ -311,8 +311,8 @@ const ExperienceSettingsForm = () => {
             <Checkbox
                 mt="md"
                 label="I agree to the use of my preferences for personalized experiences and recommendations"
-                key={form.key('termsOfService')}
-                {...form.getInputProps('termsOfService', { type: 'checkbox' })}
+                key={form.key('tosAgreement')}
+                {...form.getInputProps('tosAgreement', { type: 'checkbox' })}
             />
             </Box>
 

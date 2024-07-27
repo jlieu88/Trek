@@ -4,6 +4,12 @@ import { DragDropContext, OnDragEndResponder } from "@hello-pangea/dnd";
 import { IconCalendarEvent } from "@tabler/icons-react";
 import ExploreArea from "./components/explore/ExploreArea";
 import ItineraryArea from "./components/itinerary/ItineraryArea";
+import {useAuth0} from "@auth0/auth0-react";
+import {useParams} from "react-router-dom";
+import {useDispatch, useSelector} from "react-redux";
+import {AppDispatch} from "../../redux/store.ts";
+import {getTripAsync} from "../../redux/trips/thunks.ts";
+import {Trip} from "@trek-types/trip.ts";
 
 
 const TripTimelineApp = () => {
@@ -13,6 +19,21 @@ const TripTimelineApp = () => {
     document.title = "Trip Timeline";
   }, []);
 
+  const {isAuthenticated, getAccessTokenSilently} = useAuth0();
+  const tripUUID = useParams().uuid as string;
+  const dispatch = useDispatch<AppDispatch>();
+  const trip = useSelector((state: {trip: {current: Trip}}) => state.trip.current);
+
+  useEffect(() => {
+    let token = null;
+    (async () => {
+      token = await getAccessTokenSilently();
+
+    })()
+    if (isAuthenticated && token) {
+      dispatch(getTripAsync({uuid: tripUUID, token: token}));
+    }
+  }, [dispatch, isAuthenticated]);
   // const [selectedDate, setSelectedDate] = useState<Date | null>(null);
 
 
@@ -100,50 +121,58 @@ const TripTimelineApp = () => {
     overflowX: 'hidden',
   };
 
-  return (
-    <>
+  if(trip.owner != "") {
 
-      <div style={noVerticalScrollStyle}>
+    return (
+        <>
 
-
-
-        <DragDropContext onDragEnd={handleDragEnd}>
-
-          <div style={{ height: "calc(100vh)" }}>
+          <div style={noVerticalScrollStyle}>
 
 
-            <Grid m={0} style={{ position: "relative", top: "0.5em" }} h={"calc(100vh)"}>
 
-              <Grid.Col p={0} visibleFrom="xs" span={{ base: 4, lg: 3.5, xl: 3 }} h={"calc(100vh)"}>
+            <DragDropContext onDragEnd={handleDragEnd}>
 
-                {/* <Paper shadow="xl" h={"100%"} withBorder p={0}> */}
-                <div className="w-[calc(100%)] z-30 leading-10 font-bold p-4" style={{ background: "linear-gradient(to left, #ecf5fd, #d1fae5)" }}>
-                  <Flex justify={"flex-start"} align={"center"} gap="md">
-                    <Title order={3} ml={10}>Trip Itinerary</Title>
-                    <Button variant="transparent">
-                      <IconCalendarEvent style={{ color: "grey", width: rem(20), height: rem(20) }} /> <Text ml={5} fw="700" c="dimmed" size="sm">8/7/2024</Text>
-                    </Button>
-                  </Flex>
-                </div>
+              <div style={{ height: "calc(100vh)" }}>
 
-                <ItineraryArea />
 
-                {/*    </Paper> */}
+                <Grid m={0} style={{ position: "relative", top: "0.5em" }} h={"calc(100vh)"}>
 
-              </Grid.Col>
+                  <Grid.Col p={0} visibleFrom="xs" span={{ base: 4, lg: 3.5, xl: 3 }} h={"calc(100vh)"}>
 
-              <GridCol span={"auto"} p={0} h={"100%"} bg={'#FAFAFA'} >
-                <ExploreArea />
-              </GridCol>
-            </Grid>
+                    {/* <Paper shadow="xl" h={"100%"} withBorder p={0}> */}
+                    <div className="w-[calc(100%)] z-30 leading-10 font-bold p-4" style={{ background: "linear-gradient(to left, #ecf5fd, #d1fae5)" }}>
+                      <Flex justify={"flex-start"} align={"center"} gap="md">
+                        <Title order={3} ml={10}>Trip Itinerary</Title>
+                        <Button variant="transparent">
+                          <IconCalendarEvent style={{ color: "grey", width: rem(20), height: rem(20) }} /> <Text ml={5} fw="700" c="dimmed" size="sm">8/7/2024</Text>
+                        </Button>
+                      </Flex>
+                    </div>
+
+                    <ItineraryArea />
+
+                    {/*    </Paper> */}
+
+                  </Grid.Col>
+
+                  <GridCol span={"auto"} p={0} h={"100%"} bg={'#FAFAFA'} >
+                    <ExploreArea />
+                  </GridCol>
+                </Grid>
+              </div>
+
+            </DragDropContext>
+
+
           </div>
-
-        </DragDropContext>
-
-
-      </div>
-    </>
-  )
+        </>
+    )
+  } else {
+    return (
+        <div className="flex h-screen items-center justify-center text-center text-7xl font-bold text-red-800">Either
+          you are not authenticated, or this trip is private!</div>
+    )
+  }
 }
 
 export default TripTimelineApp;

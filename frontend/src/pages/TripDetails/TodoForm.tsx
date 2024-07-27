@@ -2,7 +2,7 @@ import { Box, Button, List, TextInput } from "@mantine/core";
 import classes from "./Forms.module.css";
 import {useDispatch, useSelector} from "react-redux";
 import {useContext, useEffect, useState} from "react";
-import {getTripAsync, /* putTripAsync TODO uncomment*/} from "../../redux/trips/thunks.ts";
+import {getTripAsync, putTripAsync} from "../../redux/trips/thunks.ts";
 import {Trip} from "@trek-types/trip.ts";
 import {AppDispatch} from "../../redux/store.ts";
 import { UserContext } from "../../App.tsx";
@@ -15,6 +15,7 @@ const TodoForm = (): JSX.Element => {
     const dispatch = useDispatch<AppDispatch>();
     const userContext = useContext(UserContext);
     const { isAuthenticated } = useAuth0();
+    const token = userContext.token;
 
     useEffect(() => {
       if (isAuthenticated) {
@@ -36,14 +37,14 @@ const TodoForm = (): JSX.Element => {
         const newTodo = [...todo, toAdd];
         setTodo(newTodo);
         setToAdd('');
-        // dispatch(putTripAsync({uuid:trip._id, trip:{...trip, todo:newTodo}}));
+        dispatch(putTripAsync({uuid:trip._id, token: token, trip:{...trip, todo:newTodo}}));
     }
     function handleDelete(i: number) {
         const newTodo = todo.filter((_, index) => {
             return index !== i
         });
         setTodo(newTodo);
-        // dispatch(putTripAsync({uuid:trip._id, trip:{...trip, todo:newTodo}}));
+        dispatch(putTripAsync({uuid:trip._id, token: token, trip:{...trip, todo:newTodo}}));
     }
 
     return (

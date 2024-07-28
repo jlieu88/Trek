@@ -75,24 +75,28 @@ export const removeFields = (data: any, fields: string[]): any => {
 export const formatTrips = async (data: any): Promise<any> => {
     try {
         // Adding a field called "mainImageURL", mapping the "mainImage" field to the corresponding URL
-        const mainImage: any = await S3FileModel.findById(data["mainImage"]);
-        if (mainImage === null) {
-            console.error("mainImage for trip not found: ObjectID = " + data["mainImage"]);
-        } else {
-            data["mainImageURL"] = mainImage["url"];
+        if (data.hasOwnProperty("mainImage")) {
+            const mainImage: any = await S3FileModel.findById(data["mainImage"]);
+            if (mainImage === null) {
+                console.error("mainImage for trip not found: ObjectID = " + data["mainImage"]);
+            } else {
+                data["mainImageURL"] = mainImage["url"];
+            }
         }
 
         // Adding a field called "photoURLS", mapping each ObjectID in the "photos" field to their corresponding S3Files' URLs
-        const photos = [];
-        for (const objectid of data["photos"]) {
-            const photo = await S3FileModel.findById(objectid);
-            if (photo === null) {
-                console.error("photo for trip not found: ObjectID = " + objectid);
-            } else {
-                photos.push(photo["url"]);
+        if (data.hasOwnProperty("photos")) {
+            const photos = [];
+            for (const objectid of data["photos"]) {
+                const photo = await S3FileModel.findById(objectid);
+                if (photo === null) {
+                    console.error("photo for trip not found: ObjectID = " + objectid);
+                } else {
+                    photos.push(photo["url"]);
+                }
             }
+            data["photoURLs"] = photos;
         }
-        data["photoURLs"] = photos;
 
         data.ownerUser = await getUserData(data.owner);
 
@@ -104,13 +108,10 @@ export const formatTrips = async (data: any): Promise<any> => {
             }
         }
 
-        // Returning early if the "areas" field doesn't exist
-        if (!data.hasOwnProperty("areas")) {
-            return data;
+        if (data.hasOwnProperty("areas")) {
+            // Adding a field called "areasNames", which maps each area's ObjectId to its corresponding destination's name
+            data["areaNames"] = await formatDestinations(data.areas);
         }
-
-        // Adding a field called "areasNames", which maps each area's ObjectId to its corresponding destination's name
-        data["areaNames"] = await formatDestinations(data.areas);
     } catch (error: any) {
         console.error("Error processing trip data for response: " + error);
     }

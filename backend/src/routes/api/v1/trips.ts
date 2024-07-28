@@ -249,16 +249,29 @@ router.post('/', jwtCheck, async function(req: Request, res: Response, _next: Ne
 /* PUT (update) a trip's itinerary information given uuid and if authorized. */
 router.put('/:uuid/trip_items', jwtCheck, async function (req: Request, res: Response, _next: NextFunction) {
   // TODO: implement alongside sockets?
+  // Establishing that the user is logged-in
+  const token = req.headers.authorization;
+  if (!token) {
+    return res.status(401).send({"error": "Missing authentication"});
+  }
+  const sub = jwtDecode(token)["sub"];
+
+  // Getting trip data to check if trip exists, and to find the members
   let data = null;
   try {
-    data = await tripModel.findById(req.params.uuid, "trip_items");
+    data = await tripModel.findById(req.params.uuid, "members trip_items");
   } catch (error: any) {
     console.error(error);
     return res.status(500).send();
   }
-
+  // Sending a 404 response if the trip does not exist
   if (data === null) {
     return res.status(404).send();
+  }
+
+  // Checking if the user is authenticated to edit trip data
+  if (!data["members"].includes(sub)) {
+    return res.status(401).send({"error": "Unauthorized"});
   }
 
   // Checking if the provided trip items have any differences to the list in the database
@@ -280,16 +293,29 @@ router.put('/:uuid/trip_items', jwtCheck, async function (req: Request, res: Res
 /* PUT (update) a trip's budget information given uuid and if authorized. */
 router.put('/:uuid/budget', jwtCheck, async function (req: Request, res: Response, _next: NextFunction) {
   // TODO: implement alongside sockets?
+  // Establishing that the user is logged-in
+  const token = req.headers.authorization;
+  if (!token) {
+    return res.status(401).send({"error": "Missing authentication"});
+  }
+  const sub = jwtDecode(token)["sub"];
+
+  // Getting trip data to check if trip exists, and to find the members
   let data = null;
   try {
-    data = await tripModel.findById(req.params.uuid, "budget");
+    data = await tripModel.findById(req.params.uuid, "members budget");
   } catch (error: any) {
     console.error(error);
     return res.status(500).send();
   }
-
+  // Sending a 404 response if the trip does not exist
   if (data === null) {
     return res.status(404).send();
+  }
+
+  // Checking if the user is authenticated to edit trip data
+  if (!data["members"].includes(sub)) {
+    return res.status(401).send({"error": "Unauthorized"});
   }
 
   // Checking if the provided budget has any differences to the list in the database
@@ -310,16 +336,29 @@ router.put('/:uuid/budget', jwtCheck, async function (req: Request, res: Respons
 
 /* PUT (update) a trip's management settings given uuid and if authorized. */
 router.put('/:uuid/management', jwtCheck, async function (req: Request, res: Response, _next: NextFunction) {
+  // Establishing that the user is logged-in
+  const token = req.headers.authorization;
+  if (!token) {
+    return res.status(401).send({"error": "Missing authentication"});
+  }
+  const sub = jwtDecode(token)["sub"];
+
+  // Getting trip data to check if trip exists, and to find the members
   let data = null;
   try {
-    data = await tripModel.findById(req.params.uuid, "owner members private");
+    data = await tripModel.findById(req.params.uuid, "owners members private");
   } catch (error: any) {
     console.error(error);
     return res.status(500).send();
   }
-
+  // Sending a 404 response if the trip does not exist
   if (data === null) {
     return res.status(404).send();
+  }
+
+  // Checking if the user is authenticated to edit trip data
+  if (!data["members"].includes(sub)) {
+    return res.status(401).send({"error": "Unauthorized"});
   }
 
   // Checking if the provided list of settings has any differences to the list in the database
@@ -418,13 +457,14 @@ router.put("/:uuid/picture", [tripPictureFields, jwtCheck], async function(req: 
 
 /* PUT (update) a trip's information given uuid and if authorized. */
 router.put('/:uuid', jwtCheck, async function (req: Request, res: Response, _next: NextFunction) {
-  // get the sub token
-  const payload = (req as any).auth.payload;
-  const sub = payload.sub;
-  if (!sub) {
-    return res.status(400).json({ error: { message: "The sub token is missing!" } });
+  // Establishing that the user is logged-in
+  const token = req.headers.authorization;
+  if (!token) {
+    return res.status(401).send({"error": "Missing authentication"});
   }
+  const sub = jwtDecode(token)["sub"];
 
+  // Getting trip data to check if trip exists, and to find the members
   let data = null;
   try {
     data = await tripModel.findById(req.params.uuid);
@@ -432,9 +472,14 @@ router.put('/:uuid', jwtCheck, async function (req: Request, res: Response, _nex
     console.error(error);
     return res.status(500).send();
   }
-
+  // Sending a 404 response if the trip does not exist
   if (data === null) {
     return res.status(404).send();
+  }
+
+  // Checking if the user is authenticated to edit trip data
+  if (!data["members"].includes(sub)) {
+    return res.status(401).send({"error": "Unauthorized"});
   }
 
   // Checking if the provided list of fields has any differences compared to the trip from the database

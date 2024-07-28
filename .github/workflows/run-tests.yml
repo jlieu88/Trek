@@ -6,6 +6,7 @@ on:
   pull_request:
     branches:
       - "project_[0-9]*"
+      - "final_project*"
 jobs:
   frontend:
     name: Test frontend

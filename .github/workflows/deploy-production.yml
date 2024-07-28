@@ -7,6 +7,7 @@ on:
     branches:
       - "project_[0-9]"
       - "main"
+      - "final_project"
   workflow_dispatch: {}
 jobs:
   deploy:

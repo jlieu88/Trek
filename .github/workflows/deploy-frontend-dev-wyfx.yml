@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - "project_[0-9]-dev"
+      - "final_project-dev"
 jobs:
   deploy:
     name: Deploy FE Dev

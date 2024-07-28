@@ -6,9 +6,9 @@ name: Build Backend
 on:
   # Triggers the workflow on push or pull request events
   push:
-    branches: [ "main", "project_[0-9]" ]
+    branches: [ "main", "project_[0-9]", "final_project" ]
   pull_request:
-    branches: [ "main", "project_[0-9]", "project_[0-9]-dev" ]
+    branches: [ "main", "project_[0-9]", "project_[0-9]-dev", "final_project", "final_project-dev" ]
 
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:

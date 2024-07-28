@@ -74,15 +74,15 @@ export const removeFields = (data: any, fields: string[]): any => {
 // Function to process trip data from MongoDB for use in frontend
 export const formatTrips = async (data: any): Promise<any> => {
     try {
-        // Replacing the "mainImage" field with the corresponding URL
+        // Adding a field called "mainImageURL", mapping the "mainImage" field to the corresponding URL
         const mainImage: any = await S3FileModel.findById(data["mainImage"]);
         if (mainImage === null) {
             console.error("mainImage for trip not found: ObjectID = " + data["mainImage"]);
         } else {
-            data["mainImage"] = mainImage["url"];
+            data["mainImageURL"] = mainImage["url"];
         }
 
-        // Replacing each ObjectID in the "photos" field with their corresponding S3Files' URLs
+        // Adding a field called "photoURLS", mapping each ObjectID in the "photos" field to their corresponding S3Files' URLs
         const photos = [];
         for (const objectid of data["photos"]) {
             const photo = await S3FileModel.findById(objectid);
@@ -92,12 +92,7 @@ export const formatTrips = async (data: any): Promise<any> => {
                 photos.push(photo["url"]);
             }
         }
-        data["photos"] = photos;
-
-        // Returning early if the "areas" field doesn't exist
-        if (!data.hasOwnProperty("areas")) {
-            return data;
-        }
+        data["photoURLs"] = photos;
 
         data.ownerUser = await getUserData(data.owner);
 
@@ -108,8 +103,14 @@ export const formatTrips = async (data: any): Promise<any> => {
                 data.nonOwnerUsers.push(userData);
             }
         }
-        // Replacing each ObjectID in the "areas" field with the corresponding Destination's name
-        data.areas = await formatDestinations(data.areas);
+
+        // Returning early if the "areas" field doesn't exist
+        if (!data.hasOwnProperty("areas")) {
+            return data;
+        }
+
+        // Adding a field called "areasNames", which maps each area's ObjectId to its corresponding destination's name
+        data["areaNames"] = await formatDestinations(data.areas);
     } catch (error: any) {
         console.error("Error processing trip data for response: " + error);
     }
@@ -120,20 +121,19 @@ export const formatTrips = async (data: any): Promise<any> => {
 // Function to process user data from MongoDB for use in frontend
 export const formatUsers = async (data: any): Promise<any> => {
     try {
-        // Replacing the "uploadedProfilePicture" field with the corresponding URL
+        // Adding a the "uploadedProfilePicture" field, mapping the "uploadedProfilePicture" field to the corresponding URL
         if (data.hasOwnProperty("uploadedProfilePicture")) {
             const uploadedProfilePicture: any = await S3FileModel.findById(data["uploadedProfilePicture"]);
             if (uploadedProfilePicture === null) {
                 console.error("uploadedProfilePicture for user not found: ObjectID = " + data["mainImage"]);
             } else {
-                data["uploadedProfilePicture"] = uploadedProfilePicture["url"];
+                data["uploadedProfilePictureURL"] = uploadedProfilePicture["url"];
             }
         }
     } catch (error: any) {
         console.error("Error processing user data for response: " + error);
     }
 };
-
 
 // Helper function to pull relevant user data from database for use in trips
 const getUserData = async (data: any): Promise<any> => {
@@ -152,7 +152,6 @@ const formatDestinations = async (data: any): Promise<any> => {
                 collection: "destinations",
                 id: objectid
             });
-            // console.log(destination);
             if (destination === null) {
                 console.error("area for trip not found: ObjectID = " + objectid);
             } else {

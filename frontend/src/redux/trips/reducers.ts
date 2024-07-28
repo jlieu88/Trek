@@ -29,6 +29,7 @@ const emptyTrip: Trip = {
     desc: "",
     dest: [],
     areas: [],
+    areaNames: [],
     // destination: "",
     // destinations: [],
     image: "",
@@ -46,6 +47,8 @@ const emptyTrip: Trip = {
     expenditures: [],
     mainImage: "",
     trip_items: [],
+    mainImageURL: "",
+    photoURLs: [],
 };
 
 const INITIAL_STATE = {

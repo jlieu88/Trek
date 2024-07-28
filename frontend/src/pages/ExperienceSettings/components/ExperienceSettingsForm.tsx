@@ -19,6 +19,12 @@ import {useEffect, useState} from "react";
 import {getAuthdUserAsync, putUserExperienceAsync} from "../../../redux/users/thunks.ts";
 import {User, UserExperience} from "@trek-types/user.ts";
 
+interface ExperienceForm extends UserExperience {
+    budgetAccommodation: [number, number]
+    budgetActivities: [number, number]
+    budgetDining: [number, number]
+}
+
 const ExperienceSettingsForm = () => {
     const dispatch = useDispatch<AppDispatch>();
     const {user, getAccessTokenSilently, isAuthenticated} = useAuth0()
@@ -49,7 +55,7 @@ const ExperienceSettingsForm = () => {
     }, [dispatch, getAccessTokenSilently, subtoken]);
 
     const profile = useSelector((state: {user: {self: User}}) => state.user.self);
-    const [exp, setExp] = useState<UserExperience>({
+    const [exp, setExp] = useState<ExperienceForm>({
         accommodationBudget: {lo: 0, hi: 1000},
         activities: [],
         activitiesBudget: {lo:0, hi: 1000},
@@ -70,11 +76,23 @@ const ExperienceSettingsForm = () => {
         travelStyle: [],
         tripDuration: "",
         visas: [],
+        budgetActivities: [0, 1000],
+        budgetAccommodation: [0, 1000],
+        budgetDining: [0, 1000]
     });
     useEffect(() => {
         if(profile && profile.experience) {
-            setExp(profile.experience); // remove this in a future commit? for some reason this doesn't actually do anything
-            form.setValues(profile.experience)
+            const accommodation = profile.experience.accommodationBudget;
+            const activities = profile.experience.activitiesBudget;
+            const dining = profile.experience.diningBudget;
+            const experienceSettings: ExperienceForm = {
+                ...profile.experience,
+                budgetAccommodation: [accommodation.lo, accommodation.hi],
+                budgetActivities: [activities.lo, activities.hi],
+                budgetDining: [dining.lo, dining.hi]
+            };
+            form.setValues(profile.experience);
+            setExp(experienceSettings); // remove this in a future commit? for some reason this doesn't actually do anything
         }
     }, [profile]);
     const form = useForm({
@@ -123,7 +141,7 @@ const ExperienceSettingsForm = () => {
             accommodationBudget: { lo: values.budgetAccommodation[0], hi: values.budgetAccommodation[1] },
             diningBudget: { lo: values.budgetDining[0], hi: values.budgetDining[1]},
             activitiesBudget: { lo: values.budgetDining[0], hi: values.budgetActivities[1] },
-            tosAgreement: values.termsOfService,
+            tosAgreement: values.tosAgreement,
         };
         dispatch(putUserExperienceAsync({token: token, exp: experience}));
     }
@@ -256,7 +274,7 @@ const ExperienceSettingsForm = () => {
                 />
             </Stack>
             <Box style={{ width: 500 }}>
-            <Title order={6} mt="lg">Accomodation Budget Range</Title>
+            <Title order={6} mt="lg">Accommodation Budget Range</Title>
                 <Text c="dimmed">How much do you typically spend on accomodations per night?</Text>
                 <RangeSlider
                     min={0}
@@ -265,7 +283,7 @@ const ExperienceSettingsForm = () => {
                         { value: 0, label: '$0' },
                         { value: 1000, label: '$1000' },
                     ]}
-                    value={form.values.budgetAccommodation}
+                    value={exp.budgetAccommodation}
                     onChange={(value) =>
                         form.setFieldValue('budgetAccommodation', value)
                     }
@@ -280,7 +298,7 @@ const ExperienceSettingsForm = () => {
                         { value: 0, label: '$0' },
                         { value: 1000, label: '$1000' },
                     ]}
-                    value={form.values.budgetDining}
+                    value={exp.budgetDining}
                     onChange={(value) => form.setFieldValue('budgetDining', value)}
                     label={(value) => `$${value}`}
                 />
@@ -294,7 +312,7 @@ const ExperienceSettingsForm = () => {
                         { value: 0, label: '$0' },
                         { value: 1000, label: '$1000' },
                     ]}
-                    value={form.values.budgetActivities}
+                    value={exp.budgetActivities}
                     onChange={(value) => form.setFieldValue('budgetActivities', value)}
                     label={(value) => `$${value}`}
                 />
@@ -312,6 +330,7 @@ const ExperienceSettingsForm = () => {
                 mt="md"
                 label="I agree to the use of my preferences for personalized experiences and recommendations"
                 key={form.key('tosAgreement')}
+                checked={exp.tosAgreement}
                 {...form.getInputProps('tosAgreement', { type: 'checkbox' })}
             />
             </Box>

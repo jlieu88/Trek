@@ -246,7 +246,7 @@ router.put('/:sub/experience', async function (req: Request, res: Response, _nex
   if (token) {
     const sub = jwtDecode(token)["sub"];
     if (sub !== req.params.sub) {
-      res.status(401).send({message: "Your sub token does not match the one provided"})
+      return res.status(401).send({message: "Your sub token does not match the one provided"})
     }
   }
 

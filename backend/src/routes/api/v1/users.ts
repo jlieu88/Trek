@@ -183,10 +183,10 @@ router.get('/settings', jwtCheck, async function (req: Request, res: Response, _
   let data = null;
   try {
     data = await userModel.findOne({sub: sub}, "settings");
-    res.status(200).send(data);
+    return res.status(200).send(data);
   } catch (error) {
     console.log("error")
-    res.send(error);
+    return res.status(500).send(error);
   }
 
   // TODO: see above here...

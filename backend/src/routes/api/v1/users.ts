@@ -169,12 +169,30 @@ router.get('/', async function (req: Request, res: Response, _next: NextFunction
 
 /* TODO: discuss if based off username or authentication */
 /* GET authenticated user settings. */
-router.get('/settings', async function (req: Request, res: Response, _next: NextFunction) {
-  res.send('Get the profile picture of the given username.');
+router.get('/settings', jwtCheck, async function (req: Request, res: Response, _next: NextFunction) {
+  console.log("Fetching user settings")
+
+
+  const token = req.headers.authorization;
+  let sub = null;
+  if(token) {
+    sub = jwtDecode(token)["sub"];
+  }
+  console.log(sub);
+
+  let data = null;
+  try {
+    data = await userModel.findOne({sub: sub}, "settings");
+    res.status(200).send(data);
+  } catch (error) {
+    console.log("error")
+    res.send(error);
+  }
+
   // TODO: see above here...
   /* const data = await userModel.findOne({"???": req.get("token")}, "settings");
   res.json(data); */
-  res.status(404).send();
+  // res.status(404).send();
 });
 
 /* POST (create) a new user. */
@@ -206,10 +224,10 @@ router.post('/', async function (req: Request, res: Response, _next: NextFunctio
 
 /* TODO: discuss if based off username or authentication */
 /* PUT (update) a user's settings. */
-router.put('/:username/settings', async function (req: Request, res: Response, _next: NextFunction) {
+router.put('/:subtoken/settings', async function (req: Request, res: Response, _next: NextFunction) {
   let data = null;
   try {
-    data = await userModel.findOne({ "username": req.params.username }, "settings");
+    data = await userModel.findOne({ "sub": req.params.subtoken}, "settings");
   } catch (error: any) {
     console.error(error);
     res.status(500).send();
@@ -315,7 +333,7 @@ router.put('/:subtoken/picture', upload.single("uploadedProfilePicture"), async 
   }
 
   // Updating various fields in the user data obtained from the database
-  userData = new userModel({ 
+  userData = new userModel({
     ...userData,
     ...req.body,
     "uploadedProfilePicture": (uploadedProfilePicture !== undefined) ? uploadedProfilePicture["_id"] : undefined,

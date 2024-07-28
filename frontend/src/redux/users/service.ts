@@ -16,7 +16,7 @@ const getAuthdUser = async(token: string, subtoken: string, name: string, email:
             sub: subtoken,
             name: name,
             email: email,
-            image: picture,
+            picture: picture,
         })
     });
     if (response.ok) {
@@ -61,8 +61,9 @@ const putUserSettings = async(username: string, settings: Settings) => {
     return await response.json();
 }
 
-const getUserByID = async(uuid: string) => {
-    const response = await fetch(`${API_URL}users/id/${uuid}`, {
+const getUserBySub = async(subtoken: string) => {
+    console.log(subtoken);
+    const response = await fetch(`${API_URL}users/id/${subtoken}`, {
         method: 'GET',
     });
     return await response.json();
@@ -88,6 +89,6 @@ export default {
     getUserSettings,
     putUser,
     putUserSettings,
-    getUserByID,
+    getUserBySub,
     putUserExperience
 }

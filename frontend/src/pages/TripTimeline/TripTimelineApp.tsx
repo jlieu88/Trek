@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import {useContext, useEffect} from "react";
 import { Grid, GridCol, Title, Text, Flex, rem, Button } from "@mantine/core";
 import { DragDropContext, OnDragEndResponder } from "@hello-pangea/dnd";
 import { IconCalendarEvent } from "@tabler/icons-react";
@@ -10,7 +10,7 @@ import {useDispatch, useSelector} from "react-redux";
 import {AppDispatch} from "../../redux/store.ts";
 import {getTripAsync} from "../../redux/trips/thunks.ts";
 import {Trip} from "@trek-types/trip.ts";
-
+import {UserContext} from "../../App.tsx";
 
 const TripTimelineApp = () => {
 
@@ -19,22 +19,17 @@ const TripTimelineApp = () => {
     document.title = "Trip Timeline";
   }, []);
 
-  const {isAuthenticated, getAccessTokenSilently} = useAuth0();
+  const {isAuthenticated} = useAuth0();
   const tripUUID = useParams().uuid as string;
   const dispatch = useDispatch<AppDispatch>();
   const trip = useSelector((state: {trip: {current: Trip}}) => state.trip.current);
+  const userContext = useContext(UserContext);
 
   useEffect(() => {
-    let token = null;
-    (async () => {
-      token = await getAccessTokenSilently();
-
-    })()
-    if (isAuthenticated && token) {
-      dispatch(getTripAsync({uuid: tripUUID, token: token}));
+    if (tripUUID) {
+      dispatch(getTripAsync({ uuid: tripUUID, token: userContext.token }));
     }
-  }, [dispatch, isAuthenticated]);
-  // const [selectedDate, setSelectedDate] = useState<Date | null>(null);
+  }, [dispatch, userContext, isAuthenticated]);
 
 
   const handleDragEnd: OnDragEndResponder = (result) => {

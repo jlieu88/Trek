@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import {useContext, useEffect} from "react";
 import GeneralForm from "./GeneralForm";
 import PeopleForm from "./PeopleForm";
 import TodoForm from "./TodoForm";
@@ -11,12 +11,19 @@ import {Trip} from "@trek-types/trip.ts";
 import {getTripAsync} from "../../redux/trips/thunks.ts";
 import {useParams} from "react-router-dom";
 import {AppDispatch} from "../../redux/store.ts";
+import {UserContext} from "../../App.tsx";
 
 // React component for Trip Details page
 const TripDetailsApp = (): JSX.Element => {
-    const {isAuthenticated, getAccessTokenSilently} = useAuth0();
+    const {isAuthenticated} = useAuth0();
     const tripUUID = useParams().uuid as string;
     const dispatch = useDispatch<AppDispatch>();
+    const userContext = useContext(UserContext);
+
+    /** Set Page Title To "Trip Details" */
+    useEffect(() => {
+        document.title = "Trip Details";
+    }, []);
 
     /** Set Page Title To "Trip Details" */
     useEffect(() => {
@@ -24,15 +31,10 @@ const TripDetailsApp = (): JSX.Element => {
     }, []);
 
     useEffect(() => {
-        let token = null;
-        (async () => {
-            token = await getAccessTokenSilently();
-
-        })()
-        if (isAuthenticated && token) {
-            dispatch(getTripAsync({uuid: tripUUID, token: token}));
+        if (tripUUID) {
+            dispatch(getTripAsync({ uuid: tripUUID, token: userContext.token }));
         }
-    }, [dispatch, isAuthenticated]);
+    }, [dispatch, userContext, isAuthenticated]);
 
     const trip = useSelector((state: {trip: {current: Trip}}) => state.trip.current);
     if (trip.owner != "") {
@@ -55,7 +57,6 @@ const TripDetailsApp = (): JSX.Element => {
             </div>
         )
     }
-
 }
 
 

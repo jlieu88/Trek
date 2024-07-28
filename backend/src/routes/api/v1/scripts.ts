@@ -99,12 +99,15 @@ export const formatTrips = async (data: any): Promise<any> => {
             return data;
         }
 
-        data.owner = await getUserData(data.owner);
+        data.ownerUser = await getUserData(data.owner);
 
-        data.members = await Promise.all(data.members.map(async (member: any) => {
-            return await getUserData(member);
-        }));
-        
+        data.nonOwnerUsers = [];
+        for (const member of data.members) {
+            const userData = await getUserData(member);
+            if (userData) {
+                data.nonOwnerUsers.push(userData);
+            }
+        }
         // Replacing each ObjectID in the "areas" field with the corresponding Destination's name
         data.areas = await formatDestinations(data.areas);
     } catch (error: any) {

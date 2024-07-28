@@ -33,10 +33,11 @@ const theme = createTheme({
 });
 
 
-export const UserContext = createContext({token: "", subtoken: "", name: "", email: "", image: ""});
+export const UserContext = createContext({token: "", subtoken: "", name: "", email: "", picture: ""});
 
 function App() {
-  const [userContext, setUserContext] = useState({token: "", subtoken: "from app", name: "", email: "", image: ""});
+  const [userContext, setUserContext] = useState({token: "", subtoken: "from app", name: "", email: "", picture: ""});
+
   const {isAuthenticated, user, getAccessTokenSilently} = useAuth0();
   const dispatch = useDispatch<AppDispatch>();
 
@@ -50,7 +51,7 @@ function App() {
             const email = user?.email ?? "";
             const picture = user?.picture ?? "";
 
-            setUserContext({token, subtoken, name, email, image: picture});
+            setUserContext({token, subtoken, name, email, picture});
             dispatch(getAuthdUserAsync({token, subtoken, name, email, picture}));
           }
     })();

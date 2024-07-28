@@ -1,7 +1,7 @@
 import {createSlice} from "@reduxjs/toolkit";
 import {
     getAuthdUserAsync,
-    getUserAsync, getUserByIDAsync,
+    getUserAsync, getUserBySubAsync,
     getUserByUsernameAsync,
     getUserSettingsAsync,
     putUserAsync, putUserExperienceAsync,
@@ -55,7 +55,7 @@ const usersSlice = createSlice({
                     state.requestedUsers.push(action.payload);
                 }
             })
-            .addCase(getUserByIDAsync.fulfilled, (state, action) => {
+            .addCase(getUserBySubAsync.fulfilled, (state, action) => {
                 const existingUserIndex = state.requestedUsers.findIndex(user => user._id === action.payload._id);
 
                 if (existingUserIndex !== -1) {

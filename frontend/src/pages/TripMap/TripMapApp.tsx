@@ -12,7 +12,6 @@ import * as Y from 'yjs';
 import {HocuspocusProvider} from '@hocuspocus/provider';
 import {CollaborationCursor} from '@tiptap/extension-collaboration-cursor';
 import {AppDispatch} from '../../redux/store.ts';
-import {tripUUID} from "@trek-types/examples/sampleUUIDS.ts";
 import { useAuth0 } from '@auth0/auth0-react';
 import { UserContext } from '../../App.tsx';
 import {useParams} from 'react-router-dom';
@@ -28,15 +27,16 @@ const TripMapApp = () => {
 
   const { isAuthenticated } = useAuth0();
   const userContext = useContext(UserContext);
-  const uuid = useParams().uuid;
+  const tripUUID = useParams().uuid;
 
   const dispatch = useDispatch<AppDispatch>();
 
   useEffect(() => {
-    if (isAuthenticated) {
+    if (tripUUID) {
+      console.log(tripUUID);
       dispatch(getTripAsync({ uuid: tripUUID, token: userContext.token }));
     }
-  }, [dispatch, isAuthenticated, userContext]);
+  }, [dispatch, userContext, isAuthenticated]);
 
   // const trip = useSelector((state: State) => state.trip);
   const trip = useSelector((state: {trip: {current: Trip}}) => state.trip.current);
@@ -46,7 +46,7 @@ const TripMapApp = () => {
   // const user = "hello";
 
   const provider = new HocuspocusProvider({
-      name: uuid ?? "",
+      name: tripUUID ?? "",
       url: `${uri}/collaboration`,
       document: doc,
       parameters: {

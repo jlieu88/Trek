@@ -6,10 +6,12 @@ import { useDispatch, useSelector } from "react-redux";
 import { Trip } from "@trek-types/trip.ts";
 import { User } from "@trek-types/user.ts"
 import { useEffect, useState } from "react";
-import {getUserByIDAsync} from "../../redux/users/thunks.ts";
+import {getUserBySubAsync} from "../../redux/users/thunks.ts";
 import { AppDispatch } from "../../redux/store.ts";
 // import { putTripAsync } from "../../redux/trips/thunks.ts";
 import { clearRequested } from "../../redux/users/reducers.ts";
+import {putTripAsync} from "../../redux/trips/thunks.ts";
+import {useAuth0} from "@auth0/auth0-react";
 
 // React component for listing all the people already in the trip, and for adding more if necessary
 const PeopleForm = (): JSX.Element => {
@@ -19,9 +21,10 @@ const PeopleForm = (): JSX.Element => {
     useEffect(() => {
         dispatch(clearRequested());
         if (trip.members === undefined) return;
-        for (const member of trip.members) {
-            if (member === 'hello') continue; // skip "authenticated" user
-            dispatch(getUserByIDAsync(member));
+        for (const sub of trip.members) {
+            if(sub) {
+                dispatch(getUserBySubAsync(sub));
+            }
         }
     }, [dispatch, trip.members]);
 
@@ -60,16 +63,30 @@ const ShareTripModal = (): JSX.Element => {
     const dispatch = useDispatch<AppDispatch>();
     void dispatch; // TOOD delete
 
+    const {isAuthenticated, getAccessTokenSilently} = useAuth0();
+    let token = "";
+
     const trip = useSelector((state: { trip: { current: Trip } }) => state.trip.current);
     const [usernames, setUsernames] = useState(trip.nonOwnerUsers?.map(user => user._id));
     const [opened, { open, close }] = useDisclosure(false);
 
-    // useEffect(() => {
-    //    dispatch(putTripAsync({uuid: trip._id, trip: {...trip, members:members}}))
-    // }, [members]);
     useEffect(() => {
         setUsernames(trip.members);
     }, [trip.members]);
+
+    useEffect(() => {
+        (async () => {
+            token = await getAccessTokenSilently()
+        })()
+    }, [isAuthenticated])
+
+    function handleMemberEdit(newMembers: string[]) {
+        dispatch(putTripAsync({
+            token: token,
+            uuid: trip._id,
+            trip: {...trip, members: newMembers}
+        }));
+    }
 
     return (
         <>
@@ -79,8 +96,8 @@ const ShareTripModal = (): JSX.Element => {
                     <TextInput label="Remove member" placeholder="Member username" className={classes.modalInput} /> */}
                     <TagsInput
                         label="Edit members in trip"
-                        value={usernames && usernames.filter((member) => member !== 'hello')}
-                        // onChange={(newMembers) => {dispatch(putTripAsync({uuid: trip._id, trip: {...trip, members:newMembers}}))}}
+                        value={usernames && usernames.filter((member) => member !== trip.owner)}
+                        onChange={handleMemberEdit}
                     />
                     <TextInput label="Set new owner" placeholder="Member username" classNames={{root: classes.importantModalInput}} />
                     <Button className={classes.modalInput} style={{float: "right", marginBottom: "1em"}} >Submit</Button>

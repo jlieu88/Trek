@@ -121,7 +121,9 @@ router.get('/:uuid', returnTripIfPublic, async function(req: Request, res: Respo
     return res.status(401).send();
   }
 
-  res.json(await formatTrips(removeFields(data, ["trip_items", "__v"])));
+  const formattedResult = await formatTrips(removeFields(data, ["trip_items", "__v"]));
+
+  res.json(formattedResult);
 });
 
 /* GET a particular trip's itinerary information (ie. trip_items) given UUID if authorized. */
@@ -412,6 +414,7 @@ router.put("/:uuid/picture", [upload.single("mainImage"), jwtCheck], async funct
     // TODO: add method to delete old photos or add new photos for the "photos" field
   };
   try {
+    // @ts-ignore
     await data.save();
   } catch (error: any) {
     console.error(error);

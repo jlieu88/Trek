@@ -60,7 +60,7 @@ const ProfileSettingsForm = () => {
                 home: profile.home ?? '',
                 currentlyAt: profile.currentlyAt ?? '',
                 facebook: getSocialLink(profile, 'facebook') || '',
-                instagram: getSocialLink(profile, 'insta') || '',
+                instagram: getSocialLink(profile, 'instagram') || '',
                 twitter: getSocialLink(profile, 'twitter') || '',
                 youtube: getSocialLink(profile, 'youtube') || '',
             });
@@ -78,8 +78,8 @@ const ProfileSettingsForm = () => {
     async function handleSubmit(values: {name: string, home: string, currentlyAt: string, bio: string, facebook: string, twitter: string, youtube: string, instagram: string}) {
         const sub = user?.sub ?? "";
         const links = [];
-        if (values.facebook.trim() !== '') links.push({ type: 'facebewk', url: values.facebook});
-        if (values.instagram.trim() !== '') links.push({ type: 'insta', url: values.instagram});
+        if (values.facebook.trim() !== '') links.push({ type: 'facebook', url: values.facebook});
+        if (values.instagram.trim() !== '') links.push({ type: 'instagram', url: values.instagram});
         if (values.twitter.trim() !== '') links.push({ type: 'twitter', url: values.twitter});
         if (values.youtube.trim() !== '') links.push({ type: 'youtube', url: values.youtube});
         dispatch(putUserAsync({...profile, sub: sub, name:values.name, home:values.home, currentlyAt:values.currentlyAt, description:values.bio, links:links, interests:interests}));

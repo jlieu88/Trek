@@ -46,10 +46,10 @@ export const putUserSettingsAsync = createAsyncThunk(
     }
 )
 
-export const getUserByIDAsync = createAsyncThunk(
+export const getUserBySubAsync = createAsyncThunk(
     userActions.GET_USER_BY_ID,
-    async (uuid: string) => {
-        return await UsersService.getUserByID(uuid);
+    async (sub: string) => {
+        return await UsersService.getUserBySub(sub);
     }
 )
 

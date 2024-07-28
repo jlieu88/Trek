@@ -37,7 +37,7 @@ class ErrorBoundary extends React.Component<Props, State> {
                             already notified. Try refreshing the page.
                         </Text>
                         <Group justify="center">
-                            <Button variant="white" size="md">
+                            <Button variant="white" size="md" onClick={() => location.reload()}>
                                 Refresh the page
                             </Button>
                         </Group>

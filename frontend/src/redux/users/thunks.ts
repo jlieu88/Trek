@@ -27,8 +27,8 @@ export const getUserByUsernameAsync = createAsyncThunk(
 
 export const getUserSettingsAsync = createAsyncThunk(
     userActions.GET_SETTINGS,
-    async () => {
-        return await UsersService.getUserSettings();
+    async (token: string) => {
+        return await UsersService.getUserSettings(token);
     }
 )
 
@@ -41,8 +41,8 @@ export const putUserAsync = createAsyncThunk(
 
 export const putUserSettingsAsync = createAsyncThunk(
     userActions.PUT_SETTINGS,
-    async (payload: {username: string, settings: Settings}) => {
-        return await UsersService.putUserSettings(payload.username, payload.settings);
+    async (payload: {token: string, settings: Settings}) => {
+        return await UsersService.putUserSettings(payload.token, payload.settings);
     }
 )
 

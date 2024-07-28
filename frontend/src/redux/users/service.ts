@@ -32,11 +32,14 @@ const getUser = async(username: string) => {
     return response.json();
 }
 
-const getUserSettings = async() => {
+const getUserSettings = async(token: string) => {
     const response = await fetch(`${API_URL}users/settings`, {
-        method: 'GET'
+        method: 'GET',
+        headers: {
+            'Authorization': `Bearer: ${token}`
+        }
     });
-    return response.json();
+    return await response.json();
 }
 
 const putUser = async(user: User) => {
@@ -50,11 +53,13 @@ const putUser = async(user: User) => {
     return await response.json();
 }
 
-const putUserSettings = async(username: string, settings: Settings) => {
-    const response = await fetch(`${API_URL}users/${username}/settings`, {
+const putUserSettings = async(token: string, settings: Settings) => {
+    const subtoken = jwtDecode(token)["sub"];
+    const response = await fetch(`${API_URL}users/${subtoken}/settings`, {
         method: 'PUT',
         headers: {
-            'Content-Type': 'application/json'
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer: ${token}`
         },
         body: JSON.stringify(settings)
     });

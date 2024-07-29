@@ -13,7 +13,7 @@ import {BasicTrip, Trip} from "@trek-types/trip.ts";
 import {BasicUser} from "@trek-types/user.ts";
 
 const emptyUser: BasicUser = {
-    email: "", _id: "", name: "", profilePicture: "", username: ""
+    email: "", _id: "", name: "", profilePicture: "", username: "", sub: ""
 };
 
 const emptyTrip: Trip = {

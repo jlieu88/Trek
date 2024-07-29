@@ -27,7 +27,6 @@ const usersSlice = createSlice({
     extraReducers: (builder) => {
         builder
             .addCase(getAuthdUserAsync.fulfilled, (state, action) => {
-
                 state.self = action.payload;
             })
             .addCase(getAuthdUserAsync.rejected, () => {

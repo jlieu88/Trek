@@ -44,7 +44,6 @@ router.get('/s3/:key', async function (req, res, _next) {
 /* GET list of trips. */
 // TODO: migrate to users.ts
 router.get('/', jwtCheck, async function (req: Request, res: Response, next: NextFunction) {
-  console.log("Attempting to get list of tripsasdjaksdjklas");
   const payload = (req as any).auth.payload;
   const sub = payload.sub;
   try {
@@ -55,7 +54,6 @@ router.get('/', jwtCheck, async function (req: Request, res: Response, next: Nex
     if (!user?.trips) {
       return res.status(404).json({ error: { message: "There are no trips found for this user" } });
     }
-    // console.log(JSON.stringify(user));
     const tripUUIDS: string[] = user?.trips ?? [];
     const basicTrips = [];
     for (const uuid of tripUUIDS) {
@@ -63,8 +61,6 @@ router.get('/', jwtCheck, async function (req: Request, res: Response, next: Nex
       if (trip) basicTrips.push(await formatTrips(trip));
     }
 
-    console.log("BASIC TRIPS ====================")
-    console.log(basicTrips);
     return res.json(basicTrips);
   } catch (error) {
     return res.status(500).send("Error occurred: " + error);
@@ -422,7 +418,7 @@ router.put("/:uuid/picture", [tripPictureFields, jwtCheck], async function(req: 
       "uploaded_at": Date.now(),
     });
   }
-  
+
   // Creating MongoDB S3Files corresponding to the paths to the saved "photos", if they were passed to the endpoint
   const photoFiles = (req.files as any)["photos"];
   let photos: any[] = [];
@@ -478,7 +474,7 @@ router.put('/:uuid', jwtCheck, async function (req: Request, res: Response, _nex
   }
 
   // Checking if the user is authenticated to edit trip data
-  if (!data["members"].includes(sub)) {
+  if (!data["members"].includes(sub) && data["owner"] !== sub) {
     return res.status(401).send({"error": "Unauthorized"});
   }
 
@@ -489,10 +485,11 @@ router.put('/:uuid', jwtCheck, async function (req: Request, res: Response, _nex
   }
   delete req.body["mainImage"];
 
+  // WARNING: This breaks the endpoint since areas is sent as an array of object IDs
   // Updating the "areas" field of the trip and adding locations to database if they don't already exist
-  const areas = await Promise.all(
-    (req.body["areas"] as any[]).map(area => storeAreaIfNotExists(area["OsmId"], area["OsmType"])
-  ));
+  // const areas = await Promise.all(
+  //   (req.body["areas"] as any[]).map(area => storeAreaIfNotExists(area["OsmId"], area["OsmType"])
+  // ));
 
   // Updating the trip in the database
   tripData = new tripModel({
@@ -502,7 +499,8 @@ router.put('/:uuid', jwtCheck, async function (req: Request, res: Response, _nex
     },
     ...tripData,
     ...req.body,
-    areas: areas.map(OsmId => new mongoose.Types.ObjectId(OsmId))
+    // WARNING: This breaks the endpoint since areas is sent as an array of object IDs
+    // areas: areas.map(OsmId => new mongoose.Types.ObjectId(OsmId))
   });
   tripData.isNew = false;
   try {
@@ -513,7 +511,7 @@ router.put('/:uuid', jwtCheck, async function (req: Request, res: Response, _nex
   }
 
   // Removing the "trip_items", "owner", and other unchanged fields before responding with the trip data
-  res.json(formatTrips(removeFields(tripData, ["budget", "owner", "members", "private", "trip_items", "__v"])));
+  res.json(await formatTrips(removeFields(tripData, ["private", "trip_items", "__v"])));
 });
 
 /* DELETE a trip's information given uuid and if authorized. */

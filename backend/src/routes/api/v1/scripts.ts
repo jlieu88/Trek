@@ -134,6 +134,7 @@ export const formatUsers = async (data: any): Promise<any> => {
     } catch (error: any) {
         console.error("Error processing user data for response: " + error);
     }
+    return data;
 };
 
 // Helper function to pull relevant user data from database for use in trips

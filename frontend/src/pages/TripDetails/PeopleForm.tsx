@@ -6,12 +6,11 @@ import { useDispatch, useSelector } from "react-redux";
 import { Trip } from "@trek-types/trip.ts";
 import { User } from "@trek-types/user.ts"
 import {useContext, useEffect, useState} from "react";
-import {getUserBySubAsync, getUserByUsernameAsync} from "../../redux/users/thunks.ts";
+import {getUserBySubAsync} from "../../redux/users/thunks.ts";
 import UsersService from '../../redux/users/service.ts';
 import { AppDispatch } from "../../redux/store.ts";
 import { clearRequested } from "../../redux/users/reducers.ts";
 import {putTripAsync} from "../../redux/trips/thunks.ts";
-import {useAuth0} from "@auth0/auth0-react";
 import {UserContext} from "../../App.tsx";
 import {useParams} from "react-router-dom";
 
@@ -62,7 +61,7 @@ const PeopleForm = (): JSX.Element => {
 
 // React component for a button with an "add" symbol
 const ShareTripModal = (): JSX.Element => {
-    const tripUUID = useParams().uuid;
+    const tripUUID = useParams().uuid as string;
     const dispatch = useDispatch<AppDispatch>();
     const token = useContext(UserContext).token;
 

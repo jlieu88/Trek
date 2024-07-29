@@ -1,7 +1,7 @@
 export interface Message {
     id: number;
-    text: string;
-    sender: 'user' | 'bot';
+    text: string | null;
+    sender: 'user' | 'assistant';
     timestamp: Date;
 }
 

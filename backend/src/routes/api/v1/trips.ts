@@ -72,7 +72,6 @@ router.get('/', jwtCheck, async function (req: Request, res: Response, next: Nex
   }
 });
 
-
 async function returnTripIfPublic(req: Request, res: Response, next: NextFunction) {
   let data = null;
   try {
@@ -106,7 +105,7 @@ router.get('/:uuid', returnTripIfPublic, async function(req: Request, res: Respo
     data = await tripModel.findById(uuid);
 
   } catch (error: any) {
-    console.error("Error in getting trip by UUID:");
+    console.error("Error in getting trip by UUID: " + req.params.uuid);
     console.error(error);
     res.status(500).send();
     return;

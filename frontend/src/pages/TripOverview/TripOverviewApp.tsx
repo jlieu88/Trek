@@ -85,7 +85,11 @@ const TripOverviewApp = () => {
                     <Grid.Col span={6} p={0}>
                         <Paper shadow="xl" h={"100%"} withBorder p={0}>
 
-                            <TripCover tripName={trip.name} tripOwner={trip.owner.sub as string} tripMembers={trip.nonOwnerUsers ? [trip.ownerUser, ...trip.nonOwnerUsers] : [trip.ownerUser]} photoUrl={trip.mainImageURL} />
+                            <TripCover
+                                tripName={trip.name}
+                                tripOwner={typeof trip.owner === 'string' ? trip.owner : trip.owner.sub}
+                                tripMembers={trip.nonOwnerUsers ? [trip.ownerUser, ...trip.nonOwnerUsers] : [trip.ownerUser]}
+                                photoUrl={trip.mainImageURL} />
 
                             <Box pt={20} px={30}>
                                 <Spoiler maxHeight={60} showLabel="Show more" hideLabel="Hide">

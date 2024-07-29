@@ -92,8 +92,8 @@ const ExperienceSettingsForm = () => {
                 budgetActivities: [activities.lo, activities.hi],
                 budgetDining: [dining.lo, dining.hi]
             };
-            form.setValues(profile.experience);
-            setExp(experienceSettings); // remove this in a future commit? for some reason this doesn't actually do anything
+            form.setValues(experienceSettings);
+            setExp(experienceSettings);
         }
     }, [profile]);
     const form = useForm({
@@ -284,10 +284,12 @@ const ExperienceSettingsForm = () => {
                         { value: 0, label: '$0' },
                         { value: 1000, label: '$1000' },
                     ]}
-                    defaultValue={exp.budgetAccommodation}
-                    onChange={(value) =>
-                        form.setFieldValue('budgetAccommodation', value)
-                    }
+                    value={exp.budgetAccommodation}
+                    onChange={(value) => {
+                        console.log(value);
+                        form.setFieldValue('budgetAccommodation', value);
+                        setExp({...exp, budgetAccommodation: value});
+                    }}
                     label={(value) => `$${value}`}
                 />
                 <Title order={6} mt="lg">Dining Budget Range</Title>
@@ -299,8 +301,11 @@ const ExperienceSettingsForm = () => {
                         { value: 0, label: '$0' },
                         { value: 1000, label: '$1000' },
                     ]}
-                    defaultValue={exp.budgetDining}
-                    onChange={(value) => form.setFieldValue('budgetDining', value)}
+                    value={exp.budgetDining}
+                    onChange={(value) => {
+                        form.setFieldValue('budgetDining', value);
+                        setExp({...exp, budgetDining: value});
+                    }}
                     label={(value) => `$${value}`}
                 />
 
@@ -313,8 +318,11 @@ const ExperienceSettingsForm = () => {
                         { value: 0, label: '$0' },
                         { value: 1000, label: '$1000' },
                     ]}
-                    defaultValue={exp.budgetActivities}
-                    onChange={(value) => form.setFieldValue('budgetActivities', value)}
+                    value={exp.budgetActivities}
+                    onChange={(value) => {
+                        form.setFieldValue('budgetActivities', value);
+                        setExp({...exp, budgetActivities: value});
+                    }}
                     label={(value) => `$${value}`}
                 />
             </Box>

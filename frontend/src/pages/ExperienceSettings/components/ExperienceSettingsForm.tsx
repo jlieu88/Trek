@@ -17,7 +17,8 @@ import {AppDispatch} from "../../../redux/store.ts";
 import {useAuth0} from "@auth0/auth0-react";
 import {useEffect, useState} from "react";
 import {getAuthdUserAsync, putUserExperienceAsync} from "../../../redux/users/thunks.ts";
-import {User, UserExperience} from "@trek-types/user.ts";
+import {UserExperience} from "@trek-types/user.ts";
+import {State} from "@trek-types/redux.ts";
 
 interface ExperienceForm extends UserExperience {
     budgetAccommodation: [number, number]
@@ -54,7 +55,7 @@ const ExperienceSettingsForm = () => {
         }
     }, [dispatch, getAccessTokenSilently, subtoken]);
 
-    const profile = useSelector((state: {user: {self: User}}) => state.user.self);
+    const profile = useSelector((state: State) => state.user.self);
     const [exp, setExp] = useState<ExperienceForm>({
         accommodationBudget: {lo: 0, hi: 1000},
         activities: [],
@@ -116,7 +117,7 @@ const ExperienceSettingsForm = () => {
             budgetAccommodation: [exp.accommodationBudget.lo, exp.accommodationBudget.hi] as [number, number], // [0, 1000]
             budgetDining: [exp.diningBudget.lo, exp.diningBudget.hi] as [number, number], // [0, 1000]
             budgetActivities: [exp.activitiesBudget.lo, exp.activitiesBudget.hi] as [number, number], // [0, 1000]
-            termsOfService: exp.tosAgreement,
+            tosAgreement: exp.tosAgreement,
         },
     });
     async function handleSubmit(values : typeof form.values) {
@@ -283,7 +284,7 @@ const ExperienceSettingsForm = () => {
                         { value: 0, label: '$0' },
                         { value: 1000, label: '$1000' },
                     ]}
-                    value={exp.budgetAccommodation}
+                    defaultValue={exp.budgetAccommodation}
                     onChange={(value) =>
                         form.setFieldValue('budgetAccommodation', value)
                     }
@@ -298,7 +299,7 @@ const ExperienceSettingsForm = () => {
                         { value: 0, label: '$0' },
                         { value: 1000, label: '$1000' },
                     ]}
-                    value={exp.budgetDining}
+                    defaultValue={exp.budgetDining}
                     onChange={(value) => form.setFieldValue('budgetDining', value)}
                     label={(value) => `$${value}`}
                 />
@@ -312,7 +313,7 @@ const ExperienceSettingsForm = () => {
                         { value: 0, label: '$0' },
                         { value: 1000, label: '$1000' },
                     ]}
-                    value={exp.budgetActivities}
+                    defaultValue={exp.budgetActivities}
                     onChange={(value) => form.setFieldValue('budgetActivities', value)}
                     label={(value) => `$${value}`}
                 />

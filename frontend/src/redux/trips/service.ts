@@ -90,6 +90,7 @@ const populateTripUsers = async(userSub: string, tripUUID: string) => {
     const data = await response.json();
     const basicUser = {
         _id: data._id,
+        sub: data.sub,
         name: data.name,
         username: data.username,
         profilePicture: data.image,

@@ -25,11 +25,6 @@ const TripDetailsApp = (): JSX.Element => {
         document.title = "Trip Details";
     }, []);
 
-    /** Set Page Title To "Trip Details" */
-    useEffect(() => {
-        document.title = "Trip Details";
-    }, []);
-
     useEffect(() => {
         if (tripUUID) {
             dispatch(getTripAsync({ uuid: tripUUID, token: userContext.token }));

@@ -27,17 +27,15 @@ const usersSlice = createSlice({
     extraReducers: (builder) => {
         builder
             .addCase(getAuthdUserAsync.fulfilled, (state, action) => {
-
                 state.self = action.payload;
             })
             .addCase(getAuthdUserAsync.rejected, () => {
             })
             .addCase(getUserSettingsAsync.fulfilled, (state, action) => {
-                state.settings = action.payload;
+                state.self = {...state.self, settings: action.payload};
             })
             .addCase(putUserSettingsAsync.fulfilled, (state, action) => {
-                if (action.payload.accountLimitedDeals !== undefined && action.payload.accountNewsletterNotifications !== undefined)
-                    state.settings = action.payload;
+                state.self = {...state.self, settings: action.payload};
             })
             .addCase(putUserAsync.fulfilled, (state, action) => {
                 state.self = action.payload;

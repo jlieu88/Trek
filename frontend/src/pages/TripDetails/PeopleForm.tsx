@@ -5,13 +5,14 @@ import ProfileBanner from "./components/ProfileBanner";
 import { useDispatch, useSelector } from "react-redux";
 import { Trip } from "@trek-types/trip.ts";
 import { User } from "@trek-types/user.ts"
-import { useEffect, useState } from "react";
+import {useContext, useEffect, useState} from "react";
 import {getUserBySubAsync} from "../../redux/users/thunks.ts";
+import UsersService from '../../redux/users/service.ts';
 import { AppDispatch } from "../../redux/store.ts";
-// import { putTripAsync } from "../../redux/trips/thunks.ts";
 import { clearRequested } from "../../redux/users/reducers.ts";
 import {putTripAsync} from "../../redux/trips/thunks.ts";
-import {useAuth0} from "@auth0/auth0-react";
+import {UserContext} from "../../App.tsx";
+import {useParams} from "react-router-dom";
 
 // React component for listing all the people already in the trip, and for adding more if necessary
 const PeopleForm = (): JSX.Element => {
@@ -22,7 +23,7 @@ const PeopleForm = (): JSX.Element => {
         dispatch(clearRequested());
         if (trip.members === undefined) return;
         for (const sub of trip.members) {
-            if(sub) {
+            if(sub && sub !== trip.owner) {
                 dispatch(getUserBySubAsync(sub));
             }
         }
@@ -60,32 +61,50 @@ const PeopleForm = (): JSX.Element => {
 
 // React component for a button with an "add" symbol
 const ShareTripModal = (): JSX.Element => {
+    const tripUUID = useParams().uuid as string;
     const dispatch = useDispatch<AppDispatch>();
-    void dispatch; // TOOD delete
-
-    const {isAuthenticated, getAccessTokenSilently} = useAuth0();
-    let token = "";
+    const token = useContext(UserContext).token;
 
     const trip = useSelector((state: { trip: { current: Trip } }) => state.trip.current);
-    const [usernames, setUsernames] = useState(trip.nonOwnerUsers?.map(user => user._id));
+    const [usernames, setUsernames] = useState(trip.nonOwnerUsers?.map(user => user.username));
     const [opened, { open, close }] = useDisclosure(false);
 
     useEffect(() => {
-        setUsernames(trip.members);
-    }, [trip.members]);
+        const usernames = trip.nonOwnerUsers
+            ?.filter(user => user.sub !== trip.owner)
+            .map(user => user.username);
+        setUsernames(usernames);
+    }, [trip.nonOwnerUsers]);
 
-    useEffect(() => {
-        (async () => {
-            token = await getAccessTokenSilently()
-        })()
-    }, [isAuthenticated])
 
     function handleMemberEdit(newMembers: string[]) {
-        dispatch(putTripAsync({
-            token: token,
-            uuid: trip._id,
-            trip: {...trip, members: newMembers}
-        }));
+        setUsernames(newMembers);
+    }
+
+    async function handleSubmit() {
+        const oldUsers = trip.nonOwnerUsers
+            ?.filter(user => user.sub !== trip.owner)
+            .map(user => user.username);
+        const members = [];
+        for (const username of usernames) {
+            /*
+            if username is in old users, push sub to members
+            else fetch sub from backend, push to members
+            PUT all to trip
+             */
+            if (oldUsers?.includes(username)) {
+                members.push(trip.nonOwnerUsers?.find(user => user.username === username)?.sub);
+            } else {
+                try {
+                    const user = await UsersService.getUserByUsername(username);
+                    members.push(user.sub);
+                } catch (e) {
+                    // TODO tell the user about this?
+                    console.log(username + " does not exist!");
+                }
+            }
+        }
+        dispatch(putTripAsync({token: token, uuid: tripUUID, trip: {...trip, members: members}}));
     }
 
     return (
@@ -100,7 +119,7 @@ const ShareTripModal = (): JSX.Element => {
                         onChange={handleMemberEdit}
                     />
                     <TextInput label="Set new owner" placeholder="Member username" classNames={{root: classes.importantModalInput}} />
-                    <Button className={classes.modalInput} style={{float: "right", marginBottom: "1em"}} >Submit</Button>
+                    <Button className={classes.modalInput} style={{float: "right", marginBottom: "1em"}} onClick={handleSubmit}>Submit</Button>
                 </Box>
             </Modal>
 

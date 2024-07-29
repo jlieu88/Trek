@@ -63,10 +63,10 @@ const TripOverviewApp = () => {
     };
 
 
-    const slides = trip.photos && trip.photos.map((photo, index) => (
+    const slides = trip.photoURLs && trip.photoURLs.map((photoURL, index) => (
         <Carousel.Slide key={index}>
             <AspectRatio ratio={1080 / 720} w={"100%"} mx="auto">
-                <Image src={photo} />
+                <Image src={photoURL} />
             </AspectRatio>
         </Carousel.Slide>
     ));
@@ -85,7 +85,7 @@ const TripOverviewApp = () => {
                     <Grid.Col span={6} p={0}>
                         <Paper shadow="xl" h={"100%"} withBorder p={0}>
 
-                            <TripCover tripName={trip.name} tripOwner={trip.owner.sub as string} tripMembers={trip.nonOwnerUsers ? [trip.ownerUser, ...trip.nonOwnerUsers] : [trip.ownerUser]} photoUrl={trip.mainImage} />
+                            <TripCover tripName={trip.name} tripOwner={trip.owner.sub as string} tripMembers={trip.nonOwnerUsers ? [trip.ownerUser, ...trip.nonOwnerUsers] : [trip.ownerUser]} photoUrl={trip.mainImageURL} />
 
                             <Box pt={20} px={30}>
                                 <Spoiler maxHeight={60} showLabel="Show more" hideLabel="Hide">
@@ -108,7 +108,7 @@ const TripOverviewApp = () => {
                                 />
                             </Box>
 
-                            {trip.photos && trip.photos.length !== 0 &&
+                            {trip.photoURLs && trip.photoURLs.length !== 0 &&
                                 (<Box pt={20} px={30}>
                                     <Title order={3} pb={10}>Photos</Title>
 

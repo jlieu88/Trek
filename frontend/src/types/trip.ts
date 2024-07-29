@@ -10,6 +10,9 @@ export interface BasicTrip {
     desc: string;
     photos: string[],
     mainImage: string,
+    // Additional fields for convenience in frontend, added by formatTrips()
+    photoURLs: string[],
+    mainImageURL: string,
 }
 
 export interface Trip extends BasicTrip {
@@ -30,6 +33,7 @@ export interface Trip extends BasicTrip {
     map: Map,
     /** General Areas for Overview */
     areas: Area[],
+    areaNames: string[],
 }
 
 export interface TripBudget {

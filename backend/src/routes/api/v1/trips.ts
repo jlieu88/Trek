@@ -399,7 +399,7 @@ router.put("/:uuid/picture", [tripPictureFields, jwtCheck], async function(req: 
   if (data === null) {
     return res.status(404).send();
   }
-
+  
   // Checking if the user is authenticated to edit trip data
   if (!data["members"].includes(sub)) {
     return res.status(401).send({"error": "Unauthorized"});
@@ -486,7 +486,6 @@ router.put('/:uuid', jwtCheck, async function (req: Request, res: Response, _nex
   let tripData = stringifyUUID(data);
   if (!isEdited(req.body, tripData, ["name", "desc", "areas", "expenditures", "date", "todo", "photos"])) {
     return res.status(304).send();
-  }
   delete req.body["mainImage"];
 
   // Updating the "areas" field of the trip and adding locations to database if they don't already exist

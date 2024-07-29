@@ -88,6 +88,13 @@ const putUserExperience = async(token: string, exp: UserExperience) => {
     return await response.json();
 }
 
+const getUserByUsername = async(username: string) => {
+    const response = await fetch(`${API_URL}users/username/${username}`, {
+        method: 'GET',
+    });
+    return await response.json();
+}
+
 export default {
     getAuthdUser,
     getUser,
@@ -95,5 +102,6 @@ export default {
     putUser,
     putUserSettings,
     getUserBySub,
-    putUserExperience
+    putUserExperience,
+    getUserByUsername
 }

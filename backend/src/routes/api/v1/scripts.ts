@@ -8,6 +8,7 @@ import { Where } from "payload/types";
 // Function to detect if any of the provided props in "newData" have a different value than those in "originalData"
 export const isEdited = (newData: any, originalData: any, fields: string[]): boolean => {
     for (const prop of fields) {
+        console.log(prop);
         if (newData[prop] !== undefined && !isEqual(newData[prop], originalData[prop])) {
             return true;
         }
@@ -134,6 +135,7 @@ export const formatUsers = async (data: any): Promise<any> => {
     } catch (error: any) {
         console.error("Error processing user data for response: " + error);
     }
+    return data;
 };
 
 // Helper function to pull relevant user data from database for use in trips

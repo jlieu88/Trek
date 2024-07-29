@@ -65,10 +65,11 @@ router.post('/fetch-user', jwtCheck, async (req, res) => {
 /* TODO: add to api docs after deciding use */
 /* GET a user by id */
 router.get('/id/:userSub', async function (req: Request, res: Response, _next: NextFunction) {
-  console.log("Getting user" + req.params.userSub);
+  console.log("Getting user " + String(req.params.userSub));
   let data = null;
   try {
-    data = await userModel.findOne({sub: req.params.userSub});
+    data = await userModel.findOne({sub: String(req.params.userSub)});
+    console.log(data);
   } catch (error: any) {
     console.error(error);
     res.status(500).send();
@@ -86,7 +87,8 @@ router.get('/id/:userSub', async function (req: Request, res: Response, _next: N
     userData = removeFields(data, ["description", "links", "interests", "home", "currentlyAt", "trips"]);
   }
   userData = await formatUsers(removeFields(userData, ["settings", "experience"]));
-  res.json(userData);
+  console.log(userData);
+  return res.json(userData);
 });
 
 /* GET a user. */
@@ -106,6 +108,32 @@ router.get('/:subtoken', async function(req: Request, res: Response, next: NextF
   }
 
   let userData = stringifyUUID(data);
+  // Removing all fields other than "name", "username", "email", and "image" if the user account is private
+  if (userData["settings"]["privateAccount"]) {
+    userData = removeFields(data, ["description", "links", "interests", "home", "currentlyAt"]);
+  }
+  userData = await formatUsers(removeFields(userData, ["settings", "experience", "__v"]));
+  res.json(userData);
+});
+
+/* GET a basic user by username. */
+router.get('/username/:username', async function(req: Request, res: Response, next: NextFunction) {
+  let data = null;
+  try {
+    data = await userModel.findOne({"username": req.params.username});
+  } catch (error: any) {
+    console.error(error);
+    res.status(500).send();
+    return;
+  }
+
+  if (data === null || data === undefined) {
+    res.status(404).send();
+    return;
+  }
+
+  // let userData = stringifyUUID(data);
+  let userData = data;
   // Removing all fields other than "name", "username", "email", and "image" if the user account is private
   if (userData["settings"]["privateAccount"]) {
     userData = removeFields(data, ["description", "links", "interests", "home", "currentlyAt"]);

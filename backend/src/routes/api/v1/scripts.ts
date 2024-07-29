@@ -160,7 +160,7 @@ const formatDestinations = async (data: any): Promise<any> => {
                 destinations.push((destination as any)["properties"]["name"]);
             }
         } catch (error: any) {
-            console.error("Error finding destination data for ObjectId: " + objectid + "\nError: " +error)
+            console.error("Error finding destination data for ObjectId: " + objectid + "\nError: " + error)
         }
     }
 

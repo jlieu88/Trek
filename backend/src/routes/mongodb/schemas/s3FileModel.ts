@@ -1,6 +1,7 @@
 import mongoose, {Schema} from 'mongoose';
 import {S3File} from '../../../types/s3File';
 
+// Schema for representing images that a user has personally submitted, stored on Amazon S3
 export const S3FileSchema = new Schema<S3File>({
     key: {type: String, required: true},
     bucket: {type: String, required: true},

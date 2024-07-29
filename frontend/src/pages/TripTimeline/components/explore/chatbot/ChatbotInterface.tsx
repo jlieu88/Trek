@@ -1,35 +1,71 @@
 import { ScrollAreaAutosize, Stack, Textarea, ActionIcon, rem, Container, Flex } from "@mantine/core";
 import { IconArrowRight } from "@tabler/icons-react";
-import { useEffect, useRef, useState } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
 import WelcomeDisplay from "./components/WelcomeDisplay";
 import { Message } from "./types";
 import UserMessageBubble from "./components/UserMessageBubble";
 import BotMessageBubble from "./components/BotMessageBubble";
-import { preconfiguredMessage } from "./preconfiguredMessage";
-
+import { State } from "@trek-types/redux";
+import { useSelector } from "react-redux";
+import { UserContext } from "../../../../../App";
 
 const ChatbotInterface = () => {
 
+    const hostname = import.meta.env.PROD ? window.location.origin : "http://localhost:3000"
+    const API_URL = `${hostname}/api/v1/`;
+    const uuid = useSelector((state: State) => state.trip.current?._id);
     const [messages, setMessages] = useState<Message[]>([]);
     const [userInput, setUserInput] = useState<string>('');
     const [isInputDisabled, setIsInputDisabled] = useState<boolean>(false);
-    const [isScrollable, setIsScrollable] = useState<boolean>(false);
+    // @ts-ignore
+    const [isScrollable, setIsScrollable] = useState<boolean>(true);
     const [maxCharsLabel, setMaxCharsLabel] = useState<string>('');
     const viewport = useRef<HTMLDivElement>(null);
+    const userContext = useContext(UserContext);
+    const token = userContext.token;
 
-    const scrollToBottom = () => {
-        if (viewport.current) {
-            viewport.current!.scrollTo({ top: viewport.current!.scrollHeight, behavior: 'instant' });
-        }
-    };
+    // Scrolling to bottom with history causes some jank, might want to fix?
+    // const scrollToBottom = () => {
+    //     if (viewport.current) {
+    //         viewport.current!.scrollTo({ top: viewport.current!.scrollHeight, behavior: 'instant' });
+    //     }
+    // };
 
+    // useEffect(() => {
+    //     scrollToBottom();
+    //     setIsScrollable(false);
+    // }, [messages, isScrollable]);
+
+    // Hook to pull message history from MongoDB when the chatbot page is loaded
     useEffect(() => {
-        scrollToBottom();
-        setIsScrollable(false);
-    }, [messages, isScrollable]);
+        const token = userContext.token;
+        let botResponse = null;
+        let data = null;
+        (async () => {
+            botResponse = await fetch(`${API_URL}chatbot/${uuid}`, {
+                method: "GET",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${token}`,
+                },
+            });
+            data = await botResponse.json();
+            data.sort(messageComparator);
+            data = data.map((item: any) => {
+                return {
+                    id: item._id,
+                    text: item.text,
+                    sender: item.sender,
+                    timestamp: item.timestamp, 
+                }; 
+            });
+            if (data) {
+                setMessages(data);
+            }
+        })();
+    }, [messages])
 
     const handleUserInput = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
-
         // max characters = 500
         if (event.currentTarget.value.length > 500) {
             setMaxCharsLabel('You can only send up to 500 characters.');
@@ -38,12 +74,20 @@ const ChatbotInterface = () => {
         setMaxCharsLabel('');
         setUserInput(event.currentTarget.value);
     }
+    
+    // Helper method for comparison between messages, to sort them in ascending order according to their timestamp
+    const messageComparator = (a: Message, b: Message): number => {
+        if (a.timestamp < b.timestamp) {
+            return -1;
+        } else if (a.timestamp > b.timestamp) {
+            return 1;
+        } else {
+            return 0;
+        }
+    }
 
-
-    const sendMessage = () => {
-
+    const sendMessage = async () => {
         const timestamp = new Date().getTime()
-
         const userMessage: Message = {
             id: timestamp,
             text: userInput.replace(/\n/g, "\\n"),
@@ -51,17 +95,46 @@ const ChatbotInterface = () => {
             timestamp: new Date(),
         };
 
+        console.log("Hi")
         setMessages((prevMessages: Message[]) => [...prevMessages, userMessage]);
         setUserInput('');
 
-        const botMessageRaw = preconfiguredMessage;
-
+        // // Schema for storing a single message from the user to ChatGPT, or vice-versa
+        // export const MessageSchema = new mongoose.Schema({
+        //     sub: { type: String, required: true },
+        //     tripUUID: { type: mongoose.Types.UUID, required: true },
+        //     text: { type: String, default: "" },
+        //     sender: { type: String, enum: ["user", "assistant"], required: true },
+        //     timestamp: { type: Date, default: Date.now() }
+        // });
+        console.log("Successfully sent message")
+        const botResponse = await fetch(`${API_URL}chatbot/${uuid}`, {
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${token}`,
+            },
+            body: JSON.stringify({
+                uuid: uuid as String,
+                text: userMessage.text,
+                sender: "user"
+            })
+        })
+        const data = await botResponse.json();
+        console.log("This is the bot's response json: " + JSON.stringify(data));
+        const messagesFromApi = data["messages"]
+        console.log(messagesFromApi[messagesFromApi.length - 1]) // this is how you get a message back
+        const messageFromApi = data["messages"][messagesFromApi.length - 1]["text"]
         const botMessage: Message = {
             id: timestamp + 1,
-            text: botMessageRaw,
-            sender: 'bot',
+            text: typeof messageFromApi === "string" ? messageFromApi: JSON.stringify(messageFromApi),
+            sender: 'assistant',
             timestamp: new Date(),
         };
+
+        console.log(messages);
+
+
 
         setMessages((prevMessages: Message[]) => [...prevMessages, botMessage]);
     };
@@ -73,30 +146,23 @@ const ChatbotInterface = () => {
         }
     };
 
-    const handleSubmit = () => {
-        sendMessage();
+    const handleSubmit = async () => {
+        await sendMessage();
     };
 
     return (
         <>
-
             <Flex direction="column" h="100%" gap={0} pt={"10"} mb={0} pb={0}>
-
-
                 <ScrollAreaAutosize mah={"100%"} m={0} my={20} flex={1} viewportRef={viewport}>
-
                     <Stack mx={20} mb={10} h={"100%"}>
-
                         {messages.map((msg) =>
                             msg.sender === 'user' ?
-                                <UserMessageBubble key={msg.id} message={msg.text} /> :
-                                <BotMessageBubble key={msg.id} stream={msg.text} setIsInputDisabled={setIsInputDisabled} setIsScrollable={setIsScrollable} />)}
+                                <UserMessageBubble key={msg.id} message={(msg.text === null) ? "" : msg.text} /> :
+                                <BotMessageBubble key={msg.id} stream={(msg.text === null) ? "" : msg.text} setIsInputDisabled={setIsInputDisabled} setIsScrollable={setIsScrollable} />)}
                     </Stack>
                 </ScrollAreaAutosize>
-
                 {messages.length === 0 &&
                     <WelcomeDisplay />}
-
                 <Container w={"100%"} p={0}>
                     <Textarea
                         size="md"
@@ -120,14 +186,9 @@ const ChatbotInterface = () => {
                             </ActionIcon>}
                     />
                 </Container>
-
             </Flex>
-
-
         </>
     )
-
 }
-
 
 export default ChatbotInterface;

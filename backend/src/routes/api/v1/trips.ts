@@ -99,7 +99,7 @@ router.get('/:uuid', returnTripIfPublic, async function(req: Request, res: Respo
     data = await tripModel.findById(uuid);
 
   } catch (error: any) {
-    console.error("Error in getting trip by UUID:");
+    console.error("Error in getting trip by UUID: " + req.params.uuid);
     console.error(error);
     return res.status(500).send();
   }

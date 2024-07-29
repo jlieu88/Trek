@@ -17,7 +17,14 @@ import {AppDispatch} from "../../../redux/store.ts";
 import {useAuth0} from "@auth0/auth0-react";
 import {useEffect, useState} from "react";
 import {getAuthdUserAsync, putUserExperienceAsync} from "../../../redux/users/thunks.ts";
-import {User, UserExperience} from "@trek-types/user.ts";
+import {UserExperience} from "@trek-types/user.ts";
+import {State} from "@trek-types/redux.ts";
+
+interface ExperienceForm extends UserExperience {
+    budgetAccommodation: [number, number]
+    budgetActivities: [number, number]
+    budgetDining: [number, number]
+}
 
 const ExperienceSettingsForm = () => {
     const dispatch = useDispatch<AppDispatch>();
@@ -48,8 +55,8 @@ const ExperienceSettingsForm = () => {
         }
     }, [dispatch, getAccessTokenSilently, subtoken]);
 
-    const profile = useSelector((state: {user: {self: User}}) => state.user.self);
-    const [exp, setExp] = useState<UserExperience>({
+    const profile = useSelector((state: State) => state.user.self);
+    const [exp, setExp] = useState<ExperienceForm>({
         accommodationBudget: {lo: 0, hi: 1000},
         activities: [],
         activitiesBudget: {lo:0, hi: 1000},
@@ -70,11 +77,23 @@ const ExperienceSettingsForm = () => {
         travelStyle: [],
         tripDuration: "",
         visas: [],
+        budgetActivities: [0, 1000],
+        budgetAccommodation: [0, 1000],
+        budgetDining: [0, 1000]
     });
     useEffect(() => {
         if(profile && profile.experience) {
-            setExp(profile.experience); // remove this in a future commit? for some reason this doesn't actually do anything
-            form.setValues(profile.experience)
+            const accommodation = profile.experience.accommodationBudget;
+            const activities = profile.experience.activitiesBudget;
+            const dining = profile.experience.diningBudget;
+            const experienceSettings: ExperienceForm = {
+                ...profile.experience,
+                budgetAccommodation: [accommodation.lo, accommodation.hi],
+                budgetActivities: [activities.lo, activities.hi],
+                budgetDining: [dining.lo, dining.hi]
+            };
+            form.setValues(experienceSettings);
+            setExp(experienceSettings);
         }
     }, [profile]);
     const form = useForm({
@@ -87,10 +106,10 @@ const ExperienceSettingsForm = () => {
             connectivityNeeds: exp.connectivityNeeds,
             activities: exp.activities,
             dining: exp.dining,
-            climate: exp.climateAndWeather,
+            climateAndWeather: exp.climateAndWeather,
             culture: exp.culture,
-            languageComfort: exp.language,
-            healthAccessibility: exp.healthAndAccessibility,
+            language: exp.language,
+            healthAndAccessibility: exp.healthAndAccessibility,
             safety: exp.safety,
             travelStyle: exp.travelStyle,
             tripDuration: exp.tripDuration,
@@ -98,7 +117,7 @@ const ExperienceSettingsForm = () => {
             budgetAccommodation: [exp.accommodationBudget.lo, exp.accommodationBudget.hi] as [number, number], // [0, 1000]
             budgetDining: [exp.diningBudget.lo, exp.diningBudget.hi] as [number, number], // [0, 1000]
             budgetActivities: [exp.activitiesBudget.lo, exp.activitiesBudget.hi] as [number, number], // [0, 1000]
-            termsOfService: exp.tosAgreement,
+            tosAgreement: exp.tosAgreement,
         },
     });
     async function handleSubmit(values : typeof form.values) {
@@ -112,10 +131,10 @@ const ExperienceSettingsForm = () => {
             connectivityNeeds: values.connectivityNeeds,
             activities: values.activities,
             dining: values.dining,
-            climateAndWeather: values.climate,
+            climateAndWeather: values.climateAndWeather,
             culture: values.culture,
-            language: values.languageComfort,
-            healthAndAccessibility: values.healthAccessibility,
+            language: values.language,
+            healthAndAccessibility: values.healthAndAccessibility,
             safety: values.safety,
             travelStyle: values.travelStyle,
             tripDuration: values.tripDuration,
@@ -123,7 +142,7 @@ const ExperienceSettingsForm = () => {
             accommodationBudget: { lo: values.budgetAccommodation[0], hi: values.budgetAccommodation[1] },
             diningBudget: { lo: values.budgetDining[0], hi: values.budgetDining[1]},
             activitiesBudget: { lo: values.budgetDining[0], hi: values.budgetActivities[1] },
-            tosAgreement: values.termsOfService,
+            tosAgreement: values.tosAgreement,
         };
         dispatch(putUserExperienceAsync({token: token, exp: experience}));
     }
@@ -200,11 +219,11 @@ const ExperienceSettingsForm = () => {
                     {...form.getInputProps('dining')}
                 />
 
-                <Select
+                <MultiSelect
                     label="Climate and Weather"
                     placeholder="Select preferred weather"
                     data={['Sunny', 'Cold', 'Mild']}
-                    {...form.getInputProps('climate')}
+                    {...form.getInputProps('climateAndWeather')}
                 />
 
                 <MultiSelect
@@ -218,13 +237,13 @@ const ExperienceSettingsForm = () => {
                     label="Language"
                     placeholder="Select language comfort"
                     data={['Comfortable with different languages', 'Prefer English-speaking countries']}
-                    {...form.getInputProps('languageComfort')}
+                    {...form.getInputProps('language')}
                 />
 
                 <Textarea
                     label="Health and Accessibility"
                     placeholder="Describe any health or accessibility needs"
-                    {...form.getInputProps('healthAccessibility')}
+                    {...form.getInputProps('healthAndAccessibility')}
                 />
 
                 <Textarea
@@ -256,7 +275,7 @@ const ExperienceSettingsForm = () => {
                 />
             </Stack>
             <Box style={{ width: 500 }}>
-            <Title order={6} mt="lg">Accomodation Budget Range</Title>
+            <Title order={6} mt="lg">Accommodation Budget Range</Title>
                 <Text c="dimmed">How much do you typically spend on accomodations per night?</Text>
                 <RangeSlider
                     min={0}
@@ -265,10 +284,12 @@ const ExperienceSettingsForm = () => {
                         { value: 0, label: '$0' },
                         { value: 1000, label: '$1000' },
                     ]}
-                    value={form.values.budgetAccommodation}
-                    onChange={(value) =>
-                        form.setFieldValue('budgetAccommodation', value)
-                    }
+                    value={exp.budgetAccommodation}
+                    onChange={(value) => {
+                        console.log(value);
+                        form.setFieldValue('budgetAccommodation', value);
+                        setExp({...exp, budgetAccommodation: value});
+                    }}
                     label={(value) => `$${value}`}
                 />
                 <Title order={6} mt="lg">Dining Budget Range</Title>
@@ -280,8 +301,11 @@ const ExperienceSettingsForm = () => {
                         { value: 0, label: '$0' },
                         { value: 1000, label: '$1000' },
                     ]}
-                    value={form.values.budgetDining}
-                    onChange={(value) => form.setFieldValue('budgetDining', value)}
+                    value={exp.budgetDining}
+                    onChange={(value) => {
+                        form.setFieldValue('budgetDining', value);
+                        setExp({...exp, budgetDining: value});
+                    }}
                     label={(value) => `$${value}`}
                 />
 
@@ -294,8 +318,11 @@ const ExperienceSettingsForm = () => {
                         { value: 0, label: '$0' },
                         { value: 1000, label: '$1000' },
                     ]}
-                    value={form.values.budgetActivities}
-                    onChange={(value) => form.setFieldValue('budgetActivities', value)}
+                    value={exp.budgetActivities}
+                    onChange={(value) => {
+                        form.setFieldValue('budgetActivities', value);
+                        setExp({...exp, budgetActivities: value});
+                    }}
                     label={(value) => `$${value}`}
                 />
             </Box>
@@ -312,6 +339,7 @@ const ExperienceSettingsForm = () => {
                 mt="md"
                 label="I agree to the use of my preferences for personalized experiences and recommendations"
                 key={form.key('tosAgreement')}
+                checked={exp.tosAgreement}
                 {...form.getInputProps('tosAgreement', { type: 'checkbox' })}
             />
             </Box>

@@ -97,9 +97,9 @@ const userExperienceSchema = new mongoose.Schema({
 	travelStyle: [String],
 	tripDuration: String,
 	transportPreferences: [String],
-	accommodationBudget: {type: {low:Number, high:Number}, default: {low:0, high:1000}},
-	diningBudget: {type: {low:Number, high:Number}, default: {low:0, high:1000}},
-	activitiesBudget: {type: {low:Number, high:Number}, default: {low:0, high:1000}},
+	accommodationBudget: {type: {lo:Number, hi:Number}, default: {lo:0, hi:1000}},
+	diningBudget: {type: {lo:Number, hi:Number}, default: {lo:0, hi:1000}},
+	activitiesBudget: {type: {lo:Number, hi:Number}, default: {lo:0, hi:1000}},
 	/** ToS */
 	tosAgreement: {type: Boolean, required: true, default: false}
 }, {

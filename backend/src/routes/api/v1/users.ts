@@ -47,7 +47,8 @@ router.post('/fetch-user', jwtCheck, async (req, res) => {
 
       let newUser = new userModel({
         sub: req.body.sub,
-        username: req.body.name,
+        name: req.body.name,
+        username: req.body.email.split('@')[0],
         email: req.body.email,
         image: req.body.picture,
       });

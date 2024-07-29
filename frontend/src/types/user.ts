@@ -11,6 +11,7 @@ export interface PublicUser {
 export interface BasicUser extends PublicUser {
     /** UUID */
     email: string;
+    sub: string,
 }
 
 export interface UserLink {
@@ -58,7 +59,6 @@ export interface UserExperience {
 }
 
 export interface User extends BasicUser {
-    sub: string,
     /** Array of Basic Trip Interface */
     trips: BasicTrip[];
     /** Array of POI or Area IDs */

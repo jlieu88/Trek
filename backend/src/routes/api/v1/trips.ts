@@ -407,9 +407,9 @@ router.put("/:uuid/picture", [upload.single("mainImage"), jwtCheck], async funct
     "uploaded_by": sub,
     "uploaded_at": Date.now(),
   });
-  
+
   data = {
-    ...data, 
+    ...data,
     "mainImage": mainImage["_id"],
     // TODO: add method to delete old photos or add new photos for the "photos" field
   };
@@ -452,7 +452,8 @@ router.put('/:uuid', jwtCheck, async function (req: Request, res: Response, _nex
 
   // Checking if the provided list of fields has any differences compared to the trip from the database
   let tripData = stringifyUUID(data);
-  if (!isEdited(req.body, tripData, ["name", "desc", "areas", "expenditures", "date", "todo", "photos"])) {
+  console.log(tripData);
+  if (!isEdited(req.body, tripData, ["name", "desc", "areas", "expenditures", "date", "todo", "photos", "members"])) {
     res.status(304).send();
     return;
   }

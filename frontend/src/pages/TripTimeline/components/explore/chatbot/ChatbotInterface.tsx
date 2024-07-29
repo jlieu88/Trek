@@ -5,8 +5,6 @@ import WelcomeDisplay from "./components/WelcomeDisplay";
 import { Message } from "./types";
 import UserMessageBubble from "./components/UserMessageBubble";
 import BotMessageBubble from "./components/BotMessageBubble";
-import OpenAI from "openai";
-import { useAuth0 } from "@auth0/auth0-react";
 import { State } from "@trek-types/redux";
 import { useSelector } from "react-redux";
 import { UserContext } from "../../../../../App";
@@ -16,11 +14,11 @@ const ChatbotInterface = () => {
     const hostname = import.meta.env.PROD ? window.location.origin : "http://localhost:3000"
     const API_URL = `${hostname}/api/v1/`;
     const uuid = useSelector((state: State) => state.trip.current?._id);
-    const {getAccessTokenSilently} = useAuth0();
     const [messages, setMessages] = useState<Message[]>([]);
     const [userInput, setUserInput] = useState<string>('');
     const [isInputDisabled, setIsInputDisabled] = useState<boolean>(false);
-    const [isScrollable, setIsScrollable] = useState<boolean>(false);
+    // @ts-ignore
+    const [isScrollable, setIsScrollable] = useState<boolean>(true);
     const [maxCharsLabel, setMaxCharsLabel] = useState<string>('');
     const viewport = useRef<HTMLDivElement>(null);
     const userContext = useContext(UserContext);

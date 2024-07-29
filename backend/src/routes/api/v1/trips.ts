@@ -1,16 +1,18 @@
-import express, { json, NextFunction, Request, Response } from "express";
+import express, { NextFunction, Request, Response } from "express";
 import { v4 as uuidv4 } from 'uuid';
 import { tripModel } from "../../mongodb/schemas/tripModel";
 import { S3FileModel } from "../../mongodb/schemas/s3FileModel";
 import { userModel } from "../../mongodb/schemas/userModel";
 import { formatTrips, isEdited, removeFields, storeAreaIfNotExists, stringifyUUID } from "./scripts";
-import { upload } from "../../../middlewares/s3";
+import { tripPictureFields } from "../../../middlewares/s3";
 import cors from "cors";
 import mongoose from "mongoose";
 import {jwtDecode} from "jwt-decode";
 const { auth } = require('express-oauth2-jwt-bearer');
 require('dotenv').config();
 const router = express.Router();
+router.use(cors());
+router.use(express.json());
 
 const jwtCheck = auth({
   audience: process.env.API_AUDIENCE,
@@ -18,12 +20,9 @@ const jwtCheck = auth({
   tokenSigningAlg: 'RS256'
 });
 
-router.use(cors());
-router.use(express.json());
-
 /* NOTE: these endpoints are all /api/v1/ */
 
-// TODO: TEMPORARY S3 FILE ENDPOINT UNTIL IT IS ELABORATED ON MORE
+// TODO: REPLACE ME: TEMPORARY S3 FILE ENDPOINT UNTIL IT IS ELABORATED ON MORE
 router.get('/s3/:key', async function (req, res, _next) {
   let data = null;
   try {
@@ -43,7 +42,7 @@ router.get('/s3/:key', async function (req, res, _next) {
 });
 
 /* GET list of trips. */
-// TODO migrate to users.ts
+// TODO: migrate to users.ts
 router.get('/', jwtCheck, async function (req: Request, res: Response, next: NextFunction) {
   console.log("Attempting to get list of tripsasdjaksdjklas");
   const payload = (req as any).auth.payload;
@@ -72,7 +71,7 @@ router.get('/', jwtCheck, async function (req: Request, res: Response, next: Nex
   }
 });
 
-
+// Middleware to prevent returning trip data if its privacy setting isn't "public"
 async function returnTripIfPublic(req: Request, res: Response, next: NextFunction) {
   let data = null;
   try {
@@ -98,8 +97,6 @@ async function returnTripIfPublic(req: Request, res: Response, next: NextFunctio
 /* GET a particular trip given UUID if authorized. */
 router.get('/:uuid', returnTripIfPublic, async function(req: Request, res: Response, _next: NextFunction) {
   // TODO: properly type this in the future
-  const payload = (req as any).auth.payload;
-  const sub = payload.sub;
   let data = null;
   try {
     let uuid = new mongoose.Types.UUID(req.params.uuid);
@@ -108,15 +105,15 @@ router.get('/:uuid', returnTripIfPublic, async function(req: Request, res: Respo
   } catch (error: any) {
     console.error("Error in getting trip by UUID:");
     console.error(error);
-    res.status(500).send();
-    return;
+    return res.status(500).send();
   }
 
   if (data === null) {
-    res.status(404).send();
-    return;
+    return res.status(404).send();
   }
 
+  const payload = (req as any).auth.payload;
+  const sub = payload.sub;
   if (data.owner !== sub && !data.members.includes(sub)) {
     return res.status(401).send();
   }
@@ -134,16 +131,14 @@ router.get('/:uuid/trip_items', async function (req: Request, res: Response, _ne
     data = await tripModel.findById(req.params.uuid, "trip_items");
   } catch (error: any) {
     console.error(error);
-    res.status(500).send();
-    return;
+    return res.status(500).send();
   }
 
   if (data === null) {
-    res.status(404).send();
-    return;
+    return res.status(404).send();
   }
 
-  res.json(data["trip_items"]);
+  res.json(stringifyUUID(data));
 });
 
 /* GET a particular trip's picture given UUID if authorized. */
@@ -151,36 +146,31 @@ router.get('/:uuid/picture', async function (req: Request, res: Response, _next:
   // TODO: integrate with Auth0
   let data = null;
   try {
-    data = await tripModel.findById(req.params.uuid, "image photokeys");
+    data = await tripModel.findById(req.params.uuid, "mainImage photos");
   } catch (error: any) {
     console.error(error);
-    res.status(500).send();
-    return;
+    return res.status(500).send();
   }
 
   if (data === null) {
-    res.status(404).send();
-    return;
+    return res.status(404).send();
   }
 
   res.json(await formatTrips(stringifyUUID(data)));
 });
 
 /* POST (create) a new trip under authenticated user. */
-router.post('/', [upload.single("mainImage"), jwtCheck], async function(req: Request, res: Response, _next: NextFunction) {
+router.post('/', jwtCheck, async function(req: Request, res: Response, _next: NextFunction) {
   // check for required fields
   if (!req.body.tripName || !req.body.startLocationOsmId || !req.body.startLocationOsmType || !req.body.destinationLocationOsmId || !req.body.destinationLocationOsmType) {
-    res.status(400).json({ error: { message: "Missing required fields" } });
-    return;
+    return res.status(400).json({ error: { message: "Missing required fields" } });
   }
 
-  // get the sub token
-  const payload = (req as any).auth.payload;
-  const sub = payload.sub;
-  if (!sub) {
-    res.status(400).json({ error: { message: "The sub token is missing!" } });
-    return;
+  const token = req.headers.authorization;
+  if (!token) {
+    return res.status(401).send({"error": "Missing authentication"});
   }
+  const sub = jwtDecode(token)["sub"];
 
   const startLocationOsmId = req.body.startLocationOsmId;
   const startLocationOsmType = req.body.startLocationOsmType;
@@ -199,18 +189,6 @@ router.post('/', [upload.single("mainImage"), jwtCheck], async function(req: Req
   const uuid = uuidv4();
   let data = null;
   try {
-    let mainImage: any;
-    if (req.body["mainImage"] !== undefined) {
-      // Creating a new S3File corresponding to the path to the saved image
-      mainImage = await S3FileModel.create({
-        "key": (req.file as Express.MulterS3.File)?.key,
-        "bucket": (req.file as Express.MulterS3.File)?.bucket,
-        "url": (req.file as Express.MulterS3.File)?.location,
-        "uploaded_by": sub,
-        "uploaded_at": Date.now(),
-      });
-    }
-
     data = await tripModel.create({
       "_id": uuid,
       "owner": sub,
@@ -221,7 +199,6 @@ router.post('/', [upload.single("mainImage"), jwtCheck], async function(req: Req
       "areas": [new mongoose.Types.ObjectId(destinationLocationId)],
       "start": new mongoose.Types.ObjectId(startLocationId),
       ...req.body,
-      "mainImage": (mainImage !== undefined) ? mainImage["_id"] : undefined,
       "trip_items": [
         {
           item_type: 'destinations',
@@ -252,8 +229,7 @@ router.post('/', [upload.single("mainImage"), jwtCheck], async function(req: Req
 
   } catch (error: any) {
     console.error(error);
-    res.status(400).send();
-    return;
+    return res.status(400).send();
   }
 
   try {
@@ -264,8 +240,7 @@ router.post('/', [upload.single("mainImage"), jwtCheck], async function(req: Req
       })
   } catch (error: any) {
     console.error(error);
-    res.status(500).send();
-    return;
+    return res.status(500).send();
   }
 
   return res.json(await formatTrips(removeFields(data, ["trip_items", "__v"])));
@@ -274,24 +249,34 @@ router.post('/', [upload.single("mainImage"), jwtCheck], async function(req: Req
 /* PUT (update) a trip's itinerary information given uuid and if authorized. */
 router.put('/:uuid/trip_items', jwtCheck, async function (req: Request, res: Response, _next: NextFunction) {
   // TODO: implement alongside sockets?
+  // Establishing that the user is logged-in
+  const token = req.headers.authorization;
+  if (!token) {
+    return res.status(401).send({"error": "Missing authentication"});
+  }
+  const sub = jwtDecode(token)["sub"];
+
+  // Getting trip data to check if trip exists, and to find the members
   let data = null;
   try {
-    data = await tripModel.findById(req.params.uuid, "trip_items");
+    data = await tripModel.findById(req.params.uuid, "members trip_items");
   } catch (error: any) {
     console.error(error);
-    res.status(500).send();
-    return;
+    return res.status(500).send();
+  }
+  // Sending a 404 response if the trip does not exist
+  if (data === null) {
+    return res.status(404).send();
   }
 
-  if (data === null) {
-    res.status(404).send();
-    return;
+  // Checking if the user is authenticated to edit trip data
+  if (!data["members"].includes(sub)) {
+    return res.status(401).send({"error": "Unauthorized"});
   }
 
   // Checking if the provided trip items have any differences to the list in the database
   if (!isEdited(req.body, data, ["trip_items"])) {
-    res.status(304).send();
-    return;
+    return res.status(304).send();
   }
 
   data["trip_items"] = { ...data["trip_items"], ...req.body["trip_items"] };
@@ -299,34 +284,43 @@ router.put('/:uuid/trip_items', jwtCheck, async function (req: Request, res: Res
     await data.save();
   } catch (error: any) {
     console.error(error);
-    res.status(400).send();
-    return;
+    return res.status(400).send();
   }
 
-  res.json(data["trip_items"]);
+  res.json(stringifyUUID(data));
 });
 
 /* PUT (update) a trip's budget information given uuid and if authorized. */
 router.put('/:uuid/budget', jwtCheck, async function (req: Request, res: Response, _next: NextFunction) {
   // TODO: implement alongside sockets?
+  // Establishing that the user is logged-in
+  const token = req.headers.authorization;
+  if (!token) {
+    return res.status(401).send({"error": "Missing authentication"});
+  }
+  const sub = jwtDecode(token)["sub"];
+
+  // Getting trip data to check if trip exists, and to find the members
   let data = null;
   try {
-    data = await tripModel.findById(req.params.uuid, "budget");
+    data = await tripModel.findById(req.params.uuid, "members budget");
   } catch (error: any) {
     console.error(error);
-    res.status(500).send();
-    return;
+    return res.status(500).send();
+  }
+  // Sending a 404 response if the trip does not exist
+  if (data === null) {
+    return res.status(404).send();
   }
 
-  if (data === null) {
-    res.status(404).send();
-    return;
+  // Checking if the user is authenticated to edit trip data
+  if (!data["members"].includes(sub)) {
+    return res.status(401).send({"error": "Unauthorized"});
   }
 
   // Checking if the provided budget has any differences to the list in the database
   if (!isEdited(req.body, data, ["budget"])) {
-    res.status(304).send();
-    return;
+    return res.status(304).send();
   }
 
   data["budget"] = { ...data["budget"], ...req.body["budget"] };
@@ -334,33 +328,42 @@ router.put('/:uuid/budget', jwtCheck, async function (req: Request, res: Respons
     await data.save();
   } catch (error: any) {
     console.error(error);
-    res.status(400).send();
-    return;
+    return res.status(400).send();
   }
 
-  res.json(data["budget"]);
+  res.json(stringifyUUID(data));
 });
 
 /* PUT (update) a trip's management settings given uuid and if authorized. */
 router.put('/:uuid/management', jwtCheck, async function (req: Request, res: Response, _next: NextFunction) {
+  // Establishing that the user is logged-in
+  const token = req.headers.authorization;
+  if (!token) {
+    return res.status(401).send({"error": "Missing authentication"});
+  }
+  const sub = jwtDecode(token)["sub"];
+
+  // Getting trip data to check if trip exists, and to find the members
   let data = null;
   try {
-    data = await tripModel.findById(req.params.uuid, "owner members private");
+    data = await tripModel.findById(req.params.uuid, "owners members private");
   } catch (error: any) {
     console.error(error);
-    res.status(500).send();
-    return;
+    return res.status(500).send();
+  }
+  // Sending a 404 response if the trip does not exist
+  if (data === null) {
+    return res.status(404).send();
   }
 
-  if (data === null) {
-    res.status(404).send();
-    return;
+  // Checking if the user is authenticated to edit trip data
+  if (!data["members"].includes(sub)) {
+    return res.status(401).send({"error": "Unauthorized"});
   }
 
   // Checking if the provided list of settings has any differences to the list in the database
   if (!isEdited(req.body, data, ["owner", "members", "private"])) {
-    res.status(304).send();
-    return;
+    return res.status(304).send();
   }
 
   data = { ...data, ...req.body };
@@ -368,93 +371,121 @@ router.put('/:uuid/management', jwtCheck, async function (req: Request, res: Res
     await data.save();
   } catch (error: any) {
     console.error(error);
-    res.status(400).send();
-    return;
+    return res.status(400).send();
   }
 
   res.json(stringifyUUID(data));
 });
 
 /* PUT (update) a trip's picture fields given uuid and if authorized. */
-// Expects a field "mainImage" in the request body with the file data
-router.put("/:uuid/picture", [upload.single("mainImage"), jwtCheck], async function(req: Request, res: Response, _next: NextFunction) {
-  const payload = (req as any).auth.payload;
-  const sub = payload.sub;
-  if (!sub) {
-    res.status(400).json({ error: { message: "The sub token is missing!" } });
-    return;
+// Testing with Postman: set body to "form-data", add "mainImage" field and set to file (hover over right side of "key" column)
+router.put("/:uuid/picture", [tripPictureFields, jwtCheck], async function(req: Request, res: Response, _next: NextFunction) {
+  // Establishing that the user is logged-in
+  const token = req.headers.authorization;
+  if (!token) {
+    return res.status(401).send({"error": "Missing authentication"});
   }
+  const sub = jwtDecode(token)["sub"];
 
-  let data = null;
-  try {
-    data = await tripModel.findById(req.params.uuid, "mainImage");
-  } catch (error: any) {
-    console.error(error);
-    res.status(500).send();
-    return;
-  }
-
-  if (data === null) {
-    res.status(404).send();
-    return;
-  }
-
-  // Creating a new S3File corresponding to the path to the saved image
-  const mainImage: any = await S3FileModel.create({
-    "key": (req.file as Express.MulterS3.File)?.key,
-    "bucket": (req.file as Express.MulterS3.File)?.bucket,
-    "url": (req.file as Express.MulterS3.File)?.location,
-    "uploaded_by": sub,
-    "uploaded_at": Date.now(),
-  });
-  
-  data = {
-    ...data, 
-    "mainImage": mainImage["_id"],
-    // TODO: add method to delete old photos or add new photos for the "photos" field
-  };
-  try {
-    // @ts-ignore
-    await data.save();
-  } catch (error: any) {
-    console.error(error);
-    res.status(400).send();
-    return;
-  }
-
-  // res.json(await formatTrips(stringifyUUID(data)));
-  res.status(200).send();
-});
-
-/* PUT (update) a trip's information given uuid and if authorized. */
-router.put('/:uuid', jwtCheck, async function (req: Request, res: Response, _next: NextFunction) {
-  // get the sub token
-  const payload = (req as any).auth.payload;
-  const sub = payload.sub;
-  if (!sub) {
-    res.status(400).json({ error: { message: "The sub token is missing!" } });
-    return;
-  }
-
+  // Getting trip data to check if trip exists, and to find the members
   let data = null;
   try {
     data = await tripModel.findById(req.params.uuid);
   } catch (error: any) {
     console.error(error);
-    res.status(500).send();
-    return;
+    return res.status(500).send();
+  }
+  // Sending a 404 response if the trip does not exist
+  if (data === null) {
+    return res.status(404).send();
   }
 
+  // Checking if the user is authenticated to edit trip data
+  if (!data["members"].includes(sub)) {
+    return res.status(401).send({"error": "Unauthorized"});
+  }
+
+  // Checking that req.files is well-defined
+  if (!req.files) {
+    return res.status(400).send({"error": "Image files are missing!"});
+  }
+
+  // Creating a new MongoDB S3File corresponding to the path to the saved "mainImage" in S3, if it was passed to the endpoint
+  const mainImageFile = (req.files as any)["mainImage"];
+  let mainImage: any = undefined;
+  if (mainImageFile && mainImageFile.length > 0) {
+    mainImage = await S3FileModel.create({
+      "key": ((req.files as any)["mainImage"][0] as Express.MulterS3.File)?.key,
+      "bucket": ((req.files as any)["mainImage"][0] as Express.MulterS3.File)?.bucket,
+      "url": ((req.files as any)["mainImage"][0] as Express.MulterS3.File)?.location,
+      "uploaded_by": sub,
+      "uploaded_at": Date.now(),
+    });
+  }
+  
+  // Creating MongoDB S3Files corresponding to the paths to the saved "photos", if they were passed to the endpoint
+  const photoFiles = (req.files as any)["photos"];
+  let photos: any[] = [];
+  if (photoFiles && photoFiles.length > 0) {
+    for (const file of photoFiles) {
+      photos.push(await S3FileModel.create({
+        "key": (file as Express.MulterS3.File)?.key,
+        "bucket": (file as Express.MulterS3.File)?.bucket,
+        "url": (file as Express.MulterS3.File)?.location,
+        "uploaded_by": sub,
+        "uploaded_at": Date.now(),
+      }));
+    }
+  }
+
+  // Replacing fields in the trip data
+  data = new tripModel({
+    ...stringifyUUID(data),
+    "mainImage": mainImage["_id"],
+    "photos": photos.map(elem => elem["_id"]),
+  });
+  data.isNew = false;
+  try {
+    await data.save();
+  } catch (error: any) {
+    console.error(error);
+    return res.status(400).send();
+  }
+
+  return res.status(200).send();
+});
+
+/* PUT (update) a trip's information given uuid and if authorized. */
+router.put('/:uuid', jwtCheck, async function (req: Request, res: Response, _next: NextFunction) {
+  // Establishing that the user is logged-in
+  const token = req.headers.authorization;
+  if (!token) {
+    return res.status(401).send({"error": "Missing authentication"});
+  }
+  const sub = jwtDecode(token)["sub"];
+
+  // Getting trip data to check if trip exists, and to find the members
+  let data = null;
+  try {
+    data = await tripModel.findById(req.params.uuid);
+  } catch (error: any) {
+    console.error(error);
+    return res.status(500).send();
+  }
+  // Sending a 404 response if the trip does not exist
   if (data === null) {
-    res.status(404).send();
-    return;
+    return res.status(404).send();
+  }
+
+  // Checking if the user is authenticated to edit trip data
+  if (!data["members"].includes(sub)) {
+    return res.status(401).send({"error": "Unauthorized"});
   }
 
   // Checking if the provided list of fields has any differences compared to the trip from the database
   let tripData = stringifyUUID(data);
   if (!isEdited(req.body, tripData, ["name", "desc", "areas", "expenditures", "date", "todo", "photos"])) {
-    res.status(304).send();
-    return;
+    return res.status(304).send();
   }
   delete req.body["mainImage"];
 
@@ -478,8 +509,7 @@ router.put('/:uuid', jwtCheck, async function (req: Request, res: Response, _nex
     await tripData.save();
   } catch (error: any) {
     console.error(error);
-    res.status(400).send();
-    return;
+    return res.status(400).send();
   }
 
   // Removing the "trip_items", "owner", and other unchanged fields before responding with the trip data
@@ -501,13 +531,11 @@ router.delete('/:uuid', jwtCheck, async function (req: Request, res: Response, _
     data = await tripModel.findById(req.params.uuid);
   } catch (error: any) {
     console.error(error);
-    res.status(500).send();
-    return;
+    return res.status(500).send();
   }
 
   if (data === null) {
-    res.status(404).send();
-    return;
+    return res.status(404).send();
   }
 
   if (data.owner !== sub) {
@@ -515,7 +543,7 @@ router.delete('/:uuid', jwtCheck, async function (req: Request, res: Response, _
   }
 
   await tripModel.deleteOne({ "_id": req.params.uuid });
-  res.status(200).send({status: "success"});
+  return res.status(200).send({status: "success"});
 });
 
 export default router;

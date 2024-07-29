@@ -106,10 +106,10 @@ const ExperienceSettingsForm = () => {
             connectivityNeeds: exp.connectivityNeeds,
             activities: exp.activities,
             dining: exp.dining,
-            climate: exp.climateAndWeather,
+            climateAndWeather: exp.climateAndWeather,
             culture: exp.culture,
-            languageComfort: exp.language,
-            healthAccessibility: exp.healthAndAccessibility,
+            language: exp.language,
+            healthAndAccessibility: exp.healthAndAccessibility,
             safety: exp.safety,
             travelStyle: exp.travelStyle,
             tripDuration: exp.tripDuration,
@@ -131,10 +131,10 @@ const ExperienceSettingsForm = () => {
             connectivityNeeds: values.connectivityNeeds,
             activities: values.activities,
             dining: values.dining,
-            climateAndWeather: values.climate,
+            climateAndWeather: values.climateAndWeather,
             culture: values.culture,
-            language: values.languageComfort,
-            healthAndAccessibility: values.healthAccessibility,
+            language: values.language,
+            healthAndAccessibility: values.healthAndAccessibility,
             safety: values.safety,
             travelStyle: values.travelStyle,
             tripDuration: values.tripDuration,
@@ -219,11 +219,11 @@ const ExperienceSettingsForm = () => {
                     {...form.getInputProps('dining')}
                 />
 
-                <Select
+                <MultiSelect
                     label="Climate and Weather"
                     placeholder="Select preferred weather"
                     data={['Sunny', 'Cold', 'Mild']}
-                    {...form.getInputProps('climate')}
+                    {...form.getInputProps('climateAndWeather')}
                 />
 
                 <MultiSelect
@@ -237,13 +237,13 @@ const ExperienceSettingsForm = () => {
                     label="Language"
                     placeholder="Select language comfort"
                     data={['Comfortable with different languages', 'Prefer English-speaking countries']}
-                    {...form.getInputProps('languageComfort')}
+                    {...form.getInputProps('language')}
                 />
 
                 <Textarea
                     label="Health and Accessibility"
                     placeholder="Describe any health or accessibility needs"
-                    {...form.getInputProps('healthAccessibility')}
+                    {...form.getInputProps('healthAndAccessibility')}
                 />
 
                 <Textarea

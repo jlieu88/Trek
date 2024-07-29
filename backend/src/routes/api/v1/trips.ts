@@ -485,6 +485,7 @@ router.put('/:uuid', jwtCheck, async function (req: Request, res: Response, _nex
   }
   delete req.body["mainImage"];
 
+  // WARNING: This breaks the endpoint since areas is sent as an array of object IDs
   // Updating the "areas" field of the trip and adding locations to database if they don't already exist
   // const areas = await Promise.all(
   //   (req.body["areas"] as any[]).map(area => storeAreaIfNotExists(area["OsmId"], area["OsmType"])
@@ -498,6 +499,7 @@ router.put('/:uuid', jwtCheck, async function (req: Request, res: Response, _nex
     },
     ...tripData,
     ...req.body,
+    // WARNING: This breaks the endpoint since areas is sent as an array of object IDs
     // areas: areas.map(OsmId => new mongoose.Types.ObjectId(OsmId))
   });
   tripData.isNew = false;

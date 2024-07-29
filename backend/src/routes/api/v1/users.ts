@@ -65,11 +65,10 @@ router.post('/fetch-user', jwtCheck, async (req, res) => {
 /* TODO: add to api docs after deciding use */
 /* GET a user by id */
 router.get('/id/:userSub', async function (req: Request, res: Response, _next: NextFunction) {
-  console.log("Getting user " + String(req.params.userSub));
+  console.log("Getting user " + req.params.userSub);
   let data = null;
   try {
-    data = await userModel.findOne({sub: String(req.params.userSub)});
-    // console.log(data);
+    data = await userModel.findOne({sub: req.params.userSub});
   } catch (error: any) {
     console.error(error);
     res.status(500).send();
@@ -87,7 +86,6 @@ router.get('/id/:userSub', async function (req: Request, res: Response, _next: N
     userData = removeFields(data, ["description", "links", "interests", "home", "currentlyAt", "trips"]);
   }
   userData = await formatUsers(removeFields(userData, ["settings", "experience"]));
-  // console.log(userData);
   return res.json(userData);
 });
 

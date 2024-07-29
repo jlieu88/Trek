@@ -66,9 +66,6 @@ const ShareTripModal = (): JSX.Element => {
     const dispatch = useDispatch<AppDispatch>();
     const token = useContext(UserContext).token;
 
-    const {isAuthenticated, getAccessTokenSilently} = useAuth0();
-    // let token = "";
-
     const trip = useSelector((state: { trip: { current: Trip } }) => state.trip.current);
     const [usernames, setUsernames] = useState(trip.nonOwnerUsers?.map(user => user.username));
     const [opened, { open, close }] = useDisclosure(false);
@@ -80,20 +77,9 @@ const ShareTripModal = (): JSX.Element => {
         setUsernames(usernames);
     }, [trip.nonOwnerUsers]);
 
-    // useEffect(() => {
-    //     console.log("getting token");
-    //     (async () => {
-    //         token = await getAccessTokenSilently()
-    //     })()
-    // }, [isAuthenticated])
 
     function handleMemberEdit(newMembers: string[]) {
         setUsernames(newMembers);
-        // dispatch(putTripAsync({
-        //     token: token,
-        //     uuid: trip._id,
-        //     trip: {...trip, members: newMembers}
-        // }));
     }
 
     async function handleSubmit() {
@@ -112,15 +98,13 @@ const ShareTripModal = (): JSX.Element => {
             } else {
                 try {
                     const user = await UsersService.getUserByUsername(username);
-                    console.log(user);
                     members.push(user.sub);
                 } catch (e) {
+                    // TODO tell the user about this?
                     console.log(username + " does not exist!");
                 }
             }
         }
-        console.log(members);
-        console.log(token);
         dispatch(putTripAsync({token: token, uuid: tripUUID, trip: {...trip, members: members}}));
     }
 

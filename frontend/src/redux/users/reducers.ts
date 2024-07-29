@@ -55,7 +55,6 @@ const usersSlice = createSlice({
                 }
             })
             .addCase(getUserBySubAsync.fulfilled, (state, action) => {
-                console.log(action.payload);
                 const existingUserIndex = state.requestedUsers.findIndex(user => user._id === action.payload._id);
 
                 if (existingUserIndex !== -1) {

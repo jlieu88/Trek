@@ -1,4 +1,4 @@
-import {Routes, Route} from "react-router-dom";
+import {Routes, Route, Navigate} from "react-router-dom";
 import LandingPageApp from "./pages/LandingPage/LandingPageApp";
 import AccountSettingsApp from "./pages/AccountSettings/AccountSettingsApp";
 import TripDetailsApp from "./pages/TripDetails/TripDetailsApp";
@@ -80,6 +80,7 @@ function App() {
                 <Route path="timeline" element={<TripTimelineApp />} />
                 <Route path="map" element={<TripMapApp />} />
                 <Route path="overview" element={<TripOverviewApp />} />
+                <Route index element={<Navigate to="overview" replace />} />
               </Route>
 
             /** Settings */

@@ -69,7 +69,7 @@ router.get('/id/:userSub', async function (req: Request, res: Response, _next: N
   let data = null;
   try {
     data = await userModel.findOne({sub: String(req.params.userSub)});
-    console.log(data);
+    // console.log(data);
   } catch (error: any) {
     console.error(error);
     res.status(500).send();
@@ -87,7 +87,7 @@ router.get('/id/:userSub', async function (req: Request, res: Response, _next: N
     userData = removeFields(data, ["description", "links", "interests", "home", "currentlyAt", "trips"]);
   }
   userData = await formatUsers(removeFields(userData, ["settings", "experience"]));
-  console.log(userData);
+  // console.log(userData);
   return res.json(userData);
 });
 
@@ -176,7 +176,6 @@ router.get('/:username/trips', async function (req: Request, res: Response, _nex
     }
 
     const data = await tripModel.find({ "owner": req.params.username }, "_id name desc image");
-    console.log("wahoo");
     res.json({"trips": data.map(trip => stringifyUUID(trip))});
   } catch (error: any) {
     console.error(error);
@@ -206,7 +205,6 @@ router.get('/settings', jwtCheck, async function (req: Request, res: Response, _
   if(token) {
     sub = jwtDecode(token)["sub"];
   }
-  console.log(sub);
 
   let data = null;
   try {

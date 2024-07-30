@@ -1,6 +1,5 @@
 import express, { NextFunction, Request, Response } from "express";
 import cors from "cors";
-import mongoose from "mongoose";
 import { messageModel } from "../../../routes/mongodb/schemas/messageModel";
 import { tripModel } from "../../../routes/mongodb/schemas/tripModel";
 import { jwtDecode } from "jwt-decode";
@@ -10,8 +9,6 @@ const router = express.Router();
 router.use(cors());
 router.use(express.json());
 import OpenAI from 'openai';
-import { ChatCompletionMessageParam } from "openai/resources";
-import { stringifyUUID } from "./scripts";
 
 const jwtCheck = auth({
   audience: process.env.API_AUDIENCE,
@@ -58,12 +55,33 @@ router.put('/:uuid', jwtCheck, async (req, res) => {
     // Using Promise.all to send 2 requests in parallel, to lower latency
     const promises = [];
     // Sending the query to the OpenAI API
+    const experience = req.body["userExperience"];
     promises.push(
         openai.chat.completions.create({
             messages: [
-                { "role": "system", "content": "You are a helpful assistant, named Travy. You are a travel assistant, responsible for providing budget-friendly travel suggestions, as well as local insights and tips." },
+                { "role": "system", "content": "You are a helpful assistant, named Travy. You are a travel assistant, responsible for providing budget-friendly travel suggestions, as well as insights into local trends and other tips. Whenever you mention a (Vancouver)" },
+                { "role": "user", "content": "These are my travel preferences and other pertinent information: \n" 
+                    + "Travel frequency: " + experience["travelFrequency"] + ". "
+                    + "My age range for activities is: " + experience["ageRange"] + ". "
+                    + "Occupation: " + experience["occupation"] + ". "
+                    + "I hold the following passports: " + experience["passports"].join(", ") + ". "
+                    + "I hold the following visas: " + experience["visas"].join(", ") + ". "
+                    + "Connectivity needs: " + experience["connectivityNeeds"] + ". "
+                    + "Favourite activities: " + experience["activities"].join(", ") + ". "
+                    + "Preferred dining: " + experience["dining"].join(", ") + ". "
+                    + "Climate preferences: " + experience["climateAndWeather"].join(", ") + ". "
+                    + "I enjoy these cultural influences: " + experience["culture"].join(", ") + ". "
+                    + "I mainly speak: " + experience["language"] + ". "
+                    + "My health and accessibility needs are: " + experience["healthAndAccessibility"] + ". "
+                    + "In terms of safety, I prefer: " + experience["safety"] + ". "
+                    + "Travel styl preferences: " + experience["travelStyle"].join(", ") + ". "
+                    + "Trip duration preference: " + experience["tripDuration"] + ". "
+                    + "Transport preferences: " + experience["transportPreferences"].join(", ") + ". "
+                    + "Budget for accomodation is between " + experience["accommodationBudget"]["lo"] + " and " + experience["accommodationBudget"]["high"] + ". "
+                    + ""
+                },
                 ...prevMessages.map(message => ({
-                    "role": ((message.sender === "user") ? "user" : "assistant") as "user" | "assistant" | "system",
+                    "role": ((message.sender === "user") ? "user" : "assistant") as "user" | "assistant",
                     "content": (message.text === null) ? "" : message.text,
                 })),
                 { "role": "user", "content": userInput }
@@ -95,7 +113,7 @@ router.put('/:uuid', jwtCheck, async (req, res) => {
     ]});
 });
 
-// TODO: Endpoint to get message history?
+// Endpoint to get message history
 router.get('/:uuid', jwtCheck, async (req, res, _next) => {
     // // Establishing that the user is logged-in
     const token = req.headers.authorization;
@@ -121,7 +139,7 @@ router.get('/:uuid', jwtCheck, async (req, res, _next) => {
     if (!sub || !data["members"].includes(sub)) {
         return res.status(401).send({"error": "This user is not authorized to access this Trip's data"});
     }
-    
+
     res.json(await messageModel.find({"sub": sub, "tripUUID": req.params.uuid}));
 });
 

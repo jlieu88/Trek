@@ -95,19 +95,9 @@ const ChatbotInterface = () => {
             timestamp: new Date(),
         };
 
-        console.log("Hi")
         setMessages((prevMessages: Message[]) => [...prevMessages, userMessage]);
         setUserInput('');
 
-        // // Schema for storing a single message from the user to ChatGPT, or vice-versa
-        // export const MessageSchema = new mongoose.Schema({
-        //     sub: { type: String, required: true },
-        //     tripUUID: { type: mongoose.Types.UUID, required: true },
-        //     text: { type: String, default: "" },
-        //     sender: { type: String, enum: ["user", "assistant"], required: true },
-        //     timestamp: { type: Date, default: Date.now() }
-        // });
-        console.log("Successfully sent message")
         const botResponse = await fetch(`${API_URL}chatbot/${uuid}`, {
             method: "PUT",
             headers: {
@@ -121,9 +111,7 @@ const ChatbotInterface = () => {
             })
         })
         const data = await botResponse.json();
-        console.log("This is the bot's response json: " + JSON.stringify(data));
         const messagesFromApi = data["messages"]
-        console.log(messagesFromApi[messagesFromApi.length - 1]) // this is how you get a message back
         const messageFromApi = data["messages"][messagesFromApi.length - 1]["text"]
         const botMessage: Message = {
             id: timestamp + 1,
@@ -131,10 +119,6 @@ const ChatbotInterface = () => {
             sender: 'assistant',
             timestamp: new Date(),
         };
-
-        console.log(messages);
-
-
 
         setMessages((prevMessages: Message[]) => [...prevMessages, botMessage]);
     };

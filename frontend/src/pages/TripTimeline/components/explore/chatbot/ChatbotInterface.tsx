@@ -14,6 +14,7 @@ const ChatbotInterface = () => {
     const hostname = import.meta.env.PROD ? window.location.origin : "http://localhost:3000"
     const API_URL = `${hostname}/api/v1/`;
     const uuid = useSelector((state: State) => state.trip.current?._id);
+    const userExperience = useSelector((state: State) => state.user.self.experience);
     const [messages, setMessages] = useState<Message[]>([]);
     const [userInput, setUserInput] = useState<string>('');
     const [isInputDisabled, setIsInputDisabled] = useState<boolean>(false);
@@ -105,9 +106,10 @@ const ChatbotInterface = () => {
                 "Authorization": `Bearer ${token}`,
             },
             body: JSON.stringify({
-                uuid: uuid as String,
+                uuid: uuid as string,
                 text: userMessage.text,
-                sender: "user"
+                sender: "user",
+                userExperience: userExperience,
             })
         })
         const data = await botResponse.json();

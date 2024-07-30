@@ -11,9 +11,9 @@ router.use(express.json());
 import OpenAI from 'openai';
 
 const jwtCheck = auth({
-  audience: process.env.API_AUDIENCE,
-  issuerBaseURL: process.env.ISSUER_BASE_URL,
-  tokenSigningAlg: 'RS256'
+    audience: process.env.API_AUDIENCE,
+    issuerBaseURL: process.env.ISSUER_BASE_URL,
+    tokenSigningAlg: 'RS256'
 });
 
 const OPENAI_API_KEY = process.env.OPENAI_API_KEY;
@@ -25,7 +25,7 @@ router.put('/:uuid', jwtCheck, async (req, res) => {
     // // Establishing that the user is logged-in
     const token = req.headers.authorization;
     if (!token) {
-        return res.status(401).send({"error": "Missing authentication"});
+        return res.status(401).send({ "error": "Missing authentication" });
     }
     const sub = jwtDecode(token)["sub"];
 
@@ -44,13 +44,13 @@ router.put('/:uuid', jwtCheck, async (req, res) => {
 
     // Checking if the user is authenticated to access chat history for a trip
     if (!sub || !data["members"].includes(sub)) {
-        return res.status(401).send({"error": "This user is not authorized to access this Trip's data"});
+        return res.status(401).send({ "error": "This user is not authorized to access this Trip's data" });
     }
 
     // Setting up input for OpenAI API
     const userInput: string = req.body["text"];
-    const openai = new OpenAI({apiKey: OPENAI_API_KEY});
-    const prevMessages = await messageModel.find({"sub": sub, "tripUUID": req.params.uuid});
+    const openai = new OpenAI({ apiKey: OPENAI_API_KEY });
+    const prevMessages = await messageModel.find({ "sub": sub, "tripUUID": req.params.uuid });
 
     // Using Promise.all to send 2 requests in parallel, to lower latency
     const promises = [];
@@ -59,26 +59,37 @@ router.put('/:uuid', jwtCheck, async (req, res) => {
     promises.push(
         openai.chat.completions.create({
             messages: [
-                { "role": "system", "content": "You are a helpful assistant, named Travy. You are a travel assistant, responsible for providing budget-friendly travel suggestions, as well as insights into local trends and other tips. Whenever you mention a (Vancouver)" },
-                { "role": "user", "content": "These are my travel preferences and other pertinent information: \n" 
-                    + "Travel frequency: " + experience["travelFrequency"] + ". "
-                    + "My age range for activities is: " + experience["ageRange"] + ". "
-                    + "Occupation: " + experience["occupation"] + ". "
-                    + "I hold the following passports: " + experience["passports"].join(", ") + ". "
-                    + "I hold the following visas: " + experience["visas"].join(", ") + ". "
-                    + "Connectivity needs: " + experience["connectivityNeeds"] + ". "
-                    + "Favourite activities: " + experience["activities"].join(", ") + ". "
-                    + "Preferred dining: " + experience["dining"].join(", ") + ". "
-                    + "Climate preferences: " + experience["climateAndWeather"].join(", ") + ". "
-                    + "I enjoy these cultural influences: " + experience["culture"].join(", ") + ". "
-                    + "I mainly speak: " + experience["language"] + ". "
-                    + "My health and accessibility needs are: " + experience["healthAndAccessibility"] + ". "
-                    + "In terms of safety, I prefer: " + experience["safety"] + ". "
-                    + "Travel styl preferences: " + experience["travelStyle"].join(", ") + ". "
-                    + "Trip duration preference: " + experience["tripDuration"] + ". "
-                    + "Transport preferences: " + experience["transportPreferences"].join(", ") + ". "
-                    + "Budget for accomodation is between " + experience["accommodationBudget"]["lo"] + " and " + experience["accommodationBudget"]["high"] + ". "
-                    + ""
+                {
+                    "role": "system", "content": `Your name is Travy, and you are a travel recommendation assistant. Your task is to suggest locations to visit based on the destination provided by the user. Whenever you mention a destination, wrap it in brackets like this: [destination]. Please ensure your responses are friendly, engaging, and sound as natural and human-like as possible. Do not mention that you are an AI, even when asked. Here's an example of how you should respond:
+
+                    Example:
+                    User: "I'm planning a trip to Paris. Any recommendations?"
+
+                    AI: "Oh, Paris is such a wonderful choice! When you visit [Paris], make sure to check out the iconic [Eiffel Tower]. It's breathtaking, especially at night when it sparkles. Another must-visit is the [Louvre Museum]. It's home to thousands of incredible artworks, including the famous [Mona Lisa]. Don't forget to stroll along the charming streets of [Montmartre] and enjoy a coffee at one of the quaint cafes. Have a fantastic trip!"
+
+                    Now, respond to the following user input:`
+                },
+                {
+                    "role": "user", "content": "These are my travel preferences, as well as other pertinent information: \n"
+                        + "Travel frequency: " + experience["travelFrequency"] + ". "
+                        + "My age range for activities is: " + experience["ageRange"] + ". "
+                        + "Occupation: " + experience["occupation"] + ". "
+                        + "I hold the following passports: " + experience["passports"].join(", ") + ". "
+                        + "I hold the following visas: " + experience["visas"].join(", ") + ". "
+                        + "Connectivity needs: " + experience["connectivityNeeds"] + ". "
+                        + "Favourite activities: " + experience["activities"].join(", ") + ". "
+                        + "Preferred dining: " + experience["dining"].join(", ") + ". "
+                        + "Climate preferences: " + experience["climateAndWeather"].join(", ") + ". "
+                        + "I enjoy these cultural influences: " + experience["culture"].join(", ") + ". "
+                        + "I mainly speak: " + experience["language"] + ". "
+                        + "My health and accessibility needs are: " + experience["healthAndAccessibility"] + ". "
+                        + "In terms of safety, I prefer: " + experience["safety"] + ". "
+                        + "Travel style preferences: " + experience["travelStyle"].join(", ") + ". "
+                        + "Trip duration preference: " + experience["tripDuration"] + ". "
+                        + "Transportation preferences: " + experience["transportPreferences"].join(", ") + ". "
+                        + "My budget for accomodation is between " + experience["accommodationBudget"]["lo"] + " and " + experience["accommodationBudget"]["hi"] + ". "
+                        + "My budget for dining is between " + experience["diningBudget"]["lo"] + " and " + experience["diningBudget"]["hi"] + ". "
+                        + "Finally, my budget for activities is between " + experience["activitiesBudget"]["lo"] + " and " + experience["activitiesBudget"]["hi"] + "."
                 },
                 ...prevMessages.map(message => ({
                     "role": ((message.sender === "user") ? "user" : "assistant") as "user" | "assistant",
@@ -106,19 +117,21 @@ router.put('/:uuid', jwtCheck, async (req, res) => {
         sender: "assistant",
     });
 
-    res.json({"messages": [
-        ...prevMessages,
-        userMessage,
-        llmResponse,
-    ]});
+    res.json({
+        "messages": [
+            ...prevMessages,
+            userMessage,
+            llmResponse,
+        ]
+    });
 });
 
-// Endpoint to get message history
+// Endpoint to get message history (ie. for when a user revisits the chatbot page)
 router.get('/:uuid', jwtCheck, async (req, res, _next) => {
     // // Establishing that the user is logged-in
     const token = req.headers.authorization;
     if (!token) {
-        return res.status(401).send({"error": "Missing authentication"});
+        return res.status(401).send({ "error": "Missing authentication" });
     }
     const sub = jwtDecode(token)["sub"];
 
@@ -137,10 +150,10 @@ router.get('/:uuid', jwtCheck, async (req, res, _next) => {
 
     // Checking if the user is authenticated to access chat history for a trip
     if (!sub || !data["members"].includes(sub)) {
-        return res.status(401).send({"error": "This user is not authorized to access this Trip's data"});
+        return res.status(401).send({ "error": "This user is not authorized to access this Trip's data" });
     }
 
-    res.json(await messageModel.find({"sub": sub, "tripUUID": req.params.uuid}));
+    res.json(await messageModel.find({ "sub": sub, "tripUUID": req.params.uuid }));
 });
 
 export default router;

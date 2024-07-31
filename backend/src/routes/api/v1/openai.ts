@@ -9,6 +9,7 @@ const router = express.Router();
 router.use(cors());
 router.use(express.json());
 import OpenAI from 'openai';
+import payload from "payload";
 
 const jwtCheck = auth({
     audience: process.env.API_AUDIENCE,
@@ -155,5 +156,27 @@ router.get('/:uuid', jwtCheck, async (req, res, _next) => {
 
     res.json(await messageModel.find({ "sub": sub, "tripUUID": req.params.uuid }));
 });
+
+// Helper function to search MongoDB database for a location given the name
+// TODO: determine which entry is the best match, when there are multiple matching documents
+const findDestination = async (name: string) => {
+    try {
+        const destination = await payload.find({
+            collection: "destinations",
+            where: {
+                "properties.name": {
+                    like: name,
+                }
+            }
+        });
+        if (destination["docs"].length === 0) {
+            console.error("area for trip not found: Name = " + name);
+            // TODO: query OSM for matching location
+        }
+        return destination["docs"];
+    } catch (error: any) {
+        console.error("Error finding destination data for name: " + name + "\nError: " + error)
+    }
+}
 
 export default router;

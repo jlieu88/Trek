@@ -12,6 +12,14 @@ import {getTripAsync} from "../../redux/trips/thunks.ts";
 import {useParams} from "react-router-dom";
 import {AppDispatch} from "../../redux/store.ts";
 import {UserContext} from "../../App.tsx";
+import {SpaceProvider, SpacesProvider} from "@ably/spaces/react";
+import {nanoid} from "@reduxjs/toolkit";
+import {Realtime} from "ably";
+import Spaces from "@ably/spaces";
+import AvatarStack from "@components/ably/components/AvatarStack.tsx";
+import classes from "./Forms.module.css";
+import {Box, Select} from "@mantine/core";
+import {getSpaceNameFromUrl} from "@components/ably/utils/helpers.ts";
 
 // React component for Trip Details page
 const TripDetailsApp = (): JSX.Element => {
@@ -31,19 +39,33 @@ const TripDetailsApp = (): JSX.Element => {
         }
     }, [dispatch, userContext, isAuthenticated]);
 
+    /** Ably variables */
+    const client = new Realtime({
+        clientId: nanoid(),
+        key: import.meta.env.VITE_ABLY_KEY,
+    });
+    const spaces = new Spaces(client);
+    const spaceName = getSpaceNameFromUrl();
+    // const spaceName = 'tmp';
+
     const trip = useSelector((state: {trip: {current: Trip}}) => state.trip.current);
     if (trip.owner != "") {
         return (
-            <>
-                <PageHero>
-                    Trip Details
-                </PageHero>
-                <GeneralForm/>
-                <BudgetForm/>
-                <PeopleForm/>
-                <TodoForm/>
-                <DeleteTrip/>
-            </>
+            <SpacesProvider client={spaces}>
+                <SpaceProvider name={spaceName}>
+                    <PageHero>
+                        Trip Details
+                    </PageHero>
+                    <Box className={classes.spacer}>
+                        <AvatarStack name={userContext.name}  styling={''}/>
+                    </Box>
+                    <GeneralForm/>
+                    <BudgetForm/>
+                    <PeopleForm/>
+                    <TodoForm/>
+                    <DeleteTrip/>
+                </SpaceProvider>
+            </SpacesProvider>
         );
     } else {
         return (

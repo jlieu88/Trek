@@ -162,7 +162,7 @@ const MapboxMap = () => {
                         {(provided) => (
                             <div {...provided.droppableProps} ref={provided.innerRef}>
 
-                                <Draggable draggableId={'selected-destination'} index={0} key={selectedDestination.id}>
+                                <Draggable draggableId={selectedDestination.id?.toString() || ''} index={0} key={selectedDestination.id}>
                                     {(provided, snapshot) => (
                                         <div
                                             className={cx(classes.item, { [classes.itemDragging]: snapshot.isDragging })}

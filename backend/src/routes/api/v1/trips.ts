@@ -279,38 +279,7 @@ router.post('/', [upload.single("mainImage"), jwtCheck], async function (req: Re
         tripTotalPayments: 0,
         tripMemberPayments: []
       },
-      "trip_items": [
-        {
-          key: uuidv4(),
-          item_type: 'destinations',
-          item_id: new mongoose.Types.ObjectId("66a2c8412a4e99c32a9837a4"),// TODO: get the destination id here...
-          index: 0,
-          budget: {
-            currency: "CAD",
-            totalEstimatedCost: 0,
-            totalCost: 0,
-            totalPaidCost: 0,
-            membersBudget: [
-              {
-                member: sub,
-                estimated_cost: 0,
-                cost: 0,
-                paid_cost: 0,
-              }
-            ]
-          },
-          date: { start: new Date(), end: new Date() },
-          notes: null
-        },
-        {
-          key: uuidv4(),
-          item_type: "destinations",
-          item_id: new mongoose.Types.ObjectId("66a42b53440d8ceba60f6bd2"),
-          index: 0,
-          date: { start: new Date(), end: new Date() },
-          notes: null
-        }
-      ]
+      "trip_items": [],
     });
 
     const ownerTrips = (await userModel.findOne({ "sub": sub }))?.trips;

@@ -29,13 +29,11 @@ router.get('/s3/:key', async function (req: Request, res: Response, next: NextFu
     data = await S3FileModel.findOne({ key: req.params.key });
   } catch (error: any) {
     console.error(error);
-    res.status(500).send();
-    return;
+    return res.status(500).send();
   }
 
   if (data === null) {
-    res.status(404).send();
-    return;
+    return res.status(404).send();
   }
 
   res.json(data);
@@ -107,13 +105,11 @@ router.get('/:uuid', returnTripIfPublic, async function (req: Request, res: Resp
   } catch (error: any) {
     console.error("Error in getting trip by UUID:");
     console.error(error);
-    res.status(500).send();
-    return;
+    return res.status(500).send();
   }
 
   if (data === null) {
-    res.status(404).send();
-    return;
+    return res.status(404).send();
   }
 
   if (data.owner !== sub && !data.members.includes(sub)) {
@@ -186,8 +182,7 @@ router.get('/:uuid/trip_items', async function (req: Request, res: Response, _ne
     data = await tripModel.findById(req.params.uuid, "trip_items");
   } catch (error: any) {
     console.log(error);
-    res.status(500).send();
-    return;
+    return res.status(500).send();
   }
 
   if (data === null) {
@@ -330,8 +325,7 @@ router.post('/', [upload.single("mainImage"), jwtCheck], async function (req: Re
 
   } catch (error: any) {
     console.error(error);
-    res.status(400).send();
-    return;
+    return res.status(400).send();
   }
 
   try {
@@ -342,8 +336,7 @@ router.post('/', [upload.single("mainImage"), jwtCheck], async function (req: Re
       })
   } catch (error: any) {
     console.error(error);
-    res.status(500).send();
-    return;
+    return res.status(500).send();
   }
 
   return res.json(await formatTrips(removeFields(data, ["trip_items", "__v"])));
@@ -379,8 +372,7 @@ router.put('/:uuid/trip_items', jwtCheck, async function (req: Request, res: Res
 
   // Checking if the provided trip items have any differences to the list in the database
   if (!isEdited(req.body, data, ["trip_items"])) {
-    res.status(304).send();
-    return;
+    return res.status(304).send();
   }
 
   data["trip_items"] = { ...data["trip_items"], ...req.body["trip_items"] };
@@ -388,8 +380,7 @@ router.put('/:uuid/trip_items', jwtCheck, async function (req: Request, res: Res
     await data.save();
   } catch (error: any) {
     console.error(error);
-    res.status(400).send();
-    return;
+    return res.status(400).send();
   }
 
   res.json(data["trip_items"]);

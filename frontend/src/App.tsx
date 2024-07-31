@@ -1,4 +1,4 @@
-import {Routes, Route, Navigate} from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
 import LandingPageApp from "./pages/LandingPage/LandingPageApp";
 import AccountSettingsApp from "./pages/AccountSettings/AccountSettingsApp";
 import TripDetailsApp from "./pages/TripDetails/TripDetailsApp";
@@ -26,40 +26,64 @@ import { AuthenticationGuard } from "./components/AuthenticationGuard";
 import { useDispatch } from "react-redux";
 import { getAuthdUserAsync } from "./redux/users/thunks.ts"
 import { AppDispatch } from "./redux/store.ts";
+import { clearAuth, setAuth } from "./redux/auth/authSlice.ts";
+import Error401App from "./pages/Error401Page/Error401App.tsx";
 import SocketLayout from "@components/socket-provider/SocketLayout.tsx";
 const theme = createTheme({
 
 });
 
 
-export const UserContext = createContext({token: "", subtoken: "", name: "", email: "", picture: ""});
+export const UserContext = createContext({ token: "", subtoken: "", name: "", email: "", picture: "" });
 
 function App() {
-  const [userContext, setUserContext] = useState({token: "", subtoken: "from app", name: "", email: "", picture: ""});
+  const [userContext, setUserContext] = useState({ token: "", subtoken: "from app", name: "", email: "", picture: "" });
 
-  const {isAuthenticated, user, getAccessTokenSilently} = useAuth0();
+
+  const { isAuthenticated, getAccessTokenSilently, user } = useAuth0();
   const dispatch = useDispatch<AppDispatch>();
 
   useEffect(() => {
-    console.log("authenticated: " + isAuthenticated);
-        (async () => {
-          if(isAuthenticated) {
-            const token = await getAccessTokenSilently();
-            const subtoken = user?.sub ?? "";
-            const name = user?.name ?? "";
-            const email = user?.email ?? "";
-            const picture = user?.picture ?? "";
+    console.log("in app useState for authentication setting")
+    const setAuthState = async () => {
+      if (isAuthenticated) {
+        try {
+          console.log("!!! authenticated!")
+          const token = await getAccessTokenSilently();
+          dispatch(setAuth({ token, user }));
+        } catch (error) {
+          console.error("Error getting token", error);
+        }
+      } else {
+        dispatch(clearAuth());
+      }
+    };
 
-            setUserContext({token, subtoken, name, email, picture});
-            dispatch(getAuthdUserAsync({token, subtoken, name, email, picture}));
-          }
+    setAuthState();
+  }, [isAuthenticated, getAccessTokenSilently, user, dispatch]);
+
+  useEffect(() => {
+    console.log("authenticated: " + isAuthenticated);
+    (async () => {
+      if (isAuthenticated) {
+        const token = await getAccessTokenSilently();
+        const subtoken = user?.sub ?? "";
+        const name = user?.name ?? "";
+        const email = user?.email ?? "";
+        const picture = user?.picture ?? "";
+
+        setUserContext({ token, subtoken, name, email, picture });
+        dispatch(getAuthdUserAsync({ token, subtoken, name, email, picture }));
+      }
     })();
   }, [isAuthenticated]);
+
+
   return (
     <UserContext.Provider value={userContext}>
-    <MantineProvider theme={theme}>
-      <ErrorBoundary>
-        <ModalsProvider>
+      <MantineProvider theme={theme}>
+        <ErrorBoundary>
+          <ModalsProvider>
             <Routes>
 
             /** Main Pages */
@@ -71,6 +95,7 @@ function App() {
                 <Route path="/explore/:slug" element={<ExploreAreaApp />} />
                 {/** Explore Destination Page Preview */}
                 <Route path="/explore/:id/preview" element={<ExploreAreaPreviewApp />} />
+                <Route path="/unauthorized" element={<Error401App />} />
               </Route>
 
             /** Trip App Pages */
@@ -99,9 +124,9 @@ function App() {
               {/* <Route path="/socket" element={<SocketTestApp />} /> */}
 
             </Routes>
-        </ModalsProvider>
-      </ErrorBoundary>
-    </MantineProvider>
+          </ModalsProvider>
+        </ErrorBoundary>
+      </MantineProvider>
     </UserContext.Provider>
   )
 }

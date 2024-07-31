@@ -1,7 +1,7 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
-import { State } from '@trek-types/redux';
 import { Trip } from '@trek-types/trip';
 import { BasicUser } from '@trek-types/user';
+import { sec } from '../../security';
 
 const hostname = import.meta.env.PROD ? window.location.origin : "http://localhost:3000";
 const API_URL = `${hostname}/api/v1/`;
@@ -11,11 +11,15 @@ export const tripApi = createApi({
   reducerPath: 'tripApi',
   baseQuery: fetchBaseQuery({
     baseUrl: API_URL,
-    prepareHeaders: (headers, { getState }) => {
-      const state = getState() as State;
-      const token = state.auth.token;
-      if (token) {
-        headers.set('Authorization', `Bearer ${token}`);
+    prepareHeaders: async (headers) => {
+      const accessToken = await sec.getAccessTokenSilently()({
+        audience: `your-audience`,
+        scope: 'scopes'
+    });
+      if (accessToken) {
+        headers.set('Authorization', `Bearer ${accessToken}`);
+      } else {
+        console.log("!!! No token found in state");
       }
       headers.set('Content-Type', 'application/json');
       return headers;

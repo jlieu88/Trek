@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { AppShell, Text, ScrollArea, rem, Tooltip, UnstyledButton, Stack, Center, Box, Burger, Group, Image, useMantineTheme, LoadingOverlay } from '@mantine/core';
 import { useDisclosure, useMediaQuery } from '@mantine/hooks';
 import { IconChecklist, IconPencil, IconMap, IconClock, IconHome2 } from '@tabler/icons-react';
@@ -9,10 +9,7 @@ import TrekLogo from '@assets/Trek.svg';
 import { useParams } from 'react-router-dom';
 import { useAuth0 } from "@auth0/auth0-react";
 import LoginButton from "../LoginButton";
-import { useDispatch } from 'react-redux';
 import { useGetTripQuery } from '../../redux/services/tripApi';
-import { AppDispatch } from '../../redux/store';
-import { populateTripUsersAsync } from '../../redux/trips/thunks';
 import { Navigate } from 'react-router-dom';
 
 
@@ -22,31 +19,17 @@ const TripAppShell = () => {
     const theme = useMantineTheme();
     const isSm = useMediaQuery(`(max-width: ${theme.breakpoints.sm})`);
     const { uuid } = useParams() as { uuid: string } || '';
-    const { isAuthenticated, isLoading: isAuthLoading, error: authError, loginWithRedirect } = useAuth0();
-
+    const { loginWithRedirect } = useAuth0();
+    const { isAuthenticated: auth } = useAuth0();
     const { data: trip, isLoading, error: tripError } = useGetTripQuery(uuid);
-    const dispatch = useDispatch<AppDispatch>();
-
-
-    useEffect(() => {
-        if (trip && trip.members) {
-            console.log("!!! Trip.members !!!")
-            console.log(trip.members);
-            console.log("!!! Trip !!!")
-            console.log(trip);
-            for (const subtoken of trip.members) {
-                dispatch(populateTripUsersAsync({ userSub: subtoken, tripUUID: trip._id }));
-            }
-        }
-    }, [trip]);
 
     /**
      * TripAppShell component navigates to 401 if loggined user is not authorized
      * TripAppShell component redirects to login if non-loggined user tries to access a private page
      */
     if (tripError && (('status' in tripError && tripError.status === 401) || ('originalStatus' in tripError && tripError.originalStatus === 401))) {
-        if (isAuthenticated) {
-            console.log("Unauthorized");
+        if (auth) {
+            console.log("Unauthorized: " + auth);
             return <Navigate to="/unauthorized" />;
         } else {
             loginWithRedirect({
@@ -133,14 +116,10 @@ const TripAppShell = () => {
                                 </Link>
                             </Group>
                             <Group>
-                                {!authError && isAuthLoading && <p>Loading...</p>}
-                                {!authError && !isAuthLoading && isAuthenticated && <UserDropdown />}
-                                {!authError && !isAuthLoading && !isAuthenticated &&
-                                    <div className="pr-4">
+                                {auth ? <UserDropdown /> :
+                                    (<div className="pr-4">
                                         <LoginButton />
-                                    </div>
-                                }
-
+                                    </div>)}
                             </Group>
                         </Group>
                     </AppShell.Header>

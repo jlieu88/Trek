@@ -26,9 +26,9 @@ import { AuthenticationGuard } from "./components/AuthenticationGuard";
 import { useDispatch } from "react-redux";
 import { getAuthdUserAsync } from "./redux/users/thunks.ts"
 import { AppDispatch } from "./redux/store.ts";
-import { clearAuth, setAuth } from "./redux/auth/authSlice.ts";
 import Error401App from "./pages/Error401Page/Error401App.tsx";
 import SocketLayout from "@components/socket-provider/SocketLayout.tsx";
+import { sec } from "./security.ts";
 const theme = createTheme({
 
 });
@@ -43,24 +43,7 @@ function App() {
   const { isAuthenticated, getAccessTokenSilently, user } = useAuth0();
   const dispatch = useDispatch<AppDispatch>();
 
-  useEffect(() => {
-    console.log("in app useState for authentication setting")
-    const setAuthState = async () => {
-      if (isAuthenticated) {
-        try {
-          console.log("!!! authenticated!")
-          const token = await getAccessTokenSilently();
-          dispatch(setAuth({ token, user }));
-        } catch (error) {
-          console.error("Error getting token", error);
-        }
-      } else {
-        dispatch(clearAuth());
-      }
-    };
-
-    setAuthState();
-  }, [isAuthenticated, getAccessTokenSilently, user, dispatch]);
+  sec.setAccessTokenSilently(getAccessTokenSilently);
 
   useEffect(() => {
     console.log("authenticated: " + isAuthenticated);

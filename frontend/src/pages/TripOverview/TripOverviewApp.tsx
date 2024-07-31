@@ -34,6 +34,9 @@ const TripOverviewApp = () => {
 
 
     if (trip) {
+
+        console.log("Trip Exists!!!!");
+
         const costChartData: CostChartProps = {
             chartName: "Trip Cost",
             legendTitle: "Trip Cost (including estimated)",
@@ -151,6 +154,8 @@ const TripOverviewApp = () => {
                 <div className="flex h-screen items-center justify-center text-center text-7xl font-bold text-red-800">Either you are not authenticated, or this trip is private!</div>
             );
         }
+    } else {
+        console.log("Trip does not exist");
     }
 
 }

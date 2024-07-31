@@ -7,11 +7,11 @@ import { upload } from "../../../middlewares/s3";
 import { formatUsers, isEdited, removeFields, stringifyUUID } from "./scripts";
 import cors from "cors";
 import {jwtDecode} from "jwt-decode";
-
 const { auth } = require('express-oauth2-jwt-bearer');
 require('dotenv').config();
-
 const router = express.Router();
+router.use(cors());
+router.use(express.json());
 
 const jwtCheck = auth({
   audience: process.env.API_AUDIENCE,
@@ -19,12 +19,9 @@ const jwtCheck = auth({
   tokenSigningAlg: 'RS256'
 });
 
-router.use(cors());
-router.use(express.json());
-
-
-
 /* NOTE: these endpoints are all /api/v1/ */
+
+/* */
 router.post('/fetch-user', jwtCheck, async (req, res) => {
   try {
     if (!req.body || !req.body.sub) {

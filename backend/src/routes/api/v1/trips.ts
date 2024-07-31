@@ -18,15 +18,12 @@ const jwtCheck = auth({
   audience: process.env.API_AUDIENCE,
   issuerBaseURL: process.env.ISSUER_BASE_URL,
   tokenSigningAlg: 'RS256'
-})
-
-router.use(cors());
-router.use(express.json());
+});
 
 /* NOTE: these endpoints are all /api/v1/ */
 
 // TODO: TEMPORARY S3 FILE ENDPOINT UNTIL IT IS ELABORATED ON MORE
-router.get('/s3/:key', async function (req, res, _next) {
+router.get('/s3/:key', async function (req: Request, res: Response, next: NextFunction) {
   let data = null;
   try {
     data = await S3FileModel.findOne({ key: req.params.key });

@@ -69,13 +69,11 @@ router.get('/id/:userSub', async function (req: Request, res: Response, _next: N
     data = await userModel.findOne({sub: req.params.userSub});
   } catch (error: any) {
     console.error(error);
-    res.status(500).send();
-    return;
+    return res.status(500).send();
   }
 
   if (data === null) {
-    res.status(404).send();
-    return;
+    return res.status(404).send();
   }
 
   let userData = data;
@@ -94,13 +92,11 @@ router.get('/:subtoken', async function(req: Request, res: Response, next: NextF
     data = await userModel.findOne({"sub": req.params.subtoken});
   } catch (error: any) {
     console.error(error);
-    res.status(500).send();
-    return;
+    return res.status(500).send();
   }
 
   if (data === null) {
-    res.status(404).send();
-    return;
+    return res.status(404).send();
   }
 
   let userData = stringifyUUID(data);
@@ -119,13 +115,11 @@ router.get('/username/:username', async function(req: Request, res: Response, ne
     data = await userModel.findOne({"username": req.params.username});
   } catch (error: any) {
     console.error(error);
-    res.status(500).send();
-    return;
+    return res.status(500).send();
   }
 
   if (data === null || data === undefined) {
-    res.status(404).send();
-    return;
+    return res.status(404).send();
   }
 
   // let userData = stringifyUUID(data);
@@ -278,19 +272,16 @@ router.put('/:sub/experience', async function (req: Request, res: Response, _nex
     data = await userModel.findOne({ "sub": req.params.sub }, "experience");
   } catch (error: any) {
     console.error(error);
-    res.status(500).send();
-    return;
+    return res.status(500).send();
   }
 
   if (data === null) {
-    res.status(404).send();
-    return;
+    return res.status(404).send();
   }
 
   // Checking if the provided list of settings has any differences to the list in the database
   if (!isEdited(req.body, data["experience"], Object.keys(req.body))) {
-    res.status(304).send();
-    return;
+    return res.status(304).send();
   }
 
   data["experience"] = { ...data["experience"], ...req.body };
@@ -298,8 +289,7 @@ router.put('/:sub/experience', async function (req: Request, res: Response, _nex
     await data.save();
   } catch (error: any) {
     console.error(error);
-    res.status(400).send();
-    return;
+    return res.status(400).send();
   }
   res.json(data["experience"]);
 });

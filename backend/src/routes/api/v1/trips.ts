@@ -169,9 +169,7 @@ router.get('/:uuid', returnTripIfPublic, async function (req: Request, res: Resp
     return res.status(401).send();
   }
 
-  const formattedResult = await formatTrips(removeFields(data, ["trip_items", "__v"]));
-
-  res.json(formattedResult);
+  res.json(await formatTrips(removeFields(data, ["trip_items", "__v"])));
 });
 
 /* GET a particular trip's itinerary information (ie. trip_items) given UUID if authorized. */
@@ -189,7 +187,6 @@ router.get('/:uuid/trip_items', async function (req: Request, res: Response, _ne
     return res.status(404).send();
   }
 
-  // res.json(data["map"]);
   res.json(data["trip_items"]);
 });
 
@@ -205,18 +202,17 @@ router.get('/:uuid/picture', async function (req: Request, res: Response, _next:
   // TODO: integrate with Auth0
   let data = null;
   try {
-    data = await tripModel.findById(req.params.uuid, "image photokeys");
+    data = await tripModel.findById(req.params.uuid, "mainImage photos");
   } catch (error: any) {
     console.error(error);
-    res.status(500).send();
-    return;
+    return res.status(500).send();
   }
 
   if (data === null) {
     return res.status(404).send();
   }
 
-  res.json(await formatTrips(stringifyUUID(data)));
+  return res.json(await formatTrips(stringifyUUID(data)));
 });
 
 /* POST (create) a new trip under authenticated user. */

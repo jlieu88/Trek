@@ -54,7 +54,7 @@ export interface TripBudget {
 
 export interface TripItem {
     item_id: string;
-    item_type: 'destination' | 'transportation';
+    item_type: 'destination' | 'transportations';
     /** 0-based trip-item index (0th activity, 1st activity, etc) */
     index: number;
     /** 0-based day (day 0, day 1, ...) */
@@ -64,10 +64,10 @@ export interface TripItem {
     end_time?: Date;
     /** Duration in seconds */
     duration?: number;
-    budget: Budget;
+    budget?: Budget;
     destination: Destination;
     /** Photos */
-    photos: UserUploadedImage[];
+    photos?: UserUploadedImage[];
 }
 
 export type BudgetCategory = "Activities" | "Accommodation" | "Food and Restaurants" | "Transportation" | "Gifts and Souvenirs" | "Other";
@@ -75,7 +75,7 @@ export type BudgetCategory = "Activities" | "Accommodation" | "Food and Restaura
 export interface Budget {
     /** Currency Code defined by ISO 4217 */
     currency: string;
-    category: BudgetCategory;
+    category?: BudgetCategory;
     totalEstimatedCost: number;
     totalCost: number;
     totalPaidCost: number;

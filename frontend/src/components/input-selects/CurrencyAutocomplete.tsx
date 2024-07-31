@@ -1,0 +1,40 @@
+
+import { Autocomplete } from '@mantine/core';
+import React, { useEffect } from 'react';
+import { CURRENCY_MAP, CURRENCY_NAMES, getFormattedCurrencyName } from '@utils/currency';
+
+export interface CurrencyAutocompleteProps {
+    /** ISO Currency String */
+    value: string;
+    setValue: (value: string) => void;
+    label: string;
+}
+
+const CurrencyAutocomplete: React.FC<CurrencyAutocompleteProps> = ({ label, value, setValue }) => {
+
+    const [searchText, setSearchText] = React.useState('');
+
+    useEffect(() => {
+        setSearchText(getFormattedCurrencyName(value));
+    }, [value]);
+
+    return (
+        <Autocomplete
+            // renderOption={CURRENCY_NAMES}
+            label={label}
+            value={searchText}
+            onOptionSubmit={(option) => {
+                setSearchText(option);
+                const isoCode = CURRENCY_MAP[option];
+                setValue(isoCode);
+            }}
+            onChange={setSearchText}
+            data={CURRENCY_NAMES}
+            defaultValue={getFormattedCurrencyName(value)}
+            selectFirstOptionOnChange
+        />
+    );
+
+}
+
+export default CurrencyAutocomplete;

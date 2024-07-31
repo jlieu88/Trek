@@ -5,6 +5,9 @@
 export interface TripItem extends Document {
     item_type: "destination" | "transportation",
     item_id: mongoose.Types.ObjectId,
+    /** unique UUID key for each item */
+    //TODO: figure out
+    key: string,
     index: number,
     date: DateInterface,
     duration: number,
@@ -22,7 +25,8 @@ export interface Budget extends Document {
 }
 
 export interface MemberBudget extends Document {
-    member_id: string,
+    // NOTE! Changed to just member to reflect sub - Matthew
+    member: string,
     estimated_cost: number,
     cost: number,
     paid_cost: number,
@@ -70,6 +74,11 @@ export interface Location extends Document {
     address: string,
     date: DateInterface,
     transportation: Transportation,
+}
+
+export interface Notes extends Document {
+    trip_item_key: string,
+    notes: Buffer
 }
 
 export interface Map extends Document {

@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import ChatbotInterface from "./chatbot/ChatbotInterface";
 import WishlistInterface from "./wishlist/WishlistInterface";
 import { useMediaQuery } from "@mantine/hooks";
-import ItineraryArea from "../itinerary/ItineraryArea";
+// import ItineraryArea from "../itinerary/ItineraryArea";
 import { IconCalendarEvent, IconMapSearch, IconMessage, IconNotebook, IconStar, IconStarFilled } from "@tabler/icons-react";
 
 
@@ -89,7 +89,8 @@ const ExploreArea = () => {
                         <WishlistInterface />
                         : (exploreMode === 'travy' ?
                             <ChatbotInterface />
-                            : <ItineraryArea />))}
+                            : <ChatbotInterface />))} {/* Change back to Itin. !!! */}
+                            {/*: <ItineraryArea />))}*/}
             </Container>
         </Container>
     )

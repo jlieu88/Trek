@@ -1,23 +1,117 @@
-import { Container } from "@mantine/core"
-const ItineraryArea = () => {
+import { Draggable, Droppable } from "@hello-pangea/dnd"
+import { Container, Text } from "@mantine/core"
+import DestinationTripItemCard from "./cards/DestinationTripItemCard"
+import classes from './DndList.module.css';
+import cx from 'clsx';
+import { IconRoute } from "@tabler/icons-react";
+import { TripItem } from "@trek-types/trip-item/tripItem";
+import { Destination } from "@trek-types/destination";
+import { TripItemWithDestination, useFetchMultipleDestinations } from "../../../../hooks/TripItem";
+import { useEffect } from "react";
+import { formatTimezoneDifference } from "@utils/tripItem";
+
+interface ItineraryAreaProps {
+    tripItems: TripItem[];
+}
+
+
+const ItineraryArea: React.FC<ItineraryAreaProps> = ({ tripItems }) => {
+
+    useEffect(() => {
+        console.log(tripItems);
+    }, [tripItems]);
+
+
+    const { destinationPairs } = useFetchMultipleDestinations(tripItems);
+
+
+
+    const AddTransportationBtn: React.FC = () => {
+        return (
+            <div className="relative">
+                <div className="opacity-0 hover:opacity-100 w-full h-4 hover:h-16 transition-all duration-300 flex items-center justify-center">
+                    <IconRoute />
+                </div>
+            </div>
+        );
+    };
+
+    // const RemoveDestinationBtn: React.FC = () => {
+    //     return (
+    //         <div className="absolute right-0 top-0 opacity-0 group-hover:opacity-100 w-full h-4 hover:h-16 transition-all duration-300 flex items-center justify-center">
+    //             <IconTrash />
+    //         </div>
+    //     );
+    // };
+    const renderDestinationItem = (item: TripItem, destination: Destination, previousEndTime: Date | undefined, previousTimezone: string | undefined, index: number) => (
+        <div key={item.key}>
+            {index != 0 && <AddTransportationBtn />}
+            <Text ml={"xl"} size="sm">
+                {item.date?.start?.toLocaleTimeString('en-US', {
+                    hour: 'numeric',
+                    minute: 'numeric',
+                    hour12: true,
+                    timeZone: destination.properties.timezone || 'America/Vancouver'
+                })}
+                {item.date?.start &&
+                    <Text span c="dimmed" inherit> {formatTimezoneDifference(destination.properties.timezone, previousTimezone, item.date.start)}</Text>}</Text>
+            <Draggable key={item.key} index={index} draggableId={item.key}>
+                {(provided, snapshot) => (
+                    <div
+                        className={`${cx(classes.item, { [classes.itemDragging]: snapshot.isDragging })} bg-slate-50`}
+                        {...provided.draggableProps}
+                        {...provided.dragHandleProps}
+                        ref={provided.innerRef}
+                    >
+                        {/* !!! change day in the schema to be day instead of number */}
+                        <DestinationTripItemCard
+                            day={new Date('2024-07-28T00:00:00Z')}
+                            date={item.date}
+                            destination={destination}
+                            budget={item.budget}
+                            previousEndTime={previousEndTime}
+                            index={index} />
+                    </div>
+                )}
+            </Draggable>
+        </div>
+    );
+
+    // Context Preserving Accumulator
+    // keep the end time of the previous destination
+    let previousEndTime: Date | undefined = undefined;
+    // keep the timezone of the previous destination
+    let previousTimezone: string | undefined = undefined;
+
+    const items = destinationPairs.map((pair: TripItemWithDestination, index: number) => {
+        const currentItem = pair.tripItem;
+        const currentEndTime = currentItem.date?.end;
+        const currentTimezone = pair.destination?.properties.timezone;
+
+        const renderedItem = (currentItem.item_type === 'destinations' && pair.destination)
+            ? renderDestinationItem(currentItem, pair.destination, previousEndTime, previousTimezone, index)
+            : <></>;
+
+        // Update the previous end time for the next iteration
+        previousEndTime = currentEndTime;
+        previousTimezone = currentTimezone;
+
+        return renderedItem;
+    })
 
 
     return (
         <Container p={0} pt={15} h={""} style={{ overflow: "hidden" }}>
 
 
-            {/* <Droppable droppableId="timeline" direction="vertical">
+            <Droppable droppableId="timeline" direction="vertical">
                 {(provided) => (
                     <div {...provided.droppableProps} ref={provided.innerRef}>
-                        <Draggable key={1} index={1} draggableId={"1"}>
-
-                            <DestinationTripItemCard />
-                        </Draggable>
-
+                        {items}
                         {provided.placeholder}
                     </div>
                 )}
-            </Droppable> */}
+            </Droppable>
 
         </Container>
     )

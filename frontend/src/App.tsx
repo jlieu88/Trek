@@ -5,8 +5,6 @@ import TripDetailsApp from "./pages/TripDetails/TripDetailsApp";
 import TripTimelineApp from "./pages/TripTimeline/TripTimelineApp";
 import UserProfileApp from "./pages/UserProfile/UserProfileApp";
 import './App.css';
-import '@mantine/core/styles.css';
-import '@mantine/tiptap/styles.css';
 import { createTheme, MantineProvider } from '@mantine/core';
 import { ModalsProvider } from "@mantine/modals";
 import SettingsAppShell from "./components/appshells/SettingsAppShell";
@@ -22,12 +20,13 @@ import TempPageApp from "./pages/TempPage/TempPageApp.tsx";
 import CreateTripApp from "./pages/CreateTrip/CreateTripApp.tsx";
 import ExploreAreaApp from "./pages/ExploreArea/ExploreAreaApp.tsx";
 import ExploreAreaPreviewApp from "./pages/ExploreArea/ExploreAreaPreviewApp.tsx";
-import {useEffect, createContext, useState} from "react";
-import {useAuth0} from "@auth0/auth0-react";
-import {AuthenticationGuard} from "./components/AuthenticationGuard";
+import { useEffect, createContext, useState } from "react";
+import { useAuth0 } from "@auth0/auth0-react";
+import { AuthenticationGuard } from "./components/AuthenticationGuard";
 import { useDispatch } from "react-redux";
-import {getAuthdUserAsync} from "./redux/users/thunks.ts"
-import {AppDispatch} from "./redux/store.ts";
+import { getAuthdUserAsync } from "./redux/users/thunks.ts"
+import { AppDispatch } from "./redux/store.ts";
+import SocketLayout from "@components/socket-provider/SocketLayout.tsx";
 const theme = createTheme({
 
 });
@@ -77,8 +76,10 @@ function App() {
             /** Trip App Pages */
               <Route path="/trip/:uuid" element={<TripAppShell />}>
                 <Route path="details" element={<TripDetailsApp />} />
-                <Route path="timeline" element={<TripTimelineApp />} />
-                <Route path="map" element={<TripMapApp />} />
+                <Route element={<SocketLayout />}>
+                  <Route path="map" element={<TripMapApp />} />
+                  <Route path="timeline" element={<TripTimelineApp />} />
+                </Route>
                 <Route path="overview" element={<TripOverviewApp />} />
                 <Route index element={<Navigate to="overview" replace />} />
               </Route>
@@ -93,6 +94,10 @@ function App() {
             /** Experimental */
               <Route path="developmental" element={<TempPageApp />} />
               <Route path="*" element={<Error404App />} />
+
+
+              {/* <Route path="/socket" element={<SocketTestApp />} /> */}
+
             </Routes>
         </ModalsProvider>
       </ErrorBoundary>

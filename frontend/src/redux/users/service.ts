@@ -66,13 +66,12 @@ const putUserSettings = async(token: string, settings: Settings) => {
     return await response.json();
 }
 
-const getUserBySub = async(subtoken: string) => {
-    console.log(subtoken);
-    const response = await fetch(`${API_URL}users/id/${subtoken}`, {
-        method: 'GET',
-    });
-    return await response.json();
-}
+// const getUserByID = async(uuid: string) => {
+//     const response = await fetch(`${API_URL}users/id/${uuid}`, {
+//         method: 'GET',
+//     });
+//     return await response.json();
+// }
 
 const putUserExperience = async(token: string, exp: UserExperience) => {
     const decoded = jwtDecode(token);
@@ -87,6 +86,28 @@ const putUserExperience = async(token: string, exp: UserExperience) => {
     });
     return await response.json();
 }
+
+const getUserBySub = async(subtoken: string) => {
+    console.log(subtoken);
+    const response = await fetch(`${API_URL}users/id/${subtoken}`, {
+        method: 'GET',
+    });
+    return await response.json();
+}
+
+// const putUserExperience = async(token: string, exp: UserExperience) => {
+//     const decoded = jwtDecode(token);
+//     const sub = decoded["sub"];
+//     const response = await fetch(`${API_URL}users/${sub}/experience`, {
+//         method: 'PUT',
+//         headers: {
+//             "Authorization": `Bearer ${token}`,
+//             'Content-Type': 'application/json',
+//         },
+//         body: JSON.stringify(exp)
+//     });
+//     return await response.json();
+// }
 
 const getUserByUsername = async(username: string) => {
     const response = await fetch(`${API_URL}users/username/${username}`, {

@@ -1,5 +1,12 @@
 import payload from "payload";
 import { Where } from "payload/types";
+import axios from "axios";
+import * as fs from 'fs';
+import * as path from 'path';
+import { sanitize } from "sanitize-filename-ts";
+import { randomUUID } from "crypto";
+import { downloadImageFromWikipedia } from "./wikipedia";
+// import { JSDOM } from 'jsdom';
 
 /**
  * Stores the feature in the database as a Database if it does not already exist.
@@ -54,17 +61,17 @@ export async function upsertDestination(osm_id: string, osm_type: string): Promi
 
     console.log("Area found in OSM");
 
-    /** Look up Timezone */
-    const timezoneResult = await fetch(`https://api.geotimezone.com/public/timezone?latitude=${feature.lat}&longitude=${feature.lon}`);
-    const timezone = await timezoneResult.json();
-
-    if (!timezone || !timezone.iana_timezone) {
-        console.log("Timezone not found");
-        // throw new Error("Timezone not found"); do not throw error if timezone not found
-    }
-
-    console.log("Timezone found");
-
+    /** Look up Timezone and Download Photo */
+    const [timezone, photoId] = await Promise.all([
+        getTimezone(feature.lat, feature.lon).catch(error => {
+            console.error('Error getting timezone:', error);
+            return undefined;
+        }),
+        downloadImageFromWikipedia(feature.name).catch(error => {
+            console.error('Error downloading image from Wikipedia:', error);
+            return undefined;
+        })
+    ]);
 
     /** Create Area in DB if not found */
     const newDestination = await payload.create<'destinations'>({
@@ -83,8 +90,11 @@ export async function upsertDestination(osm_id: string, osm_type: string): Promi
                 destination_type: determineDestinationType(feature.class, feature.type),
                 name: feature.name || feature.display_name,
                 display_name: feature.display_name,
+                ... (photoId && {
+                    main_photo: photoId
+                }),
                 ...(timezone && {
-                    timezone: timezone.iana_timezone
+                    timezone: timezone
                 }),
                 ...(feature.boundingbox && {
                     bbox: {
@@ -101,6 +111,21 @@ export async function upsertDestination(osm_id: string, osm_type: string): Promi
     console.log("Area created in DB");
 
     return newDestination.id;
+}
+
+/**
+ * 
+ */
+export async function getTimezone(lat: number, lon: number): Promise<string> {
+    const timezoneResult = await fetch(`https://api.geotimezone.com/public/timezone?latitude=${lat}&longitude=${lon}`);
+    const timezone = await timezoneResult.json();
+
+    if (!timezone || !timezone.iana_timezone) {
+        console.log("Timezone not found");
+        return Promise.reject("Timezone not found");
+    }
+
+    return Promise.resolve(timezone.iana_timezone);
 }
 
 

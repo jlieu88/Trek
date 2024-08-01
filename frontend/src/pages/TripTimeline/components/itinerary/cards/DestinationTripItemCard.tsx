@@ -36,7 +36,18 @@ const DestinationTripItemCard: React.FC<DestinationTripItemCardProps> = ({ desti
 
 
     return (
-        <Card shadow="sm" padding="lg" radius="md" p={0} h={130} w={"100%"} withBorder>
+        <Card
+            shadow="sm"
+            padding="lg"
+            radius="md"
+            p={0} h={130} w={"100%"}
+            withBorder
+            style={
+                {
+                    borderWidth:'2px',
+                    borderColor:"blue",
+                }
+            }>
             <Flex justify={"flex-start"} p={0} h={"100%"} w={"100%"}>
 
                 {imageUrl &&

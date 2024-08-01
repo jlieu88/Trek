@@ -2,26 +2,16 @@ import { Box, Button, List, TextInput } from "@mantine/core";
 import classes from "./Forms.module.css";
 import {useDispatch, useSelector} from "react-redux";
 import {useContext, useEffect, useState} from "react";
-import {getTripAsync, putTripAsync} from "../../redux/trips/thunks.ts";
+import {putTripAsync} from "../../redux/trips/thunks.ts";
 import {Trip} from "@trek-types/trip.ts";
 import {AppDispatch} from "../../redux/store.ts";
 import { UserContext } from "../../App.tsx";
-import { useAuth0 } from "@auth0/auth0-react";
-import { useParams } from "react-router-dom";
 
 // React component for listing all the people already in the trip, and for adding more if necessary
 const TodoForm = (): JSX.Element => {
-    const tripUUID = useParams().uuid as string;
     const dispatch = useDispatch<AppDispatch>();
     const userContext = useContext(UserContext);
-    const { isAuthenticated } = useAuth0();
     const token = userContext.token;
-
-    useEffect(() => {
-      if (isAuthenticated) {
-        dispatch(getTripAsync({ uuid: tripUUID, token: userContext.token }));
-      }
-    }, []);
 
     const trip = useSelector((state: {trip: {current: Trip}}) => state.trip.current);
     void trip; // TODO delete

@@ -7,28 +7,18 @@ import classes from "./Forms.module.css";
 import '@mantine/dates/styles.css';
 import '@mantine/dropzone/styles.css';
 import {useDispatch, useSelector} from "react-redux";
-import {getTripAsync, putTripAsync} from "../../redux/trips/thunks.ts";
+import {putTripAsync} from "../../redux/trips/thunks.ts";
 import {Trip} from "@trek-types/trip.ts";
 import {AppDispatch} from '../../redux/store.ts';
-import {useParams} from "react-router-dom";
-import { useAuth0 } from '@auth0/auth0-react';
 import { UserContext } from '../../App.tsx';
 
 const megaList = ["Vancouver, BC", "Toronto, ON", "Shanghai, China", "São Pãulo, Brazil", "Seoul, South Korea", "Paris, France", "Barcelona, Spain", "Milan, Italy", "Luxembourg"];
 
 // React component for the form accepting general information about a trip
 const GeneralForm = (): JSX.Element => {
-    const tripUUID = useParams().uuid as string;
     const dispatch = useDispatch<AppDispatch>();
-    const { isAuthenticated } = useAuth0();
     const userContext = useContext(UserContext);
     const token = userContext.token;
-
-    useEffect(() => {
-        if (isAuthenticated) {
-          dispatch(getTripAsync({uuid: tripUUID, token: token}));
-        }
-    }, [dispatch, isAuthenticated, token]);
 
     const trip = useSelector((state: {trip: {current: Trip}}) => state.trip.current);
     const [name, setName] = useState(trip.name);

@@ -18,8 +18,19 @@ import {Realtime} from "ably";
 import Spaces from "@ably/spaces";
 import AvatarStack from "@components/ably/components/AvatarStack.tsx";
 import classes from "./Forms.module.css";
-import {Box, Select} from "@mantine/core";
+import {Box} from "@mantine/core";
 import {getSpaceNameFromUrl} from "@components/ably/utils/helpers.ts";
+import {clearRequested} from "../../redux/users/reducers.ts";
+import {getUserBySubAsync} from "../../redux/users/thunks.ts";
+
+// console.log("ably stuff");
+/** Ably variables */
+const client = new Realtime({
+    clientId: nanoid(),
+    key: import.meta.env.VITE_ABLY_KEY,
+});
+const spaces = new Spaces(client);
+const spaceName = getSpaceNameFromUrl();
 
 // React component for Trip Details page
 const TripDetailsApp = (): JSX.Element => {
@@ -38,21 +49,22 @@ const TripDetailsApp = (): JSX.Element => {
             dispatch(getTripAsync({ uuid: tripUUID, token: userContext.token }));
         }
     }, [dispatch, userContext, isAuthenticated]);
-
-    /** Ably variables */
-    const client = new Realtime({
-        clientId: nanoid(),
-        key: import.meta.env.VITE_ABLY_KEY,
-    });
-    const spaces = new Spaces(client);
-    const spaceName = getSpaceNameFromUrl();
-    // const spaceName = 'tmp';
-
     const trip = useSelector((state: {trip: {current: Trip}}) => state.trip.current);
-    if (trip.owner != "") {
+    useEffect(() => {
+        dispatch(clearRequested());
+        if (trip.members === undefined) return;
+        for (const sub of trip.members) {
+            if(sub && sub !== trip.owner) {
+                dispatch(getUserBySubAsync(sub));
+            }
+        }
+    }, [dispatch, trip.members]);
+
+    if (trip.owner != "" && isAuthenticated) {
         return (
+            // <>
             <SpacesProvider client={spaces}>
-                <SpaceProvider name={spaceName}>
+                 <SpaceProvider name={spaceName}>
                     <PageHero>
                         Trip Details
                     </PageHero>
@@ -64,8 +76,9 @@ const TripDetailsApp = (): JSX.Element => {
                     <PeopleForm/>
                     <TodoForm/>
                     <DeleteTrip/>
-                </SpaceProvider>
+                 </SpaceProvider>
             </SpacesProvider>
+            // </>
         );
     } else {
         return (

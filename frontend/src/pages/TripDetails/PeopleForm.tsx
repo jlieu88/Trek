@@ -6,29 +6,14 @@ import { useDispatch, useSelector } from "react-redux";
 import { Trip } from "@trek-types/trip.ts";
 import { User } from "@trek-types/user.ts"
 import {useContext, useEffect, useState} from "react";
-import {getUserBySubAsync} from "../../redux/users/thunks.ts";
 import UsersService from '../../redux/users/service.ts';
 import { AppDispatch } from "../../redux/store.ts";
-import { clearRequested } from "../../redux/users/reducers.ts";
 import {putTripAsync} from "../../redux/trips/thunks.ts";
 import {UserContext} from "../../App.tsx";
 import {useParams} from "react-router-dom";
 
 // React component for listing all the people already in the trip, and for adding more if necessary
 const PeopleForm = (): JSX.Element => {
-    const dispatch = useDispatch<AppDispatch>();
-    // trip should already be GET'ed through the general form
-    const trip = useSelector((state: { trip: { current: Trip } }) => state.trip.current);
-    useEffect(() => {
-        dispatch(clearRequested());
-        if (trip.members === undefined) return;
-        for (const sub of trip.members) {
-            if(sub && sub !== trip.owner) {
-                dispatch(getUserBySubAsync(sub));
-            }
-        }
-    }, [dispatch, trip.members]);
-
     const companions = useSelector((state: { user: { requestedUsers: User[] } }) => state.user.requestedUsers);
     const [cards, setCards] = useState(new Array<JSX.Element>());
     useEffect(() => {

@@ -12,6 +12,7 @@ import LoginButton from "../LoginButton";
 
 
 const TripAppShell = () => {
+    console.log("appshell");
     const [opened, { toggle }] = useDisclosure();
     const [active, setActive] = useState(0);
     const theme = useMantineTheme();

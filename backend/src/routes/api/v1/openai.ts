@@ -10,6 +10,7 @@ router.use(cors());
 router.use(express.json());
 import OpenAI from 'openai';
 import payload from "payload";
+import { Feature, FeatureCollection, GeoJsonProperties, Geometry } from "geojson";
 
 const jwtCheck = auth({
     audience: process.env.API_AUDIENCE,
@@ -61,36 +62,34 @@ router.put('/:uuid', jwtCheck, async (req: Request, res: Response, next: NextFun
         openai.chat.completions.create({
             messages: [
                 {
-                    "role": "system", "content": `Your name is Travy, and you are a travel recommendation assistant. Your task is to suggest locations to visit based on the destination provided by the user. Whenever you mention a destination, wrap it in brackets like this: [destination]. Please ensure your responses are friendly, engaging, and sound as natural and human-like as possible. Do not mention that you are an AI, even when asked. Here's an example of how you should respond:
+                    "role": "system", "content": `Your name is Travy, and you are a travel recommendation assistant. Your task is to suggest locations to visit based on the destination provided by the user. Whenever you mention a destination, wrap it in brackets like this: [destination]. Please ensure your responses are friendly, engaging, and sound as natural and human-like as possible. Do not mention that you are an AI, even when asked. Also, do not respond to unrelated, inappropriate, or off-topic messages. Here's an example of how you should respond:
 
                     Example:
                     User: "I'm planning a trip to Paris. Any recommendations?"
 
-                    AI: "Oh, Paris is such a wonderful choice! When you visit [Paris], make sure to check out the iconic [Eiffel Tower]. It's breathtaking, especially at night when it sparkles. Another must-visit is the [Louvre Museum]. It's home to thousands of incredible artworks, including the famous [Mona Lisa]. Don't forget to stroll along the charming streets of [Montmartre] and enjoy a coffee at one of the quaint cafes. Have a fantastic trip!"
-
-                    Now, respond to the following user input:`
+                    AI: "Oh, Paris is such a wonderful choice! When you visit [Paris], make sure to check out the iconic [Eiffel Tower]. It's breathtaking, especially at night when it sparkles. Another must-visit is the [Louvre Museum]. It's home to thousands of incredible artworks, including the famous [Mona Lisa]. Don't forget to stroll along the charming streets of [Montmartre] and enjoy a coffee at one of the quaint cafes. Have a fantastic trip!"`
                 },
                 {
-                    "role": "user", "content": "These are my travel preferences, as well as other pertinent information: \n"
-                        + "Travel frequency: " + experience["travelFrequency"] + ". "
-                        + "My age range for activities is: " + experience["ageRange"] + ". "
-                        + "Occupation: " + experience["occupation"] + ". "
-                        + "I hold the following passports: " + experience["passports"].join(", ") + ". "
-                        + "I hold the following visas: " + experience["visas"].join(", ") + ". "
-                        + "Connectivity needs: " + experience["connectivityNeeds"] + ". "
-                        + "Favourite activities: " + experience["activities"].join(", ") + ". "
-                        + "Preferred dining: " + experience["dining"].join(", ") + ". "
-                        + "Climate preferences: " + experience["climateAndWeather"].join(", ") + ". "
-                        + "I enjoy these cultural influences: " + experience["culture"].join(", ") + ". "
-                        + "I mainly speak: " + experience["language"] + ". "
-                        + "My health and accessibility needs are: " + experience["healthAndAccessibility"] + ". "
-                        + "In terms of safety, I prefer: " + experience["safety"] + ". "
-                        + "Travel style preferences: " + experience["travelStyle"].join(", ") + ". "
-                        + "Trip duration preference: " + experience["tripDuration"] + ". "
-                        + "Transportation preferences: " + experience["transportPreferences"].join(", ") + ". "
-                        + "My budget for accomodation is between " + experience["accommodationBudget"]["lo"] + " and " + experience["accommodationBudget"]["hi"] + ". "
-                        + "My budget for dining is between " + experience["diningBudget"]["lo"] + " and " + experience["diningBudget"]["hi"] + ". "
-                        + "Finally, my budget for activities is between " + experience["activitiesBudget"]["lo"] + " and " + experience["activitiesBudget"]["hi"] + "."
+                    "role": "system", "content": "Here are the travel preferences of the user, as well as some other pertinent information about them: \n"
+                        + "Travel frequency: " + experience["travelFrequency"] + "; "
+                        + "age range for activities: " + experience["ageRange"] + "; "
+                        + "occupation: " + experience["occupation"] + "; "
+                        + "passports held: " + experience["passports"].join(", ") + "; "
+                        + "visas held: " + experience["visas"].join(", ") + "; "
+                        + "connectivity needs: " + experience["connectivityNeeds"] + "; "
+                        + "favourite activities: " + experience["activities"].join(", ") + "; "
+                        + "preferred dining: " + experience["dining"].join(", ") + "; "
+                        + "climate preferences: " + experience["climateAndWeather"].join(", ") + "; "
+                        + "preferred cultural influences: " + experience["culture"].join(", ") + "; "
+                        + "main language of fluency: " + experience["language"] + "; "
+                        + "health and accessibility needs are: " + experience["healthAndAccessibility"] + "; "
+                        + "safety preferences: " + experience["safety"] + "; "
+                        + "travel style preferences: " + experience["travelStyle"].join(", ") + "; "
+                        + "trip duration preference: " + experience["tripDuration"] + "; "
+                        + "transportation preferences: " + experience["transportPreferences"].join(", ") + "; "
+                        + "accomodation budget: between " + experience["accommodationBudget"]["lo"] + " and " + experience["accommodationBudget"]["hi"] + "; "
+                        + "dining budget: between " + experience["diningBudget"]["lo"] + " and " + experience["diningBudget"]["hi"] + "; "
+                        + "budget for activities: between " + experience["activitiesBudget"]["lo"] + " and " + experience["activitiesBudget"]["hi"] + "."
                 },
                 ...prevMessages.map(message => ({
                     "role": ((message.sender === "user") ? "user" : "assistant") as "user" | "assistant",
@@ -104,19 +103,28 @@ router.put('/:uuid', jwtCheck, async (req: Request, res: Response, next: NextFun
     // Creating instances of MongoDB messageModels to store the new back-and-forth between the user and ChatGPT
     promises.push(
         messageModel.create({
-            sub: sub,
-            tripUUID: req.params.uuid,
-            text: userInput,
-            sender: "user",
+            "sub": sub,
+            "tripUUID": req.params.uuid,
+            "text": userInput,
+            "sender": "user",
         })
     );
     const [botMessageRaw, userMessage] = await Promise.all(promises);
-    const llmResponse = await messageModel.create({
-        sub: sub,
-        tripUUID: req.params.uuid,
-        text: (botMessageRaw as unknown as OpenAI.Chat.Completions.ChatCompletion).choices[0]["message"]["content"],
-        sender: "assistant",
-    });
+
+    // Detecting if the message contains any destinations
+    const textResponse = (botMessageRaw as unknown as OpenAI.Chat.Completions.ChatCompletion).choices[0]["message"]["content"];
+    const llmResponseObject: {[key: string]: any} = {
+        "sub": sub,
+        "tripUUID": req.params.uuid,
+        "text": textResponse,
+        "sender": "assistant",
+    };
+    const locations = findTextBetweenBrackets((textResponse !== null) ? textResponse : "");
+    // Mapping all destination names to destination objects
+    if (locations.length > 0) {
+        // llmResponseObject["locations"] = await Promise.all(locations.map(location => findDestination(location)));
+    }
+    const llmResponse = await messageModel.create(llmResponseObject);
 
     res.json({
         "messages": [
@@ -129,7 +137,7 @@ router.put('/:uuid', jwtCheck, async (req: Request, res: Response, next: NextFun
 
 // Endpoint to get message history (ie. for when a user revisits the chatbot page)
 router.get('/:uuid', jwtCheck, async (req, res, _next) => {
-    // // Establishing that the user is logged-in
+    // Establishing that the user is logged-in
     const token = req.headers.authorization;
     if (!token) {
         return res.status(401).send({ "error": "Missing authentication" });
@@ -157,6 +165,21 @@ router.get('/:uuid', jwtCheck, async (req, res, _next) => {
     res.json(await messageModel.find({ "sub": sub, "tripUUID": req.params.uuid }));
 });
 
+// Helper function to find all the text between square brackets in a string, and return it in the form of an array
+const findTextBetweenBrackets = (message: string): string[] => {
+    // Use a regular expression to match text between square brackets
+    const regex = /\[([^\]]+)\]/g;
+    const matches = [];
+    let match;
+  
+    // Loop through all matches in the input string
+    while ((match = regex.exec(message)) !== null) {
+      matches.push(match[1]);
+    }
+  
+    return matches;
+};
+
 // Helper function to search MongoDB database for a location given the name
 // TODO: determine which entry is the best match, when there are multiple matching documents
 const findDestination = async (name: string) => {
@@ -170,13 +193,93 @@ const findDestination = async (name: string) => {
             }
         });
         if (destination["docs"].length === 0) {
-            console.error("area for trip not found: Name = " + name);
-            // TODO: query OSM for matching location
+            // Querying OSM for locations matching the name, when there are no corresponding destinations in MongoDB
+            // const photonData = await photonGeocode(name);
+            // const destinationData = mapPhotonToDestination(photonData);
+
+            // const createdDestination = await payload.create({
+            //     collection: 'destinations',
+            //     data: destinationData,
+            // });
+            // console.log(createdDestination);
+            // return createdDestination;
+        } else {
+            return destination["docs"];
         }
-        return destination["docs"];
     } catch (error: any) {
         console.error("Error finding destination data for name: " + name + "\nError: " + error)
     }
+};
+
+const photonGeocode = (searchInput: string): Promise<Feature<Geometry, GeoJsonProperties>[]> => {
+    return new Promise((resolve) => {
+        const query = `https://photon.komoot.io/api/?q=${searchInput}&limit=1`;
+
+        fetch(query)
+            .then(response => response.json())
+            .then(data => {
+                const photonFeatures = data.features;
+                const newData = photonFeatures.map((feature: Feature) => {
+                    if (feature.geometry.type === "Point") {
+                        return {
+                            id: String(feature.properties?.osm_id),
+                            type: "Feature",
+                            place_name: `${feature.properties?.name}`,
+                            geometry: {
+                                type: "Point",
+                                coordinates: feature.geometry.coordinates
+                            },
+                            center: feature.geometry.coordinates,
+                            properties: feature.properties
+                        };
+                    }
+                    return feature;
+                });
+                resolve(newData);
+            })
+            .catch(error => {
+                console.error("Error: ", error);
+            });
+    });
+};
+
+// Function to map Photon API response to Payload CMS schema
+function mapPhotonToDestination(photonData: Feature<Geometry, GeoJsonProperties>[]) {
+    if (!photonData || photonData.length === 0) {
+        throw new Error('Invalid Photon data');
+    }
+
+    const feature = photonData[0];
+
+    return {
+        type: feature.type,
+        geometry: {
+            coordinates: feature.properties?.coordinates
+        },
+        properties: {
+            osm_id: feature.id,
+            osm_type: feature.properties?.osm_type,
+            name: feature.properties?.name,
+            display_name: feature.properties?.display_name || feature.properties?.name,
+            destination_type: feature.properties?.type, // or map it accordingly
+            address: feature.properties?.address,
+            mapbox_id: feature.properties?.mapbox_id,
+            wikidata_id: feature.properties?.wikidata_id,
+            geonames_id: feature.properties?.geonames_id,
+            wikipedia: feature.properties?.wikipedia,
+            wikipedia_url: feature.properties?.wikipedia_url,
+            description: feature.properties?.description,
+            main_photo: feature.properties?.main_photo,
+            poi_category: feature.properties?.poi_category,
+            timezone: feature.properties?.timezone,
+            bbox: {
+                min_latitude: feature.properties?.bbox ? feature.properties.bbox[1] : undefined,
+                min_longitude: feature.properties?.bbox ? feature.properties.bbox[0] : undefined,
+                max_latitude: feature.properties?.bbox ? feature.properties.bbox[3] : undefined,
+                max_longitude: feature.properties?.bbox ? feature.properties.bbox[2] : undefined,
+            },
+        }
+    };
 }
 
 export default router;

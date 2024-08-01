@@ -6,7 +6,8 @@ export const MessageSchema = new mongoose.Schema({
     tripUUID: { type: mongoose.Types.UUID, required: true },
     text: { type: String, default: "" },
     sender: { type: String, enum: ["user", "assistant"], required: true },
-    timestamp: { type: Date, default: Date.now() }
+    timestamp: { type: Date, default: Date.now() },
+    destinations: { type: [mongoose.Types.ObjectId] }
 });
 
 export const messageModel = mongoose.model('Message', MessageSchema);

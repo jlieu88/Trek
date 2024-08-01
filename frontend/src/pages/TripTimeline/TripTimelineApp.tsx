@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import {useContext, useEffect} from "react";
 import { Grid, GridCol, Title, Text, Flex, rem, Button } from "@mantine/core";
 import { DragDropContext, OnDragEndResponder } from "@hello-pangea/dnd";
 import { IconCalendarEvent } from "@tabler/icons-react";
@@ -6,15 +6,18 @@ import ExploreArea from "./components/explore/ExploreArea";
 import ItineraryArea from "./components/itinerary/ItineraryArea";
 import { useSocket } from "../../hooks/UseSocket.ts";
 import * as Y from 'yjs';
+import AvatarStack from "@components/ably/components/AvatarStack.tsx";
+import {UserContext} from "../../App.tsx";
 
 const TripTimelineApp = () => {
+  const userContext = useContext(UserContext);
 
   /** Set Page Title To "Trip Timeline" */
   useEffect(() => {
     document.title = "Trip Timeline";
   }, []);
 
-  
+
   const { socket, itemList, handler, yarray, ydoc } = useSocket();
 
   useEffect(() => {
@@ -104,6 +107,7 @@ const TripTimelineApp = () => {
                     <Button variant="transparent">
                       <IconCalendarEvent style={{ color: "grey", width: rem(20), height: rem(20) }} /> <Text ml={5} fw="700" c="dimmed" size="sm">8/7/2024</Text>
                     </Button>
+                    <AvatarStack  name={userContext.name} styling={''}/>
                   </Flex>
                 </div>
 

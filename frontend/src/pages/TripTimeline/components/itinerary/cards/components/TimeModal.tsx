@@ -119,7 +119,7 @@ const TimeModal: React.FC<TimeModalProps> = ({ day, date, timezone, previousEndT
 
   return (
     <>
-      <Modal opened={opened} onClose={close} title={`Set Time for ${name}`}>
+      <Modal opened={opened} onClose={close} title={`Set Time for ${name}`} centered>
         <Container w={"85%"}>
 
           <form onSubmit={setTimeForm.onSubmit((values) => handleSubmit(values))}>

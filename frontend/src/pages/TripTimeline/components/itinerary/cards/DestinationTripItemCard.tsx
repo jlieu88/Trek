@@ -37,7 +37,7 @@ const DestinationTripItemCard: React.FC<DestinationTripItemCardProps> = ({ desti
 
     return (
         <Card shadow="sm" padding="lg" radius="md" p={0} h={130} w={"100%"} withBorder>
-            <Flex justify={"flex-start"} p={0}>
+            <Flex justify={"flex-start"} p={0} h={"100%"} w={"100%"}>
 
                 {imageUrl &&
                     <Container
@@ -73,9 +73,9 @@ const DestinationTripItemCard: React.FC<DestinationTripItemCardProps> = ({ desti
                             </Stack>}
                     </Container>}
 
-                <Container h={"100%"} pb={10}>
-                    <Stack align="stretch" justify="space-inbetween">
-                        <Container p={0} h={"100%"}>
+                <Container h={"100%"} w={"100%"} pb={10}>
+                    <Stack align="stretch" h={"100%"} justify="space-inbetween">
+                        <Container p={0} h={"100%"} w={"100%"}>
                             <Group justify="space-between" mt="sm" mb="xs">
                                 <Text fw={500}>{destination.properties.name}</Text>
                             </Group>

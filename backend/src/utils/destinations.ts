@@ -49,7 +49,7 @@ export async function upsertDestination(osm_id: string, osm_type: string): Promi
     console.log("Area not found in DB, looking up in OSM");
 
     /** Look up Area Details in OSM (nominatim) if not found */
-    const nominatimResult = await fetch(`https://nominatim.openstreetmap.org/lookup?osm_ids=${osm_type}${osm_id}&format=json&extratags=1`);
+    const nominatimResult = await fetch(`https://nominatim.openstreetmap.org/lookup?osm_ids=${osm_type}${osm_id}&format=json&extratags=1&accept-language=en`);
     const features = await nominatimResult.json();
 
     if (features.length === 0) {

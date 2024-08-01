@@ -30,7 +30,18 @@ const TripTimelineApp = () => {
     console.log("source", source);
     console.log("destination", destination);
 
+    if (!destination && source.droppableId === "timeline") {
+      if (handler) {
+        handler.remove(source.index);
+      }
+      yarray.delete(source.index, 1);
+      if (socket) {
+        socket.emit('updateList', Y.encodeStateAsUpdate(ydoc));
+      }
+    }
+
     if (!destination) {
+      console.log("No destination");
       return;
     }
 
@@ -48,7 +59,6 @@ const TripTimelineApp = () => {
         handler.reorder({ from: source.index, to: destination.index });
       }
 
-      // Reorder the Yjs array according to the drag-and-drop operation
       // Reorder the Yjs array according to the drag-and-drop operation
       const item = yarray.get(source.index);
       yarray.delete(source.index, 1);

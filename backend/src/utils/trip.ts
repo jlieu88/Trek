@@ -1,5 +1,6 @@
 import { tripModel } from "../routes/mongodb/schemas/tripModel";
 import * as Y from 'yjs';
+import { TripItem, Trip, MemberBudget, MemberBudgetSummary, CategoryBudgetSummary } from "../types/tripTypes";
 
 export async function fetchTripItemsFromDatabase(roomId: string): Promise<Y.Doc> {
     const trip = await tripModel.findById(roomId);
@@ -37,6 +38,7 @@ export const pushTripItemsToDatabase = async (roomId: string, ydoc: Y.Doc) => {
     const tripItemsDeserialized = deserializeTripItems(tripItems);
 
     await tripModel.findByIdAndUpdate(roomId, { trip_items: tripItemsDeserialized }, { upsert: true });
+    await updateTripBudget(roomId);
 }
 
 export const deserializeTripItems = (tripItems: any[]): any[] => {
@@ -55,4 +57,104 @@ export const deserializeTripItems = (tripItems: any[]): any[] => {
 
         return newItem;
     });
+}
+
+export const updateTripBudget = async (tripId: string) => {
+
+    const trip = await tripModel.findById(tripId);
+
+    if (trip && trip.trip_items) {
+
+        console.log("Found trip items");
+
+        let totalCost = 0;
+        let totalPaidCost = 0;
+        trip.budget.tripMemberSummary = [];
+        trip.budget.tripBudgetCategoriesGroupCost =
+            [
+                {
+                    category: "Activities",
+                    value: 0
+                },
+                {
+                    category: "Accommodation",
+                    value: 0
+                }, {
+                    category: "Transportation",
+                    value: 0
+                }, {
+                    category: "Food",
+                    value: 0
+                }, {
+                    category: "Activities",
+                    value: 0
+                }, {
+                    category: "Gifts and Souvenirs",
+                    value: 0
+                },
+                {
+                    category: "Other",
+                    value: 0
+                }
+            ];
+
+        trip.trip_items.forEach((item: TripItem) => {
+            console.log("in for loop");
+            totalCost += item.budget.totalCost;
+            totalPaidCost += item.budget.totalPaidCost;
+
+            if (item.budget.category) {
+                const categoryIndex = trip.budget.tripBudgetCategoriesGroupCost.findIndex((categorySummary: CategoryBudgetSummary) => item.budget.category === categorySummary.category);
+
+                if (categoryIndex === -1) {
+                    trip.budget.tripBudgetCategoriesGroupCost.push({
+                        category: item.budget.category,
+                        value: item.budget.totalCost
+                    } as CategoryBudgetSummary);
+                } else {
+                    console.log("categoryIndex ", categoryIndex);
+                    console.log("value ", item.budget.totalCost);
+                    trip.budget.tripBudgetCategoriesGroupCost[categoryIndex].value += item.budget.totalCost;
+                }
+            } else {
+                // add it as "Other"
+                trip.budget.tripBudgetCategoriesGroupCost[6].value += item.budget.totalCost;
+            }
+
+            item.budget.membersBudget.forEach((memberBudget: MemberBudget) => {
+
+                if (memberBudget.paid_cost > 0) {
+
+                    const memberPayment = {
+                        member: memberBudget.member,
+                        totalCost: memberBudget.cost,
+                        totalPayment: memberBudget.paid_cost
+                    }
+
+                    const memberIndex = trip.budget.tripMemberSummary.findIndex((memberSummary: MemberBudgetSummary) => memberPayment.member === memberSummary.member);
+
+                    if (memberIndex === -1) {
+                        trip.budget.tripMemberSummary.push(memberPayment as MemberBudgetSummary);
+                    } else {
+                        trip.budget.tripMemberSummary[memberIndex].value += memberBudget.paid_cost;
+                    }
+                }
+            });
+            console.log("totalCost ", totalCost);
+            console.log("totalPaidCost ", totalPaidCost);
+        });
+
+        console.log("now finale");
+        console.log("totalCost ", totalCost);
+        console.log("totalPaidCost ", totalPaidCost);
+
+        await tripModel.findByIdAndUpdate(tripId, {
+            budget: {
+                'tripBudgetCategoriesGroupCost': trip.budget.tripBudgetCategoriesGroupCost,
+                'tripMemberSummary': trip.budget.tripMemberSummary,
+                'tripTotalGroupCost': totalCost,
+                'tripTotalPayments': totalPaidCost,
+            }
+        }, { useFindAndModify: false });
+    }
 }

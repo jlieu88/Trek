@@ -21,7 +21,7 @@ export interface Budget extends Document {
     totalEstimatedCost: number,
     totalCost: number,
     totalPaidCost: number,
-    membersBudget: Array<MemberBudgetInterface>
+    membersBudget: Array<MemberBudget>
 }
 
 export interface MemberBudget extends Document {
@@ -41,10 +41,21 @@ export interface TripBudgetCategory extends Document {
 
 export interface TripBudget extends Document {
     baseCurrency: string,
-    tripBudgetCategoriesGroupCost: Array<TripBudgetCategoryInterface>,
+    tripBudgetCategoriesGroupCost: Array<CategoryBudgetSummary>,
     tripTotalGroupCost: number,
     tripTotalPayments: number,
-    tripMemberPayments: Array<{ memberId: string, memberName: string, value: number }>
+    tripMemberSummary: Array<MemberBudgetSummary>,
+}
+
+export interface CategoryBudgetSummary extends Document {
+    category: string,
+    value: number
+}
+
+export interface MemberBudgetSummary extends Document {
+    member: string,
+    totalCost: number,
+    totalPayment: number,
 }
 
 export interface Trip extends Document {

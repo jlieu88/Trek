@@ -18,21 +18,27 @@ export interface BasicTrip {
 export interface Trip extends BasicTrip {
     dest: string[],
     budget: TripBudget,
+    /** @deprecated expenditures are to be deprecated, use TripBudget */
     expenditures: Expenditure[],
-    date: {start: Date, end: Date},
+    date: { start: Date, end: Date },
     todo: string[],
     image: string,
     url: string,
     /** Owner subtoken */
-    owner: string | {sub: string},
+    owner: string | { sub: string },
     /** Members' subtoken */
     members: string[],
+    /** Owner member of the trip */
     ownerUser: BasicUser,
+    /** all members of the trip including owner */
     nonOwnerUsers: BasicUser[],
+    /** Trip Items holding transporation or destination */
     trip_items: TripItem[],
+    /** @deprecated map is deprecated, use TripItems */
     map: Map,
     /** General Areas for Overview */
     areas: Area[],
+    /** @deprecated areaNames is deprecated, use areas */
     areaNames: string[],
 }
 
@@ -45,9 +51,13 @@ export interface TripBudget {
     tripTotalGroupCost: number;
     tripTotalPayments: number;
     tripMemberPayments: {
-        memberId: string,
-        memberName: string,
+        member: string,
         value: number
+    }[];
+    tripMemberSummary: {
+        member: string,
+        totalCost: number,
+        totalPayment: number,
     }[];
 }
 
@@ -105,7 +115,7 @@ interface Map {
 interface Location {
     title: string,
     address: string,
-    date: {start: Date, end: Date},
+    date: { start: Date, end: Date },
     transportation: Transportation
 }
 

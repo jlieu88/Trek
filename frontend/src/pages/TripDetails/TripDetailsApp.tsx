@@ -17,8 +17,6 @@ import {nanoid} from "@reduxjs/toolkit";
 import {Realtime} from "ably";
 import Spaces from "@ably/spaces";
 import AvatarStack from "@components/ably/components/AvatarStack.tsx";
-import classes from "./Forms.module.css";
-import {Box} from "@mantine/core";
 import {getSpaceNameFromUrl} from "@components/ably/utils/helpers.ts";
 import {clearRequested} from "../../redux/users/reducers.ts";
 import {getUserBySubAsync} from "../../redux/users/thunks.ts";
@@ -67,10 +65,8 @@ const TripDetailsApp = (): JSX.Element => {
                  <SpaceProvider name={spaceName}>
                     <PageHero>
                         Trip Details
-                    </PageHero>
-                    <Box className={classes.spacer}>
                         <AvatarStack name={userContext.name}  styling={''}/>
-                    </Box>
+                    </PageHero>
                     <GeneralForm/>
                     <BudgetForm/>
                     <PeopleForm/>

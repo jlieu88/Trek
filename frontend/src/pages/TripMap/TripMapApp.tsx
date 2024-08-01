@@ -1,42 +1,26 @@
-import {useContext, useEffect, useMemo, useState} from 'react';
-import {Container, } from '@mantine/core';
-import {useDispatch, useSelector} from "react-redux";
-import {getTripAsync} from "../../redux/trips/thunks.ts";
-import {Trip} from "@trek-types/trip.ts";
-import {AppDispatch} from '../../redux/store.ts';
-import { useAuth0 } from '@auth0/auth0-react';
-import { UserContext } from '../../App.tsx';
-import {useParams} from 'react-router-dom';
+import { useEffect, useMemo, useState } from 'react';
+import { Container, } from '@mantine/core';
+import { useSelector } from "react-redux";
+import { useParams } from 'react-router-dom';
 import MapboxTripMap from "./components/MapboxTripMap.tsx";
-import {useSocket} from "../../hooks/UseSocket.ts";
-import {useFetchMultipleDestinations} from "../../hooks/TripItem.tsx";
-import {Marker} from "mapbox-gl";
+import { useSocket } from "../../hooks/UseSocket.ts";
+import { useFetchMultipleDestinations } from "../../hooks/TripItem.tsx";
+import { Marker } from "mapbox-gl";
 import TripItemInfo from "./components/TripItemInfo.tsx";
-import {TripItem} from "@trek-types/trip-item/tripItem.ts";
+import { TripItem } from "@trek-types/trip-item/tripItem.ts";
+import { selectTrip } from '../../redux/selector/tripSelector.ts';
 
 
 const TripMapApp = () => {
 
-  const { isAuthenticated } = useAuth0();
-  const userContext = useContext(UserContext);
-
-  const dispatch = useDispatch<AppDispatch>();
-  const tripUUID = useParams().uuid;
-
-  useEffect(() => {
-    if (isAuthenticated && tripUUID) {
-      dispatch(getTripAsync({ uuid: tripUUID, token: userContext.token }));
-    }
-  }, [dispatch, isAuthenticated, userContext]);
-
-  // const trip = useSelector((state: State) => state.trip);
-  const trip = useSelector((state: {trip: {current: Trip}}) => state.trip.current);
+  const tripUUID = useParams().uuid as string;
+  const trip = useSelector(selectTrip(tripUUID));
 
 
-  const {itemList} = useSocket();
+  const { itemList } = useSocket();
 
-  const { destinationPairs, isLoading }= useFetchMultipleDestinations(itemList);
-  const [markers, setMarkers] = useState<Array<{marker: Marker, key: string}>>([]);
+  const { destinationPairs, isLoading } = useFetchMultipleDestinations(itemList);
+  const [markers, setMarkers] = useState<Array<{ marker: Marker, key: string }>>([]);
 
   const [selectedTripItem, setSelectedTripItem] = useState<TripItem>();
   useEffect(() => {
@@ -83,28 +67,25 @@ const TripMapApp = () => {
   const tripMap = useMemo(() => <MapboxTripMap markers={markers} callback={tripItemCallback} />, [markers]);
 
 
-  if (trip.owner != "") {
-
+  if (trip) {
     return (
-        <>
-          <div className="flex flex-col">
-            <Container h={500} className={"w-full"}>
-              {tripMap}
-            </Container>
+      <>
+        <div className="flex flex-col">
+          <Container h={500} className={"w-full"}>
+            {tripMap}
+          </Container>
 
-            {
-              selectedTripItem &&
-              <TripItemInfo selected={selectedTripItem} />
-            }
+          {
+            selectedTripItem &&
+            <TripItemInfo selected={selectedTripItem} />
+          }
 
-          </div>
-        </>
+        </div>
+      </>
     )
   } else {
     return (
-        <div className="flex h-screen items-center justify-center text-center text-7xl font-bold text-red-800">
-          Either you are not authenticated, or this trip is private!
-        </div>
+      <></>
     )
   }
 

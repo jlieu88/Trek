@@ -1,14 +1,9 @@
-import {useEffect} from "react";
+import { useEffect } from "react";
 import { Grid, GridCol, Title, Text, Flex, rem, Button } from "@mantine/core";
 import { DragDropContext, OnDragEndResponder } from "@hello-pangea/dnd";
 import { IconCalendarEvent } from "@tabler/icons-react";
 import ExploreArea from "./components/explore/ExploreArea";
 import ItineraryArea from "./components/itinerary/ItineraryArea";
-import { useAuth0 } from "@auth0/auth0-react";
-import { useParams } from "react-router-dom";
-import { useDispatch } from "react-redux";
-import { AppDispatch } from "../../redux/store.ts";
-import { getTripAsync } from "../../redux/trips/thunks.ts";
 import { useSocket } from "../../hooks/UseSocket.ts";
 import * as Y from 'yjs';
 
@@ -19,25 +14,13 @@ const TripTimelineApp = () => {
     document.title = "Trip Timeline";
   }, []);
 
-  const { isAuthenticated, getAccessTokenSilently } = useAuth0();
-  const tripUUID = useParams().uuid as string;
-  const dispatch = useDispatch<AppDispatch>();
-  // const trip = useSelector((state: { trip: { current: Trip } }) => state.trip.current);
+  
   const { socket, itemList, handler, yarray, ydoc } = useSocket();
 
   useEffect(() => {
     console.log("itemList: ", JSON.stringify(itemList));
   }, [itemList]);
 
-  useEffect(() => {
-    let token = null;
-    (async () => {
-      token = await getAccessTokenSilently();
-    })()
-    if (isAuthenticated && token) {
-      dispatch(getTripAsync({ uuid: tripUUID, token: token }));
-    }
-  }, [dispatch, isAuthenticated]);
 
   // const [selectedDate, setSelectedDate] = useState<Date | null>(null);
 
@@ -98,8 +81,6 @@ const TripTimelineApp = () => {
     overflowX: 'hidden',
   };
 
-  // if (trip.owner != "") {
-
   return (
     <>
 
@@ -142,12 +123,6 @@ const TripTimelineApp = () => {
       </div>
     </>
   )
-  // } else {
-  //   return (
-  //     <div className="flex h-screen items-center justify-center text-center text-7xl font-bold text-red-800">Either
-  //       you are not authenticated, or this trip is private!</div>
-  //   )
-  // }
 }
 
 export default TripTimelineApp;

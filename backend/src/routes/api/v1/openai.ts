@@ -1,6 +1,5 @@
 import express, { NextFunction, Request, Response } from "express";
 import cors from "cors";
-import mongoose from "mongoose";
 import { messageModel } from "../../../routes/mongodb/schemas/messageModel";
 import { tripModel } from "../../../routes/mongodb/schemas/tripModel";
 import { jwtDecode } from "jwt-decode";
@@ -10,8 +9,6 @@ const router = express.Router();
 router.use(cors());
 router.use(express.json());
 import OpenAI from 'openai';
-import { ChatCompletionMessageParam } from "openai/resources";
-import { stringifyUUID } from "./scripts";
 
 const jwtCheck = auth({
   audience: process.env.API_AUDIENCE,
@@ -24,7 +21,7 @@ const OPENAI_API_KEY = process.env.OPENAI_API_KEY;
 /* NOTE: these endpoints are all /api/v1/ */
 
 // Endpoint to receive and send back a message and also save messages
-router.put('/:uuid', jwtCheck, async (req, res) => {
+router.put('/:uuid', jwtCheck, async (req: Request, res: Response, next: NextFunction) => {
     // // Establishing that the user is logged-in
     const token = req.headers.authorization;
     if (!token) {
@@ -96,7 +93,7 @@ router.put('/:uuid', jwtCheck, async (req, res) => {
 });
 
 // TODO: Endpoint to get message history?
-router.get('/:uuid', jwtCheck, async (req, res, _next) => {
+router.get('/:uuid', jwtCheck, async (req: Request, res: Response, next: NextFunction) => {
     // // Establishing that the user is logged-in
     const token = req.headers.authorization;
     if (!token) {

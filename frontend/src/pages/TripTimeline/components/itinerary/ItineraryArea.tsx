@@ -16,7 +16,7 @@ interface ItineraryAreaProps {
     tripItems: TripItem[];
 }
 
-type UpdateLocationCallback = (location: Member["location"]) => void;
+type UpdateLocationCallback = (location: Member["location"] | null) => void;
 
 const ItineraryArea: React.FC<ItineraryAreaProps> = ({ tripItems }) => {
 

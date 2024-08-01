@@ -8,7 +8,7 @@ import { Budget } from "@trek-types/trip-item/tripItem";
 import styles from "./DestinationTripItemCard.module.css";
 import {getMemberProperty, Member} from "@components/ably/utils/helpers.ts";
 
-type UpdateLocationCallback = (location: Member["location"]) => void;
+type UpdateLocationCallback = (location: Member["location"] | null) => void;
 
 interface DestinationTripItemCardProps {
     destination: Destination;
@@ -43,7 +43,11 @@ const DestinationTripItemCard: React.FC<DestinationTripItemCardProps> = ({ desti
     const artist = destination.properties.main_photo?.artist;
 
     const handleClick = (index: number) => {
-        setLocation({index});
+        if (self?.location?.index === index) {
+            setLocation(null);
+        } else {
+            setLocation({index});
+        }
     };
 
     const selfInCell = self?.location?.index === index;

@@ -68,13 +68,11 @@ router.get('/id/:userSub', async function (req: Request, res: Response, _next: N
     data = await userModel.findOne({sub: req.params.userSub});
   } catch (error: any) {
     console.error(error);
-    res.status(500).send();
-    return;
+    return res.status(500).send();
   }
 
   if (data === null) {
-    res.status(404).send();
-    return;
+    return res.status(404).send();
   }
 
   let userData = data;
@@ -93,13 +91,11 @@ router.get('/:subtoken', async function(req: Request, res: Response, next: NextF
     data = await userModel.findOne({"sub": req.params.subtoken});
   } catch (error: any) {
     console.error(error);
-    res.status(500).send();
-    return;
+    return res.status(500).send();
   }
 
   if (data === null) {
-    res.status(404).send();
-    return;
+    return res.status(404).send();
   }
 
   let userData = stringifyUUID(data);
@@ -118,13 +114,11 @@ router.get('/username/:username', async function(req: Request, res: Response, ne
     data = await userModel.findOne({"username": req.params.username});
   } catch (error: any) {
     console.error(error);
-    res.status(500).send();
-    return;
+    return res.status(500).send();
   }
 
   if (data === null || data === undefined) {
-    res.status(404).send();
-    return;
+    return res.status(404).send();
   }
 
   // let userData = stringifyUUID(data);
@@ -138,44 +132,39 @@ router.get('/username/:username', async function(req: Request, res: Response, ne
 });
 
 /* GET a user's profile picture. */
-router.get('/:username/picture', async function (req: Request, res: Response, _next: NextFunction) {
+router.get('/:subtoken/picture', async function (req: Request, res: Response, _next: NextFunction) {
   let data = null;
   try {
-    data = await userModel.findOne({ "username": req.params.username }, "image uploadedProfilePicture");
+    data = await userModel.findOne({ "sub": req.params.subtoken }, "image uploadedProfilePicture");
   } catch (error: any) {
     console.error(error);
-    res.status(500).send();
-    return;
+    return res.status(500).send();
   }
 
   if (data === null) {
-    res.status(404).send();
-    return;
+    return res.status(404).send();
   }
 
   // Returning "image" only if the user has not uploaded their own profile picture
   if (data["uploadedProfilePicture"] === undefined || data["uploadedProfilePicture"] === null) {
-    res.json(removeFields(data, ["uploadedProfilePicture"]));
-    return;
+    return res.json(removeFields(data, ["uploadedProfilePicture"]));
   }
 
   res.json(await formatUsers(removeFields(data, ["image"])));
 });
 
 /* GET list of trips associated with a particular user. */
-router.get('/:username/trips', async function (req: Request, res: Response, _next: NextFunction) {
+router.get('/:subtoken/trips', async function (req: Request, res: Response, _next: NextFunction) {
   try {
-    if (await userModel.findOne({ "username": req.params.username }) === null) {
-      res.status(404).send();
-      return;
+    if (await userModel.findOne({ "sub": req.params.subtoken }) === null) {
+      return res.status(404).send();
     }
 
-    const data = await tripModel.find({ "owner": req.params.username }, "_id name desc image");
+    const data = await tripModel.find({ "owner": req.params.subtoken }, "_id name desc image");
     res.json({"trips": data.map(trip => stringifyUUID(trip))});
   } catch (error: any) {
     console.error(error);
-    res.status(500).send();
-    return;
+    return res.status(500).send();
   }
 });
 
@@ -186,7 +175,7 @@ router.get('/', async function (req: Request, res: Response, _next: NextFunction
   /* const data = await userModel.findOne({"???": req.get("token")}, "_id name username image description links interests");
 
   res.json(stringifyUUID(data)); */
-  res.status(404).send();
+  return res.status(404).send();
 });
 
 /* TODO: discuss if based off username or authentication */
@@ -209,11 +198,6 @@ router.get('/settings', jwtCheck, async function (req: Request, res: Response, _
     console.log("error")
     return res.status(500).send(error);
   }
-
-  // TODO: see above here...
-  /* const data = await userModel.findOne({"???": req.get("token")}, "settings");
-  res.json(data); */
-  // res.status(404).send();
 });
 
 /* POST (create) a new user. */
@@ -224,12 +208,11 @@ router.post('/', async function (req: Request, res: Response, _next: NextFunctio
     console.error(error);
     if (error?.errorResponse?.code === 11000) {
       // Duplicate username
-      res.status(403).send();
+      return res.status(403).send();
     } else {
       // Bad request
-      res.status(400).send();
+      return res.status(400).send();
     }
-    return;
   }
 
   let data = null;
@@ -237,8 +220,7 @@ router.post('/', async function (req: Request, res: Response, _next: NextFunctio
     data = await userModel.findOne({ "username": req.body["username"] }, "_id name username image uploadedProfilePicture description links interests");
   } catch (error: any) {
     console.error(error);
-    res.status(500).send();
-    return;
+    return res.status(500).send();
   }
   return res.json(await formatUsers(stringifyUUID(data)));
 });
@@ -251,19 +233,16 @@ router.put('/:subtoken/settings', async function (req: Request, res: Response, _
     data = await userModel.findOne({ "sub": req.params.subtoken}, "settings");
   } catch (error: any) {
     console.error(error);
-    res.status(500).send();
-    return;
+    return res.status(500).send();
   }
 
   if (data === null) {
-    res.status(404).send();
-    return;
+    return res.status(404).send();
   }
 
   // Checking if the provided list of settings has any differences to the list in the database
   if (!isEdited(req.body, data["settings"], ["accountLimitedDeals", "accountNewsletterNotifications", "privateAccount"])) {
-    res.status(304).send();
-    return;
+    return res.status(304).send();
   }
 
   data["settings"] = { ...data["settings"], ...req.body };
@@ -271,8 +250,7 @@ router.put('/:subtoken/settings', async function (req: Request, res: Response, _
     await data.save();
   } catch (error: any) {
     console.error(error);
-    res.status(400).send();
-    return;
+    return res.status(400).send();
   }
 
   res.json(data["settings"]);
@@ -289,24 +267,20 @@ router.put('/:sub/experience', async function (req: Request, res: Response, _nex
     }
   }
 
-
   try {
     data = await userModel.findOne({ "sub": req.params.sub }, "experience");
   } catch (error: any) {
     console.error(error);
-    res.status(500).send();
-    return;
+    return res.status(500).send();
   }
 
   if (data === null) {
-    res.status(404).send();
-    return;
+    return res.status(404).send();
   }
 
   // Checking if the provided list of settings has any differences to the list in the database
   if (!isEdited(req.body, data["experience"], Object.keys(req.body))) {
-    res.status(304).send();
-    return;
+    return res.status(304).send();
   }
 
   data["experience"] = { ...data["experience"], ...req.body };
@@ -314,8 +288,7 @@ router.put('/:sub/experience', async function (req: Request, res: Response, _nex
     await data.save();
   } catch (error: any) {
     console.error(error);
-    res.status(400).send();
-    return;
+    return res.status(400).send();
   }
   res.json(data["experience"]);
 });
@@ -325,20 +298,17 @@ router.put('/:subtoken/picture', upload.single("uploadedProfilePicture"), async 
   try {
     data = await userModel.findOne({"sub": req.params.subtoken});
   } catch (error: any) {
-    res.status(500).send();
-    return;
+    return res.status(500).send();
   }
 
   if (data === null) {
-    res.status(404).send();
-    return;
+    return res.status(404).send();
   }
 
   // Checking if the provided user picture data has any differences to the database
   let userData = data;
-  if (!isEdited(req.body, userData, ["image"]) && !req.body.hasOwnProperty("uploadedProfilePicture")) {
-    res.status(304).send();
-    return;
+  if (!isEdited(req.body, userData, ["uploadedProfilePicture"]) && !req.body.hasOwnProperty("uploadedProfilePicture")) {
+    return res.status(304).send();
   }
 
   // Creating a new S3File corresponding to the path to the saved image
@@ -348,7 +318,7 @@ router.put('/:subtoken/picture', upload.single("uploadedProfilePicture"), async 
       "key": (req.file as Express.MulterS3.File)?.key,
       "bucket": (req.file as Express.MulterS3.File)?.bucket,
       "url": (req.file as Express.MulterS3.File)?.location,
-      "uploaded_by": data["_id"],
+      "uploaded_by": req.params.subtoken,
       "uploaded_at": Date.now(),
     });
   }
@@ -364,8 +334,7 @@ router.put('/:subtoken/picture', upload.single("uploadedProfilePicture"), async 
     await userData.save();
   } catch (error: any) {
     console.error(error);
-    res.status(400).send();
-    return;
+    return res.status(400).send();
   }
 
   // Removing "settings", "experience", and "__v" from the final object returned to the frontend
@@ -379,20 +348,17 @@ router.put('/:subtoken', async function(req: Request, res: Response, next: NextF
   try {
     data = await userModel.findOne({"sub": req.params.subtoken});
   } catch (error: any) {
-    res.status(500).send();
-    return;
+    return res.status(500).send();
   }
 
   if (data === null) {
-    res.status(404).send();
-    return;
+    return res.status(404).send();
   }
 
   // Checking if the provided list of user data has any differences to the list in the database
   let userData = data;
   if (!isEdited(req.body, userData, ["name", "email", "description", "links", "interests", "home", "currentlyAt", "trips"])) {
-    res.status(304).send();
-    return;
+    return res.status(304).send();
   }
 
   // Updating various fields in the user data obtained from the database
@@ -402,8 +368,7 @@ router.put('/:subtoken', async function(req: Request, res: Response, next: NextF
     await userData.save();
   } catch (error: any) {
     console.error(error);
-    res.status(400).send();
-    return;
+    return res.status(400).send();
   }
 
   // Removing "settings", "experience", and "__v" from the final object returned to the frontend
@@ -412,22 +377,20 @@ router.put('/:subtoken', async function(req: Request, res: Response, next: NextF
 
 /* TODO: discuss if based off username or authentication */
 /* DELETE a user. */
-router.delete('/:username', async function (req: Request, res: Response, _next: NextFunction) {
+router.delete('/:subtoken', async function (req: Request, res: Response, _next: NextFunction) {
   let data = null;
   try {
-    data = await userModel.findOne({ "username": req.params.username }, "settings");
+    data = await userModel.findOne({ "sub": req.params.subtoken }, "settings");
   } catch (error: any) {
     console.error(error);
-    res.status(500).send();
-    return;
+    return res.status(500).send();
   }
 
   if (data === null) {
-    res.status(404).send();
-    return;
+    return res.status(404).send();
   }
 
-  await userModel.deleteOne({ "username": req.params.username });
+  await userModel.deleteOne({ "sub": req.params.subtoken });
   res.status(204).send();
 });
 

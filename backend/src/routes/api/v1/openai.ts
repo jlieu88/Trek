@@ -22,7 +22,7 @@ const OPENAI_API_KEY = process.env.OPENAI_API_KEY;
 /* NOTE: these endpoints are all /api/v1/ */
 
 // Endpoint to receive and send back a message and also save messages
-router.put('/:uuid', jwtCheck, async (req, res) => {
+router.put('/:uuid', jwtCheck, async (req: Request, res: Response, next: NextFunction) => {
     // // Establishing that the user is logged-in
     const token = req.headers.authorization;
     if (!token) {

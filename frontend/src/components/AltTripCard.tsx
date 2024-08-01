@@ -23,7 +23,7 @@ function AltTripCard({uuid}: {uuid: string}) {
     return (
         <Card withBorder radius="md" p="md" className={classes.card}>
             <Card.Section>
-                <Image src={trip?.mainImageURL} alt={trip?.name} height={180} />
+                <Image src={trip?.mainImage} alt={trip?.name} height={180} />
             </Card.Section>
 
             <Card.Section className={classes.section} mt="md">

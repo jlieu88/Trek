@@ -1,5 +1,5 @@
-import { ActionIcon, Avatar, Box, Card, Container, Flex, Group, Image, rem, Text, Tooltip } from "@mantine/core";
-import { Icon, IconBookmark, IconBookmarkFilled, IconHeart, IconHeartFilled, IconPlus, IconSquareRoundedMinus } from "@tabler/icons-react";
+import { ActionIcon, Anchor, Avatar, Box, Card, Container, Flex, Group, HoverCard, Image, rem, Stack, Text, Tooltip } from "@mantine/core";
+import { Icon, IconBookmark, IconBookmarkFilled, IconHeart, IconHeartFilled, IconInfoCircle, IconPlus, IconSquareRoundedMinus } from "@tabler/icons-react";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Destination } from "@trek-types/destination";
@@ -46,7 +46,8 @@ const DestinationCard: React.FC<DestinationCardProps> = ({ destination, isWishli
         console.log("Wishlist: " + isWishlist);
     }, [isWishlist]);
 
-
+    const imageUrl = destination.properties.main_photo ? (destination.properties.main_photo.sizes?.thumbnail?.url || destination.properties.main_photo.url) : undefined;
+    const artist = destination.properties.main_photo?.artist;
 
     const [placeCategory, setPlaceCategory] = useState<{ name: string, color: string, icon: Icon } | false>(false);
 
@@ -60,32 +61,49 @@ const DestinationCard: React.FC<DestinationCardProps> = ({ destination, isWishli
         }
     }, [destination]);
 
+
     return (
         <Card shadow="sm" padding="lg" radius="md" p={0} h={150} w={"100%"} withBorder>
 
             <Flex justify={"flex-start"} p={0}>
 
-                {destination.properties.main_photo &&
+                {imageUrl &&
                     <Container
                         w={200}
                         maw={"30%"}
                         h="100%"
                         p={0}
+                        m={0}
                         style={{ overflow: "hidden", display: "flex", flexShrink: 0 }}
                         pos={"relative"}>
+
                         <Image
-                            src="https://raw.githubusercontent.com/mantinedev/mantine/master/.demo/images/bg-8.png"
-                            alt="Norway"
+                            src={`http://localhost:3000${imageUrl}`}
+                            alt={`Image of ${destination.properties.name}`}
                             width="100%"
                             height="100%"
                             object-fit="cover"
                         />
+                        {artist &&
+                            <Stack className="absolute bottom-0" justify="flex-end" align="flex-end">
+
+                                <HoverCard width={200} shadow="md">
+                                    <HoverCard.Target>
+                                        <ActionIcon variant="light" color="white" size="sm" radius="xl" aria-label="Settings">
+                                            <IconInfoCircle style={{ width: '70%', height: '70%' }} stroke={3} />
+                                        </ActionIcon>
+                                    </HoverCard.Target>
+                                    <HoverCard.Dropdown>
+                                        <Text size="xs">Photo by {artist}</Text>
+                                        <Text size="xs" tt="uppercase"><Anchor target="_blank" href={destination.properties.main_photo?.license_url || ''}>{destination.properties.main_photo?.license}</Anchor></Text>
+                                    </HoverCard.Dropdown>
+                                </HoverCard>
+                            </Stack>}
                     </Container>}
 
-                <Container h={150} pb={10} w={destination.properties.main_photo ? undefined : "100%"}>
-                    {/* <Stack align="stretch" justify="space-inbetween"> */}
+                <Container h={150} pb={10} m={0} w={destination.properties.main_photo ? undefined : "100%"}>
 
-                    <Flex direction="column" h={"100%"}>
+                    <Flex direction="column" h={"100%"} w={"100%"}>
                         <Container p={0} w={"100%"}>
                             <Group w={"100%"} justify="space-between" mt="sm" mb="xs" gap={0}>
                                 {/* Title of Suggested Item */}

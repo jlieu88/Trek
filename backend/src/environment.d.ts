@@ -11,7 +11,7 @@ declare global {
             ADMIN_S3_ACCESS_KEY_ID: string;
             ADMIN__S3_SECRET_ACCESS_KEY: string;
             ADMIN_S3_BUCKET: string;
-            
+
             USER_S3_REGION: string;
             USER_S3_ACCESS_KEY_ID: string;
             USER_S3_SECRET_ACCESS_KEY: string;

@@ -57,8 +57,8 @@ const ChatbotInterface = () => {
                     id: item._id,
                     text: item.text,
                     sender: item.sender,
-                    timestamp: item.timestamp, 
-                }; 
+                    timestamp: item.timestamp,
+                };
             });
             if (data) {
                 setMessages(data);
@@ -67,6 +67,7 @@ const ChatbotInterface = () => {
     }, [messages])
 
     const handleUserInput = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
+
         // max characters = 500
         if (event.currentTarget.value.length > 500) {
             setMaxCharsLabel('You can only send up to 500 characters.');
@@ -75,7 +76,7 @@ const ChatbotInterface = () => {
         setMaxCharsLabel('');
         setUserInput(event.currentTarget.value);
     }
-    
+
     // Helper method for comparison between messages, to sort them in ascending order according to their timestamp
     const messageComparator = (a: Message, b: Message): number => {
         if (a.timestamp < b.timestamp) {
@@ -89,6 +90,7 @@ const ChatbotInterface = () => {
 
     const sendMessage = async () => {
         const timestamp = new Date().getTime()
+
         const userMessage: Message = {
             id: timestamp,
             text: userInput.replace(/\n/g, "\\n"),
@@ -138,17 +140,24 @@ const ChatbotInterface = () => {
 
     return (
         <>
+
             <Flex direction="column" h="100%" gap={0} pt={"10"} mb={0} pb={0}>
+
+
                 <ScrollAreaAutosize mah={"100%"} m={0} my={20} flex={1} viewportRef={viewport}>
+
                     <Stack mx={20} mb={10} h={"100%"}>
+
                         {messages.map((msg) =>
                             msg.sender === 'user' ?
                                 <UserMessageBubble key={msg.id} message={(msg.text === null) ? "" : msg.text} /> :
                                 <BotMessageBubble key={msg.id} stream={(msg.text === null) ? "" : msg.text} setIsInputDisabled={setIsInputDisabled} setIsScrollable={setIsScrollable} />)}
                     </Stack>
                 </ScrollAreaAutosize>
+
                 {messages.length === 0 &&
                     <WelcomeDisplay />}
+
                 <Container w={"100%"} p={0}>
                     <Textarea
                         size="md"
@@ -172,9 +181,14 @@ const ChatbotInterface = () => {
                             </ActionIcon>}
                     />
                 </Container>
+
             </Flex>
+
+
         </>
     )
+
 }
+
 
 export default ChatbotInterface;

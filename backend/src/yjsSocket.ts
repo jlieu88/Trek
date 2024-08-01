@@ -1,0 +1,182 @@
+import { Application } from "express";
+import { Server } from "socket.io";
+import http from "http";
+import * as Y from 'yjs';
+import { fetchTripItemsFromDatabase, pushTripItemsToDatabase } from "./utils/trip";
+import { randomUUID } from "crypto";
+
+
+export default function addYjsSocket(origApp: Application) {
+
+
+  type RoomDocuments = Record<string, Y.Doc>;
+  type UserCounts = Record<string, number>;
+
+  const roomDocuments: RoomDocuments = {}; // In-memory Yjs documents per room
+  const userCounts: UserCounts = {}; // Track number of users per room
+
+  const server = http.createServer(origApp);
+  const io = new Server(server, {
+    path: '/socket.io',
+    cors: {
+      origin: '*', // Adjust according to your needs
+      methods: ["GET", "POST"]
+    }
+  });
+
+  const tripCollabPath = '/tripItemCollaboration';
+
+
+
+  io.of(tripCollabPath).on('connection', (socket) => {
+    console.log('A user connected:', socket.id);
+
+    socket.on('joinRoom', async (roomId: string) => {
+      socket.join(roomId)
+      socket.data.roomId = roomId;
+      console.log(`User ${socket.id} joined room ${roomId}`);
+
+
+      // Initialize room document if it doesn't exist
+      if (!roomDocuments[roomId]) {
+        const latestState = await fetchTripItemsFromDatabase(roomId);
+        roomDocuments[roomId] = latestState;
+        userCounts[roomId] = 0;
+      }
+
+
+      userCounts[roomId]++;
+
+      //console.log("YDoc", roomDocuments[roomId]);
+
+      const initialData = Y.encodeStateAsUpdate(roomDocuments[roomId]);
+      socket.emit('initialList', initialData);
+    });
+
+    // Leave a room
+    socket.on('leaveRoom', (room) => {
+      socket.leave(room);
+      console.log(`User ${socket.id} left room ${room}`);
+    });
+
+    socket.on('updateList', (update) => {
+      const roomId = socket.data.roomId;
+      const namespace = io.of(tripCollabPath);
+      const roomSize = namespace.adapter.rooms.get(roomId)?.size;
+
+      const users = io.sockets.adapter.rooms.get(roomId);
+      console.log("Users in room", users);
+      console.log(io.sockets.adapter.rooms.size);
+      console.log(`User count in room ${roomId}: ${roomSize}`);
+      if (roomDocuments[roomId]) {
+        console.log("Applying update to Yjs document");
+        Y.applyUpdate(roomDocuments[roomId], new Uint8Array(update));
+        socket.emit('updateList', update);
+        socket.to(roomId).emit('updateList', update);
+
+
+        // Optionally, persist the updated list to the database
+        // pushTripItemsToDatabase(roomId, roomDocuments[roomId]);
+      }
+    });
+
+    socket.on('addItem', (destinationId, index, currency) => {
+      console.log("in addItem");
+      console.log("destinationId", destinationId);
+      console.log("index", index);
+      const roomId = socket.data.roomId;
+      const namespace = io.of(tripCollabPath);
+      const roomSize = namespace.adapter.rooms.get(roomId)?.size;
+      console.log(`User count in room ${roomId}: ${roomSize}`);
+
+      // create a new trip item and add it to the Yjs array at the specified index
+      const newItem = {
+        key: randomUUID(),
+        item_id: destinationId,
+        item_type: 'destinations',
+        budget: {
+          currency: currency,
+          totalEstimatedCost: 0,
+          totalCost: 0,
+          totalPaidCost: 0,
+          membersBudget: [
+            {
+              member: 'user_sub_2 (hardcoded in BE)',
+              estimated_cost: 0,
+              cost: 0,
+              paid_cost: 0,
+            },
+            {
+              member: 'user_sub_2 (hardcoded in BE)',
+              estimated_cost: 0,
+              cost: 0,
+              paid_cost: 0,
+            },
+            {
+              member: 'user_sub_2 (hardcoded in BE)',
+              estimated_cost: 0,
+              cost: 0,
+              paid_cost: 0,
+            }
+          ]
+        }
+      };
+
+      if (roomDocuments[roomId]) {
+        console.log("Adding item to Yjs document");
+        const yArray = roomDocuments[roomId].getArray('items');
+        console.log("yArraySize", yArray.length);
+        // insert the new item at the specified index
+        yArray.insert(index, [newItem]);
+        console.log("yArraySize", yArray.length);
+        const update = Y.encodeStateAsUpdate(roomDocuments[roomId]);
+        console.log("updated");
+        // socket.emit('addItem', update);
+        socket.emit('addItem', update);
+        socket.to(roomId).emit('addItem', update);
+      }
+    });
+
+
+    // Send the current Y.Array state to the client
+    // socket.emit('initialList', Y.encodeStateAsUpdate(ydoc));
+
+    // Handle incoming updates from clients
+    // socket.on('updateList', (update) => {
+    //   Y.applyUpdate(ydoc, new Uint8Array(update));
+    //   // Broadcast the update to all other clients
+    //   socket.broadcast.emit('updateList', update);
+    // });
+
+    socket.on('disconnect', async () => {
+      console.log('A user disconnected:', socket.id);
+      const roomId = socket.data.roomId;
+      const namespace = io.of(tripCollabPath);
+      const roomSize = namespace.adapter.rooms.get(roomId)?.size;
+      console.log(`User count in room ${roomId}: ${roomSize}`);
+
+
+      if (roomId) {
+        console.log(`User ${socket.id} left room ${roomId}`);
+        socket.leave(roomId);
+
+        const namespace = io.of(tripCollabPath);
+        const roomSize = namespace.adapter.rooms.get(roomId)?.size || 0;
+        console.log(`User count in room ${roomId}: ${roomSize}`);
+
+        if (roomSize === 0) {
+          console.log(`Room ${roomId} is empty. Persisting data to the database.`);
+          await pushTripItemsToDatabase(roomId, roomDocuments[roomId]);
+          console.log(`Data persisted for room ${roomId}. Cleaning up...`);
+          delete roomDocuments[roomId]; // Clean up the in-memory document
+          delete userCounts[roomId]; // Clean up user count
+        }
+      }
+    });
+
+  });
+
+
+
+  return server;
+}

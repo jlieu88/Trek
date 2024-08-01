@@ -7,7 +7,7 @@ import classes from "./Forms.module.css";
 import '@mantine/dates/styles.css';
 import '@mantine/dropzone/styles.css';
 import {useDispatch, useSelector} from "react-redux";
-import {getTripAsync, putTripAsync} from "../../redux/trips/thunks.ts";
+import {getTripAsync, putPhotoAsync, putTripAsync} from "../../redux/trips/thunks.ts";
 import {Trip} from "@trek-types/trip.ts";
 import {AppDispatch} from '../../redux/store.ts';
 import {useParams} from "react-router-dom";
@@ -50,16 +50,15 @@ const GeneralForm = (): JSX.Element => {
     function handleSubmit() {
         const toPut: Trip = {
             ...trip,
-            name:name,
-            desc:desc,
-            dest:dests,
+            name: name,
+            desc: desc,
+            dest: dests,
             date: {
                 start: value[0] || new Date(0),
                 end: value[1] || new Date(0)
-            }
+            },
+            owner: trip.owner.sub as string,
         };
-        toPut.owner = trip.owner.sub as string;
-        void toPut;
         dispatch(putTripAsync({uuid: trip._id, token: token, trip: toPut}));
     }
 
@@ -118,12 +117,30 @@ const DateRangePicker = ({value, setValue}: {
 // Code attribution: Mantine documentation, https://mantine.dev/x/dropzone/
 const ImageSubmission = (): JSX.Element => {
     const MAX_IMAGE_SIZE: number = 5 * (1024 ** 2);
+    const dispatch = useDispatch<AppDispatch>();
+    const trip = useSelector((state: {trip: {current: Trip}}) => state.trip.current);
+    const userContext = useContext(UserContext);
+    const token = userContext.token;
+
+    const handleSubmit = (files: File[]) => {
+        const formData = new FormData();
+
+        for (const file of files) {
+            formData.append("photos", file);
+        }
+        
+        dispatch(putPhotoAsync({
+            token: token,
+            tripUUID: trip._id,
+            data: formData,
+        }));
+    }
 
     return (
         <Box className={classes.imageSubmissionSpacer}>
             Image Upload
             <Dropzone
-                onDrop={(files) => console.log("accepted files", files)}
+                onDrop={(files) => handleSubmit(files)}
                 onReject={(files) => console.log("rejected files", files)}
                 maxSize={MAX_IMAGE_SIZE}
                 accept={["image/png", "image/jpeg", "image/sgv+xml", "image/gif"]}

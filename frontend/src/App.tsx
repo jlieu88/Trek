@@ -1,12 +1,10 @@
-import {Routes, Route, Navigate} from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
 import LandingPageApp from "./pages/LandingPage/LandingPageApp";
 import AccountSettingsApp from "./pages/AccountSettings/AccountSettingsApp";
 import TripDetailsApp from "./pages/TripDetails/TripDetailsApp";
 import TripTimelineApp from "./pages/TripTimeline/TripTimelineApp";
 import UserProfileApp from "./pages/UserProfile/UserProfileApp";
 import './App.css';
-import '@mantine/core/styles.css';
-import '@mantine/tiptap/styles.css';
 import { createTheme, MantineProvider } from '@mantine/core';
 import { ModalsProvider } from "@mantine/modals";
 import SettingsAppShell from "./components/appshells/SettingsAppShell";
@@ -22,45 +20,53 @@ import TempPageApp from "./pages/TempPage/TempPageApp.tsx";
 import CreateTripApp from "./pages/CreateTrip/CreateTripApp.tsx";
 import ExploreAreaApp from "./pages/ExploreArea/ExploreAreaApp.tsx";
 import ExploreAreaPreviewApp from "./pages/ExploreArea/ExploreAreaPreviewApp.tsx";
-import {useEffect, createContext, useState} from "react";
-import {useAuth0} from "@auth0/auth0-react";
-import {AuthenticationGuard} from "./components/AuthenticationGuard";
+import { useEffect, createContext, useState } from "react";
+import { useAuth0 } from "@auth0/auth0-react";
+import { AuthenticationGuard } from "./components/AuthenticationGuard";
 import { useDispatch } from "react-redux";
-import {getAuthdUserAsync} from "./redux/users/thunks.ts"
-import {AppDispatch} from "./redux/store.ts";
+import { getAuthdUserAsync } from "./redux/users/thunks.ts"
+import { AppDispatch } from "./redux/store.ts";
+import Error401App from "./pages/Error401Page/Error401App.tsx";
+import SocketLayout from "@components/socket-provider/SocketLayout.tsx";
+import { sec } from "./security.ts";
 const theme = createTheme({
 
 });
 
 
-export const UserContext = createContext({token: "", subtoken: "", name: "", email: "", picture: ""});
+export const UserContext = createContext({ token: "", subtoken: "", name: "", email: "", picture: "" });
 
 function App() {
-  const [userContext, setUserContext] = useState({token: "", subtoken: "from app", name: "", email: "", picture: ""});
+  const [userContext, setUserContext] = useState({ token: "", subtoken: "from app", name: "", email: "", picture: "" });
 
-  const {isAuthenticated, user, getAccessTokenSilently} = useAuth0();
+
+  const { isAuthenticated, getAccessTokenSilently, user } = useAuth0();
   const dispatch = useDispatch<AppDispatch>();
+
+  sec.setAccessTokenSilently(getAccessTokenSilently);
 
   useEffect(() => {
     console.log("authenticated: " + isAuthenticated);
-        (async () => {
-          if(isAuthenticated) {
-            const token = await getAccessTokenSilently();
-            const subtoken = user?.sub ?? "";
-            const name = user?.name ?? "";
-            const email = user?.email ?? "";
-            const picture = user?.picture ?? "";
+    (async () => {
+      if (isAuthenticated) {
+        const token = await getAccessTokenSilently();
+        const subtoken = user?.sub ?? "";
+        const name = user?.name ?? "";
+        const email = user?.email ?? "";
+        const picture = user?.picture ?? "";
 
-            setUserContext({token, subtoken, name, email, picture});
-            dispatch(getAuthdUserAsync({token, subtoken, name, email, picture}));
-          }
+        setUserContext({ token, subtoken, name, email, picture });
+        dispatch(getAuthdUserAsync({ token, subtoken, name, email, picture }));
+      }
     })();
   }, [isAuthenticated]);
+
+
   return (
     <UserContext.Provider value={userContext}>
-    <MantineProvider theme={theme}>
-      <ErrorBoundary>
-        <ModalsProvider>
+      <MantineProvider theme={theme}>
+        <ErrorBoundary>
+          <ModalsProvider>
             <Routes>
 
             /** Main Pages */
@@ -72,13 +78,16 @@ function App() {
                 <Route path="/explore/:slug" element={<ExploreAreaApp />} />
                 {/** Explore Destination Page Preview */}
                 <Route path="/explore/:id/preview" element={<ExploreAreaPreviewApp />} />
+                <Route path="/unauthorized" element={<Error401App />} />
               </Route>
 
             /** Trip App Pages */
               <Route path="/trip/:uuid" element={<TripAppShell />}>
                 <Route path="details" element={<TripDetailsApp />} />
-                <Route path="timeline" element={<TripTimelineApp />} />
-                <Route path="map" element={<TripMapApp />} />
+                <Route element={<SocketLayout />}>
+                  <Route path="map" element={<TripMapApp />} />
+                  <Route path="timeline" element={<TripTimelineApp />} />
+                </Route>
                 <Route path="overview" element={<TripOverviewApp />} />
                 <Route index element={<Navigate to="overview" replace />} />
               </Route>
@@ -93,10 +102,14 @@ function App() {
             /** Experimental */
               <Route path="developmental" element={<TempPageApp />} />
               <Route path="*" element={<Error404App />} />
+
+
+              {/* <Route path="/socket" element={<SocketTestApp />} /> */}
+
             </Routes>
-        </ModalsProvider>
-      </ErrorBoundary>
-    </MantineProvider>
+          </ModalsProvider>
+        </ErrorBoundary>
+      </MantineProvider>
     </UserContext.Provider>
   )
 }

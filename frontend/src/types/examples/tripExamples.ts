@@ -84,3 +84,29 @@
 //     // photos: [userUploadedImage0, userUploadedImage1, userUploadedImage2, userUploadedImage3, userUploadedImage4]
 //     photos: []
 // };
+
+import { TripItem } from "@trek-types/trip";
+import { p0, p1 } from "./destinationExamples";
+
+export const tripItemsExample: TripItem[] = [
+    {
+        item_id: "item1",
+        item_type: 'destination',
+        index: 0,
+        day: 0,
+        start_time: new Date("2024-07-01T10:00:00Z"),
+        end_time: new Date("2024-07-01T12:00:00Z"),
+        duration: 7200,
+        destination: p0,
+    },
+    {
+        item_id: "item2",
+        item_type: 'destination',
+        index: 1,
+        day: 0,
+        start_time: new Date("2024-07-01T14:00:00Z"),
+        end_time: new Date("2024-07-01T16:00:00Z"),
+        duration: 7200,
+        destination: p1,
+    }
+];

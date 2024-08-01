@@ -18,7 +18,6 @@ const ChatbotInterface = () => {
     const [messages, setMessages] = useState<Message[]>([]);
     const [userInput, setUserInput] = useState<string>('');
     const [isInputDisabled, setIsInputDisabled] = useState<boolean>(false);
-    // @ts-ignore
     const [isScrollable, setIsScrollable] = useState<boolean>(true);
     const [maxCharsLabel, setMaxCharsLabel] = useState<string>('');
     const viewport = useRef<HTMLDivElement>(null);
@@ -39,6 +38,7 @@ const ChatbotInterface = () => {
 
     // Hook to pull message history from MongoDB when the chatbot page is loaded
     useEffect(() => {
+        console.log("UUID: " + uuid);
         const token = userContext.token;
         let botResponse = null;
         let data = null;
@@ -52,7 +52,7 @@ const ChatbotInterface = () => {
             });
             data = await botResponse.json();
             data.sort(messageComparator);
-            data = data.map((item: any) => {
+            data = data.map((item: {_id: string, text: string, sender: string, timestamp: string}) => {
                 return {
                     id: item._id,
                     text: item.text,
@@ -64,7 +64,7 @@ const ChatbotInterface = () => {
                 setMessages(data);
             }
         })();
-    }, [messages])
+    }, []) // No dependencies, so GET endpoint is only hit once
 
     const handleUserInput = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
 
@@ -139,56 +139,43 @@ const ChatbotInterface = () => {
     };
 
     return (
-        <>
+        <Flex direction="column" h="100%" gap={0} pt={"10"} mb={0} pb={0}>
+            <ScrollAreaAutosize mah={"100%"} m={0} my={20} flex={1} viewportRef={viewport}>
+                <Stack mx={20} mb={10} h={"100%"}>
+                    {messages.map((msg) =>
+                        msg.sender === 'user' ?
+                            <UserMessageBubble key={msg.id} message={(msg.text === null) ? "" : msg.text} /> :
+                            <BotMessageBubble key={msg.id} stream={(msg.text === null) ? "" : msg.text} setIsInputDisabled={setIsInputDisabled} setIsScrollable={setIsScrollable} />)}
+                </Stack>
+            </ScrollAreaAutosize>
 
-            <Flex direction="column" h="100%" gap={0} pt={"10"} mb={0} pb={0}>
+            {messages.length === 0 && <WelcomeDisplay />}
 
-
-                <ScrollAreaAutosize mah={"100%"} m={0} my={20} flex={1} viewportRef={viewport}>
-
-                    <Stack mx={20} mb={10} h={"100%"}>
-
-                        {messages.map((msg) =>
-                            msg.sender === 'user' ?
-                                <UserMessageBubble key={msg.id} message={(msg.text === null) ? "" : msg.text} /> :
-                                <BotMessageBubble key={msg.id} stream={(msg.text === null) ? "" : msg.text} setIsInputDisabled={setIsInputDisabled} setIsScrollable={setIsScrollable} />)}
-                    </Stack>
-                </ScrollAreaAutosize>
-
-                {messages.length === 0 &&
-                    <WelcomeDisplay />}
-
-                <Container w={"100%"} p={0}>
-                    <Textarea
-                        size="md"
-                        radius="lg"
-                        autosize
-                        minRows={1}
-                        maxRows={7}
-                        // error="An error occured. Please try again later."
-                        placeholder="Ask Travy a question about your Trip!"
-                        onKeyDown={handleKeyDown}
-                        onChange={handleUserInput}
-                        label={maxCharsLabel}
-                        value={userInput}
-                        disabled={isInputDisabled}
-                        mx={20}
-                        c="green"
-                        rightSection={
-                            <ActionIcon size={32} radius="xl" variant="gradient" gradient={{ from: 'teal', to: 'lime', deg: 90 }}
-                                onClick={sendMessage}>
-                                <IconArrowRight style={{ width: rem(18), height: rem(18) }} stroke={1.5} />
-                            </ActionIcon>}
-                    />
-                </Container>
-
-            </Flex>
-
-
-        </>
+            <Container w={"100%"} p={0}>
+                <Textarea
+                    size="md"
+                    radius="lg"
+                    autosize
+                    minRows={1}
+                    maxRows={7}
+                    // error="An error occured. Please try again later."
+                    placeholder="Ask Travy a question about your Trip!"
+                    onKeyDown={handleKeyDown}
+                    onChange={handleUserInput}
+                    label={maxCharsLabel}
+                    value={userInput}
+                    disabled={isInputDisabled}
+                    mx={20}
+                    c="green"
+                    rightSection={
+                        <ActionIcon size={32} radius="xl" variant="gradient" gradient={{ from: 'teal', to: 'lime', deg: 90 }}
+                            onClick={sendMessage}>
+                            <IconArrowRight style={{ width: rem(18), height: rem(18) }} stroke={1.5} />
+                        </ActionIcon>}
+                />
+            </Container>
+        </Flex>
     )
-
 }
-
 
 export default ChatbotInterface;

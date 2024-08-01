@@ -60,8 +60,10 @@ const BotMessageBubble: React.FC<BotMessageBubbleProps> = ({ stream, setIsInputD
         <Paper shadow="xs" radius="lg" p="md">
             <Text size="sm" mb={5}>Travy:</Text>
             <div className={classes.markdown}>
+                {/* Text from ChatGPT */}
                 <ReactMarkdown remarkPlugins={[remarkGfm]}>{message}</ReactMarkdown>
                 <Container p={0} mt={10}>
+                    {/* TODO: Formatted list of destinations */}
                     <Stack>
                         {destinations.slice(0, currentCardIndex + 1).map((destination, index) => (
                             <DestinationCard key={index} destination={destination} isWishlist={false} />

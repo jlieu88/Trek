@@ -1,4 +1,4 @@
-import { useState } from "react";
+import {CSSProperties, useState} from "react";
 
 import {
   MAX_USERS_BEFORE_LIST,
@@ -18,6 +18,7 @@ const SelfAvatar = ({ self }: { self: Member | null }) => {
   return (
     <div
       className={styles.avatar}
+      style={{'--bg-color': self?.profileData.memberColor ?? "#EA580CFF"} as CSSProperties}
       onMouseOver={() => setHover(true)}
       onMouseLeave={() => setHover(false)}
     >

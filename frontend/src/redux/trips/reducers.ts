@@ -7,6 +7,7 @@ import {
     getTripAsync,
     getTripsAsync,
     populateTripUsersAsync,
+    putPhotoAsync,
     putTripAsync
 } from "./thunks.ts";
 import {BasicTrip, Trip} from "@trek-types/trip.ts";
@@ -118,6 +119,9 @@ const tripsSlice = createSlice({
             .addCase(createTripAsync.fulfilled, (state, action) => {
                 state.current = action.payload;
                 state.status = 'idle';
+            })
+            .addCase(putPhotoAsync.fulfilled, (state, action) => {
+                state.current = {...state.current, ...action.payload}
             })
             // .addCase(getPhotoAsync.fulfilled, (state, action) => {
             //     if (!state.current.photos) {

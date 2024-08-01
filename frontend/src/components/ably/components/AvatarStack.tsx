@@ -6,7 +6,7 @@ import type { Member } from "../utils/helpers";
 
 import styles from "./AvatarStack.module.css";
 
-const AvatarStack = ({name, styling}: {name: string, styling: string}) => {
+const AvatarStack = () => {
 
   /** 💡 Get everybody except the local member in the space and the local member 💡 */
   const { others, self } = useMembers();

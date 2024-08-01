@@ -1,11 +1,10 @@
-import {useContext, useEffect} from "react";
+import {useEffect} from "react";
 import GeneralForm from "./GeneralForm";
 import PeopleForm from "./PeopleForm";
 import TodoForm from "./TodoForm";
 import PageHero from "../../components/PageHero";
 import BudgetForm from "./BudgetForm.tsx";
 import DeleteTrip from "./components/DeleteTrip.tsx";
-import {UserContext} from "../../App.tsx";
 import AvatarStack from "@components/ably/components/AvatarStack.tsx";
 import { useSelector } from "react-redux";
 import { useParams } from "react-router-dom";
@@ -15,7 +14,6 @@ import { selectTrip } from "../../redux/selector/tripSelector.ts";
 const TripDetailsApp = (): JSX.Element => {
 
     const tripUUID = useParams().uuid as string;
-    const userContext = useContext(UserContext);
 
     /** Set Page Title To "Trip Details" */
     useEffect(() => {
@@ -30,7 +28,7 @@ const TripDetailsApp = (): JSX.Element => {
             <>
                 <PageHero>
                     Trip Details
-                    <AvatarStack name={userContext.name}  styling={''}/>
+                    <AvatarStack />
                 </PageHero>
                 <GeneralForm />
                 <BudgetForm />

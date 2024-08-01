@@ -109,7 +109,7 @@ const TripTimelineApp = () => {
                                                                                                           c="dimmed"
                                                                                                           size="sm">8/7/2024</Text>
                     </Button>
-                    <AvatarStack name={''} styling={''} />
+                    <AvatarStack />
                   </Flex>
                 </div>
                 <ItineraryArea tripItems={itemList}/>

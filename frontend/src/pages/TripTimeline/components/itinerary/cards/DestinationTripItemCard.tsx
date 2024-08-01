@@ -45,14 +45,14 @@ const DestinationTripItemCard: React.FC<DestinationTripItemCardProps> = ({ desti
             withBorder
             style={
                 {
-                    '--info-bg-color':"blue",
+                    '--info-bg-color':"#9951F5",
                     borderWidth:'2px',
-                    borderColor:"blue",
+                    borderColor:"#9951F5",
 
                 }
             }
             className={styles.destCard}
-            data-name-content={'tmp'}
+            data-name-content={'Kevin Xu'}
         >
             <Flex justify={"flex-start"} p={0} h={"100%"} w={"100%"}>
 

@@ -5,8 +5,6 @@ import TodoForm from "./TodoForm";
 import PageHero from "../../components/PageHero";
 import BudgetForm from "./BudgetForm.tsx";
 import DeleteTrip from "./components/DeleteTrip.tsx";
-import {useSelector} from "react-redux";
-import {useParams} from "react-router-dom";
 import {UserContext} from "../../App.tsx";
 import AvatarStack from "@components/ably/components/AvatarStack.tsx";
 import { useSelector } from "react-redux";

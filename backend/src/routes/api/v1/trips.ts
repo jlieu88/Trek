@@ -474,7 +474,7 @@ router.put("/:uuid/picture", [tripPictureFields, jwtCheck], async function (req:
   // Creating a new MongoDB S3File corresponding to the path to the saved "mainImage" in S3, if it was passed to the endpoint
   const mainImageFile = (req.files as any)["mainImage"];
   let mainImage: any = undefined;
-  if (mainImageFile && mainImageFile.length > 0) {
+  if (mainImage && (mainImageFile.length > 0)) {
     mainImage = await S3FileModel.create({
       "key": ((req.files as any)["mainImage"][0] as Express.MulterS3.File)?.key,
       "bucket": ((req.files as any)["mainImage"][0] as Express.MulterS3.File)?.bucket,
@@ -502,8 +502,8 @@ router.put("/:uuid/picture", [tripPictureFields, jwtCheck], async function (req:
   // Replacing fields in the trip data
   data = new tripModel({
     ...stringifyUUID(data),
-    "mainImage": mainImage["_id"],
-    "photos": photos.map(elem => elem["_id"]),
+    "mainImage": (mainImage) ? mainImage["_id"] : data["mainImage"],
+    "photos": (photos.length > 0) ? photos.map(elem => elem["_id"]) : data["photos"],
   });
   data.isNew = false;
   try {

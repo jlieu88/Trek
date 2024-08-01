@@ -34,9 +34,6 @@ const TripOverviewApp = () => {
 
 
     if (trip) {
-
-        console.log("Trip Exists!!!!");
-
         const costChartData: CostChartProps = {
             chartName: "Trip Cost",
             legendTitle: "Trip Cost (including estimated)",
@@ -46,7 +43,6 @@ const TripOverviewApp = () => {
                 value: item.value
             }))
         };
-
 
         const slides = trip.photoURLs && trip.photoURLs.map((photoURL, index) => (
             <Carousel.Slide key={index}>
@@ -61,7 +57,6 @@ const TripOverviewApp = () => {
                 <AreaCard area={area} />
             </Timeline.Item>
         ));
-
 
         if (trip.owner != "") {
             return (

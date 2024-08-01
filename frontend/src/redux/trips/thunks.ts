@@ -26,7 +26,7 @@ export const getMapAsync = createAsyncThunk(
 
 export const putTripAsync = createAsyncThunk(
     tripActions.PUT_TRIP,
-    async (payload: {uuid: string, token: string, trip: Trip},) => {
+    async (payload: {uuid: string, token: string, trip: Trip}) => {
         // console.log(payload.trip);
         return await TripsService.putTrip(payload.uuid, payload.token, payload.trip);
     }
@@ -36,6 +36,13 @@ export const populateTripUsersAsync = createAsyncThunk(
     tripActions.POPULATE_TRIP_USERS,
     async (payload: {userSub: string, tripUUID: string}) => {
         return await TripsService.populateTripUsers(payload.userSub, payload.tripUUID);
+    }
+);
+
+export const putPhotoAsync = createAsyncThunk(
+    tripActions.PUT_PICTURE,
+    async (payload: {token: string, tripUUID: string, data: FormData}) => {
+        return await TripsService.putPhoto(payload.token, payload.tripUUID, payload.data);
     }
 );
 
@@ -59,10 +66,3 @@ export const deleteTripAsync = createAsyncThunk(
         return await TripsService.deleteTrip(payload.token, payload.tripUUID);
     }
 );
-
-// export const getPhotoAsync = createAsyncThunk(
-//     tripActions.GET_PICTURE,
-//     async(payload: {s3Key: string, tripUUID: string}) => {
-//         return await TripsService.getPhoto(payload.s3Key, payload.tripUUID);
-//     }
-// )

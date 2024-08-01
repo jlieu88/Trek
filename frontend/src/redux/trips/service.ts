@@ -100,7 +100,17 @@ const populateTripUsers = async(userSub: string, tripUUID: string) => {
     return {tripUUID: tripUUID, user: basicUser};
 }
 
-
+const putPhoto = async (token: string, tripUUID: string, data: FormData) => {    
+    const response = await fetch(`${API_URL}trips/${tripUUID}/picture`, {
+        method: 'PUT',
+        headers: {
+            // "Content-Type": "multipart/form-data",
+            "Authorization": `Bearer ${token}`,
+        },
+        body: data,
+    });
+    return await response.json();
+}
 
 // const getPhoto = async(s3Key: string, tripUUID: string) => {
 //     const response = await fetch(`${API_URL}trips/s3/${s3Key}`, {
@@ -116,6 +126,7 @@ export default {
     getMap,
     populateTripUsers,
     // getPhoto,
+    putPhoto,
     postTrip,
     deleteTrip,
 }

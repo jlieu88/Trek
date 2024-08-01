@@ -7,7 +7,19 @@ export const AVATAR_WIDTH = 48;
 
 export type Member = Omit<SpaceMember, "profileData"> & {
   profileData: { memberColor: string; name: string };
-  location: { row?: number, col?: number };
+  location: { index?: number };
+};
+
+export type MemberProperty = "memberColor" | "name";
+
+export const getMemberProperty = (
+    cellMembers: Member[],
+    property: MemberProperty,
+): string | null => {
+  if (cellMembers.length > 0 && property in cellMembers[0].profileData) {
+    return cellMembers[0].profileData[property];
+  }
+  return null;
 };
 
 export function calculateRightOffset({

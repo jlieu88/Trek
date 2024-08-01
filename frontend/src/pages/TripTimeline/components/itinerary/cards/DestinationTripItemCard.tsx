@@ -6,6 +6,9 @@ import BudgetModal from "./components/BudgetModal";
 import TimeModal from "./components/TimeModal";
 import { Budget } from "@trek-types/trip-item/tripItem";
 import styles from "./DestinationTripItemCard.module.css";
+import {getMemberProperty, Member} from "@components/ably/utils/helpers.ts";
+
+type UpdateLocationCallback = (location: Member["location"]) => void;
 
 interface DestinationTripItemCardProps {
     destination: Destination;
@@ -19,9 +22,13 @@ interface DestinationTripItemCardProps {
     },
     /** Specifies the DAY of the tripItem. Cannot be null */
     day: Date;
+    /** Ably member location */
+    self: Member;
+    cardMembers: Member[];
+    setLocation: UpdateLocationCallback;
 }
 
-const DestinationTripItemCard: React.FC<DestinationTripItemCardProps> = ({ destination, previousEndTime, index, budget, date, day }) => {
+const DestinationTripItemCard: React.FC<DestinationTripItemCardProps> = ({ destination, previousEndTime, index, budget, date, day, self, cardMembers, setLocation }) => {
 
 
 
@@ -35,6 +42,24 @@ const DestinationTripItemCard: React.FC<DestinationTripItemCardProps> = ({ desti
     const imageUrl = destination.properties.main_photo ? (destination.properties.main_photo.sizes?.thumbnail?.url || destination.properties.main_photo.url) : undefined;
     const artist = destination.properties.main_photo?.artist;
 
+    const handleClick = (index: number) => {
+        setLocation({index});
+    };
+
+    const selfInCell = self?.location?.index === index;
+
+    const labelColour = selfInCell
+        ? self.profileData.memberColor
+        : getMemberProperty(cardMembers, "memberColor") ?? "";
+    const memberName = selfInCell
+        ? "You"
+        : getMemberProperty(cardMembers, "name") ?? "";
+    const additionalCellMembers = cardMembers.length + (selfInCell ? 0 : -1);
+    const cardLabel =
+        additionalCellMembers > 0
+            ? `${memberName} + ${additionalCellMembers}`
+            : memberName;
+    const cardIsEmpty = !selfInCell && cardMembers.length === 0;
 
     return (
         <Card
@@ -45,15 +70,14 @@ const DestinationTripItemCard: React.FC<DestinationTripItemCardProps> = ({ desti
             withBorder
             style={
                 {
-                    '--info-bg-color':"#9951F5",
-                    borderWidth:'2px',
-                    borderColor:"#9951F5",
-
+                    '--info-bg-color':`${labelColour}`,
+                    borderWidth: cardIsEmpty ? '1px' : '2px',
+                    borderColor: cardIsEmpty ? '#edeff1' : labelColour,
                 }
             }
             className={styles.destCard}
-            data-name-content={'Kevin Xu'}
-        >
+            data-name-content={cardLabel}
+            onClick={() => handleClick(index)}>
             <Flex justify={"flex-start"} p={0} h={"100%"} w={"100%"}>
 
                 {imageUrl &&

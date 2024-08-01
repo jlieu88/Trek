@@ -9,11 +9,14 @@ import { Destination } from "@trek-types/destination";
 import { TripItemWithDestination, useFetchMultipleDestinations } from "../../../../hooks/TripItem";
 import { useEffect } from "react";
 import { formatTimezoneDifference } from "@utils/tripItem";
+import {useLocations, useMembers} from "@ably/spaces/react";
+import {Member} from "@components/ably/utils/helpers.ts";
 
 interface ItineraryAreaProps {
     tripItems: TripItem[];
 }
 
+type UpdateLocationCallback = (location: Member["location"]) => void;
 
 const ItineraryArea: React.FC<ItineraryAreaProps> = ({ tripItems }) => {
 
@@ -43,7 +46,10 @@ const ItineraryArea: React.FC<ItineraryAreaProps> = ({ tripItems }) => {
     //         </div>
     //     );
     // };
-    const renderDestinationItem = (item: TripItem, destination: Destination, previousEndTime: Date | undefined, previousTimezone: string | undefined, index: number) => (
+
+    const { others, self } = useMembers();
+    const { update } = useLocations();
+    const renderDestinationItem = (item: TripItem, destination: Destination, previousEndTime: Date | undefined, previousTimezone: string | undefined, index: number, cardMembers: Member[]) => (
         <div key={item.key}>
             <Box w={"85%"} m={"auto"}>
                 {index != 0 && <AddTransportationBtn />}
@@ -72,7 +78,10 @@ const ItineraryArea: React.FC<ItineraryAreaProps> = ({ tripItems }) => {
                                 destination={destination}
                                 budget={item.budget}
                                 previousEndTime={previousEndTime}
-                                index={index} />
+                                index={index}
+                                self={self as Member}
+                                cardMembers={cardMembers}
+                                setLocation={update as UpdateLocationCallback}/>
                         </div>
                     )}
                 </Draggable>
@@ -91,8 +100,10 @@ const ItineraryArea: React.FC<ItineraryAreaProps> = ({ tripItems }) => {
         const currentEndTime = currentItem.date?.end;
         const currentTimezone = pair.destination?.properties.timezone;
 
+        const cardMembers = others.filter(user => (user as Member).location?.index === index);
+
         const renderedItem = (currentItem.item_type === 'destinations' && pair.destination)
-            ? renderDestinationItem(currentItem, pair.destination, previousEndTime, previousTimezone, index)
+            ? renderDestinationItem(currentItem, pair.destination, previousEndTime, previousTimezone, index, cardMembers as Member[])
             : <></>;
 
         // Update the previous end time for the next iteration

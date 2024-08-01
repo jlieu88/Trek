@@ -5,6 +5,7 @@ import { Destination } from "@trek-types/destination";
 import BudgetModal from "./components/BudgetModal";
 import TimeModal from "./components/TimeModal";
 import { Budget } from "@trek-types/trip-item/tripItem";
+import styles from "./DestinationTripItemCard.module.css";
 
 interface DestinationTripItemCardProps {
     destination: Destination;
@@ -44,10 +45,15 @@ const DestinationTripItemCard: React.FC<DestinationTripItemCardProps> = ({ desti
             withBorder
             style={
                 {
+                    '--info-bg-color':"blue",
                     borderWidth:'2px',
                     borderColor:"blue",
+
                 }
-            }>
+            }
+            className={styles.destCard}
+            data-name-content={'tmp'}
+        >
             <Flex justify={"flex-start"} p={0} h={"100%"} w={"100%"}>
 
                 {imageUrl &&

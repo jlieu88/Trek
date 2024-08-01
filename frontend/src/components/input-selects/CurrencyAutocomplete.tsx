@@ -26,6 +26,7 @@ const CurrencyAutocomplete: React.FC<CurrencyAutocompleteProps> = ({ label, valu
             onOptionSubmit={(option) => {
                 setSearchText(option);
                 const isoCode = CURRENCY_MAP[option];
+                console.log("on option submit")
                 setValue(isoCode);
             }}
             onChange={setSearchText}

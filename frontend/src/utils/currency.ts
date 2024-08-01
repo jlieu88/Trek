@@ -46,7 +46,7 @@ export function formatCurrency(value: number, currency: string): string {
 
     const fractionalDigits = fractionalDigitsISO !== null ? fractionalDigitsISO : fractionalDigitsCurrency;
 
-    const formattedValue = (value / (conversionFactor || 1)).toFixed(fractionalDigits);
+    const formattedValue = (100 * (value / (conversionFactor || 1))).toFixed(fractionalDigits);
 
     return `${symbol} ${formattedValue}`;
 }

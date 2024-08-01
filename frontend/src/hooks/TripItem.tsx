@@ -17,7 +17,7 @@ export const useFetchMultipleDestinations = (tripItems: TripItem[]) => {
 
         console.log("!! tripItems: ", tripItems);
 
-        if (tripItems.length > 0) {
+        if (tripItems.length >= 0) {
             setIsLoading(true);
             Promise.all(tripItems.map(async (item) => {
                 if (cacheRef.current.has(item.item_id)) {

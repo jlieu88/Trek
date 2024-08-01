@@ -32,7 +32,6 @@ export interface Budget {
     /** Currency Code defined by ISO 4217 */
     currency: string;
     category?: BudgetCategory;
-    totalEstimatedCost: number;
     totalCost: number;
     totalPaidCost: number;
     membersBudget: GroupMemberBudget[];

@@ -24,6 +24,8 @@ const emptyTrip: Trip = {
         tripBudgetCategoriesGroupCost: [],
         tripTotalGroupCost: 0,
         tripTotalPayments: 0,
+        tripMemberSummary: [],
+        /** @deprecated Use tripMemberSummary */
         tripMemberPayments: []
     },
     date: {end: new Date(0), start: new Date(0)},

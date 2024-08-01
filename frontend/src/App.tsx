@@ -1,4 +1,4 @@
-import { Routes, Route, Navigate } from "react-router-dom";
+import {Routes, Route, Navigate, useParams} from "react-router-dom";
 import LandingPageApp from "./pages/LandingPage/LandingPageApp";
 import AccountSettingsApp from "./pages/AccountSettings/AccountSettingsApp";
 import TripDetailsApp from "./pages/TripDetails/TripDetailsApp";
@@ -32,7 +32,6 @@ import { sec } from "./security.ts";
 import {nanoid} from "@reduxjs/toolkit";
 import {Realtime} from "ably";
 import Spaces from "@ably/spaces";
-import {getSpaceNameFromUrl} from "@components/ably/utils/helpers.ts";
 import {SpaceProvider, SpacesProvider} from "@ably/spaces/react";
 const theme = createTheme({
 
@@ -44,11 +43,11 @@ const client = new Realtime({
     key: import.meta.env.VITE_ABLY_KEY,
 });
 const spaces = new Spaces(client);
-const spaceName = getSpaceNameFromUrl();
 
 export const UserContext = createContext({ token: "", subtoken: "", name: "", email: "", picture: "" });
 
 function App() {
+    const spaceName = useParams().uuid ?? 'undefined';
     const [userContext, setUserContext] = useState({ token: "", subtoken: "from app", name: "", email: "", picture: "" });
 
 

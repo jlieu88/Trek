@@ -1,5 +1,4 @@
 import { type SpaceMember } from "@ably/spaces";
-import { generate } from "random-words";
 
 export const MAX_USERS_BEFORE_LIST = 4;
 export const HORIZONTAL_SPACING_OFFSET = 40;
@@ -9,20 +8,6 @@ export const AVATAR_WIDTH = 48;
 export type Member = Omit<SpaceMember, "profileData"> & {
   profileData: { memberColor: string; name: string };
   location: { row?: number, col?: number };
-};
-
-export const getSpaceNameFromUrl = () => {
-  const url = new URL(window.location.href);
-  const spaceNameInParams = url.searchParams.get("space");
-
-  if (spaceNameInParams) {
-    return spaceNameInParams;
-  } else {
-    const generatedName = generate({ exactly: 3, join: "-" });
-    url.searchParams.set("space", generatedName);
-    window.history.replaceState({}, "", `?${url.searchParams.toString()}`);
-    return generatedName;
-  }
 };
 
 export function calculateRightOffset({

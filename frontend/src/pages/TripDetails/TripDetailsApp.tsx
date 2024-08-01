@@ -12,23 +12,9 @@ import {getTripAsync} from "../../redux/trips/thunks.ts";
 import {useParams} from "react-router-dom";
 import {AppDispatch} from "../../redux/store.ts";
 import {UserContext} from "../../App.tsx";
-import {SpaceProvider, SpacesProvider} from "@ably/spaces/react";
-import {nanoid} from "@reduxjs/toolkit";
-import {Realtime} from "ably";
-import Spaces from "@ably/spaces";
 import AvatarStack from "@components/ably/components/AvatarStack.tsx";
-import {getSpaceNameFromUrl} from "@components/ably/utils/helpers.ts";
 import {clearRequested} from "../../redux/users/reducers.ts";
 import {getUserBySubAsync} from "../../redux/users/thunks.ts";
-
-// console.log("ably stuff");
-/** Ably variables */
-const client = new Realtime({
-    clientId: nanoid(),
-    key: import.meta.env.VITE_ABLY_KEY,
-});
-const spaces = new Spaces(client);
-const spaceName = getSpaceNameFromUrl();
 
 // React component for Trip Details page
 const TripDetailsApp = (): JSX.Element => {
@@ -60,21 +46,17 @@ const TripDetailsApp = (): JSX.Element => {
 
     if (trip.owner != "" && isAuthenticated) {
         return (
-            // <>
-            <SpacesProvider client={spaces}>
-                 <SpaceProvider name={spaceName}>
-                    <PageHero>
-                        Trip Details
-                        <AvatarStack name={userContext.name}  styling={''}/>
-                    </PageHero>
-                    <GeneralForm/>
-                    <BudgetForm/>
-                    <PeopleForm/>
-                    <TodoForm/>
-                    <DeleteTrip/>
-                 </SpaceProvider>
-            </SpacesProvider>
-            // </>
+            <>
+                <PageHero>
+                    Trip Details
+                    <AvatarStack name={userContext.name}  styling={''}/>
+                </PageHero>
+                <GeneralForm/>
+                <BudgetForm/>
+                <PeopleForm/>
+                <TodoForm/>
+                <DeleteTrip/>
+            </>
         );
     } else {
         return (

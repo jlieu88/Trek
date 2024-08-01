@@ -8,6 +8,7 @@ export const AVATAR_WIDTH = 48;
 
 export type Member = Omit<SpaceMember, "profileData"> & {
   profileData: { memberColor: string; name: string };
+  location: { row?: number, col?: number };
 };
 
 export const getSpaceNameFromUrl = () => {

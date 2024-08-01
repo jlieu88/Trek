@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import {useContext, useEffect, useMemo, useState} from 'react';
 import { AppShell, Text, ScrollArea, rem, Tooltip, UnstyledButton, Stack, Center, Box, Burger, Group, Image, useMantineTheme, LoadingOverlay } from '@mantine/core';
 import { useDisclosure, useMediaQuery } from '@mantine/hooks';
 import { IconChecklist, IconPencil, IconMap, IconClock, IconHome2 } from '@tabler/icons-react';
@@ -11,6 +11,9 @@ import { useAuth0 } from "@auth0/auth0-react";
 import LoginButton from "../LoginButton";
 import { useGetTripQuery } from '../../redux/services/tripApi';
 import { Navigate } from 'react-router-dom';
+import {getMemberColor} from "@components/ably/utils/mockColors.ts";
+import {useSpace} from "@ably/spaces/react";
+import {UserContext} from "../../App.tsx";
 
 
 const TripAppShell = () => {
@@ -23,6 +26,20 @@ const TripAppShell = () => {
     const { loginWithRedirect } = useAuth0();
     const { isAuthenticated: auth } = useAuth0();
     const { data: trip, isLoading, error: tripError } = useGetTripQuery(uuid);
+    const userContext = useContext(UserContext);
+
+    const memberColor = useMemo(getMemberColor, []);
+
+    /** 💡 Get a handle on a space instance 💡 */
+    const { space } = useSpace();
+
+    /** 💡 Enter the space as soon as it's available 💡 */
+    const name = userContext.name;
+    useEffect(() => {
+        console.log(name);
+        if (!tripError)
+            space?.enter({ name, memberColor });
+    }, [space]);
 
     /**
      * TripAppShell component navigates to 401 if loggined user is not authorized

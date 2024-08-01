@@ -1,4 +1,4 @@
-import {useContext, useEffect} from "react";
+import {useEffect} from "react";
 import { Grid, GridCol, Title, Text, Flex, rem, Button } from "@mantine/core";
 import { DragDropContext, OnDragEndResponder } from "@hello-pangea/dnd";
 import { IconCalendarEvent } from "@tabler/icons-react";
@@ -7,10 +7,8 @@ import ItineraryArea from "./components/itinerary/ItineraryArea";
 import { useSocket } from "../../hooks/UseSocket.ts";
 import * as Y from 'yjs';
 import AvatarStack from "@components/ably/components/AvatarStack.tsx";
-import {UserContext} from "../../App.tsx";
 
 const TripTimelineApp = () => {
-  const userContext = useContext(UserContext);
 
   /** Set Page Title To "Trip Timeline" */
   useEffect(() => {
@@ -86,44 +84,32 @@ const TripTimelineApp = () => {
 
   return (
     <>
-
       <div style={noVerticalScrollStyle}>
-
-
-
         <DragDropContext onDragEnd={handleDragEnd}>
-
           <div style={{ height: "calc(100vh)" }}>
-
-
             <Grid m={0} style={{ position: "relative", top: "0.5em" }} h={"calc(100vh)"}>
-
               <Grid.Col p={0} visibleFrom="xs" span={{ base: 4, lg: 3.5, xl: 3 }} h={"calc(100vh)"}>
-
                 {/* <Paper shadow="xl" h={"100%"} withBorder p={0}> */}
                 <div className="w-[calc(100%)] z-30 leading-10 font-bold p-4" style={{ background: "linear-gradient(to left, #ecf5fd, #d1fae5)" }}>
                   <Flex justify={"flex-start"} align={"center"} gap="md">
                     <Title order={3} ml={10}>Trip Itinerary</Title>
                     <Button variant="transparent">
-                      <IconCalendarEvent style={{ color: "grey", width: rem(20), height: rem(20) }} /> <Text ml={5} fw="700" c="dimmed" size="sm">8/7/2024</Text>
+                      <IconCalendarEvent style={{color: "grey", width: rem(20), height: rem(20)}}/> <Text ml={5}
+                                                                                                          fw="700"
+                                                                                                          c="dimmed"
+                                                                                                          size="sm">8/7/2024</Text>
                     </Button>
-                    <AvatarStack  name={userContext.name} styling={''}/>
+                    <AvatarStack name={''} styling={''} />
                   </Flex>
                 </div>
-
-                <ItineraryArea tripItems={itemList} />
-
+                <ItineraryArea tripItems={itemList}/>
               </Grid.Col>
-
-              <GridCol span={"auto"} p={0} h={"100%"} bg={'#FAFAFA'} >
-                <ExploreArea />
+              <GridCol span={"auto"} p={0} h={"100%"} bg={'#FAFAFA'}>
+                <ExploreArea/>
               </GridCol>
             </Grid>
           </div>
-
         </DragDropContext>
-
-
       </div>
     </>
   )

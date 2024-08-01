@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useContext, useEffect } from "react";
 import { Grid, GridCol, Title, Text, Flex, rem, Button } from "@mantine/core";
 import { DragDropContext, OnDragEndResponder } from "@hello-pangea/dnd";
 import { IconCalendarEvent } from "@tabler/icons-react";
@@ -6,8 +6,23 @@ import ExploreArea from "./components/explore/ExploreArea";
 import ItineraryArea from "./components/itinerary/ItineraryArea";
 import { useSocket } from "../../hooks/UseSocket.ts";
 import * as Y from 'yjs';
+import { useDispatch } from "react-redux";
+import { AppDispatch } from "../../redux/store.ts";
+import { useAuth0 } from "@auth0/auth0-react";
+import { getTripAsync } from "../../redux/trips/thunks.ts";
+import { useParams } from "react-router-dom";
+import { UserContext } from "../../App.tsx";
 
 const TripTimelineApp = () => {
+  const dispatch = useDispatch<AppDispatch>();
+  const { isAuthenticated } = useAuth0();
+  const tripUUID = useParams().uuid as string;
+  const userContext = useContext(UserContext);
+  useEffect(() => {
+    if (isAuthenticated) {
+      dispatch(getTripAsync({ uuid: tripUUID, token: userContext.token }));
+    }
+  }, []);
 
   /** Set Page Title To "Trip Timeline" */
   useEffect(() => {

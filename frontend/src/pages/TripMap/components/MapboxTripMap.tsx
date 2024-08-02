@@ -12,7 +12,6 @@ const MapboxTripMap = ({markers, callback}: {markers: Array<{marker: Marker, key
     const [lat, setLat] = useState(49.2608724);
     const [zoom, setZoom] = useState(9);
 
-    console.log("map refresh");
     useEffect(() => {
         if (map.current || !mapContainer.current) return; // initialize map only once
         map.current = new mapboxgl.Map({
@@ -27,7 +26,7 @@ const MapboxTripMap = ({markers, callback}: {markers: Array<{marker: Marker, key
         map.current.addControl(new mapboxgl.AttributionControl({
             customAttribution: 'Trek'
         }));
-    });
+    }, [markers, lat, lng, zoom]);
 
     useEffect(() => {
         if (!map.current) {
@@ -44,18 +43,31 @@ const MapboxTripMap = ({markers, callback}: {markers: Array<{marker: Marker, key
                 }
             });
 
-            for (let {marker, key} of markers) {
+            for (const {marker, key} of markers) {
                 marker.addTo(map.current);
-                marker.getElement().addEventListener("click", () => callback(key));
+                marker.getElement().addEventListener("click", () => {
+                    const coords = marker.getLngLat();
+                    map.current!.flyTo({
+                        center: coords,
+                        speed: 0.2
+                    });
+                    callback(key);
+                });
             }
         }
     });
 
+    useEffect(() => {
+        if (markers[0] && map.current) {
+            const lngLat = markers[0].marker.getLngLat();
+            if (map.current.getCenter() !== lngLat) {
+                map.current.flyTo({center: [lngLat.lng, lngLat.lat]})
+            }
+        }
+    }, [markers]);
 
     return (
-        // <div className='h-full w-full' style={{ position: 'relative' }}>
-            <div ref={mapContainer} className="h-full" />
-        // </div>
+        <div ref={mapContainer} className="h-full" />
     );
 };
 

@@ -73,7 +73,7 @@ const tripBudgetSchema = new mongoose.Schema<TripTypes.TripBudget>({
 	}],
 	tripTotalGroupCost: { type: Number },
 	tripTotalPayments: { type: Number },
-	tripMemberPayments: [{ memberId: String, memberName: String, value: Number }],
+	tripMemberSummary: [{ member: String, totalCost: Number, totalPayment: Number }],
 }, {
 	_id: false,
 });

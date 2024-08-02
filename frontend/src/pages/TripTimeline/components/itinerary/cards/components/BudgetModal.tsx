@@ -1,5 +1,5 @@
-import { Avatar, Button, Group, Modal, Text } from "@mantine/core";
-import { useMemo, useState } from 'react';
+import { Avatar, Box, Button, Group, Modal, Select, Text } from "@mantine/core";
+import { useEffect, useMemo, useState } from 'react';
 import {
     MRT_Cell,
     MRT_ColumnDef,
@@ -10,6 +10,12 @@ import CurrencyAutocomplete from "@components/input-selects/CurrencyAutocomplete
 import { Budget, GroupMemberBudget } from "@trek-types/trip-item/tripItem";
 import { useSocket } from "../../../../../../hooks/UseSocket";
 import * as Y from 'yjs';
+import { BudgetCategory } from "@trek-types/trip";
+import { useSelector } from "react-redux";
+import { selectTrip } from "../../../../../../redux/selector/tripSelector";
+import { useParams } from "react-router-dom";
+import { BasicUser } from "@trek-types/user";
+import { formatCurrency } from "@utils/currency";
 
 interface BudgetModalProps {
     /** The name of the Destination */
@@ -22,6 +28,7 @@ interface BudgetModalProps {
 }
 
 interface BudgetRecord {
+    sub: string;
     name: string;
     profilePicture: string;
     estimatedCost: number;
@@ -32,19 +39,67 @@ interface BudgetRecord {
 
 const BudgetModal: React.FC<BudgetModalProps> = ({ name, budget, opened, index, close }) => {
 
-    const currency = 'CAD';
-    const { socket, yarray, ydoc } = useSocket();
 
-    // convert budget to BudgetRecord
-    const budgetRecords: BudgetRecord[] = budget?.membersBudget.map((memberBudget: GroupMemberBudget) => {
-        return {
-            name: memberBudget.member,
-            profilePicture: 'https://raw.githubusercontent.com/mantinedev/mantine/master/.demo/avatars/avatar-3.png',
-            estimatedCost: memberBudget.estimated_cost,
-            actualCost: memberBudget.cost,
-            payment: memberBudget.paid_cost,
+    const { socket, yarray, ydoc } = useSocket();
+    const tripUUID = useParams().uuid || "";
+    const tripMembers: BasicUser[] = (useSelector(selectTrip(tripUUID))?.nonOwnerUsers || []) as BasicUser[];
+    const [selectedCurrency, setSelectedCurrency] = useState<string>('CAD');
+    const [selectedBudgetCategory, setSelectedBudgetCategory] = useState<BudgetCategory>(budget?.category || 'Other');
+
+    const budgetRecords = useMemo(() => {
+        // Convert budget to BudgetRecord
+        return budget?.membersBudget.map((memberBudget: GroupMemberBudget) => {
+            const member = tripMembers.find((member: BasicUser) => member.sub === memberBudget.member);
+            if (!member) return null;
+
+            return {
+                sub: member.sub,
+                name: member.name,
+                profilePicture: member.profilePicture,
+                estimatedCost: memberBudget.estimated_cost,
+                actualCost: memberBudget.cost,
+                payment: memberBudget.paid_cost,
+            } as BudgetRecord;
+        }).filter((record: BudgetRecord | null): record is BudgetRecord => record !== null) || [];
+    }, [budget, tripMembers]);
+
+    // add missing members to budgetRecords
+    if (budgetRecords.length !== tripMembers.length) {
+        console.log("adding missing members to budgetRecords \n", budgetRecords.length, tripMembers.length);
+        tripMembers.forEach((member: BasicUser) => {
+            const memberExists = budgetRecords.find((record: BudgetRecord) => record.name === member.name);
+            if (!memberExists) {
+                budgetRecords.push({
+                    sub: member.sub,
+                    name: member.name,
+                    profilePicture: member.profilePicture,
+                    estimatedCost: 0,
+                    actualCost: 0,
+                    payment: 0,
+                });
+            }
+        });
+    }
+
+    const [tableData, setTableData] = useState<BudgetRecord[]>([]);
+
+    useEffect(() => {
+        if (opened) {
+            setTableData(budgetRecords);
         }
-    }) || [];
+    }, [budgetRecords, opened]);
+
+    const totalEstimatedCost = useMemo(() => {
+        return tableData.reduce((acc, row) => acc + row.estimatedCost, 0);
+    }, [tableData]);
+
+    const totalActualCost = useMemo(() => {
+        return tableData.reduce((acc, row) => acc + row.actualCost, 0);
+    }, [tableData]);
+
+    const totalPayment = useMemo(() => {
+        return tableData.reduce((acc, row) => acc + row.payment, 0);
+    }, [tableData]);
 
     const columns = useMemo<MRT_ColumnDef<BudgetRecord>[]>(
         () => [
@@ -63,59 +118,73 @@ const BudgetModal: React.FC<BudgetModalProps> = ({ name, budget, opened, index, 
                                 </Text>
                             </div>
                         </Group>)
-                }
+                },
+                Footer: () => <div>Total</div>
             },
             {
                 accessorKey: 'estimatedCost',
-                header: `Estimated Cost (${currency})`,
+                header: `Estimated Cost (${selectedCurrency})`,
                 enableEditing: true,
                 mantineEditTextInputProps: {
                     type: 'number',
-                    rightSection: <Text>{currency}</Text>
+                    rightSection: <Text>{selectedCurrency}</Text>
                 },
                 mantineTableHeadCellProps: {
                     align: 'right',
                 },
                 mantineTableBodyCellProps: {
                     align: 'right',
-                }
+                },
+                Footer: () => <div>{formatCurrency(totalEstimatedCost, selectedCurrency)}</div>
             },
             {
                 accessorKey: 'actualCost',
-                header: `Actual Cost (${currency})`,
+                header: `Actual Cost (${selectedCurrency})`,
                 enableEditing: true,
                 mantineEditTextInputProps: {
                     type: 'number',
-                    rightSection: <Text>{currency}</Text>
+                    rightSection: <Text>{selectedCurrency}</Text>
                 },
                 mantineTableHeadCellProps: {
                     align: 'right',
                 },
                 mantineTableBodyCellProps: {
                     align: 'right',
-                }
+                },
+                Footer: () => <div>{formatCurrency(totalActualCost, selectedCurrency)}</div>
             },
             {
                 accessorKey: 'payment',
-                header: `Payment (${currency})`,
+                header: `Payment (${selectedCurrency})`,
                 enableEditing: true,
                 mantineEditTextInputProps: {
                     type: 'number',
-                    rightSection: <Text>{currency}</Text>
+                    rightSection: <Text>{selectedCurrency}</Text>
                 },
                 mantineTableHeadCellProps: {
                     align: 'right',
                 },
                 mantineTableBodyCellProps: {
                     align: 'right',
+                },
+                Footer: () => {
+
+                    const diff = totalActualCost ? (totalActualCost - totalPayment) : (totalEstimatedCost - totalPayment);
+
+                    return (
+                        <Box c={diff > 0 ? '#FFBA38' : (diff === 0 ? 'green' : 'red')}>
+                            <div>
+                                {formatCurrency(totalPayment, selectedCurrency)}
+                            </div>
+                        </Box>
+                    );
                 }
             }
         ],
-        [],
+        [selectedCurrency, totalEstimatedCost, totalActualCost, totalPayment],
     );
 
 
-    const [tableData, setTableData] = useState<BudgetRecord[]>(() => budgetRecords);
 
     const handleSaveCell = (cell: MRT_Cell<BudgetRecord>, value: string | number) => {
 
@@ -124,11 +193,11 @@ const BudgetModal: React.FC<BudgetModalProps> = ({ name, budget, opened, index, 
 
 
         if (cell.column.id === 'estimatedCost' && typeof value === 'number') {
-            tableData[cell.row.index]['estimatedCost'] = value;
+            tableData[cell.row.index]['estimatedCost'] = value || 0;
         } else if (cell.column.id === 'actualCost' && typeof value === 'number') {
-            tableData[cell.row.index]['actualCost'] = value;
+            tableData[cell.row.index]['actualCost'] = value || 0;
         } else if (cell.column.id === 'payment' && typeof value === 'number') {
-            tableData[cell.row.index]['payment'] = value;
+            tableData[cell.row.index]['payment'] = value || 0;
         }
         //send/receive api updates here
         setTableData([...tableData]); //re-render with new data
@@ -162,7 +231,7 @@ const BudgetModal: React.FC<BudgetModalProps> = ({ name, budget, opened, index, 
         },
         initialState: { density: 'xs' }
     });
-    
+
     const handleSubmit = () => {
 
         console.log("saving: ", tableData);
@@ -172,7 +241,7 @@ const BudgetModal: React.FC<BudgetModalProps> = ({ name, budget, opened, index, 
         // map budgetRecords to GroupMemberBudget
         const groupMemberBudgets: GroupMemberBudget[] = tableData.map((record: BudgetRecord) => {
             return {
-                member: record.name,
+                member: record.sub,
                 estimated_cost: record.estimatedCost,
                 cost: record.actualCost,
                 paid_cost: record.payment,
@@ -181,10 +250,15 @@ const BudgetModal: React.FC<BudgetModalProps> = ({ name, budget, opened, index, 
 
         const item = yarray.get(index);
 
+        // total cost is the sum of all member costs (if 0, then it's the sum of all estimated costs)
+        const totalCost = groupMemberBudgets.reduce((sum, item) => {
+            return sum + (item.cost !== 0 ? item.cost : item.estimated_cost);
+        }, 0);
+        
         const newBudget: Budget = {
-            currency: currency,
-            totalEstimatedCost: groupMemberBudgets.reduce((acc, curr) => acc + curr.estimated_cost, 0),
-            totalCost: groupMemberBudgets.reduce((acc, curr) => acc + curr.cost, 0),
+            currency: selectedCurrency,
+            category: selectedBudgetCategory || 'Other',
+            totalCost: totalCost,
             totalPaidCost: groupMemberBudgets.reduce((acc, curr) => acc + curr.paid_cost, 0),
             membersBudget: groupMemberBudgets
         }
@@ -200,7 +274,7 @@ const BudgetModal: React.FC<BudgetModalProps> = ({ name, budget, opened, index, 
         close();
     }
 
-    const [selecetedCurrency, setSelectedCurrency] = useState<string>('CAD');
+
 
     return (
         <>
@@ -209,8 +283,19 @@ const BudgetModal: React.FC<BudgetModalProps> = ({ name, budget, opened, index, 
                 <MRT_Table table={table} />
 
                 <Group justify="space-between" mt="md">
-                    <CurrencyAutocomplete label={"Choose Budget Currency"} value={selecetedCurrency} setValue={setSelectedCurrency} />
-                    <Button type="submit" onClick={handleSubmit} variant="filled" color="lime" radius="xl">Set Budget</Button>
+                    <Group>
+                        <Select
+                            label="Budget Category"
+                            placeholder="Pick Category"
+                            value={selectedBudgetCategory}
+                            onChange={(value) => setSelectedBudgetCategory((value || 'Other') as BudgetCategory)}
+                            allowDeselect={false}
+                            data={["Activities", "Accommodation", "Food and Restaurants", "Transportation", "Gifts and Souvenirs", "Other"]}
+                        />
+                        <CurrencyAutocomplete label={"Choose Budget Currency"} value={selectedCurrency} setValue={setSelectedCurrency} />
+
+                    </Group>
+                    <Button type="submit" disabled={(totalActualCost ? (totalActualCost - totalPayment) : (totalEstimatedCost - totalPayment)) < 0} onClick={handleSubmit} variant="filled" color="lime" radius="xl">Set Budget</Button>
                 </Group>
 
             </Modal>

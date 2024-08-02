@@ -1,8 +1,8 @@
 import { useEffect, useRef } from "react";
-import { Box, Image, Text, Title, Grid, Timeline, Spoiler, AspectRatio, Paper, ScrollArea } from "@mantine/core";
+import { Box, Image, Text, Title, Grid, Timeline, Spoiler, AspectRatio, Paper, ScrollArea, Button } from "@mantine/core";
 import { Carousel } from "@mantine/carousel";
 import classes from "./Overview.module.css"
-import { IconMapPin, IconMapPinFilled } from "@tabler/icons-react";
+import { IconMapPin, IconMapPinFilled, IconReplace } from "@tabler/icons-react";
 import Autoplay from 'embla-carousel-autoplay';
 import StartAreaCard from "../../components/cards/area-card/StartAreaCard.tsx";
 import AreaCard from "../../components/cards/area-card/AreaCard.tsx";
@@ -13,6 +13,10 @@ import { useSelector } from "react-redux";
 import { ar0, ar1, ar2 } from "@trek-types/examples/destinationExamples.ts";
 import { useParams } from "react-router-dom";
 import { selectTrip } from "../../redux/selector/tripSelector.ts";
+import { BarChart } from '@mantine/charts';
+import { BasicUser } from "@trek-types/user.ts";
+import ReconcilePaymentModal from "./components/budget/ReconcilePaymentModal.tsx";
+import { useDisclosure } from "@mantine/hooks";
 
 
 
@@ -27,6 +31,8 @@ const TripOverviewApp = () => {
 
 
     const trip = useSelector(selectTrip(tripUUID));
+    const tripMembers: BasicUser[] = (useSelector(selectTrip(tripUUID))?.nonOwnerUsers || []) as BasicUser[];
+    const [modalOpened, { open: modalOpen, close: modalClose }] = useDisclosure(false);
 
     const autoplay = useRef(Autoplay({ delay: 2000 }));
     // TODO: fetch areas from trip after destination endpoint is implemented
@@ -90,6 +96,39 @@ const TripOverviewApp = () => {
                                             { name: 'Unpaid', value: trip.budget.tripTotalGroupCost - trip.budget.tripTotalPayments },
                                         ]}
                                     />
+                                </Box>
+
+                                <Box pt={20} px={30}>
+                                    <Title order={5} mb={5}>Paid Costs By Member</Title>
+                                    <BarChart
+                                        h={75 * trip.budget.tripMemberSummary.length}
+                                        w={"100%"}
+                                        data={trip.budget.tripMemberSummary.map((member) => ({ member: tripMembers.find((tripMember: BasicUser) => (tripMember.sub === member.member))?.name, remaining: member.totalCost - member.totalPayment, totalPayment: member.totalPayment }))}
+                                        dataKey="member"
+                                        orientation="vertical"
+                                        yAxisProps={{ width: 80 }}
+                                        xAxisProps={{ width: 30 }}
+                                        barProps={{ radius: 0 }}
+                                        type="stacked"
+                                        series={[
+                                            { name: 'totalPayment', color: '#0CAF49', label: "Total Payment" },
+                                            { name: 'remaining', color: 'gray.6', label: 'Remaining Costs' },
+
+                                        ]}
+                                        gridAxis="none"
+                                    />
+
+                                    <ReconcilePaymentModal opened={modalOpened} close={modalClose} />
+
+                                    <Button
+                                        mt={20}
+                                        rightSection={<IconReplace size={16} />}
+                                        variant="gradient"
+                                        gradient={{ from: 'teal', to: 'lime', deg: 90 }}
+                                        onClick={() => { modalOpen() }}
+                                    >
+                                        Reconcile Payments
+                                    </Button>
                                 </Box>
 
                                 {trip.photoURLs && trip.photoURLs.length !== 0 &&

@@ -4,10 +4,9 @@ import { useSelector } from "react-redux";
 import { useParams } from 'react-router-dom';
 import MapboxTripMap from "./components/MapboxTripMap.tsx";
 import { useSocket } from "../../hooks/UseSocket.ts";
-import { useFetchMultipleDestinations } from "../../hooks/TripItem.tsx";
+import { TripItemWithDestination, useFetchMultipleDestinations } from "../../hooks/TripItem.tsx";
 import { Marker } from "mapbox-gl";
 import TripItemInfo from "./components/TripItemInfo.tsx";
-import { TripItem } from "@trek-types/trip-item/tripItem.ts";
 import { selectTrip } from '../../redux/selector/tripSelector.ts';
 
 
@@ -22,22 +21,15 @@ const TripMapApp = () => {
   const { destinationPairs, isLoading } = useFetchMultipleDestinations(itemList);
   const [markers, setMarkers] = useState<Array<{ marker: Marker, key: string }>>([]);
 
-  const [selectedTripItem, setSelectedTripItem] = useState<TripItem>();
+  const [selectedTripItemWithDest, setSelectedTripItemWithDest] = useState<TripItemWithDestination>();
+
   useEffect(() => {
-    console.log("Considering destination pairs");
     if (destinationPairs[0] && destinationPairs[0].tripItem && destinationPairs[0].tripItem.key) {
-      console.log("We have a selected trip item!");
-      console.log(destinationPairs[0].tripItem);
-      setSelectedTripItem(destinationPairs[0].tripItem);
+      setSelectedTripItemWithDest(destinationPairs[0]);
     }
   }, [destinationPairs]);
 
-  function tripItemCallback(key: string) {
-    const item = destinationPairs.filter((elt) => elt.tripItem.key === key);
-    if (item.length === 1) {
-      setSelectedTripItem(item[0].tripItem);
-    }
-  }
+
 
   useEffect(() => {
     if (!isLoading) {
@@ -64,7 +56,15 @@ const TripMapApp = () => {
     document.title = "Map";
   });
 
-  const tripMap = useMemo(() => <MapboxTripMap markers={markers} callback={tripItemCallback} />, [markers]);
+  const tripMap = useMemo(() => {
+    function tripItemCallback(key: string) {
+      const item = destinationPairs.filter((elt) => elt.tripItem.key === key);
+      if (item.length === 1 && item[0].destination) {
+        setSelectedTripItemWithDest(item[0]);
+      }
+    }
+    return (<MapboxTripMap markers={markers} callback={tripItemCallback} />)
+  }, [markers, destinationPairs]);
 
 
   if (trip) {
@@ -76,8 +76,8 @@ const TripMapApp = () => {
           </Container>
 
           {
-            selectedTripItem &&
-            <TripItemInfo selected={selectedTripItem} />
+            selectedTripItemWithDest &&
+            <TripItemInfo selectedWithDest={selectedTripItemWithDest} />
           }
 
         </div>

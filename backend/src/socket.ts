@@ -22,59 +22,33 @@ export default function addSockets(origApp: Application) {
         extensions: [
             new Database({
               fetch: async (data: fetchPayload) => {
-                console.log("Fetching from db");
+
+                if (data.documentName == "") {
+                    // Data has not loaded yet
+                    return null;
+                }
                 const dbData = await notesModel.findOne({ trip_item_key: data.documentName });
                 if (dbData) {
                     return dbData.notes;
                 } else {
-                    console.log("returning null");
-                    const {notes} = await notesModel.create({
-                        trip_item_key: data.documentName,
-                        notes: Y.encodeStateVector(TiptapTransformer.toYdoc({}, "default", [StarterKit, Collaboration, CollaborationCursor]))
-                    })
+                    const notes = Y.encodeStateAsUpdate(new Y.Doc());
                     return notes;
                 }
               },
               store: async (data: storePayload) => {
-                  console.log("about to upload for", data.documentName);
                 const dbData = await notesModel.findOne({ trip_item_key: data.documentName });
 
                 if (dbData) {
-                    console.log("found data");
                   dbData.notes = data.state;
-                  await tripModel.findOneAndUpdate({ trip_item_key: data.documentName }, dbData, {upsert: true});
+                  await dbData.save();
                 } else {
-                    console.log("Creating updated data for", data.documentName);
-                    await tripModel.create({
+                    await notesModel.create({
                         trip_item_key: data.documentName,
                         notes: data.state
                     })
                 }
               },
             })
-            // new Database({
-            //   fetch: async (data: fetchPayload) => {
-            //     console.log("Fetching from db");
-            //     const dbData = await tripModel.findOne({ _id: data.documentName });
-            //     console.log(dbData);
-            //     const index = Number(data.requestParameters.get("index"));
-            //     if (dbData && !isNaN(index)) {
-            //       const item = dbData.trip_items[index];
-            //       return item.notes ?? null;
-            //     } else {
-            //       return null;
-            //     }
-            //   },
-            //   store: async (data: storePayload) => {
-            //     const dbData = await tripModel.findOne({ _id: data.documentName });
-            //     const index = Number(data.requestParameters.get("index"));
-            //     if (dbData && !isNaN(index)) {
-            //       const item = dbData.trip_items[index];
-            //       item.notes = data.state;
-            //       await tripModel.findOneAndUpdate({ _id: data.documentName }, dbData);
-            //     }
-            //   },
-            // })
         ]
     });
 
@@ -85,8 +59,6 @@ export default function addSockets(origApp: Application) {
                 name: "Test"
             }
         };
-
-        console.log("WE GOT A SOCKET CONNECTION ON 3001!!!");
 
         hocusServer.handleConnection(ws, req, context);
      });

@@ -6,6 +6,8 @@ import * as path from 'path';
 import { sanitize } from "sanitize-filename-ts";
 import { randomUUID } from "crypto";
 import { downloadImageFromWikipedia } from "./wikipedia";
+import { Destination } from "../types/payload-types";
+import { NominatimResponseFeature } from "../types/osm";
 // import { JSDOM } from 'jsdom';
 
 /**
@@ -14,7 +16,7 @@ import { downloadImageFromWikipedia } from "./wikipedia";
  * @param osm_type - The OpenStreetMap type of the destination.
  * @returns {mongoose.Types.ObjectId} - The ID of the stored destination.
  */
-export async function upsertDestination(osm_id: string, osm_type: string): Promise<any> {
+export async function upsertDestinationFromOsmID(osm_id: string, osm_type: string): Promise<any> {
 
     console.log("Hello World");
     osm_type = osm_type.toLowerCase();
@@ -87,7 +89,7 @@ export async function upsertDestination(osm_id: string, osm_type: string): Promi
                 osm_type: osm_type,
                 wikidata_id: feature.extratags?.wikidata,
                 wikipedia: feature.extratags?.wikipedia,
-                destination_type: determineDestinationType(feature.class, feature.type),
+                destination_type: determineDestinationType(feature.type, feature.class),
                 name: feature.name || feature.display_name,
                 display_name: feature.display_name,
                 ... (photoId && {
@@ -132,13 +134,125 @@ export async function getTimezone(lat: number, lon: number): Promise<string> {
 /**
  * Determines the type of the destination based on the OSM class / type.
  */
-export function determineDestinationType(osm_class: string, osm_type: string): string {
-    switch (osm_class) {
+export function determineDestinationType(osm_type: string, osm_class?: string): string {
+
+    if (osm_class) {
+        switch (osm_class) {
+            case "building":
+                return "address";
+            case "boundary":
+                return "area";
+            default:
+                return "poi";
+        }
+    }
+
+    switch (osm_type) {
+        case "city":
+            return "area";
+        case "town":
+            return "area";
+        case "village":
+            return "area";
+        case "hamlet":
+            return "area";
+        case "suburb":
+            return "area";
+        case "neighbourhood":
+            return "area";
+        case "amenity":
+            return "poi";
+        case "tourism":
+            return "poi";
+        case "historic":
+            return "poi";
+        case "leisure":
+            return "poi";
+        case "shop":
+            return "poi";
+        case "office":
+            return "address";
         case "building":
             return "address";
-        case "boundary":
-            return "area";
         default:
             return "poi";
     }
+}
+
+/**
+ * Inserts a new destination into the database if its OSM ID+Type does not already exist.
+ */
+export async function upsertDestination(feature: NominatimResponseFeature): Promise<any> {
+
+    const query: Where = {
+        and: [
+            {
+                'properties.osm_id': {
+                    equals: Number(feature.osm_id)
+                },
+            },
+            {
+                'properties.osm_type': {
+                    equals: feature.osm_type.toLowerCase()
+                }
+            }
+        ]
+    }
+
+
+    const destinationsResult = await payload.find<'destinations'>({
+        collection: 'destinations',
+        where: query
+    });
+
+
+    /**
+     * Fast resolve if destination already exists.
+     */
+    if ((destinationsResult.docs as any).length > 0) {
+        console.log("Area found in DB");
+        console.log(destinationsResult.docs.length);
+        return Promise.resolve(destinationsResult.docs[0]);
+    }
+
+
+    /**
+     * Look up Timezone
+     */
+    const timezone = await getTimezone(Number(feature.lat), Number(feature.lon)).catch(error => {
+        return undefined;
+    });
+
+    const newDestination = await payload.create({
+        collection: 'destinations',
+        data: {
+            type: 'Feature',
+            geometry: {
+                type: 'Point',
+                coordinates: [feature.lon, feature.lat]
+            },
+            properties: {
+                osm_id: feature.osm_id,
+                osm_type: feature.osm_type,
+                wikidata_id: feature.extratags?.wikidata,
+                wikipedia: feature.extratags?.wikipedia,
+                destination_type: determineDestinationType(feature.type || '', feature.class),
+                name: feature.name || feature.display_name,
+                display_name: feature.display_name,
+                ...(feature.boundingbox && {
+                    bbox: {
+                        min_latitude: feature.boundingbox[0],
+                        max_latitude: feature.boundingbox[1],
+                        min_longitude: feature.boundingbox[2],
+                        max_longitude: feature.boundingbox[3]
+                    }
+                }),
+                ...(timezone && {
+                    timezone: timezone
+                })
+            }
+        }
+    });
+
+    return Promise.resolve(newDestination);
 }

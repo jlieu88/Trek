@@ -12,9 +12,10 @@ import OpenAI from 'openai';
 import payload from "payload";
 import { Feature, FeatureCollection, GeoJsonProperties, Geometry } from "geojson";
 import { Destination } from "../../../types/payload-types";
-import {determineDestinationType, getTimezone} from "../../../../src/utils/destinations";
-import {Where} from "payload/types";
-import {downloadImageFromWikipedia} from "../../../utils/wikipedia";
+import { determineDestinationType, getTimezone, upsertDestination } from "../../../../src/utils/destinations";
+import { Where } from "payload/types";
+import { downloadImageFromWikipedia } from "../../../utils/wikipedia";
+import { NominatimResponse } from "../../../types/osm";
 
 const jwtCheck = auth({
     audience: process.env.API_AUDIENCE,
@@ -67,12 +68,24 @@ router.put('/:uuid', jwtCheck, async (req: Request, res: Response, next: NextFun
             messages: [
                 {
                     "role": "system",
-                    "content": `Your name is Travy, and you are a travel recommendation assistant. Your task is to suggest locations to visit based on the destination provided by the user. Whenever you mention a destination, wrap it in brackets like this: [destination]. Please ensure your responses are friendly, engaging, and sound as natural and human-like as possible. Do not mention that you are an AI, even when asked. Also, do not respond to unrelated, inappropriate, or off-topic messages. Here's an example of how you should respond:
+                    "content": `Your name is Travy, and you are a travel recommendation assistant. 
+                    Your task is to suggest locations to visit based on the destination provided by the user. 
+                    Whenever you mention a destination, wrap it in brackets with the destination, a double pipe separator, 
+                    and the ISO 3166-1, 2 character country code like this: [destination name||CC]. 
+                    Please ensure your responses are friendly, engaging, and sound as natural and 
+                    human-like as possible. Do not mention that you are an AI, even when asked. 
+                    Do not respond to unrelated, inappropriate, or off-topic messages. 
+                    
+                    Here's an example of how you should respond:
 
                     Example:
                     User: "I'm planning a trip to Paris. Any recommendations?"
 
-                    AI: "Oh, Paris is such a wonderful choice! When you visit [Paris], make sure to check out the iconic [Eiffel Tower]. It's breathtaking, especially at night when it sparkles. Another must-visit is the [Louvre Museum]. It's home to thousands of incredible artworks, including the famous [Mona Lisa]. Don't forget to stroll along the charming streets of [Montmartre] and enjoy a coffee at one of the quaint cafes. Have a fantastic trip!"`
+                    AI: "Oh, Paris is such a wonderful choice! When you visit [Paris||FR], make sure to check out the iconic [Eiffel Tower||FR]. 
+                    It's breathtaking, especially at night when it sparkles. Another must-visit is the [Louvre Museum||FR]. 
+                    It's home to thousands of incredible artworks, including the famous Mona Lisa. 
+                    Don't forget to stroll along the charming streets of [Montmartre||FR] and enjoy a coffee 
+                    at one of the quaint cafes. Have a fantastic trip!"`
                 },
                 {
                     "role": "system", "content": "Here are the travel preferences of the user, as well as some other pertinent information about them: \n"
@@ -118,23 +131,25 @@ router.put('/:uuid', jwtCheck, async (req: Request, res: Response, next: NextFun
 
     // Detecting if the message contains any destinations
     const textResponse = (botMessageRaw as unknown as OpenAI.Chat.Completions.ChatCompletion).choices[0]["message"]["content"];
-    const llmResponseObject: {[key: string]: any} = {
+    const llmResponseObject: { [key: string]: any } = {
         "sub": sub,
         "tripUUID": req.params.uuid,
         "text": textResponse,
         "sender": "assistant",
     };
-    const locations = findTextBetweenBrackets((textResponse !== null) ? textResponse : "");
-    const countrycode = "US";
+    const locations: [string, string][] = findPairsBetweenBrackets((textResponse !== null) ? textResponse : "");
     // Mapping all destination names to destination objects
     if (locations.length > 0) {
         const promises = [];
         for (const loc of locations) {
-            promises.push(findDestination(loc, countrycode));
+            promises.push(findDestination(loc[0], loc[1]));
         }
-        const result = await Promise.all(promises);
-        // console.log("result");
-        llmResponseObject["destinations"] = result;
+        const results = await Promise.allSettled(promises);
+        const fulfilledResults = results
+            .filter(result => result.status === "fulfilled")
+            .map(result => (result as PromiseFulfilledResult<any>).value);
+
+        llmResponseObject["destinations"] = fulfilledResults;
     }
     const llmResponse = await messageModel.create(llmResponseObject);
     console.log(llmResponse);
@@ -179,108 +194,75 @@ router.get('/:uuid', jwtCheck, async (req, res, _next) => {
     res.json(await messageModel.find({ "sub": sub, "tripUUID": req.params.uuid }));
 });
 
-// Helper function to find all the text between square brackets in a string, and return it in the form of an array
+/**
+ *  @deprecated Helper function to find all the text between square brackets in a string, and return it in the form of an array
+ */
 const findTextBetweenBrackets = (message: string): string[] => {
+
     // Use a regular expression to match text between square brackets
     const regex = /\[([^\]]+)\]/g;
     const matches = [];
     let match;
-  
+
     // Loop through all matches in the input string
     while ((match = regex.exec(message)) !== null) {
-      matches.push(match[1]);
+        matches.push(match[1]);
     }
-  
+
     return matches;
 };
 
-// Helper function to search MongoDB database for a location given the name
-// TODO: determine which entry is the best match, when there are multiple matching documents
-const findDestination = async (name: string, countrycode: string) => {
+/** 
+ * findPairsBetweenBrackets
+ * 
+ * @param message from the OpenAI API response
+ * @returns [string, string][] array of pairs of destination names and country codes
+ *          ignores square brackets without a "||" separator
+ *          Country code must be 2 characters long (excluding whitespaces)
+ */
+const findPairsBetweenBrackets = (message: string): [string, string][] => {
+    // Use a regular expression to match text between square brackets with "||" separator
+    const regex = /\[([^\|\]]+)\|\|(\S{2})\]/g;
+    const matches: [string, string][] = [];
+    let match;
+
+    // Loop through all matches in the input string
+    while ((match = regex.exec(message)) !== null) {
+        matches.push([match[1].trim(), match[2]]);
+    }
+
+    return matches;
+};
+
+/**
+ * 
+ * @param name 
+ * @param countrycode 
+ * @returns 
+ */
+const findDestination = async (name: string, countrycode: string): Promise<any> => {
+    const nominatimQuery = `https://nominatim.openstreetmap.org/search?q=${name}&format=json&extratags=1&accept-language=en&countrycodes=${countrycode}`;
+
     try {
-        const nominatimQuery = `https://nominatim.openstreetmap.org/search?q=${name}&format=json&extratags=1&accept-language=en&countrycodes=${countrycode}`
-            // [
-            // {
-            //     "place_id": 239664601,
-            //     "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
-            //     "osm_type": "relation",
-            //     "osm_id": 270056,
-            //     "lat": "35.000074",
-            //     "lon": "104.999927",
-            //     "class": "boundary",
-            //     "type": "administrative",
-            //     "place_rank": 4,
-            //     "importance": 0.931093451439313,
-            //     "addresstype": "country",
-            //     "name": "China",
-            //     "display_name": "China",
-            //     "extratags": {
-            //         "flag": "http://upload.wikimedia.org/wikipedia/commons/f/fa/Flag_of_the_People%27s_Republic_of_China.svg",
-            //         "sqkm": "9598095",
-            //         "place": "country",
-            //         "gns:DSG": "PCLI",
-            //         "gns:UFI": "-1900673",
-            //         "gns:UNI": "-2618136",
-            //         "website": "https://www.gov.cn",
-            //         "gns:ADM1": "00",
-            //         "wikidata": "Q148",
-            //         "wikipedia": "zh:中华人民共和国",
-            //         "population": "1425671352",
-            //         "source:sqkm": "wikipedia",
-            //         "capital_city": "Beijing",
-            //         "linked_place": "country",
-            //         "population:date": "2023-07-01",
-            //         "ISO3166-1:alpha2": "CN",
-            //         "ISO3166-1:alpha3": "CHN",
-            //         "default_language": "zh",
-            //         "ISO3166-1:numeric": "156",
-            //         "country_code_fips": "CH",
-            //         "source:population": "https://en.wikipedia.org/wiki/List_of_countries_by_population_(United_Nations)"
-            //     },
-            //     "boundingbox": [
-            //         "8.6650385",
-            //         "53.5608154",
-            //         "73.4997347",
-            //         "134.7754563"
-            //     ]
-            // }
-            // ]
-        console.log(" -- NAME -- ");
-        console.log(name);
-        // const destination = await payload.find({
-        //     collection: "destinations",
-        //     where: {
-        //         "properties.id": {
-        //             like: name,
-        //         }
-        //     }
-        // });
-        const response = await fetch(query);
-        if(!response.ok) {
-            throw new Error();
-        }
-        const data = await response.json();
+        const nominatimResult = await fetch(nominatimQuery);
+        const features: NominatimResponse = await nominatimResult.json();
 
-        const photonFeatures = data.features;
-        // newData is array of {osm_id, osm_type} pair objects
-        let newData = photonFeatures.map((feature: Feature) => {
-            if (feature.geometry.type === "Point") {
-                return {
-                    osm_id: String(feature.properties?.osm_id),
-                    osm_type: String(feature.properties?.osm_type)
-                };
-            }
-        });
-        let temp = [];
-        for (const item of newData) {
-            temp.push(await upsertDestinationHelper(item.osm_id, item.osm_type));
+        if (features.length === 0) {
+            console.log("Area NOT found in OSM, Nominatim");
+            return Promise.reject("Area not found in OSM");
         }
-        newData = temp;
-        console.log(newData);
 
-        return newData;
-    } catch (error: any) {
-        console.error("Error finding destination data for name: " + name + "\nError: " + error)
+        // We pick the first result of the nominatim query
+        const feature = features[0];
+        console.log("Area found in OSM, Nominatim");
+
+        // We upsert the destination
+        const destination = await upsertDestination(feature);
+        console.log("Area upserted in DB");
+        return destination;
+    } catch (error) {
+        console.error("Error upserting destination: ", error);
+        return Promise.reject(error);
     }
 };
 
@@ -292,7 +274,7 @@ const photonGeocode = (searchInput: string): Promise<Feature<Geometry, Destinati
 
         fetch(query)
             .then(async (response) => {
-                if(!response.ok) {
+                if (!response.ok) {
                     throw new Error();
                 }
 
@@ -337,10 +319,10 @@ async function mapPhotonToDestination(photonData: any[]) {
     }
 
     const feature = photonData[0];
-// const createdDestination = await payload.create({
-//     collection: 'destinations',
-//     data: destinationData,
-// });
+    // const createdDestination = await payload.create({
+    //     collection: 'destinations',
+    //     data: destinationData,
+    // });
 
     return await payload.create<'destinations'>({
         collection: 'destinations',

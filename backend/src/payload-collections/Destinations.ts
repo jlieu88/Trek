@@ -1,6 +1,6 @@
 import payload from "payload";
 import { CollectionConfig } from "payload/types";
-import { upsertDestination } from "../utils/destinations";
+import { upsertDestinationFromOsmID } from "../utils/destinations";
 
 const Destinations: CollectionConfig = {
     slug: 'destinations',
@@ -143,7 +143,7 @@ const Destinations: CollectionConfig = {
                     return res.status(400).send("osm_id and osm_type required");
                 }
                 try {
-                    const destinationId = await upsertDestination(osm_id, osm_type);
+                    const destinationId = await upsertDestinationFromOsmID(osm_id, osm_type);
                     console.log("destinationId: ", destinationId);
                     const destination = await payload.findByID({
                         collection: 'destinations',

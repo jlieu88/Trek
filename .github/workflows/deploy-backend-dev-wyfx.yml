@@ -55,19 +55,18 @@ jobs:
           echo "ISSUER_BASE_URL=$ISSUER_BASE_URL" >> .env
           npm install --platform=linux --arch=x64
           npm run build:prod
-  
-      - name: Upload to server
-        uses: appleboy/scp-action@v0.1.7
-        with:
-          host: ${{ secrets.WYFX_HOST }}
-          username: ${{ secrets.WYFX_USERNAME }}
-          password: ${{ secrets.WYFX_PASSWORD }}
-          port: ${{ secrets.WYFX_PORT }}
-          source: "backend/dist/*,backend/src/*,backend/build/*,backend/.env,backend/package.json,backend/package-lock.json, backend/tsconfig.json"
-          target: "api"
-          overwrite: true
-          strip_components: 1
 
+      - name: Upload to server
+        uses: burnett01/rsync-deployments@7.0.1
+        with:
+          remote_host: ${{ secrets.WYFX_HOST }}
+          remote_user: ${{ secrets.WYFX_USERNAME }}
+          remote_key: ${{ secrets.WYFX_SSH_KEY }}
+          remote_port: ${{ secrets.WYFX_PORT }}
+          switches: -avzr --delete --exclude node_modules
+          remote_path: "api"
+          path: "backend/"
+  
       - name: Install
         uses: appleboy/ssh-action@v1.0.3
         with:

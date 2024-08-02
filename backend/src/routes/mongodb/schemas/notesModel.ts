@@ -3,7 +3,7 @@ import {Notes} from "../../../types/tripTypes";
 
 const notesSchema = new mongoose.Schema<Notes>({
     trip_item_key: {type: String, required: true, unique: true},
-    notes: {data: Buffer}
+    notes: {type: Buffer}
 });
 
 export const notesModel = mongoose.model("Notes", notesSchema);

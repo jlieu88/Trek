@@ -1,5 +1,5 @@
 import { Draggable, Droppable } from "@hello-pangea/dnd"
-import { Container, Text } from "@mantine/core"
+import { Box, Container, ScrollAreaAutosize, Text } from "@mantine/core"
 import DestinationTripItemCard from "./cards/DestinationTripItemCard"
 import classes from './DndList.module.css';
 import cx from 'clsx';
@@ -45,35 +45,38 @@ const ItineraryArea: React.FC<ItineraryAreaProps> = ({ tripItems }) => {
     // };
     const renderDestinationItem = (item: TripItem, destination: Destination, previousEndTime: Date | undefined, previousTimezone: string | undefined, index: number) => (
         <div key={item.key}>
-            {index != 0 && <AddTransportationBtn />}
-            <Text ml={"xl"} size="sm">
-                {item.date?.start?.toLocaleTimeString('en-US', {
-                    hour: 'numeric',
-                    minute: 'numeric',
-                    hour12: true,
-                    timeZone: destination.properties.timezone || 'America/Vancouver'
-                })}
-                {item.date?.start &&
-                    <Text span c="dimmed" inherit> {formatTimezoneDifference(destination.properties.timezone, previousTimezone, item.date.start)}</Text>}</Text>
-            <Draggable key={item.key} index={index} draggableId={item.key}>
-                {(provided, snapshot) => (
-                    <div
-                        className={`${cx(classes.item, { [classes.itemDragging]: snapshot.isDragging })} bg-slate-50`}
-                        {...provided.draggableProps}
-                        {...provided.dragHandleProps}
-                        ref={provided.innerRef}
-                    >
-                        {/* !!! change day in the schema to be day instead of number */}
-                        <DestinationTripItemCard
-                            day={new Date('2024-07-28T00:00:00Z')}
-                            date={item.date}
-                            destination={destination}
-                            budget={item.budget}
-                            previousEndTime={previousEndTime}
-                            index={index} />
-                    </div>
-                )}
-            </Draggable>
+            <Box w={"85%"} m={"auto"}>
+                {index != 0 && <AddTransportationBtn />}
+                <Text ml={"xl"} size="sm">
+                    {item.date?.start?.toLocaleTimeString('en-US', {
+                        hour: 'numeric',
+                        minute: 'numeric',
+                        hour12: true,
+                        timeZone: destination.properties.timezone || 'America/Vancouver'
+                    })}
+                    {item.date?.start &&
+                        <Text span c="dimmed" inherit> {formatTimezoneDifference(destination.properties.timezone, previousTimezone, item.date.start)}</Text>}</Text>
+
+                <Draggable key={item.key} index={index} draggableId={item.key}>
+                    {(provided, snapshot) => (
+                        <div
+                            className={`${cx(classes.item, { [classes.itemDragging]: snapshot.isDragging })} bg-slate-50`}
+                            {...provided.draggableProps}
+                            {...provided.dragHandleProps}
+                            ref={provided.innerRef}
+                        >
+                            {/* !!! change day in the schema to be day instead of number */}
+                            <DestinationTripItemCard
+                                day={new Date('2024-07-28T00:00:00Z')}
+                                date={item.date}
+                                destination={destination}
+                                budget={item.budget}
+                                previousEndTime={previousEndTime}
+                                index={index} />
+                        </div>
+                    )}
+                </Draggable>
+            </Box>
         </div>
     );
 
@@ -101,17 +104,23 @@ const ItineraryArea: React.FC<ItineraryAreaProps> = ({ tripItems }) => {
 
 
     return (
-        <Container p={0} pt={15} h={""} style={{ overflow: "hidden" }}>
+        <Container p={0} pt={15} h={"100%"} >
+
 
 
             <Droppable droppableId="timeline" direction="vertical">
                 {(provided) => (
-                    <div {...provided.droppableProps} ref={provided.innerRef}>
-                        {items}
-                        {provided.placeholder}
+                    <div {...provided.droppableProps} ref={provided.innerRef} style={{ height: "100%" }} >
+                        <ScrollAreaAutosize scrollbars="y" p={0} m={0} h={"90%"} style={{ overflowX: "hidden" }}>
+
+                            {items}
+                            {provided.placeholder}
+
+                        </ScrollAreaAutosize>
                     </div>
                 )}
             </Droppable>
+
 
         </Container>
     )

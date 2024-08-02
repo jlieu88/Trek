@@ -1,6 +1,8 @@
+import CurrencyAutocomplete from "@components/input-selects/CurrencyAutocomplete";
 import classes from "./Forms.module.css";
-import {Box, NumberInput, rem, Select, ThemeIcon, Tooltip} from "@mantine/core";
+import {Box, NumberInput, rem, ThemeIcon, Tooltip} from "@mantine/core";
 import {getColorForCategory, getIconForCategory} from "@utils/budget.ts";
+import { useState } from "react";
 
 const BudgetForm = () => {
     const categories = ['Activities', 'Accommodation', 'Food and Restaurants', 'Transportation', 'Gifts and Souvenirs', 'Other'];
@@ -15,22 +17,22 @@ const BudgetForm = () => {
         );
         return (
             <NumberInput
+                label={category}
                 leftSection={leftSection}
                 className={classes.input}
                 placeholder={category}
                 style={{width: "50%"}} />
         );
     });
+
+    const [selectecCurrency, setSelectedCurrency] = useState('USD');
+
     return (
         <Box className={classes.spacer}>
             <h2 className={classes.title}>Budget</h2>
             <Box style={{width: "calc(100%)"}}>
-                <Select
-                    label="Currency"
-                    placeholder="Select your preferred currency"
-                    data={['CAD', 'USD', 'CNY', 'JPY', 'KRW', 'EUR', 'GBP']}
-                    className={classes.input}
-                    style={{width: "50%"}} />
+
+                <CurrencyAutocomplete label="Set Trip Currency" value={selectecCurrency} setValue={setSelectedCurrency} />
 
                 {inputs}
             </Box>

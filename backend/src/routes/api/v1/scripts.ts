@@ -5,6 +5,21 @@ import { isDeepStrictEqual } from "util";
 import { userModel } from "../../mongodb/schemas/userModel";
 import { Where } from "payload/types";
 
+interface Address {
+    tourism?: string,
+    house_number?: string,
+    road?: string,
+    quarter?: string,
+    suburb?: string,
+    county?: string,
+    city?: string,
+    state?: string,
+    "ISO3116-2-lv14"?: string,
+    postcode?: string,
+    country?: string,
+    country_code?: string,
+};
+
 // Function to detect if any of the provided props in "newData" have a different value than those in "originalData"
 export const isEdited = (newData: any, originalData: any, fields: string[]): boolean => {
     for (const prop of fields) {
@@ -66,7 +81,9 @@ export const stringifyUUID = (data: any): any => {
 export const removeFields = (data: any, fields: string[]): any => {
     let toReturn = stringifyUUID(data);
     for (const prop of fields) {
-        delete toReturn[prop];
+        if (toReturn[prop]) {
+            delete toReturn[prop];
+        }
     }
     return toReturn;
 }
@@ -242,7 +259,8 @@ export async function storeAreaIfNotExists(osm_id: string, osm_type: string): Pr
                         min_longitude: area.boundingbox[2],
                         max_longitude: area.boundingbox[3]
                     }
-                })
+                }),
+                address: getAddressAsString(area.address)
             }
         }
     });
@@ -272,97 +290,23 @@ export function getOsmTypeString(osm_type: string): string {
     }
 }
 
-// Function to process trip data from MongoDB for use in frontend
-// export const formatTrips = async (data: any): Promise<any> => {
-//     try {
-//         // Replacing the "mainImage" field with the corresponding URL
-//         const mainImage: any = await S3FileModel.findById(data["mainImage"]);
-//         if (mainImage === null) {
-//             console.error("mainImage for trip not found: ObjectID = " + data["mainImage"]);
-//         } else {
-//             data["mainImage"] = mainImage["url"];
-//         }
-//
-//         // Replacing each ObjectID in the "photos" field with their corresponding S3Files' URLs
-//         const photos = [];
-//         for (const objectid of data["photos"]) {
-//             const photo = await S3FileModel.findById(objectid);
-//             if (photo === null) {
-//                 console.error("photo for trip not found: ObjectID = " + objectid);
-//             } else {
-//                 photos.push(photo["url"]);
-//             }
-//         }
-//         data["photos"] = photos;
-//
-//         // Returning early if the "areas" field doesn't exist
-//         if (!data.hasOwnProperty("areas")) {
-//             return data;
-//         }
-//
-//         data.owner = await getUserData(data.owner);
-//
-//         data.members = await Promise.all(data.members.map(async (member: any) => {
-//             return await getUserData(member);
-//         }));
-//
-//         // Replacing each ObjectID in the "areas" field with the corresponding Destination's name
-//         data.areas = await formatDestinations(data.areas);
-//     } catch (error: any) {
-//         console.error("Error processing trip data for response: " + error);
-//     }
-//
-//     return data;
-// };
+/**
+ * Converts an OSM Address object to a single string for display purposes.
+ * 
+ * @param address The address object returned from the OSM API.
+ */
+function getAddressAsString(address: Address) {
+    let stringifiedAddr = `
+        ${address.house_number ?? ""} ${address.road ?? ""}\n
+        ${address.city ? address.city + ", " : ""}${address.state ?? ""}\n
+        ${address.country ?? ""} ${address.postcode ?? ""}
+    `;
 
-// Function to process user data from MongoDB for use in frontend
-// export const formatUsers = async (data: any): Promise<any> => {
-//     try {
-//         // Replacing the "uploadedProfilePicture" field with the corresponding URL
-//         if (data.hasOwnProperty("uploadedProfilePicture")) {
-//             const uploadedProfilePicture: any = await S3FileModel.findById(data["uploadedProfilePicture"]);
-//             if (uploadedProfilePicture === null) {
-//                 console.error("uploadedProfilePicture for user not found: ObjectID = " + data["mainImage"]);
-//             } else {
-//                 data["uploadedProfilePicture"] = uploadedProfilePicture["url"];
-//             }
-//         }
-//     } catch (error: any) {
-//         console.error("Error processing user data for response: " + error);
-//     }
-// };
+    console.log("address is ", stringifiedAddr);
 
+    return stringifiedAddr;
+} 
 
-// Helper function to pull relevant user data from database for use in trips
-// const getUserData = async (data: any): Promise<any> => {
-//     const user = await userModel.findOne({ sub: data })
-//         .select('sub name username image');
-//
-//     return user;
-// }
-
-// Helper function to get & format destination information for use in trips
-// const formatDestinations = async (data: any): Promise<any> => {
-//     const destinations = [];
-//     for (const objectid of data) {
-//         try {
-//             const destination = await payload.findByID({
-//                 collection: "destinations",
-//                 id: objectid
-//             });
-//             // console.log(destination);
-//             if (destination === null) {
-//                 console.error("area for trip not found: ObjectID = " + objectid);
-//             } else {
-//                 destinations.push((destination as any)["properties"]["name"]);
-//             }
-//         } catch (error: any) {
-//             console.error("Error finding destination data for ObjectId: " + objectid + "\nError: " +error)
-//         }
-//     }
-//
-//     return destinations;
-// };
 
 /**
  * Stores the feature in the database as a Database if it does not already exist.

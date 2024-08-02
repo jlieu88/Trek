@@ -12,8 +12,9 @@ import LoginButton from "../LoginButton";
 import { useGetTripQuery } from '../../redux/services/tripApi';
 import { Navigate } from 'react-router-dom';
 import {getMemberColor} from "@components/ably/utils/mockColors.ts";
-import {useSpace} from "@ably/spaces/react";
+import {SpaceProvider, useSpace} from "@ably/spaces/react";
 import {UserContext} from "../../App.tsx";
+import TripOutletWrapper from "@components/appshells/components/TripOutletWrapper.tsx";
 
 
 const TripAppShell = () => {
@@ -30,16 +31,19 @@ const TripAppShell = () => {
 
     const memberColor = useMemo(getMemberColor, []);
 
+    const spaceName = useParams().uuid ?? 'eef';
+    // console.log(spaceName);
     /** 💡 Get a handle on a space instance 💡 */
     const { space } = useSpace();
 
     /** 💡 Enter the space as soon as it's available 💡 */
     const name = userContext.name;
-    useEffect(() => {
-        console.log(name);
-        if (!tripError)
-            space?.enter({ name, memberColor });
-    }, [space]);
+    // useEffect(() => {
+    //     console.log(name);
+    //     console.log(space);
+    //     if (!tripError)
+    //         space?.enter({ name, memberColor });
+    // }, [space]);
 
     /**
      * TripAppShell component navigates to 401 if loggined user is not authorized
@@ -118,6 +122,7 @@ const TripAppShell = () => {
 
 
     return (
+        <SpaceProvider name={spaceName}>
         <AppShell
             header={{ height: rem(60), offset: isSm }}
             navbar={{ width: rem(80), breakpoint: 'sm', collapsed: { mobile: !opened } }}
@@ -162,11 +167,13 @@ const TripAppShell = () => {
                     </AppShell.Navbar>
 
                     <AppShell.Main>
-                        <Outlet />
+                        {/*<Outlet />*/}
+                        <TripOutletWrapper tripError={tripError} />
                     </AppShell.Main>
                 </> : <Box h={"100vh"}></Box>}
             </Box>
         </AppShell>
+        </SpaceProvider>
     );
 }
 

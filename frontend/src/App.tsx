@@ -47,7 +47,7 @@ const spaces = new Spaces(client);
 export const UserContext = createContext({ token: "", subtoken: "", name: "", email: "", picture: "" });
 
 function App() {
-    const spaceName = useParams().uuid ?? 'undefined';
+    // const spaceName = useParams().uuid ?? 'undefined';
     const [userContext, setUserContext] = useState({ token: "", subtoken: "from app", name: "", email: "", picture: "" });
 
 
@@ -76,7 +76,7 @@ function App() {
             <MantineProvider theme={theme}>
                 <ErrorBoundary>
                     <SpacesProvider client={spaces}>
-                        <SpaceProvider name={spaceName}>
+                        {/*<SpaceProvider name={spaceName}>*/}
                             <ModalsProvider>
                                 <Routes>
 
@@ -119,7 +119,7 @@ function App() {
 
                                 </Routes>
                             </ModalsProvider>
-                        </SpaceProvider>
+                        {/*</SpaceProvider>*/}
                     </SpacesProvider>
                 </ErrorBoundary>
             </MantineProvider>

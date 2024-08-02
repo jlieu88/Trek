@@ -8,11 +8,10 @@ import DeleteTrip from "./components/DeleteTrip.tsx";
 import AvatarStack from "@components/ably/components/AvatarStack.tsx";
 import {useDispatch, useSelector} from "react-redux";
 import { useParams } from "react-router-dom";
-import { selectTrip } from "../../redux/selector/tripSelector.ts";
 import {AppDispatch} from "../../redux/store.ts";
 import {UserContext} from "../../App.tsx";
 import {getTripAsync} from "../../redux/trips/thunks.ts";
-import {Trip} from "@trek-types/trip.ts";
+import {State} from "@trek-types/redux.ts";
 
 // React component for Trip Details page
 const TripDetailsApp = (): JSX.Element => {
@@ -27,7 +26,7 @@ const TripDetailsApp = (): JSX.Element => {
         document.title = "Trip Details";
     }, []);
 
-    const trip: Trip = useSelector(selectTrip(tripUUID));
+    const trip = useSelector((state: State) => state.trip.current);
 
     useEffect(() => {
         if (trip && trip._id === tripUUID) {

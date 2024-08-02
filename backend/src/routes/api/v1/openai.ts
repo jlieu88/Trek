@@ -11,6 +11,8 @@ router.use(express.json());
 import OpenAI from 'openai';
 import payload from "payload";
 import { Feature, FeatureCollection, GeoJsonProperties, Geometry } from "geojson";
+import { Destination } from "../../../types/payload-types";
+import {determineDestinationType} from "../../../../src/utils/destinations";
 
 const jwtCheck = auth({
     audience: process.env.API_AUDIENCE,
@@ -123,10 +125,16 @@ router.put('/:uuid', jwtCheck, async (req: Request, res: Response, next: NextFun
     const locations = findTextBetweenBrackets((textResponse !== null) ? textResponse : "");
     // Mapping all destination names to destination objects
     if (locations.length > 0) {
-        // llmResponseObject["locations"] = await Promise.all(locations.map(location => findDestination(location)));
+        const promises = [];
+        for (const loc in locations) {
+            promises.push(findDestination(loc));
+        }
+        const result = await Promise.all(promises);
+        // console.log("result");
+        llmResponseObject["destinations"] = result;
     }
     const llmResponse = await messageModel.create(llmResponseObject);
-
+    console.log(llmResponse);
     res.json({
         "messages": [
             ...prevMessages,
@@ -137,6 +145,8 @@ router.put('/:uuid', jwtCheck, async (req: Request, res: Response, next: NextFun
 });
 
 // Endpoint to get message history (ie. for when a user revisits the chatbot page)
+// TODO: on the frontend, this needs to be marked as "already streamed" hence
+// we should not stream it again...
 router.get('/:uuid', jwtCheck, async (req, res, _next) => {
     // Establishing that the user is logged-in
     const token = req.headers.authorization;
@@ -195,31 +205,51 @@ const findDestination = async (name: string) => {
         });
         if (destination["docs"].length === 0) {
             // Querying OSM for locations matching the name, when there are no corresponding destinations in MongoDB
-            // const photonData = await photonGeocode(name);
-            // const destinationData = mapPhotonToDestination(photonData);
+            const photonData = await photonGeocode(name); // calls photonGeocode
+            // {
+            //     id: String(feature.properties?.osm_id),
+            //     type: 'Feature',
+            //     place_name: `${feature.properties?.name}`,
+            //     geometry: feature.geometry.coordinates,
+            //     center: feature.geometry.coordinates,
+            //     text: "hello world",
+            //     properties: feature.properties
+            // }
+            const createdDestination = await mapPhotonToDestination(photonData); // maps photon return payload into our destination
 
             // const createdDestination = await payload.create({
             //     collection: 'destinations',
             //     data: destinationData,
             // });
+            // console.log("!!! created destination is");
             // console.log(createdDestination);
-            // return createdDestination;
+            // console.log("!!!");
+            return createdDestination;
         } else {
-            return destination["docs"];
+            return destination["docs"][0];
         }
     } catch (error: any) {
         console.error("Error finding destination data for name: " + name + "\nError: " + error)
     }
 };
 
-const photonGeocode = (searchInput: string): Promise<Feature<Geometry, GeoJsonProperties>[]> => {
+const photonGeocode = (searchInput: string): Promise<Feature<Geometry, Destination>[]> => {
     return new Promise((resolve) => {
         const query = `https://photon.komoot.io/api/?q=${searchInput}&limit=1`;
 
+        console.log(`our query is ${query}`);
+
         fetch(query)
-            .then(response => response.json())
+            .then(async (response) => {
+                if(!response.ok) {
+                    throw new Error();
+                }
+
+                return response.json()
+            })
             .then(data => {
                 const photonFeatures = data.features;
+                // console.log(photonFeatures);
                 const newData = photonFeatures.map((feature: Feature) => {
                     if (feature.geometry.type === "Point") {
                         return {
@@ -236,51 +266,61 @@ const photonGeocode = (searchInput: string): Promise<Feature<Geometry, GeoJsonPr
                     }
                     return feature;
                 });
+                // console.log(newData);
                 resolve(newData);
             })
             .catch(error => {
                 console.error("Error: ", error);
+                return resolve([]);
             });
     });
 };
 
 // Function to map Photon API response to Payload CMS schema
-function mapPhotonToDestination(photonData: Feature<Geometry, GeoJsonProperties>[]) {
+async function mapPhotonToDestination(photonData: any[]) {
+    // console.log(" -- PHOTON DATA -- ");
+    // console.log(photonData);
+    // console.log(" ----------------- ")
     if (!photonData || photonData.length === 0) {
         throw new Error('Invalid Photon data');
     }
 
     const feature = photonData[0];
+// const createdDestination = await payload.create({
+//     collection: 'destinations',
+//     data: destinationData,
+// });
 
-    return {
-        type: feature.type,
-        geometry: {
-            coordinates: feature.properties?.coordinates
-        },
-        properties: {
-            osm_id: feature.id,
-            osm_type: feature.properties?.osm_type,
-            name: feature.properties?.name,
-            display_name: feature.properties?.display_name || feature.properties?.name,
-            destination_type: feature.properties?.type, // or map it accordingly
-            address: feature.properties?.address,
-            mapbox_id: feature.properties?.mapbox_id,
-            wikidata_id: feature.properties?.wikidata_id,
-            geonames_id: feature.properties?.geonames_id,
-            wikipedia: feature.properties?.wikipedia,
-            wikipedia_url: feature.properties?.wikipedia_url,
-            description: feature.properties?.description,
-            main_photo: feature.properties?.main_photo,
-            poi_category: feature.properties?.poi_category,
-            timezone: feature.properties?.timezone,
-            bbox: {
-                min_latitude: feature.properties?.bbox ? feature.properties.bbox[1] : undefined,
-                min_longitude: feature.properties?.bbox ? feature.properties.bbox[0] : undefined,
-                max_latitude: feature.properties?.bbox ? feature.properties.bbox[3] : undefined,
-                max_longitude: feature.properties?.bbox ? feature.properties.bbox[2] : undefined,
-            },
+    return await payload.create<'destinations'>({
+        collection: 'destinations',
+        data: {
+            type: feature.type,
+            geometry: feature.geometry,
+            properties: {
+                osm_id: feature.id,
+                osm_type: feature.properties?.osm_type,
+                name: feature.properties?.name,
+                // display_name: feature.properties?.display_name || feature.properties?.name,
+                destination_type: determineDestinationType(feature.properties?.osm_type, ""), // or map it accordingly
+                address: feature.properties?.address,
+                mapbox_id: feature.properties?.mapbox_id,
+                wikidata_id: feature.properties?.wikidata_id,
+                geonames_id: feature.properties?.geonames_id,
+                // wikipedia: feature.properties?.wikipedia,
+                wikipedia_url: feature.properties?.wikipedia_url,
+                description: feature.properties?.description,
+                main_photo: feature.properties?.main_photo,
+                poi_category: feature.properties?.poi_category,
+                timezone: feature.properties?.timezone,
+                bbox: {
+                    min_latitude: feature.properties?.bbox ? feature.properties.bbox[1] : undefined,
+                    min_longitude: feature.properties?.bbox ? feature.properties.bbox[0] : undefined,
+                    max_latitude: feature.properties?.bbox ? feature.properties.bbox[3] : undefined,
+                    max_longitude: feature.properties?.bbox ? feature.properties.bbox[2] : undefined,
+                },
+            }
         }
-    };
+    });
 }
 
 export default router;

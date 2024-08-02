@@ -1,5 +1,5 @@
 import { Flex } from '@mantine/core';
-import TripCard from './components/TripCard'
+import TripCard from './TripCard'
 
 const AboutPage = () => {
   return (

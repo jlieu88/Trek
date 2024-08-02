@@ -117,7 +117,7 @@ const ChatbotInterface = () => {
                 "Authorization": `Bearer ${token}`,
             },
             body: JSON.stringify({
-                uuid: uuid as String,
+                uuid: uuid as string,
                 text: userMessage.text,
                 sender: "user"
             })

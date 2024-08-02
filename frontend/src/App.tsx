@@ -1,5 +1,5 @@
 import { Routes, Route, Navigate } from "react-router-dom";
-import LandingPageApp from "./pages/LandingPage/LandingPageApp";
+import LandingPageApp from "./pages/LandingPage/LandingPageApp.tsx";
 import AccountSettingsApp from "./pages/AccountSettings/AccountSettingsApp";
 import TripDetailsApp from "./pages/TripDetails/TripDetailsApp";
 import TripTimelineApp from "./pages/TripTimeline/TripTimelineApp";

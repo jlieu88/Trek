@@ -1,9 +1,7 @@
 import payload from "payload";
-import { Trip } from "../../../types/tripTypes";
 import { S3FileModel } from "../../mongodb/schemas/s3FileModel";
 import { isDeepStrictEqual } from "util";
 import { userModel } from "../../mongodb/schemas/userModel";
-import { Where } from "payload/types";
 
 interface Address {
     tourism?: string,
@@ -139,11 +137,11 @@ export const formatTrips = async (data: any): Promise<any> => {
 // Function to process user data from MongoDB for use in frontend
 export const formatUsers = async (data: any): Promise<any> => {
     try {
-        // Adding a the "uploadedProfilePicture" field, mapping the "uploadedProfilePicture" field to the corresponding URL
+        // Adding a "uploadedProfilePictureURL" field, mapping the value of "uploadedProfilePicture" to its corresponding URL
         if (data.hasOwnProperty("uploadedProfilePicture")) {
             const uploadedProfilePicture: any = await S3FileModel.findById(data["uploadedProfilePicture"]);
             if (uploadedProfilePicture === null) {
-                console.error("uploadedProfilePicture for user not found: ObjectID = " + data["mainImage"]);
+                console.error("uploadedProfilePicture for user not found: ObjectID = " + data["uploadedProfilePicture"]);
             } else {
                 data["uploadedProfilePictureURL"] = uploadedProfilePicture["url"];
             }

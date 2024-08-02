@@ -22,7 +22,7 @@ const getAuthdUser = async(token: string, subtoken: string, name: string, email:
     if (response.ok) {
         return await response.json();
     }
-    return Promise.reject("not authenitcated");
+    return Promise.reject("not authenticated");
 }
 
 const getUser = async(username: string) => {
@@ -116,6 +116,30 @@ const getUserByUsername = async(username: string) => {
     return await response.json();
 }
 
+const getUserPicture = async (token: string) => {
+    const subtoken = jwtDecode(token)["sub"];
+    const response = await fetch(`${API_URL}users/${subtoken}/picture`, {
+        method: 'GET',
+        headers: {
+            "Authorization": `Bearer ${token}`,
+        },
+    });
+    return await response.json();
+};
+
+const putUserPicture = async (token: string, data: FormData) => {
+    const subtoken = jwtDecode(token)["sub"];
+    const response = await fetch(`${API_URL}users/${subtoken}/picture`, {
+        method: 'PUT',
+        headers: {
+            // "Content-Type": "multipart/form-data",
+            "Authorization": `Bearer ${token}`,
+        },
+        body: data,
+    });
+    return await response.json();
+};
+
 export default {
     getAuthdUser,
     getUser,
@@ -124,5 +148,7 @@ export default {
     putUserSettings,
     getUserBySub,
     putUserExperience,
-    getUserByUsername
+    getUserByUsername,
+    getUserPicture,
+    putUserPicture,
 }

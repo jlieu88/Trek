@@ -37,3 +37,30 @@
         margin-top: var(--mantine-spacing-md);
     }
 }
+
+.dropZone {
+    margin-top: 0.2rem;
+    height: 22.8em;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.uploadIcon {
+    width: 5rem;
+    height: 5rem;
+    color: var(--mantine-color-blue-6);
+}
+
+.rejectIcon {
+    width: 5rem;
+    height: 5rem;
+    color: var(--mantine-color-red-6);
+}
+
+.photoIcon {
+    width: 5rem;
+    height: 5rem;
+    color: var(--mantine-color-dimmed);
+}

@@ -297,7 +297,7 @@ router.put('/:sub/experience', async function (req: Request, res: Response, _nex
 router.put('/:subtoken/picture', upload.single("uploadedProfilePicture"), async function(req: Request, res: Response, next: NextFunction) {
   let data = null;
   try {
-    data = await userModel.findOne({"sub": req.params.subtoken});
+    data = await userModel.findOne({"sub": req.params.subtoken}, "image uploadedProfilePicture");
   } catch (error: any) {
     return res.status(500).send();
   }
@@ -306,15 +306,9 @@ router.put('/:subtoken/picture', upload.single("uploadedProfilePicture"), async 
     return res.status(404).send();
   }
 
-  // Checking if the provided user picture data has any differences to the database
-  let userData = data;
-  if (!isEdited(req.body, userData, ["uploadedProfilePicture"]) && !req.body.hasOwnProperty("uploadedProfilePicture")) {
-    return res.status(304).send();
-  }
-
   // Creating a new S3File corresponding to the path to the saved image
-  let uploadedProfilePicture: any;
-  if (req.body.hasOwnProperty("uploadedProfilePicture")) {
+  let uploadedProfilePicture: any = undefined;
+  if (req.file !== undefined) {
     uploadedProfilePicture = await S3FileModel.create({
       "key": (req.file as Express.MulterS3.File)?.key,
       "bucket": (req.file as Express.MulterS3.File)?.bucket,
@@ -325,21 +319,19 @@ router.put('/:subtoken/picture', upload.single("uploadedProfilePicture"), async 
   }
 
   // Updating various fields in the user data obtained from the database
-  userData = new userModel({
-    ...userData,
-    ...req.body,
-    "uploadedProfilePicture": (uploadedProfilePicture !== undefined) ? uploadedProfilePicture["_id"] : undefined,
-  });
-  userData.isNew = false;
+  let userData;
   try {
-    await userData.save();
+    userData = await userModel.findOneAndUpdate(
+      {"sub": req.params.subtoken}, 
+      {"uploadedProfilePicture": (uploadedProfilePicture !== undefined) ? uploadedProfilePicture["_id"] : undefined}
+    );
   } catch (error: any) {
     console.error(error);
     return res.status(400).send();
   }
 
-  // Removing "settings", "experience", and "__v" from the final object returned to the frontend
-  res.json(await formatUsers(removeFields(userData, ["settings", "experience", "__v"])));
+  // Removing fields that are not updated by this PUT endpoint
+  res.json(await formatUsers(removeFields(userData, ["sub", "name", "username", "image", "email", "description", "links", "interests", "home", "currentlyAt", "settings", "experience", "trips"])));
 });
 
 /* TODO: discuss if based off username or authentication */

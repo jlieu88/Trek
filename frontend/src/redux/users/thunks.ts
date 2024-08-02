@@ -60,6 +60,20 @@ export const putUserExperienceAsync = createAsyncThunk(
     }
 )
 
+export const getUserPictureAsync = createAsyncThunk(
+    userActions.GET_USER_PICTURE,
+    async (payload: {token: string}) => {
+        return await UsersService.getUserPicture(payload.token);
+    }
+);
+
+export const putUserPictureAsync = createAsyncThunk(
+    userActions.PUT_USER_PICTURE,
+    async (payload: {token: string, data: FormData}) => {
+        return await UsersService.putUserPicture(payload.token, payload.data);
+    }
+);
+
 // export const getUserByIDAsync = createAsyncThunk(
 //     userActions.GET_USER_BY_ID,
 //     async (uuid: string) => {

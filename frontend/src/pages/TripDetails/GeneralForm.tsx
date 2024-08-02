@@ -144,7 +144,7 @@ const ImageSubmission = (): JSX.Element => {
                 onReject={(files) => console.log("rejected files", files)}
                 maxSize={MAX_IMAGE_SIZE}
                 accept={["image/png", "image/jpeg", "image/sgv+xml", "image/gif"]}
-                multiple={false}
+                multiple={true}
                 className={classes.dropZone}
             >
                 <Group gap="xl" mih={220} style={{ pointerEvents: "none" }}>

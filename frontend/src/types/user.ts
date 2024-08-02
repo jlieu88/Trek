@@ -6,6 +6,7 @@ export interface PublicUser {
     _id: string;
     username: string;
     profilePicture: string;
+
 }
 
 export interface BasicUser extends PublicUser {
@@ -74,7 +75,7 @@ export interface User extends BasicUser {
     settings: Settings;
     experience: UserExperience;
     image: string;
-
+    uploadedProfilePictureURL: string,
     /* old */
     // image: {
     //     photo: string,

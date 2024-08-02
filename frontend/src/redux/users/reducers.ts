@@ -3,8 +3,10 @@ import {
     getAuthdUserAsync,
     getUserAsync, getUserBySubAsync,
     getUserByUsernameAsync,
+    getUserPictureAsync,
     getUserSettingsAsync,
     putUserAsync, putUserExperienceAsync,
+    putUserPictureAsync,
     putUserSettingsAsync
 } from "./thunks.ts";
 import {User} from "@trek-types/user.ts";
@@ -68,6 +70,12 @@ const usersSlice = createSlice({
                 console.log(action.payload);
                 void state;
                 // (state.self as User).experience = action.payload;
+            })
+            .addCase(getUserPictureAsync.fulfilled, (state, action) => {
+                state.self = {...state.self, ...action.payload};
+            })
+            .addCase(putUserPictureAsync.fulfilled, (state, action) => {
+                state.self = {...state.self, ...action.payload};
             })
     }
 });

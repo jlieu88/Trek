@@ -12,10 +12,9 @@ export const getAuthdUserAsync = createAsyncThunk(
 
 export const getUserAsync = createAsyncThunk(
     userActions.GET_USER,
-    async () => Promise.reject("Not implemented") // TODO: reimplement with sub tokens
-    // async() => {
-    //     return await UsersService.getUser();
-    // }
+    async (payload: {token: string}) => {
+        return await UsersService.getAuthorizedUserAsync(payload.token);
+    }
 )
 
 export const getUserByUsernameAsync = createAsyncThunk(

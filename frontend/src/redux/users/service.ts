@@ -25,6 +25,16 @@ const getAuthdUser = async(token: string, subtoken: string, name: string, email:
     return Promise.reject("not authenticated");
 }
 
+const getAuthorizedUserAsync = async (token: string) => {
+    const response = await fetch(`${API_URL}users/`, {
+        method: 'GET',
+        headers: {
+            "Authorization": `Bearer ${token}`,
+        },
+    });
+    return await response.json();
+}
+
 const getUser = async(username: string) => {
     const response = await fetch(`${API_URL}users/${username}`, {
         method: 'GET'
@@ -142,6 +152,7 @@ const putUserPicture = async (token: string, data: FormData) => {
 
 export default {
     getAuthdUser,
+    getAuthorizedUserAsync,
     getUser,
     getUserSettings,
     putUser,

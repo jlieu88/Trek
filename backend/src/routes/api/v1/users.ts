@@ -170,13 +170,28 @@ router.get('/:subtoken/trips', async function (req: Request, res: Response, _nex
 });
 
 /* GET the authenticated user. */
-router.get('/', async function (req: Request, res: Response, _next: NextFunction) {
-  // res.send('Get profile information about the currently authenticated user');
-  // TODO: implement authentication with passwords, change user Mongoose schema if necessary, and send 401 error code if not authenticated
-  /* const data = await userModel.findOne({"???": req.get("token")}, "_id name username image description links interests");
+router.get('/', jwtCheck, async function (req: Request, res: Response, _next: NextFunction) {
+  // Establishing that the user is logged-in
+  const token = req.headers.authorization;
+  if (!token) {
+    return res.status(401).send({ "error": "Missing authentication" });
+  }
+  const sub = jwtDecode(token)["sub"];
+  
+  // Getting user data from MongoDB
+  let data = null;
+  try {
+    data = await userModel.findOne({ "sub": sub });
+  } catch (error: any) {
+    console.error(error);
+    return res.status(500).send();
+  }
+  // Sending a 404 response if the user does not exist
+  if (data === null) {
+    return res.status(404).send();
+  }
 
-  res.json(stringifyUUID(data)); */
-  return res.status(404).send();
+  res.json(await formatUsers(stringifyUUID(data)));
 });
 
 /* TODO: discuss if based off username or authentication */

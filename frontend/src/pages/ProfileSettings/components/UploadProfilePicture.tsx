@@ -1,30 +1,33 @@
 import { Paper, Avatar, Button, Modal, Title, Stack, Group, Text } from '@mantine/core';
 import {useDispatch, useSelector} from "react-redux";
 import {useContext, useEffect} from "react";
-import {getAuthdUserAsync, getUserPictureAsync, putUserPictureAsync} from "../../../redux/users/thunks.ts";
+import {getUserAsync, putUserPictureAsync} from "../../../redux/users/thunks.ts";
 import {User} from "@trek-types/user.ts";
 import {AppDispatch} from '../../../redux/store.ts';
 import {UserContext} from '../../../App.tsx';
-import {useAuth0} from "@auth0/auth0-react";
+// import {useAuth0} from "@auth0/auth0-react";
 import { useDisclosure } from '@mantine/hooks';
 import { Dropzone } from '@mantine/dropzone';
 import { IconPhoto, IconUpload, IconX } from '@tabler/icons-react';
 import classes from "./ProfileCompletionCard.module.css";
 
 function UploadProfilePicture() {
-    const {user} = useAuth0();
+    // const {user} = useAuth0();
     const dispatch = useDispatch<AppDispatch>();
     const userContext = useContext(UserContext);
 
     useEffect(() => {
-        const token = userContext.token;
-        const subtoken = userContext.subtoken;
-        const name = user?.name ?? "";
-        const email = user?.email ?? "";
-        const picture = user?.picture ?? "";
-        dispatch(getAuthdUserAsync({token, subtoken, name, picture, email}));
-        dispatch(getUserPictureAsync({token}));
-    }, []);
+        // const token = userContext.token;
+        // const subtoken = userContext.subtoken;
+        // const name = user?.name ?? "";
+        // const email = user?.email ?? "";
+        // const picture = user?.picture ?? "";
+        // dispatch(getAuthdUserAsync({token, subtoken, name, picture, email}));
+        // dispatch(getUserPictureAsync({token}));
+
+        // FIXME: token doesn't exist when reloaded on the current page
+        dispatch(getUserAsync({token: userContext.token}));
+    }, [dispatch, userContext.token]);
 
     const profile = useSelector((state: {user: {self: User}}) => state.user.self);
 

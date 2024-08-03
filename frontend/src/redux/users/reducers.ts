@@ -43,8 +43,7 @@ const usersSlice = createSlice({
                 state.self = action.payload;
             })
             .addCase(getUserAsync.fulfilled, (state, action) => {
-                const user = action.payload as unknown as User; // FIXME: do this with proper type checking instead
-                state.requestedUsers.push(user);
+                state.self = {...state.self, ...action.payload};
             })
             .addCase(getUserByUsernameAsync.fulfilled, (state, action) => {
                 const existingUserIndex = state.requestedUsers.findIndex(user => user._id === action.payload._id);

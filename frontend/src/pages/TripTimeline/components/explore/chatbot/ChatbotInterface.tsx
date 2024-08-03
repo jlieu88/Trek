@@ -8,6 +8,7 @@ import BotMessageBubble from "./components/BotMessageBubble";
 import { State } from "@trek-types/redux";
 import { useSelector } from "react-redux";
 import { UserContext } from "../../../../../App";
+import { Destination } from "@trek-types/destination";
 
 const ChatbotInterface = () => {
 
@@ -16,6 +17,7 @@ const ChatbotInterface = () => {
     const uuid = useSelector((state: State) => state.trip.current?._id);
     const userExperience = useSelector((state: State) => state.user.self.experience);
     const [messages, setMessages] = useState<Message[]>([]);
+    const [ongoingStreamMessage, setOngoingStreamMessage] = useState<string | null>(null);
     const [userInput, setUserInput] = useState<string>('');
     const [isInputDisabled, setIsInputDisabled] = useState<boolean>(false);
     const [isScrollable, setIsScrollable] = useState<boolean>(true);
@@ -50,14 +52,21 @@ const ChatbotInterface = () => {
                     "Authorization": `Bearer ${token}`,
                 },
             });
+
+            // if botResponse is OK
+            if (!botResponse.ok) {
+                console.error("Failed to fetch chatbot messages");
+                return;
+            }
             data = await botResponse.json();
             data.sort(messageComparator);
-            data = data.map((item: {_id: string, text: string, sender: string, timestamp: string}) => {
+            data = data.map((item: { _id: string, text: string, sender: string, timestamp: string, destinationsResolved: Destination[] }) => {
                 return {
                     id: item._id,
                     text: item.text,
                     sender: item.sender,
                     timestamp: item.timestamp,
+                    destinations: item.destinationsResolved,
                 };
             });
             if (data) {
@@ -89,7 +98,7 @@ const ChatbotInterface = () => {
     }
 
     const sendMessage = async () => {
-        const timestamp = new Date().getTime()
+        const timestamp = new Date().getTime();
 
         const userMessage: Message = {
             id: timestamp,
@@ -101,7 +110,7 @@ const ChatbotInterface = () => {
         setMessages((prevMessages: Message[]) => [...prevMessages, userMessage]);
         setUserInput('');
 
-        const botResponse = await fetch(`${API_URL}chatbot/${uuid}`, {
+        const response = await fetch(`${API_URL}chatbot/${uuid}/stream`, {
             method: "PUT",
             headers: {
                 "Content-Type": "application/json",
@@ -113,18 +122,75 @@ const ChatbotInterface = () => {
                 sender: "user",
                 userExperience: userExperience,
             })
-        })
-        const data = await botResponse.json();
-        const messagesFromApi = data["messages"]
-        const messageFromApi = data["messages"][messagesFromApi.length - 1]["text"]
-        const botMessage: Message = {
-            id: timestamp + 1,
-            text: typeof messageFromApi === "string" ? messageFromApi: JSON.stringify(messageFromApi),
-            sender: 'assistant',
-            timestamp: new Date(),
-        };
+        });
 
-        setMessages((prevMessages: Message[]) => [...prevMessages, botMessage]);
+
+        const stream = response.body;
+        // push to messages array with the stream
+
+        if (!stream) {
+            return;
+        }
+
+        const reader = stream.getReader();
+
+        if (reader) {
+            setOngoingStreamMessage('');
+            const decoder = new TextDecoder();
+            let accumulatedText = '';
+            let destinationArray: Destination[] = [];
+            let isDestinationArray = false;
+
+            try {
+                // eslint-disable-next-line no-constant-condition
+
+                let messageDone = false;
+
+                while (!messageDone) {
+                    const { done, value } = await reader.read();
+                    if (done) break;
+                    if (value) {
+                        console.log("Hi");
+                        // Check and handle destination array or end of message
+                        if (isDestinationArray) {
+                            console.log("1");
+                            const destinationResponse = decoder.decode(value, { stream: !done });
+                            console.log("Destination response: ", destinationResponse);
+                            const destinations = JSON.parse(destinationResponse);
+                            destinationArray = destinations;
+                            console.log("Destination array: ", destinationArray);
+                            
+                            isDestinationArray = false;
+                            messageDone = true;
+                            break;
+                        } else {
+                            console.log("3");
+                            // Incremental update to ongoing stream message
+                            const text = decoder.decode(value, { stream: !done });
+                            // if text includes <DONE> then set isDestinationArray to true
+                            if (text.includes('\n\n<DONE>\n\n')) {
+                                // add the text before <DONE> to accumulatedText
+                                const splitText = text.split('\n\n<DONE>\n\n');
+                                accumulatedText += splitText[0];
+                                isDestinationArray = true;
+                            } else {
+                                accumulatedText += text;
+                                setOngoingStreamMessage(accumulatedText);
+                            }
+                        }
+                    }
+                }
+            } catch (error) {
+                console.log("3.5");
+                console.error("Stream reading error:", error);
+            } finally {
+                console.log("4");
+                setMessages(prev => [...prev, { id: timestamp + 1, text: accumulatedText as string, sender: 'assistant', destinations: destinationArray, timestamp: new Date() }]);
+                console.log("5");
+                setOngoingStreamMessage(null);
+                console.log("6");
+            }
+        }
     };
 
     const handleKeyDown = (event: React.KeyboardEvent<HTMLTextAreaElement>) => {
@@ -136,7 +202,9 @@ const ChatbotInterface = () => {
 
     const handleSubmit = async () => {
         await sendMessage();
+        console.log("awaited and finished");
     };
+
 
     return (
         <Flex direction="column" h="100%" gap={0} pt={"10"} mb={0} pb={0}>
@@ -144,8 +212,11 @@ const ChatbotInterface = () => {
                 <Stack mx={20} mb={10} h={"100%"}>
                     {messages.map((msg) =>
                         msg.sender === 'user' ?
-                            <UserMessageBubble key={msg.id} message={(msg.text === null) ? "" : msg.text} /> :
-                            <BotMessageBubble key={msg.id} stream={(msg.text === null) ? "" : msg.text} setIsInputDisabled={setIsInputDisabled} setIsScrollable={setIsScrollable} />)}
+                            <UserMessageBubble key={msg.id} message={msg.text || ''} /> :
+                            <BotMessageBubble key={msg.id} text={msg.text || ''} destinations={msg.destinations} id={msg.id} />
+                    )}
+                    {ongoingStreamMessage && <BotMessageBubble key={`ongoing-${new Date().toDateString()}`} text={ongoingStreamMessage} />}
+
                 </Stack>
             </ScrollAreaAutosize>
 

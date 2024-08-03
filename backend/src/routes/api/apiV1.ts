@@ -1,7 +1,7 @@
 import express from 'express';
 import usersRouter from './v1/users';
 import tripsRouter from './v1/trips';
-import chatbotRouter from './v1/openai';
+import chatbotRouter from './v1/open-ai/openai';
 
 var router = express.Router();
 

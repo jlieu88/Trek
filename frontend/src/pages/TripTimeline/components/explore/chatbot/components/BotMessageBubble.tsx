@@ -1,78 +1,74 @@
-import { useEffect, useState } from "react";
-import { Container, Paper, Stack, Text } from "@mantine/core";
+import { Container, Paper, Text } from "@mantine/core";
 import DestinationCard from "../../../../../../components/cards/destination-card/DestinationCard";
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import classes from './markdownRenderer.module.css';
-import { p5, p7, p9 } from "@trek-types/examples/destinationExamples";
+import { Destination } from "@trek-types/destination";
+import { Draggable, Droppable } from "@hello-pangea/dnd";
 
 interface BotMessageBubbleProps {
-    stream: string;
-    setIsInputDisabled: (isDisabled: boolean) => void;
-    setIsScrollable: (isScrollable: boolean) => void;
+    text: string;
+    destinations?: Destination[];
+    id?: number;
 }
 
-const BotMessageBubble: React.FC<BotMessageBubbleProps> = ({ stream, setIsInputDisabled, setIsScrollable }) => {
-    const [message, setMessage] = useState<string>('');
-    const [currentCardIndex, setCurrentCardIndex] = useState<number>(-1); // New state for managing card display
-    const botMessageRaw = stream.split(' ');
+const BotMessageBubble: React.FC<BotMessageBubbleProps> = ({ text, destinations, id }) => {
 
-    useEffect(() => {
-        setIsScrollable(true);
-    }, [message, currentCardIndex]);
+    console.log("BotMessageBubble destinations: ", destinations);
 
-    useEffect(() => {
-        setIsInputDisabled(true);
-        let currentIndex = 0;
-        let botMessageAccumulator = '';
-        const intervalId = setInterval(() => {
-            if (currentIndex < botMessageRaw.length) {
-                botMessageAccumulator += botMessageRaw[currentIndex] + ' ';
-                setMessage(botMessageAccumulator);
-                currentIndex++;
-            } else {
-                clearInterval(intervalId);
-                setIsInputDisabled(false);
-                // Start displaying cards one by one after the message is fully displayed
-                const cardDisplayInterval = setInterval(() => {
-                    setCurrentCardIndex((prevIndex) => {
-                        if (prevIndex < 2) { // There are 3 cards, index 0 to 2
-                            return prevIndex + 1;
-                        } else {
-                            clearInterval(cardDisplayInterval);
-                            return prevIndex;
-                        }
-                    });
-                }, 50); // Adjust delay as needed
+    const items = destinations?.map((destination, index) => (
+        <div key={index} className="my-[30]">
+            <Draggable key={`${Date.now().toString()}-${destination.id}-${index}-${id}`} index={index} draggableId={`${destination.id}`}>
+                {(provided) => (
+                    <div
+                        ref={provided.innerRef}
+                        {...provided.draggableProps}
+                        {...provided.dragHandleProps}
+                        className="my-[30]"
+                    >
+                        <DestinationCard destination={destination} isWishlist={false} />
+                    </div>
+                )}
+            </Draggable>
+        </div>
+    ));
 
-                // Cleanup for card display interval
-                return () => clearInterval(cardDisplayInterval);
-            }
-        }, 125);
+    /**
+     * replaceBracketsWithDestinationName
+     * 
+     * @param message from the OpenAI API response
+     * @returns string message with square brackets and content replaced by just the destination name
+     *          ignores square brackets without a "||" separator
+     *          Country code must be 2 characters long (excluding whitespaces)
+     */
+    const replaceBracketsWithDestinationName = (message: string): string => {
+        // Use a regular expression to match text between square brackets with "||" separator
+        const regex = /\[([^\|\]]+)\|\|(\S{2})\]/g;
 
-        // Cleanup function to clear the message interval when the component unmounts
-        return () => clearInterval(intervalId);
-    }, [stream]);
+        // Replace matches with just the destination name
+        return message.replace(regex, (match, p1, p2) => p1.trim());
+    };
 
-    const destinations = [p5, p7, p9]; // Array of destinations for easier mapping
 
-    return (
+    return (<>
         <Paper shadow="xs" radius="lg" p="md">
             <Text size="sm" mb={5}>Travy:</Text>
             <div className={classes.markdown}>
                 {/* Text from ChatGPT */}
-                <ReactMarkdown remarkPlugins={[remarkGfm]}>{message}</ReactMarkdown>
-                <Container p={0} mt={10}>
-                    {/* TODO: Formatted list of destinations */}
-                    <Stack>
-                        {destinations.slice(0, currentCardIndex + 1).map((destination, index) => (
-                            <DestinationCard key={index} destination={destination} isWishlist={false} />
-                        ))}
-                    </Stack>
-                </Container>
+                <ReactMarkdown remarkPlugins={[remarkGfm]}>{replaceBracketsWithDestinationName(text)}</ReactMarkdown>
             </div>
+            <Container p={0} mt={10}>
+                <Droppable droppableId={`travy-${Date.now().toString()}-${id}`} direction="vertical">
+                    {(provided) => (
+                        <div {...provided.droppableProps} ref={provided.innerRef} style={{ height: "100%" }} >
+                            {items}
+                            {provided.placeholder}
+                        </div>
+                    )}
+                </Droppable>
+            </Container>
         </Paper>
-    );
+    </>);
 }
 
 export default BotMessageBubble;

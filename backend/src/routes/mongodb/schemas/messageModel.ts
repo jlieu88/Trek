@@ -8,7 +8,7 @@ export const MessageSchema = new mongoose.Schema({
     text: { type: String, default: "" },
     sender: { type: String, enum: ["user", "assistant"], required: true },
     timestamp: { type: Date, default: Date.now() },
-    destinations: { type: Array<Destination> }
+    destinations: { type: Array<String> }
 });
 
 export const messageModel = mongoose.model('Message', MessageSchema);

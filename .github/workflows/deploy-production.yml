@@ -68,6 +68,7 @@ jobs:
           ISSUER_BASE_URL: ${{ vars.ISSUER_BASE_URL }}
           NODE_VERSION: ${{ vars.NODE_VERSION }}
           ABLY_API_KEY: ${{ secrets.ABLY_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           NVM_DIR: /root/.nvm
         run: |
           echo "HOSTNAME=trek-dev.wyfx.ca" >> .env
@@ -84,6 +85,7 @@ jobs:
           echo "API_AUDIENCE=$API_AUDIENCE" >> .env
           echo "ISSUER_BASE_URL=$ISSUER_BASE_URL" >> .env
           echo "ABLY_API_KEY=$ABLY_API_KEY" >> .env
+          echo "OPENAI_API_KEY=$OPENAI_API_KEY" >> .env
 
       - name: Upload backend .env
         uses: burnett01/rsync-deployments@7.0.1

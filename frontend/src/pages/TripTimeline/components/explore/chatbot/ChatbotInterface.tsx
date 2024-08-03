@@ -1,6 +1,6 @@
 import { ScrollAreaAutosize, Stack, Textarea, ActionIcon, rem, Container, Flex } from "@mantine/core";
 import { IconArrowRight } from "@tabler/icons-react";
-import { useContext, useEffect, useRef, useState } from "react";
+import {useCallback, useContext, useEffect, useMemo, useRef, useState} from "react";
 import WelcomeDisplay from "./components/WelcomeDisplay";
 import { Message } from "./types";
 import UserMessageBubble from "./components/UserMessageBubble";
@@ -8,35 +8,23 @@ import BotMessageBubble from "./components/BotMessageBubble";
 import { State } from "@trek-types/redux";
 import { useSelector } from "react-redux";
 import { UserContext } from "../../../../../App";
+import { Destination } from "@trek-types/destination";
 
 const ChatbotInterface = () => {
-
     const hostname = import.meta.env.PROD ? window.location.origin : "http://localhost:3000"
     const API_URL = `${hostname}/api/v1/`;
     const uuid = useSelector((state: State) => state.trip.current?._id);
+    const userExperience = useSelector((state: State) => state.user.self.experience);
     const [messages, setMessages] = useState<Message[]>([]);
+    const [ongoingStreamMessage, setOngoingStreamMessage] = useState<string | null>(null);
     const [userInput, setUserInput] = useState<string>('');
-    const [isInputDisabled, setIsInputDisabled] = useState<boolean>(false);
-    // @ts-ignore
-    const [isScrollable, setIsScrollable] = useState<boolean>(true);
+    // const [isInputDisabled, setIsInputDisabled] = useState<boolean>(false);
+    // const [isScrollable, setIsScrollable] = useState<boolean>(true);
     const [maxCharsLabel, setMaxCharsLabel] = useState<string>('');
     const viewport = useRef<HTMLDivElement>(null);
     const userContext = useContext(UserContext);
     const token = userContext.token;
 
-    // Scrolling to bottom with history causes some jank, might want to fix?
-    // const scrollToBottom = () => {
-    //     if (viewport.current) {
-    //         viewport.current!.scrollTo({ top: viewport.current!.scrollHeight, behavior: 'instant' });
-    //     }
-    // };
-
-    // useEffect(() => {
-    //     scrollToBottom();
-    //     setIsScrollable(false);
-    // }, [messages, isScrollable]);
-
-    // Hook to pull message history from MongoDB when the chatbot page is loaded
     useEffect(() => {
         const token = userContext.token;
         let botResponse = null;
@@ -49,35 +37,38 @@ const ChatbotInterface = () => {
                     "Authorization": `Bearer ${token}`,
                 },
             });
+
+            if (!botResponse.ok) {
+                console.error("Failed to fetch chatbot messages");
+                return;
+            }
             data = await botResponse.json();
             data.sort(messageComparator);
-            data = data.map((item: any) => {
+            data = data.map((item: { _id: string, text: string, sender: string, timestamp: string, destinationsResolved: Destination[] }) => {
                 return {
                     id: item._id,
                     text: item.text,
                     sender: item.sender,
                     timestamp: item.timestamp,
+                    destinations: item.destinationsResolved,
                 };
             });
             if (data) {
                 setMessages(data);
             }
         })();
-    }, [messages])
+    }, [])
 
     const handleUserInput = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
-
-        // max characters = 500
         if (event.currentTarget.value.length > 500) {
             setMaxCharsLabel('You can only send up to 500 characters.');
             return;
         }
         setMaxCharsLabel('');
         setUserInput(event.currentTarget.value);
-    }
+    };
 
-    // Helper method for comparison between messages, to sort them in ascending order according to their timestamp
-    const messageComparator = (a: Message, b: Message): number => {
+    const messageComparator = useCallback((a: Message, b: Message): number => {
         if (a.timestamp < b.timestamp) {
             return -1;
         } else if (a.timestamp > b.timestamp) {
@@ -85,60 +76,80 @@ const ChatbotInterface = () => {
         } else {
             return 0;
         }
-    }
+    }, []);
 
-    const sendMessage = async () => {
-        const timestamp = new Date().getTime()
-
+    const sendMessage = async (currentUserInput: string) => {
+        const timestamp = new Date().getTime();
         const userMessage: Message = {
             id: timestamp,
-            text: userInput.replace(/\n/g, "\\n"),
+            text: currentUserInput.replace(/\n/g, "\\n"),
             sender: 'user',
             timestamp: new Date(),
         };
 
-        console.log("Hi")
         setMessages((prevMessages: Message[]) => [...prevMessages, userMessage]);
         setUserInput('');
 
-        // // Schema for storing a single message from the user to ChatGPT, or vice-versa
-        // export const MessageSchema = new mongoose.Schema({
-        //     sub: { type: String, required: true },
-        //     tripUUID: { type: mongoose.Types.UUID, required: true },
-        //     text: { type: String, default: "" },
-        //     sender: { type: String, enum: ["user", "assistant"], required: true },
-        //     timestamp: { type: Date, default: Date.now() }
-        // });
-        console.log("Successfully sent message")
-        const botResponse = await fetch(`${API_URL}chatbot/${uuid}`, {
+        const response = await fetch(`${API_URL}chatbot/${uuid}/stream`, {
             method: "PUT",
             headers: {
                 "Content-Type": "application/json",
                 "Authorization": `Bearer ${token}`,
             },
             body: JSON.stringify({
-                uuid: uuid as String,
+                uuid: uuid as string,
                 text: userMessage.text,
-                sender: "user"
+                sender: "user",
+                userExperience: userExperience,
             })
-        })
-        const data = await botResponse.json();
-        console.log("This is the bot's response json: " + JSON.stringify(data));
-        const messagesFromApi = data["messages"]
-        console.log(messagesFromApi[messagesFromApi.length - 1]) // this is how you get a message back
-        const messageFromApi = data["messages"][messagesFromApi.length - 1]["text"]
-        const botMessage: Message = {
-            id: timestamp + 1,
-            text: typeof messageFromApi === "string" ? messageFromApi: JSON.stringify(messageFromApi),
-            sender: 'assistant',
-            timestamp: new Date(),
-        };
+        });
 
-        console.log(messages);
+        const stream = response.body;
+        if (!stream) {
+            return;
+        }
 
+        const reader = stream.getReader();
+        if (reader) {
+            setOngoingStreamMessage('');
+            const decoder = new TextDecoder();
+            let accumulatedText = '';
+            let destinationArray: Destination[] = [];
+            let isDestinationArray = false;
 
-
-        setMessages((prevMessages: Message[]) => [...prevMessages, botMessage]);
+            try {
+                let messageDone = false;
+                while (!messageDone) {
+                    const { done, value } = await reader.read();
+                    if (done) break;
+                    if (value) {
+                        if (isDestinationArray) {
+                            const destinationResponse = decoder.decode(value, { stream: !done });
+                            const destinations = JSON.parse(destinationResponse);
+                            destinationArray = destinations;
+                            isDestinationArray = false;
+                            messageDone = true;
+                            break;
+                        } else {
+                            const text = decoder.decode(value, { stream: !done });
+                            if (text.includes('\n\n<DONE>\n\n')) {
+                                const splitText = text.split('\n\n<DONE>\n\n');
+                                accumulatedText += splitText[0];
+                                isDestinationArray = true;
+                            } else {
+                                accumulatedText += text;
+                                setOngoingStreamMessage(accumulatedText);
+                            }
+                        }
+                    }
+                }
+            } catch (error) {
+                console.error("Stream reading error:", error);
+            } finally {
+                setMessages(prev => [...prev, { id: timestamp + 1, text: accumulatedText as string, sender: 'assistant', destinations: destinationArray, timestamp: new Date() }]);
+                setOngoingStreamMessage(null);
+            }
+        }
     };
 
     const handleKeyDown = (event: React.KeyboardEvent<HTMLTextAreaElement>) => {
@@ -149,60 +160,50 @@ const ChatbotInterface = () => {
     };
 
     const handleSubmit = async () => {
-        await sendMessage();
+        await sendMessage(userInput);
     };
 
+    const messagesMemo = useMemo(() => messages.map((msg) =>
+        msg.sender === 'user' ?
+            <UserMessageBubble key={msg.id} message={msg.text || ''} /> :
+            <BotMessageBubble key={msg.id} text={msg.text || ''} destinations={msg.destinations} id={msg.id} />
+    ), [messages])
+
     return (
-        <>
+        <Flex direction="column" h="100%" gap={0} pt={"10"} mb={0} pb={0}>
+            <ScrollAreaAutosize mah={"100%"} m={0} my={20} flex={1} viewportRef={viewport}>
+                <Stack mx={20} mb={10} h={"100%"}>
+                    {messagesMemo}
+                    {ongoingStreamMessage && <BotMessageBubble key={`ongoing-${new Date().toDateString()}`} text={ongoingStreamMessage} />}
+                </Stack>
+            </ScrollAreaAutosize>
 
-            <Flex direction="column" h="100%" gap={0} pt={"10"} mb={0} pb={0}>
+            {messages.length === 0 && <WelcomeDisplay />}
 
-
-                <ScrollAreaAutosize mah={"100%"} m={0} my={20} flex={1} viewportRef={viewport}>
-
-                    <Stack mx={20} mb={10} h={"100%"}>
-
-                        {messages.map((msg) =>
-                            msg.sender === 'user' ?
-                                <UserMessageBubble key={msg.id} message={(msg.text === null) ? "" : msg.text} /> :
-                                <BotMessageBubble key={msg.id} stream={(msg.text === null) ? "" : msg.text} setIsInputDisabled={setIsInputDisabled} setIsScrollable={setIsScrollable} />)}
-                    </Stack>
-                </ScrollAreaAutosize>
-
-                {messages.length === 0 &&
-                    <WelcomeDisplay />}
-
-                <Container w={"100%"} p={0}>
-                    <Textarea
-                        size="md"
-                        radius="lg"
-                        autosize
-                        minRows={1}
-                        maxRows={7}
-                        // error="An error occured. Please try again later."
-                        placeholder="Ask Travy a question about your Trip!"
-                        onKeyDown={handleKeyDown}
-                        onChange={handleUserInput}
-                        label={maxCharsLabel}
-                        value={userInput}
-                        disabled={isInputDisabled}
-                        mx={20}
-                        c="green"
-                        rightSection={
-                            <ActionIcon size={32} radius="xl" variant="gradient" gradient={{ from: 'teal', to: 'lime', deg: 90 }}
-                                onClick={sendMessage}>
-                                <IconArrowRight style={{ width: rem(18), height: rem(18) }} stroke={1.5} />
-                            </ActionIcon>}
-                    />
-                </Container>
-
-            </Flex>
-
-
-        </>
+            <Container w={"100%"} p={0}>
+                <Textarea
+                    size="md"
+                    radius="lg"
+                    autosize
+                    minRows={1}
+                    maxRows={7}
+                    placeholder="Ask Travy a question about your Trip!"
+                    onKeyDown={handleKeyDown}
+                    onChange={handleUserInput}
+                    label={maxCharsLabel}
+                    value={userInput}
+                    // disabled={isInputDisabled}
+                    mx={20}
+                    c="green"
+                    rightSection={
+                        <ActionIcon size={32} radius="xl" variant="gradient" gradient={{ from: 'teal', to: 'lime', deg: 90 }}
+                            onClick={handleSubmit}>
+                            <IconArrowRight style={{ width: rem(18), height: rem(18) }} stroke={1.5} />
+                        </ActionIcon>}
+                />
+            </Container>
+        </Flex>
     )
-
 }
-
 
 export default ChatbotInterface;

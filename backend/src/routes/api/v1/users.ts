@@ -21,7 +21,7 @@ const jwtCheck = auth({
 
 /* NOTE: these endpoints are all /api/v1/ */
 
-/* */
+/* Endpoint to create a new user for Auth0 */
 router.post('/fetch-user', jwtCheck, async (req, res) => {
   try {
     if (!req.body || !req.body.sub) {
@@ -58,7 +58,6 @@ router.post('/fetch-user', jwtCheck, async (req, res) => {
     console.log("Error occurred: ", error);
   }
 })
-
 
 /* TODO: add to api docs after deciding use */
 /* GET a user by id */

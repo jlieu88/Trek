@@ -33,12 +33,14 @@ export async function fetchTripItemsFromDatabase(roomId: string): Promise<Y.Doc>
 }
 
 export const pushTripItemsToDatabase = async (roomId: string, ydoc: Y.Doc) => {
-    const yArray = ydoc.getArray('items');
-    const tripItems = yArray.toArray();
-    const tripItemsDeserialized = deserializeTripItems(tripItems);
+    if (ydoc) {
+        const yArray = ydoc.getArray('items');
+        const tripItems = yArray.toArray();
+        const tripItemsDeserialized = deserializeTripItems(tripItems);
 
-    await tripModel.findByIdAndUpdate(roomId, { trip_items: tripItemsDeserialized }, { upsert: true });
-    await updateTripBudget(roomId);
+        await tripModel.findByIdAndUpdate(roomId, { trip_items: tripItemsDeserialized }, { upsert: true });
+        await updateTripBudget(roomId);
+    }
 }
 
 export const deserializeTripItems = (tripItems: any[]): any[] => {

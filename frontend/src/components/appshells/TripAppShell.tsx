@@ -1,9 +1,9 @@
-import { useState } from 'react';
+import {useState} from 'react';
 import { AppShell, Text, ScrollArea, rem, Tooltip, UnstyledButton, Stack, Center, Box, Burger, Group, Image, useMantineTheme, LoadingOverlay } from '@mantine/core';
 import { useDisclosure, useMediaQuery } from '@mantine/hooks';
 import { IconChecklist, IconPencil, IconMap, IconClock, IconHome2 } from '@tabler/icons-react';
 import mobileClasses from './NavbarSimple.module.css';
-import { Outlet, Link } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { UserDropdown } from './components/UserDropdown';
 import TrekLogo from '@assets/Trek.svg';
 import { useParams } from 'react-router-dom';
@@ -11,6 +11,8 @@ import { useAuth0 } from "@auth0/auth0-react";
 import LoginButton from "../LoginButton";
 import { useGetTripQuery } from '../../redux/services/tripApi';
 import { Navigate } from 'react-router-dom';
+import {SpaceProvider} from "@ably/spaces/react";
+import TripOutletWrapper from "@components/appshells/components/TripOutletWrapper.tsx";
 
 
 const TripAppShell = () => {
@@ -22,6 +24,10 @@ const TripAppShell = () => {
     const { loginWithRedirect } = useAuth0();
     const { isAuthenticated: auth } = useAuth0();
     const { data: trip, isLoading, error: tripError } = useGetTripQuery(uuid);
+
+    const spaceName = useParams().uuid ?? 'eef';
+
+    /** 💡 Enter the space as soon as it's available 💡 */
 
     /**
      * TripAppShell component navigates to 401 if loggined user is not authorized
@@ -100,6 +106,7 @@ const TripAppShell = () => {
 
 
     return (
+        <SpaceProvider name={spaceName}>
         <AppShell
             header={{ height: rem(60), offset: isSm }}
             navbar={{ width: rem(80), breakpoint: 'sm', collapsed: { mobile: !opened } }}
@@ -144,11 +151,13 @@ const TripAppShell = () => {
                     </AppShell.Navbar>
 
                     <AppShell.Main>
-                        <Outlet />
+                        {/*<Outlet />*/}
+                        <TripOutletWrapper tripError={tripError} />
                     </AppShell.Main>
                 </> : <Box h={"100vh"}></Box>}
             </Box>
         </AppShell>
+        </SpaceProvider>
     );
 }
 

@@ -20,15 +20,13 @@ interface DestinationTripItemCardProps {
         start?: Date;
         end?: Date;
     },
-    /** Specifies the DAY of the tripItem. Cannot be null */
-    day: Date;
     /** Ably member location */
     self: Member;
     cardMembers: Member[];
     setLocation: UpdateLocationCallback;
 }
 
-const DestinationTripItemCard: React.FC<DestinationTripItemCardProps> = ({ destination, previousEndTime, index, budget, date, day, self, cardMembers, setLocation }) => {
+const DestinationTripItemCard: React.FC<DestinationTripItemCardProps> = ({ destination, previousEndTime, index, budget, date, self, cardMembers, setLocation }) => {
 
 
 
@@ -130,7 +128,7 @@ const DestinationTripItemCard: React.FC<DestinationTripItemCardProps> = ({ desti
                             <ActionIcon onClick={budgetOpen} variant="transparent" size="sm" aria-label="Budget" c={"dimmed"} p={0}>
                                 <IconCoins size={16} />
                             </ActionIcon>
-                            <TimeModal day={day} date={date} timezone={destination.properties.timezone} previousEndTime={previousEndTime} opened={timeOpened} name={destination.properties.name} index={index} close={timeClose} />
+                            <TimeModal date={date} timezone={destination.properties.timezone} previousEndTime={previousEndTime} opened={timeOpened} name={destination.properties.name} index={index} close={timeClose} />
                             <ActionIcon onClick={timeOpen} variant="transparent" size="sm" aria-label="Time" c={"dimmed"} p={0}>
                                 <IconClock size={16} />
                             </ActionIcon>

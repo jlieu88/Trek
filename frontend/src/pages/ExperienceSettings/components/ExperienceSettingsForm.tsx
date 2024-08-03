@@ -10,7 +10,7 @@ import {
     Stack,
     RangeSlider,
     Checkbox,
-    Box, Alert,
+    Box
 } from '@mantine/core';
 import {useDispatch, useSelector} from "react-redux";
 import {AppDispatch} from "../../../redux/store.ts";
@@ -19,7 +19,8 @@ import {useEffect, useState} from "react";
 import {getAuthdUserAsync, putUserExperienceAsync} from "../../../redux/users/thunks.ts";
 import {UserExperience} from "@trek-types/user.ts";
 import {State} from "@trek-types/redux.ts";
-import {IconInfoCircle, IconInfoTriangle} from "@tabler/icons-react";
+import Success from '@components/alerts/Success.tsx';
+import Failure from '@components/alerts/Failure.tsx';
 
 interface ExperienceForm extends UserExperience {
     budgetAccommodation: [number, number]
@@ -147,14 +148,15 @@ const ExperienceSettingsForm = () => {
             tosAgreement: values.tosAgreement,
         };
         window.scrollTo(0, 0);
+        setSuccess(null);
         dispatch(putUserExperienceAsync({token: token, exp: experience})).unwrap()
             .then(() => setSuccess(true))
             .catch(() => setSuccess(false));
     }
     return (
         <>
-            {success && <Alert mt="lg" icon={<IconInfoCircle />} color={"green"}>Successfully updated!</Alert>}
-            {success === false && <Alert mt="lg" icon={<IconInfoTriangle />} color={"red"}>Failed to update, please try again.</Alert>}
+            {success && <Success />}
+            {success === false && <Failure />}
             <form onSubmit={form.onSubmit(handleSubmit)}>
                 <Stack
                     bg="var(--mantine-color-body)"

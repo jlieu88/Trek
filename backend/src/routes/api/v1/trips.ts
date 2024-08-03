@@ -246,7 +246,7 @@ router.post('/', [upload.single("mainImage"), jwtCheck], async function (req: Re
   let data = null;
   try {
     let mainImage: any;
-    if (req.body["mainImage"] !== undefined) {
+    if (req.files && (req.files as any)["mainImage"]) {
       // Creating a new S3File corresponding to the path to the saved image
       mainImage = await S3FileModel.create({
         "key": (req.file as Express.MulterS3.File)?.key,

@@ -3,8 +3,10 @@ import {
     getAuthdUserAsync,
     getUserAsync, getUserBySubAsync,
     getUserByUsernameAsync,
+    getUserPictureAsync,
     getUserSettingsAsync,
     putUserAsync, putUserExperienceAsync,
+    putUserPictureAsync,
     putUserSettingsAsync
 } from "./thunks.ts";
 import {User} from "@trek-types/user.ts";
@@ -41,8 +43,7 @@ const usersSlice = createSlice({
                 state.self = action.payload;
             })
             .addCase(getUserAsync.fulfilled, (state, action) => {
-                const user = action.payload as unknown as User; // FIXME: do this with proper type checking instead
-                state.requestedUsers.push(user);
+                state.self = {...state.self, ...action.payload};
             })
             .addCase(getUserByUsernameAsync.fulfilled, (state, action) => {
                 const existingUserIndex = state.requestedUsers.findIndex(user => user._id === action.payload._id);
@@ -68,6 +69,12 @@ const usersSlice = createSlice({
                 console.log(action.payload);
                 void state;
                 // (state.self as User).experience = action.payload;
+            })
+            .addCase(getUserPictureAsync.fulfilled, (state, action) => {
+                state.self = {...state.self, ...action.payload};
+            })
+            .addCase(putUserPictureAsync.fulfilled, (state, action) => {
+                state.self = {...state.self, ...action.payload};
             })
     }
 });

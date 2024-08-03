@@ -12,10 +12,9 @@ export const getAuthdUserAsync = createAsyncThunk(
 
 export const getUserAsync = createAsyncThunk(
     userActions.GET_USER,
-    async () => Promise.reject("Not implemented") // TODO: reimplement with sub tokens
-    // async() => {
-    //     return await UsersService.getUser();
-    // }
+    async (payload: {token: string}) => {
+        return await UsersService.getAuthorizedUserAsync(payload.token);
+    }
 )
 
 export const getUserByUsernameAsync = createAsyncThunk(
@@ -59,6 +58,20 @@ export const putUserExperienceAsync = createAsyncThunk(
         return await UsersService.putUserExperience(payload.token, payload.exp);
     }
 )
+
+export const getUserPictureAsync = createAsyncThunk(
+    userActions.GET_USER_PICTURE,
+    async (payload: {token: string}) => {
+        return await UsersService.getUserPicture(payload.token);
+    }
+);
+
+export const putUserPictureAsync = createAsyncThunk(
+    userActions.PUT_USER_PICTURE,
+    async (payload: {token: string, data: FormData}) => {
+        return await UsersService.putUserPicture(payload.token, payload.data);
+    }
+);
 
 // export const getUserByIDAsync = createAsyncThunk(
 //     userActions.GET_USER_BY_ID,

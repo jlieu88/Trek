@@ -57,9 +57,7 @@ const ItineraryArea: React.FC = () => {
                             {...provided.dragHandleProps}
                             ref={provided.innerRef}
                         >
-                            {/* !!! change day in the schema to be day instead of number */}
                             <DestinationTripItemCard
-                                day={new Date('2024-07-28T00:00:00Z')}
                                 date={item.date}
                                 destination={destination}
                                 budget={item.budget}

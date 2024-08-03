@@ -54,6 +54,7 @@ jobs:
           echo "OPENAI_API_KEY=$OPENAI_API_KEY" >> .env
           echo "API_AUDIENCE=$API_AUDIENCE" >> .env
           echo "ISSUER_BASE_URL=$ISSUER_BASE_URL" >> .env
+          echo "ABLY_API_KEY=$ABLY_API_KEY" >> .env
           npm install --platform=linux --arch=x64
           npm run build:prod
 

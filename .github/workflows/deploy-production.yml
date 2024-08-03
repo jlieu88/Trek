@@ -83,6 +83,7 @@ jobs:
           echo "USER_S3_BUCKET=$USER_S3_BUCKET" >> .env
           echo "API_AUDIENCE=$API_AUDIENCE" >> .env
           echo "ISSUER_BASE_URL=$ISSUER_BASE_URL" >> .env
+          echo "ABLY_API_KEY=$ABLY_API_KEY" >> .env
 
       - name: Upload backend .env
         uses: burnett01/rsync-deployments@7.0.1

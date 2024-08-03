@@ -35,6 +35,7 @@ jobs:
           API_AUDIENCE: "http://localhost:3000/"
           ISSUER_BASE_URL: ${{ vars.ISSUER_BASE_URL }}
           NODE_VERSION: ${{ vars.NODE_VERSION }}
+          ABLY_API_KEY: ${{ secrets.ABLY_KEY }}
           NVM_DIR: /root/.nvm
         run: |
           export NODE_ENV=production

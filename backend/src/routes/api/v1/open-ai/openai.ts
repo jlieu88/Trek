@@ -88,6 +88,7 @@ router.put('/:uuid/stream', jwtCheck, async (req: Request, res: Response, next: 
     res.setHeader('Content-Type', 'text/event-stream');
     res.setHeader('Cache-Control', 'no-cache');
     res.setHeader('Connection', 'keep-alive');
+    res.setHeader('X-Accel-Buffering', 'no');
 
     const experience = req.body["userExperience"];
 

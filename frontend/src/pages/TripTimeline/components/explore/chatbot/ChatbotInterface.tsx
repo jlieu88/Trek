@@ -18,15 +18,14 @@ const ChatbotInterface = () => {
     const [messages, setMessages] = useState<Message[]>([]);
     const [ongoingStreamMessage, setOngoingStreamMessage] = useState<string | null>(null);
     const [userInput, setUserInput] = useState<string>('');
-    const [isInputDisabled, setIsInputDisabled] = useState<boolean>(false);
-    const [isScrollable, setIsScrollable] = useState<boolean>(true);
+    // const [isInputDisabled, setIsInputDisabled] = useState<boolean>(false);
+    // const [isScrollable, setIsScrollable] = useState<boolean>(true);
     const [maxCharsLabel, setMaxCharsLabel] = useState<string>('');
     const viewport = useRef<HTMLDivElement>(null);
     const userContext = useContext(UserContext);
     const token = userContext.token;
 
     useEffect(() => {
-        console.log("UUID: " + uuid);
         const token = userContext.token;
         let botResponse = null;
         let data = null;
@@ -60,15 +59,14 @@ const ChatbotInterface = () => {
         })();
     }, [])
 
-    const handleUserInput = useCallback((event: React.ChangeEvent<HTMLTextAreaElement>) => {
-        console.log("handleUserInput called with value:", event.currentTarget.value);
+    const handleUserInput = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
         if (event.currentTarget.value.length > 500) {
             setMaxCharsLabel('You can only send up to 500 characters.');
             return;
         }
         setMaxCharsLabel('');
         setUserInput(event.currentTarget.value);
-    }, []);
+    };
 
     const messageComparator = useCallback((a: Message, b: Message): number => {
         if (a.timestamp < b.timestamp) {
@@ -194,7 +192,7 @@ const ChatbotInterface = () => {
                     onChange={handleUserInput}
                     label={maxCharsLabel}
                     value={userInput}
-                    disabled={isInputDisabled}
+                    // disabled={isInputDisabled}
                     mx={20}
                     c="green"
                     rightSection={

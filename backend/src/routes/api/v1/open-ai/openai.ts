@@ -11,9 +11,7 @@ router.use(express.json());
 import OpenAI from 'openai';
 import payload from "payload";
 import { Feature, Geometry } from "geojson";
-import { determineDestinationType, getTimezone, upsertDestination } from "../../../../utils/destinations";
-import { Where } from "payload/types";
-import { downloadImageFromWikipedia } from "../../../../utils/wikipedia";
+import { determineDestinationType, upsertDestination } from "../../../../utils/destinations";
 import { NominatimResponse } from "../../../../types/osm";
 import { SYSTEM_PROMPT } from "./prompt";
 import { Readable } from "stream";
@@ -43,7 +41,7 @@ router.put('/:uuid', jwtCheck, async (req, res, next) => {
 // Endpoint to receive and send back a message and also save messages
 router.put('/:uuid/stream', jwtCheck, async (req: Request, res: Response, next: NextFunction) => {
 
-    console.log("REQUEST RECIEVED!");
+    // console.log("REQUEST RECIEVED!");
 
     // // Establishing that the user is logged-in
     const token = req.headers.authorization;
@@ -334,7 +332,6 @@ router.get('/:uuid', jwtCheck, async (req, res, _next) => {
         }
     }
 
-    console.log(messagesResolved);
     res.json(messagesResolved);
 });
 
@@ -394,17 +391,17 @@ const findDestination = async (name: string, countrycode: string): Promise<any> 
         const features: NominatimResponse = await nominatimResult.json();
 
         if (features.length === 0) {
-            console.log("Area NOT found in OSM, Nominatim");
+            // console.log("Area NOT found in OSM, Nominatim");
             return Promise.reject("Area not found in OSM");
         }
 
         // We pick the first result of the nominatim query
         const feature = features[0];
-        console.log("Area found in OSM, Nominatim");
+        // console.log("Area found in OSM, Nominatim");
 
         // We upsert the destination
         const destination = await upsertDestination(feature);
-        console.log("Area upserted in DB");
+        // console.log("Area upserted in DB");
         return destination;
     } catch (error) {
         console.error("Error upserting destination: ", error);
@@ -416,7 +413,6 @@ const photonGeocode = (searchInput: string): Promise<Feature<Geometry, Destinati
     return new Promise((resolve) => {
         const query = `https://photon.komoot.io/api/?q=${searchInput}&limit=1`;
 
-        console.log(`our query is ${query}`);
 
         fetch(query)
             .then(async (response) => {

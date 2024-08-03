@@ -14,7 +14,6 @@ interface BotMessageBubbleProps {
 
 const BotMessageBubble: React.FC<BotMessageBubbleProps> = ({ text, destinations, id }) => {
 
-    console.log("BotMessageBubble destinations: ", destinations);
 
     const items = destinations?.map((destination, index) => (
         <div key={index} className="my-[30]">
@@ -43,10 +42,11 @@ const BotMessageBubble: React.FC<BotMessageBubbleProps> = ({ text, destinations,
      */
     const replaceBracketsWithDestinationName = (message: string): string => {
         // Use a regular expression to match text between square brackets with "||" separator
-        const regex = /\[([^\|\]]+)\|\|(\S{2})\]/g;
+        const regex = /\[([^|\]]+)\|\|(\S{2})\]/g;
 
         // Replace matches with just the destination name
-        return message.replace(regex, (match, p1, p2) => p1.trim());
+        // eslint-disable-next-line @typescript-eslint/no-unused-vars
+        return message.replace(regex, (_match, p1, p2) => p1.trim());
     };
 
 

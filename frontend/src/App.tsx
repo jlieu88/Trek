@@ -20,7 +20,7 @@ import TempPageApp from "./pages/TempPage/TempPageApp.tsx";
 import CreateTripApp from "./pages/CreateTrip/CreateTripApp.tsx";
 import ExploreAreaApp from "./pages/ExploreArea/ExploreAreaApp.tsx";
 import ExploreAreaPreviewApp from "./pages/ExploreArea/ExploreAreaPreviewApp.tsx";
-import { useEffect, createContext, useState } from "react";
+import {useEffect, createContext, useState, useMemo} from "react";
 import { useAuth0 } from "@auth0/auth0-react";
 import { AuthenticationGuard } from "./components/AuthenticationGuard";
 import { useDispatch } from "react-redux";
@@ -37,17 +37,8 @@ const theme = createTheme({
 
 });
 
-const uri = import.meta.env.PROD ? window.location.hostname : "http://localhost:3000";
+const uri = import.meta.env.PROD ? window.location.origin : "http://localhost:3000";
 const clientId = nanoid();
-const client = new Realtime({
-    authUrl: `${uri}/api/v1/ably`,
-    authMethod: "GET",
-    authParams: {id: clientId},
-    autoConnect: true,
-    clientId: clientId,
-});
-
-const spaces = new Spaces(client);
 
 export const UserContext = createContext({ token: "", subtoken: "", name: "", email: "", picture: "" });
 
@@ -56,6 +47,7 @@ function App() {
 
   const { isAuthenticated, getAccessTokenSilently, user } = useAuth0();
   const dispatch = useDispatch<AppDispatch>();
+
 
   sec.setAccessTokenSilently(getAccessTokenSilently);
 
@@ -73,6 +65,18 @@ function App() {
             }
         })();
     }, [isAuthenticated]);
+
+
+    const client = useMemo(() => new Realtime({
+        authUrl: `${uri}/api/v1/ably`,
+        authMethod: "GET",
+        authParams: {id: clientId},
+        autoConnect: true,
+        authHeaders: {Authorization: "Bearer " + userContext.token},
+        clientId: clientId,
+    }), [userContext.token]);
+
+    const spaces = useMemo(() => new Spaces(client), [client]);
     return (
         <UserContext.Provider value={userContext}>
             <MantineProvider theme={theme}>

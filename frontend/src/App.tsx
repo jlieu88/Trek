@@ -1,4 +1,4 @@
-import {Routes, Route, Navigate, useParams} from "react-router-dom";
+import {Routes, Route, Navigate} from "react-router-dom";
 import LandingPageApp from "./pages/LandingPage/LandingPageApp";
 import AccountSettingsApp from "./pages/AccountSettings/AccountSettingsApp";
 import TripDetailsApp from "./pages/TripDetails/TripDetailsApp";
@@ -32,42 +32,54 @@ import { sec } from "./security.ts";
 import {nanoid} from "@reduxjs/toolkit";
 import {Realtime} from "ably";
 import Spaces from "@ably/spaces";
-import {SpaceProvider, SpacesProvider} from "@ably/spaces/react";
+import {SpacesProvider} from "@ably/spaces/react";
 const theme = createTheme({
 
 });
 
+const uri = import.meta.env.PROD ? window.location.hostname : "http://localhost:3000";
+
 /** Ably variables */
-const client = new Realtime({
-    clientId: nanoid(),
-    key: import.meta.env.VITE_ABLY_KEY,
-});
-const spaces = new Spaces(client);
+// const client = new Realtime({
+//     clientId: nanoid(),
+//     authUrl: '/ably',
+// });
+// const spaces = new Spaces(client);
 
 export const UserContext = createContext({ token: "", subtoken: "", name: "", email: "", picture: "" });
 
 function App() {
-    // const spaceName = useParams().uuid ?? 'undefined';
-    const [userContext, setUserContext] = useState({ token: "", subtoken: "from app", name: "", email: "", picture: "" });
-
+  const [userContext, setUserContext] = useState({ token: "", subtoken: "from app", name: "", email: "", picture: "" });
+  const [client, setClient] = useState<Realtime | null>(null);
+  const [spaces, setSpaces] = useState<Spaces|null>(null);
 
   const { isAuthenticated, getAccessTokenSilently, user } = useAuth0();
   const dispatch = useDispatch<AppDispatch>();
 
   sec.setAccessTokenSilently(getAccessTokenSilently);
 
-  useEffect(() => {
-    console.log("authenticated: " + isAuthenticated);
-    (async () => {
-      if (isAuthenticated) {
-        const token = await getAccessTokenSilently();
-        const subtoken = user?.sub ?? "";
-        const name = user?.name ?? "";
-        const email = user?.email ?? "";
-        const picture = user?.picture ?? "";
+    useEffect(() => {
+        (async () => {
+            if (isAuthenticated) {
+                const token = await getAccessTokenSilently();
+                const subtoken = user?.sub ?? "";
+                const name = user?.name ?? "";
+                const email = user?.email ?? "";
+                const picture = user?.picture ?? "";
 
-        setUserContext({token, subtoken, name, email, picture});
-        dispatch(getAuthdUserAsync({token, subtoken, name, email, picture}));
+                const rt = new Realtime({
+                    authUrl: `${uri}/api/v1/ably`,
+                    authMethod: "POST",
+                    authParams: {id: nanoid()},
+                    authHeaders: `Bearer ${token}`
+                });
+
+                setClient(rt);
+                rt.connect();
+                setSpaces(new Spaces(rt));
+
+                setUserContext({token, subtoken, name, email, picture});
+                dispatch(getAuthdUserAsync({token, subtoken, name, email, picture}));
             }
         })();
     }, [isAuthenticated]);
@@ -76,50 +88,45 @@ function App() {
             <MantineProvider theme={theme}>
                 <ErrorBoundary>
                     <SpacesProvider client={spaces}>
-                        {/*<SpaceProvider name={spaceName}>*/}
-                            <ModalsProvider>
-                                <Routes>
+                        <ModalsProvider>
+                            <Routes>
+                                /** Main Pages */
+                                <Route path="/" element={<MainAppShell/>}>
+                                    <Route index element={<LandingPageApp/>}/>
+                                    <Route path="/profile" element={<AuthenticationGuard component={UserProfileApp}/>}/>
+                                    <Route path="/create-trip" element={<CreateTripApp/>}/>
+                                    {/** Explore Destination Page */}
+                                    <Route path="/explore/:slug" element={<ExploreAreaApp/>}/>
+                                    {/** Explore Destination Page Preview */}
+                                    <Route path="/explore/:id/preview" element={<ExploreAreaPreviewApp/>}/>
+                                    <Route path="/unauthorized" element={<Error401App/>}/>
+                                </Route>
 
-            /** Main Pages */
-              <Route path="/" element={<MainAppShell />}>
-                <Route index element={<LandingPageApp />} />
-                <Route path="/profile" element={<AuthenticationGuard component={UserProfileApp} />} />
-                <Route path="/create-trip" element={<CreateTripApp />} />
-                {/** Explore Destination Page */}
-                <Route path="/explore/:slug" element={<ExploreAreaApp />} />
-                {/** Explore Destination Page Preview */}
-                <Route path="/explore/:id/preview" element={<ExploreAreaPreviewApp />} />
-                <Route path="/unauthorized" element={<Error401App />} />
-              </Route>
+                                /** Trip App Pages */
+                                <Route path="/trip/:uuid" element={<TripAppShell/>}>
+                                    <Route path="details" element={<TripDetailsApp/>}/>
+                                    <Route element={<SocketLayout/>}>
+                                        <Route path="map" element={<TripMapApp/>}/>
+                                        <Route path="timeline" element={<TripTimelineApp/>}/>
+                                    </Route>
+                                    <Route path="overview" element={<TripOverviewApp/>}/>
+                                    <Route index element={<Navigate to="overview" replace/>}/>
+                                </Route>
 
-            /** Trip App Pages */
-              <Route path="/trip/:uuid" element={<TripAppShell />}>
-                <Route path="details" element={<TripDetailsApp />} />
-                <Route element={<SocketLayout />}>
-                  <Route path="map" element={<TripMapApp />} />
-                  <Route path="timeline" element={<TripTimelineApp />} />
-                </Route>
-                <Route path="overview" element={<TripOverviewApp />} />
-                <Route index element={<Navigate to="overview" replace />} />
-              </Route>
-
-            /** Settings */
-              <Route path="/settings" element={<SettingsAppShell />}>
-                <Route index element={<ProfileSettingsApp />} />
-                <Route path="profile" element={<ProfileSettingsApp />} />
-                <Route path="account" element={<AccountSettingsApp />} />
-                <Route path="experience" element={<ExperienceSettingsApp />} />
-              </Route>
-            /** Experimental */
-              <Route path="developmental" element={<TempPageApp />} />
-              <Route path="*" element={<Error404App />} />
+                                /** Settings */
+                                <Route path="/settings" element={<SettingsAppShell/>}>
+                                    <Route index element={<ProfileSettingsApp/>}/>
+                                    <Route path="profile" element={<ProfileSettingsApp/>}/>
+                                    <Route path="account" element={<AccountSettingsApp/>}/>
+                                    <Route path="experience" element={<ExperienceSettingsApp/>}/>
+                                </Route>
+                                /** Experimental */
+                                <Route path="developmental" element={<TempPageApp/>}/>
+                                <Route path="*" element={<Error404App/>}/>
 
 
-              {/* <Route path="/socket" element={<SocketTestApp />} /> */}
-
-                                </Routes>
-                            </ModalsProvider>
-                        {/*</SpaceProvider>*/}
+                            </Routes>
+                        </ModalsProvider>
                     </SpacesProvider>
                 </ErrorBoundary>
             </MantineProvider>

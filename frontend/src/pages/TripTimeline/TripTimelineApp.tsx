@@ -1,7 +1,6 @@
 import { useContext, useEffect } from "react";
-import { Grid, GridCol, Title, Text, Flex, rem, Button } from "@mantine/core";
+import { Grid, GridCol, Title, Flex } from "@mantine/core";
 import { DragDropContext, OnDragEndResponder } from "@hello-pangea/dnd";
-import { IconCalendarEvent } from "@tabler/icons-react";
 import ExploreArea from "./components/explore/ExploreArea";
 import ItineraryArea from "./components/itinerary/ItineraryArea";
 import { useSocket } from "../../hooks/UseSocket.ts";
@@ -24,6 +23,7 @@ const TripTimelineApp = () => {
     if (isAuthenticated) {
       dispatch(getTripAsync({ uuid: tripUUID, token: userContext.token }));
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   /** Set Page Title To "Trip Timeline" */
@@ -122,21 +122,15 @@ const TripTimelineApp = () => {
               <Grid.Col p={0} visibleFrom="xs" span={{ base: 4, lg: 3.5, xl: 3 }} h={"calc(100vh)"}>
                 {/* <Paper shadow="xl" h={"100%"} withBorder p={0}> */}
                 <div className="w-[calc(100%)] z-30 leading-10 font-bold p-4" style={{ background: "linear-gradient(to left, #ecf5fd, #d1fae5)" }}>
-                  <Flex justify={"flex-start"} align={"center"} gap="md">
+                  <Flex justify={"space-between"} align={"center"} gap="md">
                     <Title order={3} ml={10}>Trip Itinerary</Title>
-                    <Button variant="transparent">
-                      <IconCalendarEvent style={{color: "grey", width: rem(20), height: rem(20)}}/> <Text ml={5}
-                                                                                                          fw="700"
-                                                                                                          c="dimmed"
-                                                                                                          size="sm">8/7/2024</Text>
-                    </Button>
                     <AvatarStack />
                   </Flex>
                 </div>
                 <ItineraryArea />
               </Grid.Col>
               <GridCol span={"auto"} p={0} h={"100%"} bg={'#FAFAFA'}>
-                <ExploreArea/>
+                <ExploreArea />
               </GridCol>
             </Grid>
           </div>

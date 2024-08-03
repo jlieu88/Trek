@@ -3,7 +3,6 @@ import { Box, Container, ScrollAreaAutosize, Text } from "@mantine/core"
 import DestinationTripItemCard from "./cards/DestinationTripItemCard"
 import classes from './DndList.module.css';
 import cx from 'clsx';
-import { IconRoute } from "@tabler/icons-react";
 import { TripItem } from "@trek-types/trip-item/tripItem";
 import { Destination } from "@trek-types/destination";
 import { TripItemWithDestination, useFetchMultipleDestinations } from "../../../../hooks/TripItem";
@@ -23,22 +22,22 @@ const ItineraryArea: React.FC = () => {
 
 
 
-    const AddTransportationBtn: React.FC = () => {
-        return (
-            <div className="relative">
-                <div className="opacity-0 hover:opacity-100 w-full h-4 hover:h-16 transition-all duration-300 flex items-center justify-center">
-                    <IconRoute />
-                </div>
-            </div>
-        );
-    };
+    // const AddTransportationBtn: React.FC = () => {
+    //     return (
+    //         <div className="relative">
+    //             <div className="opacity-0 hover:opacity-100 w-full h-4 hover:h-16 transition-all duration-300 flex items-center justify-center">
+    //                 <IconRoute />
+    //             </div>
+    //         </div>
+    //     );
+    // };
 
     const { others, self } = useMembers();
     const { update } = useLocations();
     const renderDestinationItem = (item: TripItem, destination: Destination, previousEndTime: Date | undefined, previousTimezone: string | undefined, index: number, cardMembers: Member[]) => (
         <div key={item.key}>
             <Box w={"85%"} m={"auto"}>
-                {index != 0 && <AddTransportationBtn />}
+                {/* {index != 0 && <AddTransportationBtn />} */}
                 <Text ml={"xl"} size="sm">
                     {item.date?.start?.toLocaleTimeString('en-US', {
                         hour: 'numeric',
@@ -81,6 +80,7 @@ const ItineraryArea: React.FC = () => {
 
     const items = destinationPairs.map((pair: TripItemWithDestination, index: number) => {
         const currentItem = pair.tripItem;
+        const currentStartTime = currentItem.date?.start;
         const currentEndTime = currentItem.date?.end;
         const currentTimezone = pair.destination?.properties.timezone;
 
@@ -91,7 +91,8 @@ const ItineraryArea: React.FC = () => {
             : <></>;
 
         // Update the previous end time for the next iteration
-        previousEndTime = currentEndTime;
+        // if currentEndTime is undefined, set it to currentStartTime
+        previousEndTime = currentEndTime || currentStartTime;
         previousTimezone = currentTimezone;
 
         return renderedItem;

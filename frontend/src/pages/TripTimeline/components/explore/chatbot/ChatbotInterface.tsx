@@ -9,7 +9,6 @@ import { State } from "@trek-types/redux";
 import { useSelector } from "react-redux";
 import { UserContext } from "../../../../../App";
 import { Destination } from "@trek-types/destination";
-import { memo } from "react";
 
 const ChatbotInterface = () => {
     const hostname = import.meta.env.PROD ? window.location.origin : "http://localhost:3000"
@@ -208,8 +207,5 @@ const ChatbotInterface = () => {
         </Flex>
     )
 }
-
-const MemoizedUserMessageBubble = memo(UserMessageBubble);
-const MemoizedBotMessageBubble = memo(BotMessageBubble);
 
 export default ChatbotInterface;

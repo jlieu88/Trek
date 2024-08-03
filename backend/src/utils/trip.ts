@@ -19,7 +19,7 @@ export async function fetchTripItemsFromDatabase(roomId: string): Promise<Y.Doc>
                 item_id: item.item_id,
                 item_type: item.item_type,
                 date: item.date,
-                budget: item.budget,
+                ...(item.budget && { budget: item.budget })
             }
         });
 
@@ -102,48 +102,50 @@ export const updateTripBudget = async (tripId: string) => {
 
         trip.trip_items.forEach((item: TripItem) => {
             console.log("in for loop");
-            totalCost += item.budget.totalCost;
-            totalPaidCost += item.budget.totalPaidCost;
+            if (item.budget) {
+                totalCost += item.budget.totalCost;
+                totalPaidCost += item.budget.totalPaidCost;
 
-            if (item.budget.category) {
-                const categoryIndex = trip.budget.tripBudgetCategoriesGroupCost.findIndex((categorySummary: CategoryBudgetSummary) => item.budget.category === categorySummary.category);
+                if (item.budget.category) {
+                    const categoryIndex = trip.budget.tripBudgetCategoriesGroupCost.findIndex((categorySummary: CategoryBudgetSummary) => item.budget.category === categorySummary.category);
 
-                if (categoryIndex === -1) {
-                    trip.budget.tripBudgetCategoriesGroupCost.push({
-                        category: item.budget.category,
-                        value: item.budget.totalCost
-                    } as CategoryBudgetSummary);
-                } else {
-                    console.log("categoryIndex ", categoryIndex);
-                    console.log("value ", item.budget.totalCost);
-                    trip.budget.tripBudgetCategoriesGroupCost[categoryIndex].value += item.budget.totalCost;
-                }
-            } else {
-                // add it as "Other"
-                trip.budget.tripBudgetCategoriesGroupCost[6].value += item.budget.totalCost;
-            }
-
-            item.budget.membersBudget.forEach((memberBudget: MemberBudget) => {
-
-                if (memberBudget.paid_cost > 0) {
-
-                    const memberPayment = {
-                        member: memberBudget.member,
-                        totalCost: memberBudget.cost,
-                        totalPayment: memberBudget.paid_cost
-                    }
-
-                    const memberIndex = trip.budget.tripMemberSummary.findIndex((memberSummary: MemberBudgetSummary) => memberPayment.member === memberSummary.member);
-
-                    if (memberIndex === -1) {
-                        trip.budget.tripMemberSummary.push(memberPayment as MemberBudgetSummary);
+                    if (categoryIndex === -1) {
+                        trip.budget.tripBudgetCategoriesGroupCost.push({
+                            category: item.budget.category,
+                            value: item.budget.totalCost
+                        } as CategoryBudgetSummary);
                     } else {
-                        trip.budget.tripMemberSummary[memberIndex].value += memberBudget.paid_cost;
+                        console.log("categoryIndex ", categoryIndex);
+                        console.log("value ", item.budget.totalCost);
+                        trip.budget.tripBudgetCategoriesGroupCost[categoryIndex].value += item.budget.totalCost;
                     }
+                } else {
+                    // add it as "Other"
+                    trip.budget.tripBudgetCategoriesGroupCost[6].value += item.budget.totalCost;
                 }
-            });
-            console.log("totalCost ", totalCost);
-            console.log("totalPaidCost ", totalPaidCost);
+
+                item.budget.membersBudget.forEach((memberBudget: MemberBudget) => {
+
+                    if (memberBudget.paid_cost > 0) {
+
+                        const memberPayment = {
+                            member: memberBudget.member,
+                            totalCost: memberBudget.cost,
+                            totalPayment: memberBudget.paid_cost
+                        }
+
+                        const memberIndex = trip.budget.tripMemberSummary.findIndex((memberSummary: MemberBudgetSummary) => memberPayment.member === memberSummary.member);
+
+                        if (memberIndex === -1) {
+                            trip.budget.tripMemberSummary.push(memberPayment as MemberBudgetSummary);
+                        } else {
+                            trip.budget.tripMemberSummary[memberIndex].value += memberBudget.paid_cost;
+                        }
+                    }
+                });
+                console.log("totalCost ", totalCost);
+                console.log("totalPaidCost ", totalPaidCost);
+            }
         });
 
         console.log("now finale");

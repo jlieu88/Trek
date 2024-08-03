@@ -7,25 +7,19 @@ import { IconRoute } from "@tabler/icons-react";
 import { TripItem } from "@trek-types/trip-item/tripItem";
 import { Destination } from "@trek-types/destination";
 import { TripItemWithDestination, useFetchMultipleDestinations } from "../../../../hooks/TripItem";
-import { useEffect } from "react";
 import { formatTimezoneDifference } from "@utils/tripItem";
 import {useLocations, useMembers} from "@ably/spaces/react";
 import {Member} from "@components/ably/utils/helpers.ts";
+import { useSocket } from "../../../../hooks/UseSocket";
 
-interface ItineraryAreaProps {
-    tripItems: TripItem[];
-}
 
 type UpdateLocationCallback = (location: Member["location"] | null) => void;
 
-const ItineraryArea: React.FC<ItineraryAreaProps> = ({ tripItems }) => {
-
-    useEffect(() => {
-        console.log(tripItems);
-    }, [tripItems]);
+const ItineraryArea: React.FC = () => {
 
 
-    const { destinationPairs } = useFetchMultipleDestinations(tripItems);
+    const { itemList } = useSocket();
+    const { destinationPairs } = useFetchMultipleDestinations(itemList);
 
 
 
@@ -38,14 +32,6 @@ const ItineraryArea: React.FC<ItineraryAreaProps> = ({ tripItems }) => {
             </div>
         );
     };
-
-    // const RemoveDestinationBtn: React.FC = () => {
-    //     return (
-    //         <div className="absolute right-0 top-0 opacity-0 group-hover:opacity-100 w-full h-4 hover:h-16 transition-all duration-300 flex items-center justify-center">
-    //             <IconTrash />
-    //         </div>
-    //     );
-    // };
 
     const { others, self } = useMembers();
     const { update } = useLocations();

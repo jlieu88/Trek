@@ -32,11 +32,7 @@ const TripTimelineApp = () => {
   }, []);
 
 
-  const { socket, itemList, handler, yarray, ydoc } = useSocket();
-
-  useEffect(() => {
-    console.log("itemList: ", JSON.stringify(itemList));
-  }, [itemList]);
+  const { socket, handler, yarray, ydoc } = useSocket();
 
 
   // const [selectedDate, setSelectedDate] = useState<Date | null>(null);
@@ -137,7 +133,7 @@ const TripTimelineApp = () => {
                     <AvatarStack />
                   </Flex>
                 </div>
-                <ItineraryArea tripItems={itemList}/>
+                <ItineraryArea />
               </Grid.Col>
               <GridCol span={"auto"} p={0} h={"100%"} bg={'#FAFAFA'}>
                 <ExploreArea/>

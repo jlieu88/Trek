@@ -1,11 +1,10 @@
-import { Text, ActionIcon, /*Box,*/ Button, Container, em, Flex, rem, Title, useMantineTheme } from "@mantine/core"
+import { Text, ActionIcon, Button, Container, em, Flex, rem, Title, useMantineTheme } from "@mantine/core"
 import SearchInterface from "./search/SearchInterface"
 import { useEffect, useState } from "react";
 import ChatbotInterface from "./chatbot/ChatbotInterface";
-import WishlistInterface from "./wishlist/WishlistInterface";
 import { useMediaQuery } from "@mantine/hooks";
-// import ItineraryArea from "../itinerary/ItineraryArea";
-import { IconCalendarEvent, IconMapSearch, IconMessage, IconNotebook, IconStar, IconStarFilled } from "@tabler/icons-react";
+import { IconCalendarEvent, IconMapSearch, IconMessage, IconNotebook } from "@tabler/icons-react";
+import ItineraryArea from "../itinerary/ItineraryArea";
 
 
 const ExploreArea = () => {
@@ -22,6 +21,7 @@ const ExploreArea = () => {
             console.log("inside " + exploreMode);
         }
         console.log(exploreMode);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [isXs]);
 
     return (
@@ -40,9 +40,9 @@ const ExploreArea = () => {
                         <ActionIcon variant="transparent" size={"md"} area-label="Search" c={exploreMode === "search" ? "black" : "grey"} onClick={() => { setExploreMode('search') }}>
                             <IconMapSearch />
                         </ActionIcon>
-                        <ActionIcon variant="transparent" size={"md"} area-label="Wishlist" c={exploreMode === "wishlist" ? "black" : "grey"} onClick={() => { setExploreMode('wishlist') }}>
+                        {/* <ActionIcon variant="transparent" size={"md"} area-label="Wishlist" c={exploreMode === "wishlist" ? "black" : "grey"} onClick={() => { setExploreMode('wishlist') }}>
                             {exploreMode === 'wishlist' ? <IconStarFilled /> : <IconStar />}
-                        </ActionIcon>
+                        </ActionIcon> */}
                         <ActionIcon variant="transparent" size={"md"} area-label="Ask Travy" c={exploreMode === "travy" ? "black" : "grey"} onClick={() => { setExploreMode('travy') }}>
                             <IconMessage />
                         </ActionIcon>
@@ -65,13 +65,13 @@ const ExploreArea = () => {
                         onClick={() => { setExploreMode('search') }}>
                         <Title order={4}>Search</Title>
                     </Button>
-                    <Button variant="transparent"
+                    {/* <Button variant="transparent"
                         p={0}
                         c={exploreMode === "wishlist" ? "black" : "grey"}
                         size="xs"
                         onClick={() => { setExploreMode('wishlist') }}>
                         <Title order={4}>Wishlist</Title>
-                    </Button>
+                    </Button> */}
                     <Button variant="transparent"
                         p={0}
                         c={exploreMode === "travy" ? "black" : "grey"}
@@ -85,12 +85,11 @@ const ExploreArea = () => {
             <Container pb={10} m={0} h={"95%"}>
                 {exploreMode === "search" ?
                     <SearchInterface />
-                    : (exploreMode === 'wishlist' ?
-                        <WishlistInterface />
+                    // : (exploreMode === 'wishlist' ?
+                    //     <WishlistInterface />
                         : (exploreMode === 'travy' ?
                             <ChatbotInterface />
-                            : <ChatbotInterface />))} {/* Change back to Itin. !!! */}
-                            {/*: <ItineraryArea />))}*/}
+                            : <ItineraryArea />)}
             </Container>
         </Container>
     )

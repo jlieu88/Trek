@@ -45,8 +45,7 @@ const BotMessageBubble: React.FC<BotMessageBubbleProps> = ({ text, destinations,
         const regex = /\[([^|\]]+)\|\|(\S{2})\]/g;
 
         // Replace matches with just the destination name
-        // eslint-disable-next-line @typescript-eslint/no-unused-vars
-        return message.replace(regex, (_match, p1, p2) => p1.trim());
+        return message.replace(regex, (_match, p1) => p1.trim());
     };
 
 

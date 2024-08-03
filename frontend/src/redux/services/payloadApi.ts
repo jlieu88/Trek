@@ -5,7 +5,7 @@ import { ExploreWithDestination } from 'src/pages/ExploreArea/ExploreAreaApp';
 
 export const payloadApi = createApi({
   reducerPath: 'payloadApi',
-  baseQuery: fetchBaseQuery({ baseUrl: 'http://localhost:3000/api/' }),
+  baseQuery: fetchBaseQuery({ baseUrl: `${import.meta.env.PROD ? window.location.origin : "http://localhost:3000"}/api/` }),
   endpoints: (builder) => ({
 
     getExplore: builder.query<PaginatedResponse<ExploreWithDestination>, string>({

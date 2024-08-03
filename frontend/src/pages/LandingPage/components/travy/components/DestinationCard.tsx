@@ -46,6 +46,7 @@ const DestinationCard: React.FC<DestinationCardProps> = ({ destination, isWishli
         console.log("Wishlist: " + isWishlist);
     }, [isWishlist]);
 
+    const uri = import.meta.env.PROD ? window.location.origin : "http://localhost:3000";
     const imageUrl = destination.properties.main_photo ? (destination.properties.main_photo.sizes?.thumbnail?.url || destination.properties.main_photo.url) : undefined;
     const artist = destination.properties.main_photo?.artist;
 
@@ -78,7 +79,7 @@ const DestinationCard: React.FC<DestinationCardProps> = ({ destination, isWishli
                         pos={"relative"}>
 
                         <Image
-                            src={`http://localhost:3000${imageUrl}`}
+                            src={`${uri}${imageUrl}`}
                             alt={`Image of ${destination.properties.name}`}
                             width="100%"
                             height="100%"

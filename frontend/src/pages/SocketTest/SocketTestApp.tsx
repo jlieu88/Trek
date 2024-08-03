@@ -1,3 +1,6 @@
+/**
+ * @fileoverview Test component for Socket.IO connection.
+ */
 import React, { useEffect, useState } from 'react';
 import { io, Socket } from 'socket.io-client';
 
@@ -9,8 +12,10 @@ const SocketTestApp: React.FC = () => {
     const [toIndex, setToIndex] = useState<number>(0);
     const [socket, setSocket] = useState<Socket | null>(null);
 
+    const uri = import.meta.env.PROD ? window.location.origin : "http://localhost:3000";
+
     useEffect(() => {
-        const socket = io('http://localhost:3000/tripItemCollaboration');
+        const socket = io(`${uri}/tripItemCollaboration`);
         setSocket(socket);
 
         socket.on('connect', () => {

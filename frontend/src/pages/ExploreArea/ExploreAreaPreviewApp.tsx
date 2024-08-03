@@ -17,6 +17,8 @@ import { ExploreWithDestination } from "./ExploreAreaApp";
 
 const AreaGuidePreviewApp: React.FC = () => {
 
+    const uri = import.meta.env.PROD ? window.location.origin : "http://localhost:3000";
+
     const tempExploreData: ExploreWithDestination =
     {
         "id": "temp-for-explore",
@@ -39,7 +41,7 @@ const AreaGuidePreviewApp: React.FC = () => {
 
     const { data } = useLivePreview<ExploreWithDestination>({
         initialData: tempExploreData,
-        serverURL: import.meta.env.PROD ? window.location.origin : "http://localhost:3000/",
+        serverURL: uri,
         depth: 4,
     });
 

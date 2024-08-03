@@ -15,10 +15,12 @@ const TripCover = ({ tripName, tripOwner, tripMembers, photoUrl }: TripCoverProp
     const [ownerName, setOwnerName] = useState<string>("");
     const [ownerEmail, setOwnerEmail] = useState<string>("");
     const [ownerPfp, setOwnerPfp] = useState<string>("");
+    const uri = import.meta.env.PROD ? window.location.origin : "http://localhost:3000";
+
     useEffect(() => {
         (async () => {
             console.log(tripOwner);
-            const response = await fetch(`http://localhost:3000/api/v1/users/id/${tripOwner}`, {
+            const response = await fetch(`${uri}/api/v1/users/id/${tripOwner}`, {
                 method:"GET",
             }  );
             const data = await response.json();

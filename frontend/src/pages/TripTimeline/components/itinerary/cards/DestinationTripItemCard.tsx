@@ -35,10 +35,7 @@ const DestinationTripItemCard: React.FC<DestinationTripItemCardProps> = ({ desti
     const [timeOpened, { open: timeOpen, close: timeClose }] = useDisclosure(false);
     const [budgetOpened, { open: budgetOpen, close: budgetClose }] = useDisclosure(false);
 
-
-
-
-
+    const uri = import.meta.env.PROD ? window.location.origin : "http://localhost:3000";
     const imageUrl = destination.properties.main_photo ? (destination.properties.main_photo.sizes?.thumbnail?.url || destination.properties.main_photo.url) : undefined;
     const artist = destination.properties.main_photo?.artist;
 
@@ -95,7 +92,7 @@ const DestinationTripItemCard: React.FC<DestinationTripItemCardProps> = ({ desti
                         pos={"relative"}>
 
                         <Image
-                            src={`http://localhost:3000${imageUrl}`}
+                            src={`${uri}${imageUrl}`}
                             alt={`Image of ${destination.properties.name}`}
                             width="100%"
                             height="100%"

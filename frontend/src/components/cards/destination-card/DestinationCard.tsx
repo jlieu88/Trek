@@ -30,6 +30,9 @@ interface DestinationCardProps {
 
 const DestinationCard: React.FC<DestinationCardProps> = ({ destination, isWishlist }) => {
 
+ 
+    const uri = import.meta.env.PROD ? window.location.origin : "http://localhost:3000";
+
     /** @todo These should be from the Redux store */
     const [isLiked, setIsLiked] = useState(false);
     const [isSaved, setIsSaved] = useState(false);
@@ -78,7 +81,7 @@ const DestinationCard: React.FC<DestinationCardProps> = ({ destination, isWishli
                         pos={"relative"}>
 
                         <Image
-                            src={`http://localhost:3000${imageUrl}`}
+                            src={`${uri}${imageUrl}`}
                             alt={`Image of ${destination.properties.name}`}
                             width="100%"
                             height="100%"

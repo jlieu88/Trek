@@ -18,7 +18,7 @@ const jwtCheck = auth({
 const ably = new Rest({key: process.env.ABLY_API_KEY });
 
 router.get("/", jwtCheck, async (req: express.Request<{id: string}>, res) => {
-    if (!req.query.id || !(req.query.id instanceof String || typeof req.query.rnd === "string")) {
+    if (!req.query.id || !(req.query.id instanceof String || typeof req.query.id === "string")) {
         return res.status(400).send({error: "Bad request"});
     }
     const token = req.headers.authorization;

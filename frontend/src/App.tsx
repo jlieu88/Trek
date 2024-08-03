@@ -1,7 +1,7 @@
 import { Routes, Route, Navigate } from "react-router-dom";
 import LandingPageApp from "./pages/LandingPage/LandingPageApp.tsx";
 import AccountSettingsApp from "./pages/AccountSettings/AccountSettingsApp";
-import TripDetailsApp from "./pages/TripDetails/TripDetailsApp";
+import TripSettingsApp from "./pages/TripSettings/TripSettingsApp.tsx";
 import TripTimelineApp from "./pages/TripTimeline/TripTimelineApp";
 import UserProfileApp from "./pages/UserProfile/UserProfileApp";
 import './App.css';
@@ -99,7 +99,7 @@ function App() {
                                     /** Trip App Pages */
                                         <Route path="/trip/:uuid" element={<TripAppShell/>}>
 
-                                                <Route path="details" element={<TripDetailsApp/>}/>
+                                                <Route path="settings" element={<TripSettingsApp/>}/>
                                                 <Route element={<SocketLayout/>}>
                                                     <Route path="map" element={<TripMapApp/>}/>
                                                     <Route path="timeline" element={<TripTimelineApp/>}/>

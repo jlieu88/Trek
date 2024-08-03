@@ -85,6 +85,7 @@ const tripsSlice = createSlice({
                 state.status = "pending";
             })
             .addCase(getTripAsync.fulfilled, (state, action) => {
+                console.log("GOT TRIP");
                 state.current = {...state.current, ...action.payload, map:state.current['map']};
             })
             .addCase(putTripAsync.fulfilled, (state, action) => {

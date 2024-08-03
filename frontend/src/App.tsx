@@ -38,20 +38,21 @@ const theme = createTheme({
 });
 
 const uri = import.meta.env.PROD ? window.location.hostname : "http://localhost:3000";
+const clientId = nanoid();
+const client = new Realtime({
+    authUrl: `${uri}/api/v1/ably`,
+    authMethod: "GET",
+    authParams: {id: clientId},
+    autoConnect: true,
+    clientId: clientId,
+});
 
-/** Ably variables */
-// const client = new Realtime({
-//     clientId: nanoid(),
-//     authUrl: '/ably',
-// });
-// const spaces = new Spaces(client);
+const spaces = new Spaces(client);
 
 export const UserContext = createContext({ token: "", subtoken: "", name: "", email: "", picture: "" });
 
 function App() {
   const [userContext, setUserContext] = useState({ token: "", subtoken: "from app", name: "", email: "", picture: "" });
-  const [client, setClient] = useState<Realtime | null>(null);
-  const [spaces, setSpaces] = useState<Spaces|null>(null);
 
   const { isAuthenticated, getAccessTokenSilently, user } = useAuth0();
   const dispatch = useDispatch<AppDispatch>();
@@ -67,17 +68,6 @@ function App() {
                 const email = user?.email ?? "";
                 const picture = user?.picture ?? "";
 
-                const rt = new Realtime({
-                    authUrl: `${uri}/api/v1/ably`,
-                    authMethod: "POST",
-                    authParams: {id: nanoid()},
-                    authHeaders: `Bearer ${token}`
-                });
-
-                setClient(rt);
-                rt.connect();
-                setSpaces(new Spaces(rt));
-
                 setUserContext({token, subtoken, name, email, picture});
                 dispatch(getAuthdUserAsync({token, subtoken, name, email, picture}));
             }
@@ -87,31 +77,34 @@ function App() {
         <UserContext.Provider value={userContext}>
             <MantineProvider theme={theme}>
                 <ErrorBoundary>
-                    <SpacesProvider client={spaces}>
-                        <ModalsProvider>
-                            <Routes>
-                                /** Main Pages */
-                                <Route path="/" element={<MainAppShell/>}>
-                                    <Route index element={<LandingPageApp/>}/>
-                                    <Route path="/profile" element={<AuthenticationGuard component={UserProfileApp}/>}/>
-                                    <Route path="/create-trip" element={<CreateTripApp/>}/>
-                                    {/** Explore Destination Page */}
-                                    <Route path="/explore/:slug" element={<ExploreAreaApp/>}/>
-                                    {/** Explore Destination Page Preview */}
-                                    <Route path="/explore/:id/preview" element={<ExploreAreaPreviewApp/>}/>
-                                    <Route path="/unauthorized" element={<Error401App/>}/>
-                                </Route>
-
-                                /** Trip App Pages */
-                                <Route path="/trip/:uuid" element={<TripAppShell/>}>
-                                    <Route path="details" element={<TripDetailsApp/>}/>
-                                    <Route element={<SocketLayout/>}>
-                                        <Route path="map" element={<TripMapApp/>}/>
-                                        <Route path="timeline" element={<TripTimelineApp/>}/>
+                       <SpacesProvider client={spaces}>
+                            <ModalsProvider>
+                                <Routes>
+                                    /** Main Pages */
+                                    <Route path="/" element={<MainAppShell/>}>
+                                        <Route index element={<LandingPageApp/>}/>
+                                        <Route path="/profile" element={<AuthenticationGuard component={UserProfileApp}/>}/>
+                                        <Route path="/create-trip" element={<CreateTripApp/>}/>
+                                        {/** Explore Destination Page */}
+                                        <Route path="/explore/:slug" element={<ExploreAreaApp/>}/>
+                                        {/** Explore Destination Page Preview */}
+                                        <Route path="/explore/:id/preview" element={<ExploreAreaPreviewApp/>}/>
+                                        <Route path="/unauthorized" element={<Error401App/>}/>
                                     </Route>
-                                    <Route path="overview" element={<TripOverviewApp/>}/>
-                                    <Route index element={<Navigate to="overview" replace/>}/>
-                                </Route>
+
+                                    /** Trip App Pages */
+                                        <Route path="/trip/:uuid" element={<TripAppShell/>}>
+
+                                                <Route path="details" element={<TripDetailsApp/>}/>
+                                                <Route element={<SocketLayout/>}>
+                                                    <Route path="map" element={<TripMapApp/>}/>
+                                                    <Route path="timeline" element={<TripTimelineApp/>}/>
+                                                </Route>
+                                                <Route path="overview" element={<TripOverviewApp/>}/>
+                                                <Route index element={<Navigate to="overview" replace/>}/>
+
+                                    </Route>
+
 
                                 /** Settings */
                                 <Route path="/settings" element={<SettingsAppShell/>}>
@@ -125,9 +118,9 @@ function App() {
                                 <Route path="*" element={<Error404App/>}/>
 
 
-                            </Routes>
-                        </ModalsProvider>
-                    </SpacesProvider>
+                              </Routes>
+                      </ModalsProvider>
+                            </SpacesProvider>
                 </ErrorBoundary>
             </MantineProvider>
         </UserContext.Provider>

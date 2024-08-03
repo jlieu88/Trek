@@ -1,5 +1,5 @@
-import {SpaceProvider, useSpace} from "@ably/spaces/react";
-import {Outlet, useParams} from "react-router-dom";
+import {useSpace} from "@ably/spaces/react";
+import {Outlet} from "react-router-dom";
 import {useContext, useEffect, useMemo} from "react";
 import {UserContext} from "../../../App.tsx";
 import {getMemberColor} from "@components/ably/utils/mockColors.ts";

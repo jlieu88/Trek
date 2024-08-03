@@ -26,7 +26,6 @@ const ChatbotInterface = () => {
     const userContext = useContext(UserContext);
     const token = userContext.token;
 
-    // Hook to pull message history from MongoDB when the chatbot page is loaded
     useEffect(() => {
         console.log("UUID: " + uuid);
         const token = userContext.token;
@@ -41,7 +40,6 @@ const ChatbotInterface = () => {
                 },
             });
 
-            // if botResponse is OK
             if (!botResponse.ok) {
                 console.error("Failed to fetch chatbot messages");
                 return;
@@ -61,10 +59,10 @@ const ChatbotInterface = () => {
                 setMessages(data);
             }
         })();
-    }, []) // No dependencies, so GET endpoint is only hit once
+    }, [])
 
     const handleUserInput = useCallback((event: React.ChangeEvent<HTMLTextAreaElement>) => {
-        // max characters = 500
+        console.log("handleUserInput called with value:", event.currentTarget.value);
         if (event.currentTarget.value.length > 500) {
             setMaxCharsLabel('You can only send up to 500 characters.');
             return;
@@ -83,11 +81,11 @@ const ChatbotInterface = () => {
         }
     }, []);
 
-    const sendMessage = useCallback(async () => {
+    const sendMessage = async (currentUserInput: string) => {
         const timestamp = new Date().getTime();
         const userMessage: Message = {
             id: timestamp,
-            text: userInput.replace(/\n/g, "\\n"),
+            text: currentUserInput.replace(/\n/g, "\\n"),
             sender: 'user',
             timestamp: new Date(),
         };
@@ -128,7 +126,6 @@ const ChatbotInterface = () => {
                     const { done, value } = await reader.read();
                     if (done) break;
                     if (value) {
-                        // Check and handle destination array or end of message
                         if (isDestinationArray) {
                             const destinationResponse = decoder.decode(value, { stream: !done });
                             const destinations = JSON.parse(destinationResponse);
@@ -156,18 +153,18 @@ const ChatbotInterface = () => {
                 setOngoingStreamMessage(null);
             }
         }
-    }, [API_URL, token, uuid, userExperience, userInput]);
+    };
 
-    const handleKeyDown = useCallback((event: React.KeyboardEvent<HTMLTextAreaElement>) => {
+    const handleKeyDown = (event: React.KeyboardEvent<HTMLTextAreaElement>) => {
         if (event.key === 'Enter' && !event.shiftKey) {
             event.preventDefault();
             handleSubmit();
         }
-    }, []);
+    };
 
-    const handleSubmit = useCallback(async () => {
-        await sendMessage();
-    }, [sendMessage]);
+    const handleSubmit = async () => {
+        await sendMessage(userInput);
+    };
 
     return (
         <Flex direction="column" h="100%" gap={0} pt={"10"} mb={0} pb={0}>
@@ -201,7 +198,7 @@ const ChatbotInterface = () => {
                     c="green"
                     rightSection={
                         <ActionIcon size={32} radius="xl" variant="gradient" gradient={{ from: 'teal', to: 'lime', deg: 90 }}
-                            onClick={sendMessage}>
+                            onClick={handleSubmit}>
                             <IconArrowRight style={{ width: rem(18), height: rem(18) }} stroke={1.5} />
                         </ActionIcon>}
                 />

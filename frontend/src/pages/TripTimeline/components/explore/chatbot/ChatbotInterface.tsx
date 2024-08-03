@@ -1,6 +1,6 @@
 import { ScrollAreaAutosize, Stack, Textarea, ActionIcon, rem, Container, Flex } from "@mantine/core";
 import { IconArrowRight } from "@tabler/icons-react";
-import { useCallback, useContext, useEffect, useRef, useState } from "react";
+import {useCallback, useContext, useEffect, useMemo, useRef, useState} from "react";
 import WelcomeDisplay from "./components/WelcomeDisplay";
 import { Message } from "./types";
 import UserMessageBubble from "./components/UserMessageBubble";
@@ -166,16 +166,18 @@ const ChatbotInterface = () => {
         await sendMessage(userInput);
     };
 
+    const messagesMemo = useMemo(() => messages.map((msg) =>
+        msg.sender === 'user' ?
+            <UserMessageBubble key={msg.id} message={msg.text || ''} /> :
+            <BotMessageBubble key={msg.id} text={msg.text || ''} destinations={msg.destinations} id={msg.id} />
+    ), [messages])
+
     return (
         <Flex direction="column" h="100%" gap={0} pt={"10"} mb={0} pb={0}>
             <ScrollAreaAutosize mah={"100%"} m={0} my={20} flex={1} viewportRef={viewport}>
                 <Stack mx={20} mb={10} h={"100%"}>
-                    {messages.map((msg) =>
-                        msg.sender === 'user' ?
-                            <MemoizedUserMessageBubble key={msg.id} message={msg.text || ''} /> :
-                            <MemoizedBotMessageBubble key={msg.id} text={msg.text || ''} destinations={msg.destinations} id={msg.id} />
-                    )}
-                    {ongoingStreamMessage && <MemoizedBotMessageBubble key={`ongoing-${new Date().toDateString()}`} text={ongoingStreamMessage} />}
+                    {messagesMemo}
+                    {ongoingStreamMessage && <BotMessageBubble key={`ongoing-${new Date().toDateString()}`} text={ongoingStreamMessage} />}
                 </Stack>
             </ScrollAreaAutosize>
 

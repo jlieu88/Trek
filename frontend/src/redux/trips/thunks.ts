@@ -27,7 +27,6 @@ export const getMapAsync = createAsyncThunk(
 export const putTripAsync = createAsyncThunk(
     tripActions.PUT_TRIP,
     async (payload: {uuid: string, token: string, trip: Trip}) => {
-        // console.log(payload.trip);
         return await TripsService.putTrip(payload.uuid, payload.token, payload.trip);
     }
 );

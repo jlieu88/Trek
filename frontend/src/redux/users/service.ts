@@ -98,7 +98,6 @@ const putUserExperience = async(token: string, exp: UserExperience) => {
 }
 
 const getUserBySub = async(subtoken: string) => {
-    console.log(subtoken);
     const response = await fetch(`${API_URL}users/id/${subtoken}`, {
         method: 'GET',
     });

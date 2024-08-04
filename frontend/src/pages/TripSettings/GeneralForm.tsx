@@ -11,6 +11,8 @@ import {putPhotoAsync, putTripAsync} from "../../redux/trips/thunks.ts";
 import {Trip} from "@trek-types/trip.ts";
 import {AppDispatch} from '../../redux/store.ts';
 import { UserContext } from '../../App.tsx';
+import Failure from "@components/alerts/Failure.tsx";
+import Success from "@components/alerts/Success.tsx";
 
 const megaList = ["Vancouver, BC", "Toronto, ON", "Shanghai, China", "São Pãulo, Brazil", "Seoul, South Korea", "Paris, France", "Barcelona, Spain", "Milan, Italy", "Luxembourg"];
 
@@ -19,6 +21,7 @@ const GeneralForm = (): JSX.Element => {
     const dispatch = useDispatch<AppDispatch>();
     const userContext = useContext(UserContext);
     const token = userContext.token;
+    const [success, setSuccess] = useState<boolean|null>(null);
 
     const trip = useSelector((state: {trip: {current: Trip}}) => state.trip.current);
     const [name, setName] = useState(trip.name);
@@ -49,48 +52,54 @@ const GeneralForm = (): JSX.Element => {
             },
             owner: trip.owner.sub as string,
         };
-        dispatch(putTripAsync({uuid: trip._id, token: token, trip: toPut}));
+        dispatch(putTripAsync({uuid: trip._id, token: token, trip: toPut})).unwrap()
+            .then(() => setSuccess(true))
+            .catch(() => setSuccess(false));
     }
 
     return (
-        <Box className={classes.spacer}>
-            <Box className={classes.leftBox}>
-                <h2 className={classes.title}>General</h2>
-            </Box>
-            <Box className={classes.rightBox}>
-                <Button variant="outline" color="teal" size="lg" onClick={handleSubmit} className={classes.submitButton}>
-                    Update Info
-                </Button><br/>
-            </Box>
+        <>
+            {success && <Success msg={"Successfully Updated General Information!"} />}
+            {success === false && <Failure msg={"Failed to Update General Information."}/>}
+            <Box className={classes.spacer}>
+                <Box className={classes.leftBox}>
+                    <h2 className={classes.title}>General</h2>
+                </Box>
+                <Box className={classes.rightBox}>
+                    <Button variant="outline" color="teal" size="lg" onClick={handleSubmit} className={classes.submitButton}>
+                        Update Info
+                    </Button><br/>
+                </Box>
 
-            <Box className={classes.leftBox}>
-                <TextInput
-                    label="Trip Name"
-                    placeholder={name === "" ? "Our awesome trip!" : ""}
-                    value={name}
-                    onChange={(event) => {setName(event.currentTarget.value)}}
-                    className={classes.input} />
-                <Textarea
-                    label="Trip Description"
-                    placeholder={desc === "" ? "Our trip that goes to..." : ""}
-                    value={desc}
-                    onChange={(event) => {setDesc(event.currentTarget.value)}}
-                    className={classes.input} />
-                <TagsInput
-                    // TODO: change how this works once Destinations API is implemented
-                    label="Destinations"
-                    placeholder={dests && dests.length > 0 ? "" : "Where would you like to go?"}
-                    data={megaList}
-                    value={dests}
-                    onChange={(newDests) => {setDests(newDests)}}
-                    className={classes.input}
+                <Box className={classes.leftBox}>
+                    <TextInput
+                        label="Trip Name"
+                        placeholder={name === "" ? "Our awesome trip!" : ""}
+                        value={name}
+                        onChange={(event) => {setName(event.currentTarget.value)}}
+                        className={classes.input} />
+                    <Textarea
+                        label="Trip Description"
+                        placeholder={desc === "" ? "Our trip that goes to..." : ""}
+                        value={desc}
+                        onChange={(event) => {setDesc(event.currentTarget.value)}}
+                        className={classes.input} />
+                    <TagsInput
+                        // TODO: change how this works once Destinations API is implemented
+                        label="Destinations"
+                        placeholder={dests && dests.length > 0 ? "" : "Where would you like to go?"}
+                        data={megaList}
+                        value={dests}
+                        onChange={(newDests) => {setDests(newDests)}}
+                        className={classes.input}
                     />
-                <DateRangePicker value={value} setValue={setValue} />
+                    <DateRangePicker value={value} setValue={setValue} />
+                </Box>
+                <Box className={classes.rightBox}>
+                    <ImageSubmission />
+                </Box>
             </Box>
-            <Box className={classes.rightBox}>
-                <ImageSubmission />
-            </Box>
-        </Box>
+        </>
     );
 }
 

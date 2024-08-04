@@ -97,6 +97,7 @@ const tripSchema = new mongoose.Schema<TripTypes.Trip>({
 	photos: [{ type: mongoose.Types.ObjectId, ref: 'S3File' }],
 	areas: { type: [mongoose.Types.ObjectId], required: true, default: [] },
 	start: { type: String, required: false },
+	dest: { type: [String], required: false},
 });
 
 // Additional validation for tripSchemas, to check that "mainImage" and "photos" point to valid S3Files, if they exist

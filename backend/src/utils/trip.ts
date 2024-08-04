@@ -1,6 +1,6 @@
 import { tripModel } from "../routes/mongodb/schemas/tripModel";
 import * as Y from 'yjs';
-import { TripItem, Trip, MemberBudget, MemberBudgetSummary, CategoryBudgetSummary } from "../types/tripTypes";
+import { TripItem, MemberBudget, MemberBudgetSummary, CategoryBudgetSummary } from "../types/tripTypes";
 
 export async function fetchTripItemsFromDatabase(roomId: string): Promise<Y.Doc> {
     const trip = await tripModel.findById(roomId);
@@ -85,7 +85,7 @@ export const updateTripBudget = async (tripId: string) => {
                     category: "Transportation",
                     value: 0
                 }, {
-                    category: "Food",
+                    category: "Food and Restaurants",
                     value: 0
                 }, {
                     category: "Activities",

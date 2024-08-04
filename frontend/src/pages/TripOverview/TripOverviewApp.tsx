@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useContext, useEffect, useRef } from "react";
 import { Box, Image, Text, Title, Grid, Timeline, Spoiler, AspectRatio, Paper, ScrollArea, Button } from "@mantine/core";
 import { Carousel } from "@mantine/carousel";
 import classes from "./Overview.module.css"
@@ -9,32 +9,33 @@ import AreaCard from "../../components/cards/area-card/AreaCard.tsx";
 import CostChart, { CostChartProps } from "./components/budget/CostChart";
 import PaymentChart from "./components/budget/PaymentChart";
 import TripCover from "./components/TripCover";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { ar0, ar1, ar2 } from "@trek-types/examples/destinationExamples.ts";
-import { useParams } from "react-router-dom";
-import { selectTrip } from "../../redux/selector/tripSelector.ts";
 import { BarChart } from '@mantine/charts';
 import { BasicUser } from "@trek-types/user.ts";
 import ReconcilePaymentModal from "./components/budget/ReconcilePaymentModal.tsx";
 import { useDisclosure } from "@mantine/hooks";
-
-
+import { getTripAsync } from "../../redux/trips/thunks.ts";
+import { AppDispatch } from "../../redux/store.ts";
+import { Trip } from "@trek-types/trip.ts";
+import { UserContext } from "../../App.tsx";
 
 const TripOverviewApp = () => {
-
-    const tripUUID = useParams().uuid || "";
+    const dispatch = useDispatch<AppDispatch>();
+    const userContext = useContext(UserContext);
+    const trip = useSelector((state: {trip: {current: Trip}}) => state.trip.current);
 
     /** Set Page Title To "Trip Overview" */
     useEffect(() => {
         document.title = "Trip Overview";
     }, []);
+    
+    useEffect(() => {
+        dispatch(getTripAsync({uuid: trip._id, token: userContext.token}));
+    }, []);
 
-
-    const trip = useSelector(selectTrip(tripUUID));
-    // const tripMembers: BasicUser[] = (useSelector(selectTrip(tripUUID))?.nonOwnerUsers || []) as BasicUser[];
-    const tripMembers: BasicUser[] = (trip?.nonOwnerUsers) ? trip.nonOwnerUsers : []; // Does the same thing as the line above
+    const tripMembers: BasicUser[] = (trip?.nonOwnerUsers) ? trip.nonOwnerUsers : [];
     const [modalOpened, { open: modalOpen, close: modalClose }] = useDisclosure(false);
-
     const autoplay = useRef(Autoplay({ delay: 2000 }));
     // TODO: fetch areas from trip after destination endpoint is implemented
     const tmpAreas = [ar0, ar1, ar2];

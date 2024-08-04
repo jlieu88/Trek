@@ -497,7 +497,8 @@ router.put("/:uuid/picture", [tripPictureFields, jwtCheck], async function (req:
   // Replacing fields in the trip data
   data = new tripModel({
     ...stringifyUUID(data),
-    "mainImage": (mainImage) ? mainImage["_id"] : data["mainImage"],
+    // "mainImage": (mainImage) ? mainImage["_id"] : data["mainImage"],   // TODO: implement actual way to send mainImage through, currently just first photo
+    "mainImage": (photos.length > 0) ? photos[0]["_id"] : data["mainImage"],
     "photos": (photos.length > 0) ? photos.map(elem => elem["_id"]) : data["photos"],
   });
   data.isNew = false;
@@ -508,7 +509,7 @@ router.put("/:uuid/picture", [tripPictureFields, jwtCheck], async function (req:
     return res.status(400).send();
   }
 
-  return res.status(200).send();
+  return res.json(await formatTrips(removeFields(data, ["name", "desc", "budget", "expenditures", "date", "todo", "url", "areas", "start", "dest"])));
 });
 
 /* PUT (update) a trip's information given uuid and if authorized. */

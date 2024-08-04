@@ -76,7 +76,6 @@
 
 .dropZone {
     margin-top: 0.2rem;
-    height: 22.8em;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -126,4 +125,10 @@ ul li {
     width: 5rem;
     height: 5rem;
     color: var(--mantine-color-dimmed);
+}
+.submitButtonContainer {
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 1rem;
 }

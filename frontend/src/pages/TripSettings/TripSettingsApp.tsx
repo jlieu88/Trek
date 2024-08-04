@@ -7,9 +7,10 @@ import { AppDispatch } from "../../redux/store.ts";
 import { UserContext } from "../../App.tsx";
 import { getTripAsync } from "../../redux/trips/thunks.ts";
 import { State } from "@trek-types/redux.ts";
-import GeneralForm from "./new-compnents/GeneralForm.tsx";
-import AdvancedForm from "./new-compnents/AdvancedForm.tsx";
+import GeneralForm from "./components/GeneralForm.tsx";
+import AdvancedForm from "./components/AdvancedForm.tsx";
 import { Box } from "@mantine/core";
+import PeopleForm from "./old-components/PeopleForm.tsx";
 
 // React component for Trip Settings (Details) page
 const TripSettingsApp = (): JSX.Element => {
@@ -46,16 +47,17 @@ const TripSettingsApp = (): JSX.Element => {
                     <Box pt={"lg"}>
                         <GeneralForm />
                     </Box>
-                    <Box pt={"lg"}>
 
+
+                    <Box pt={"lg"}>
+                        <PeopleForm />
+                    </Box>
+
+
+                    <Box pt={"lg"}>
                         <AdvancedForm />
                     </Box>
                 </Box>
-                {/* <GeneralForm />
-                <BudgetForm />
-                <PeopleForm />
-                <TodoForm />
-                <DeleteTrip /> */}
             </>
         );
     } else {

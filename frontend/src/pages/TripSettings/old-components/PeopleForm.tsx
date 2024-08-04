@@ -1,17 +1,17 @@
-import { Box, Button, Grid, Modal, TagsInput, TextInput } from "@mantine/core";
+import { Box, Button, Divider, Grid, Modal, TagsInput, TextInput, Title } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
 import classes from "./Forms.module.css";
-import ProfileBanner from "./components/ProfileBanner.tsx";
+import ProfileBanner from "./ProfileBanner.tsx";
 import { useDispatch, useSelector } from "react-redux";
 import { Trip } from "@trek-types/trip.ts";
 import { BasicUser, User } from "@trek-types/user.ts";
 import { useContext, useEffect, useState } from "react";
-import UsersService from "../../redux/users/service.ts";
-import { AppDispatch } from "../../redux/store.ts";
-import { putTripAsync } from "../../redux/trips/thunks.ts";
-import { UserContext } from "../../App.tsx";
+import UsersService from "../../../redux/users/service.ts";
+import { AppDispatch } from "../../../redux/store.ts";
+import { putTripAsync } from "../../../redux/trips/thunks.ts";
+import { UserContext } from "../../../App.tsx";
 import { useParams } from "react-router-dom";
-import { selectTrip } from "../../redux/selector/tripSelector.ts";
+import { selectTrip } from "../../../redux/selector/tripSelector.ts";
 
 // React component for listing all the people already in the trip, and for adding more if necessary
 const PeopleForm = (): JSX.Element => {
@@ -50,15 +50,16 @@ const PeopleForm = (): JSX.Element => {
     const [cards, setCards] = useState<JSX.Element[]>([]);
 
     return (
-        <Box className={classes.spacer}>
-            <h2 className={classes.title}>People</h2>
+        <>
+            <Title order={3}>Trip Companions</Title>
+            <Divider my="md" />
             <Grid className={classes.memberSpacer}>
                 {cards}
                 <Grid.Col span={4}>
                     <ShareTripModal onUpdate={fetchCompanions} />
                 </Grid.Col>
             </Grid>
-        </Box>
+        </>
     );
 };
 

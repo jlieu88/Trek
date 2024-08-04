@@ -8,6 +8,7 @@ import { TripItemWithDestination, useFetchMultipleDestinations } from "../../hoo
 import { Marker } from "mapbox-gl";
 import TripItemInfo from "./components/TripItemInfo.tsx";
 import { selectTrip } from '../../redux/selector/tripSelector.ts';
+import Failure from '@components/alerts/Failure.tsx';
 
 
 const TripMapApp = () => {
@@ -78,6 +79,11 @@ const TripMapApp = () => {
           {
             selectedTripItemWithDest &&
             <TripItemInfo selectedWithDest={selectedTripItemWithDest} />
+          }
+
+          {
+            !selectedTripItemWithDest &&
+              <Failure msg={`Please add a trip item to begin.`} />
           }
 
         </div>

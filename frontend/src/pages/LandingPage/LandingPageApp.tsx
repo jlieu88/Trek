@@ -33,7 +33,7 @@ const LandingPageApp = () => {
                             </h1>
                             <p className="text-lg text-slate-700 font-lexend">
                                 Say goodbye to chaotic planning and endless revisions.<br />
-                                Say hello to Trek, built by travellors, for travellors. Trek provides a
+                                Say hello to Trek, built by travellers, for travellers. Trek provides a
                                 collaborative trip planner that is easy to use, helping you effortlessly
                                 organize your travel plans with what you want to do.
                             </p>

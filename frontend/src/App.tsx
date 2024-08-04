@@ -34,8 +34,11 @@ import { Realtime } from "ably";
 import Spaces from "@ably/spaces";
 import { SpacesProvider } from "@ably/spaces/react";
 import LegalPagesApp from "./pages/LegalPages/LegalPagesApp.tsx";
-const theme = createTheme({
 
+const theme = createTheme({
+    defaultRadius: "xl",
+    primaryColor: "teal",
+    fontFamily: "Lexend, sans-serif",
 });
 
 const uri = import.meta.env.PROD ? window.location.origin : "http://localhost:3000";

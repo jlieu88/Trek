@@ -40,7 +40,7 @@ export const populateTripUsersAsync = createAsyncThunk(
 
 export const getPhotosAsync = createAsyncThunk(
     tripActions.GET_PICTURE,
-    async (payload: {s3Key: string, tripUUID: string}) => {
+    async (payload: {tripUUID: string}) => {
         return await TripsService.getPhotos(payload.tripUUID);
     }
 );

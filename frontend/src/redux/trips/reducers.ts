@@ -3,11 +3,12 @@ import {
     createTripAsync,
     deleteTripAsync,
     getMapAsync,
+    getPhotosAsync,
     // getPhotoAsync,
     getTripAsync,
     getTripsAsync,
     populateTripUsersAsync,
-    putPhotoAsync,
+    putPhotosAsync,
     putTripAsync
 } from "./thunks.ts";
 import {BasicTrip, Trip} from "@trek-types/trip.ts";
@@ -123,22 +124,12 @@ const tripsSlice = createSlice({
                 state.current = action.payload;
                 state.status = 'idle';
             })
-            .addCase(putPhotoAsync.fulfilled, (state, action) => {
-                state.current = {...state.current, ...action.payload}
+            .addCase(putPhotosAsync.fulfilled, (state, action) => {
+                state.current = {...state.current, ...action.payload};
             })
-            // .addCase(getPhotoAsync.fulfilled, (state, action) => {
-            //     if (!state.current.photos) {
-            //         state.current.photos = [action.payload.photo];
-            //         return;
-            //     }
-            //     const existingPhotoIndex = state.current.photos.findIndex(photo => photo.key === action.payload.photo.key);
-            //
-            //     if (existingPhotoIndex !== -1) {
-            //         state.current.photos[existingPhotoIndex] = action.payload.photo;
-            //     } else {
-            //         state.current.photos.push(action.payload.photo);
-            //     }
-            // })
+            .addCase(getPhotosAsync.fulfilled, (state, action) => {
+                state.current = {...state.current, ...action.payload};
+            })
     }
 });
 

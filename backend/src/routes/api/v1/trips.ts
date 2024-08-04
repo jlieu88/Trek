@@ -22,23 +22,6 @@ const jwtCheck = auth({
 
 /* NOTE: these endpoints are all /api/v1/ */
 
-// TODO: TEMPORARY S3 FILE ENDPOINT UNTIL IT IS ELABORATED ON MORE
-router.get('/s3/:key', async function (req: Request, res: Response, next: NextFunction) {
-  let data = null;
-  try {
-    data = await S3FileModel.findOne({ key: req.params.key });
-  } catch (error: any) {
-    console.error(error);
-    return res.status(500).send();
-  }
-
-  if (data === null) {
-    return res.status(404).send();
-  }
-
-  res.json(data);
-});
-
 /* GET list of trips. */
 // TODO migrate to users.ts
 router.get('/', jwtCheck, async function (req: Request, res: Response, next: NextFunction) {
@@ -199,10 +182,9 @@ router.get('/:uuid/timeline', async function (req: Request, res: Response, next:
 
 /* GET a particular trip's picture given UUID if authorized. */
 router.get('/:uuid/picture', async function (req: Request, res: Response, _next: NextFunction) {
-  // TODO: integrate with Auth0
   let data = null;
   try {
-    data = await tripModel.findById(req.params.uuid, "mainImage photos");
+    data = await tripModel.findById(req.params.uuid, "owner members mainImage photos");
   } catch (error: any) {
     console.error(error);
     return res.status(500).send();

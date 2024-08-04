@@ -113,13 +113,17 @@ export const formatTrips = async (data: any): Promise<any> => {
             data["photoURLs"] = photos;
         }
 
-        data.ownerUser = await getUserData(data.owner);
+        if (data.hasOwnProperty("owner")) {
+            data["ownerUser"] = await getUserData(data.owner);
+        }
 
-        data.nonOwnerUsers = [];
-        for (const member of data.members) {
-            const userData = await getUserData(member);
-            if (userData) {
-                data.nonOwnerUsers.push(userData);
+        if (data.hasOwnProperty("members")) {
+            data["nonOwnerUsers"] = [];
+            for (const member of data.members) {
+                const userData = await getUserData(member);
+                if (userData) {
+                    data["nonOwnerUsers"].push(userData);
+                }
             }
         }
 

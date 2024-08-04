@@ -52,7 +52,6 @@ const putTrip = async(uuid: string, token: string, trip: Trip) => {
     return await response.json();
 };
 
-
 const postTrip = async(token: string, data: object) => {
     const response = await fetch(`${API_URL}trips/`, {
         method: 'POST',
@@ -75,13 +74,6 @@ const deleteTrip = async(token: string, tripUUID: string) => {
     return await response.json();
 };
 
-// const getPhoto = async(s3Key: string, tripUUID: string) => {
-//     const response = await fetch(`${API_URL}trips/s3/${s3Key}`, {
-//         method: 'GET'
-//     });
-//     return {photo: await response.json(), tripUUID: tripUUID};
-// }
-
 // UUID is user uuid
 const populateTripUsers = async(userSub: string, tripUUID: string) => {
     const response = await fetch(`${API_URL}users/id/${userSub}`, {
@@ -100,7 +92,14 @@ const populateTripUsers = async(userSub: string, tripUUID: string) => {
     return {tripUUID: tripUUID, user: basicUser};
 }
 
-const putPhoto = async (token: string, tripUUID: string, data: FormData) => {    
+const getPhotos = async(tripUUID: string) => {
+    const response = await fetch(`${API_URL}trips/${tripUUID}/picture`, {
+        method: 'GET'
+    });
+    return await response.json();
+}
+
+const putPhotos = async (token: string, tripUUID: string, data: FormData) => {    
     const response = await fetch(`${API_URL}trips/${tripUUID}/picture`, {
         method: 'PUT',
         headers: {
@@ -112,21 +111,14 @@ const putPhoto = async (token: string, tripUUID: string, data: FormData) => {
     return await response.json();
 }
 
-// const getPhoto = async(s3Key: string, tripUUID: string) => {
-//     const response = await fetch(`${API_URL}trips/s3/${s3Key}`, {
-//         method: 'GET'
-//     });
-//     return {photo: await response.json(), tripUUID: tripUUID};
-// }
-
 export default {
     getTrips,
     getTrip,
     putTrip,
     getMap,
     populateTripUsers,
-    // getPhoto,
-    putPhoto,
+    getPhotos,
+    putPhotos,
     postTrip,
     deleteTrip,
 }

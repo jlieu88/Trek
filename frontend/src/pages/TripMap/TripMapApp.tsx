@@ -1,19 +1,21 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Container, } from '@mantine/core';
+import {Button, Container, } from '@mantine/core';
 import { useSelector } from "react-redux";
-import { useParams } from 'react-router-dom';
+import {useNavigate, useParams} from 'react-router-dom';
 import MapboxTripMap from "./components/MapboxTripMap.tsx";
 import { useSocket } from "../../hooks/UseSocket.ts";
 import { TripItemWithDestination, useFetchMultipleDestinations } from "../../hooks/TripItem.tsx";
 import { Marker } from "mapbox-gl";
 import TripItemInfo from "./components/TripItemInfo.tsx";
 import { selectTrip } from '../../redux/selector/tripSelector.ts';
+import Failure from '@components/alerts/Failure.tsx';
 
 
 const TripMapApp = () => {
 
   const tripUUID = useParams().uuid as string;
   const trip = useSelector(selectTrip(tripUUID));
+  const navigate = useNavigate();
 
 
   const { itemList } = useSocket();
@@ -78,6 +80,15 @@ const TripMapApp = () => {
           {
             selectedTripItemWithDest &&
             <TripItemInfo selectedWithDest={selectedTripItemWithDest} />
+          }
+
+          {
+            !selectedTripItemWithDest &&
+              <Failure msg={
+                <>
+                  <p>Please add a trip item to begin.</p>
+                  <Button variant="filled" onClick={() => navigate(`/trip/${tripUUID}/timeline`)}>Go to Timeline Page</Button>
+                </>} />
           }
 
         </div>

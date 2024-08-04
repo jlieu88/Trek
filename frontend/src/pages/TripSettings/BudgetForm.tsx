@@ -110,8 +110,8 @@ const BudgetForm = () => {
 
     return (
         <>
-            {success && <Success msg={"Successfully Updated the Budget!"} />}
-            {success === false && <Failure msg={"Failed to Update the Budget."} />}
+            {success && <Success msg={<p>Successfully Updated the Budget!</p>} />}
+            {success === false && <Failure msg={<p>Failed to Update the Budget.</p>} />}
             <Box className={classes.spacer}>
                 <h2 className={classes.title}>Budget</h2>
                 <Box className={classes.submitButtonContainer}>

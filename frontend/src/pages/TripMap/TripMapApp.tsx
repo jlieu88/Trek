@@ -70,8 +70,8 @@ const TripMapApp = () => {
   if (trip) {
     return (
       <>
-        <div className="flex flex-col">
-          <Container h={500} className={"w-full"}>
+        <div className="w-full">
+          <Container h={500} size={"max-width"} >
             {tripMap}
           </Container>
 

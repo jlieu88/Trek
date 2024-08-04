@@ -42,7 +42,7 @@ const PeopleForm = (): JSX.Element => {
             companions.map((user, index) => (
                 <Grid.Col span={4} key={index}>
                     <ProfileBanner
-                        imgSrc={user.image}
+                        imgSrc={(user.uploadedProfilePictureURL && user.uploadedProfilePictureURL !== "") ? user.uploadedProfilePictureURL : user.image}
                         username={user.username}
                         contact={user.email}
                         funfact={user.description}

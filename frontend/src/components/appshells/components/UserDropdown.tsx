@@ -31,7 +31,7 @@ export function UserDropdown({ isNavbar = false }: UserDropdownProps) {
     const [userMenuOpened, setUserMenuOpened] = useState(false);
     const { logout } = useAuth0();
     const profile = useSelector((state: {user: {self: User}}) => state.user.self);
-
+    const imageLink = (profile.uploadedProfilePictureURL && profile.uploadedProfilePictureURL !== "") ? profile.uploadedProfilePictureURL : profile.image;
 
 
 
@@ -48,13 +48,13 @@ export function UserDropdown({ isNavbar = false }: UserDropdownProps) {
             <Menu.Target>
                 {isNavbar ? (<UnstyledButton
                     className={cx(classes.user)}>
-                    <Avatar src={profile.image} alt={profile.name} />
+                    <Avatar src={imageLink} alt={profile.name} />
                 </UnstyledButton>) :
 
                     (<UnstyledButton
                         className={cx(classes.user, { [classes.userActive]: userMenuOpened })}>
                         <Group gap={7}>
-                            <Avatar src={profile.image} alt={profile.name} radius="xl" size={30} />
+                            <Avatar src={imageLink} alt={profile.name} radius="xl" size={30} />
                             <Text fw={500} size="sm" lh={1} mr={3} className='hidden md:block'>
                                 {profile.name}
                             </Text>

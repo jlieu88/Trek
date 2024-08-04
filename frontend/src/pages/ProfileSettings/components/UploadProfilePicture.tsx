@@ -2,7 +2,7 @@ import { Paper, Avatar, Button, Modal, Title, Stack, Group, Text } from '@mantin
 import {useDispatch, useSelector} from "react-redux";
 import {useContext, useEffect} from "react";
 import {getUserAsync, putUserPictureAsync} from "../../../redux/users/thunks.ts";
-import {User} from "@trek-types/user.ts";
+import {BasicUser} from "@trek-types/user.ts";
 import {AppDispatch} from '../../../redux/store.ts';
 import {UserContext} from '../../../App.tsx';
 // import {useAuth0} from "@auth0/auth0-react";
@@ -15,6 +15,7 @@ function UploadProfilePicture() {
     // const {user} = useAuth0();
     const dispatch = useDispatch<AppDispatch>();
     const userContext = useContext(UserContext);
+    const profile = useSelector((state: {user: {self: BasicUser}}) => state.user.self);
 
     useEffect(() => {
         // const token = userContext.token;
@@ -27,9 +28,7 @@ function UploadProfilePicture() {
 
         // FIXME: token doesn't exist when reloaded on the current page
         dispatch(getUserAsync({token: userContext.token}));
-    }, [dispatch, userContext.token]);
-
-    const profile = useSelector((state: {user: {self: User}}) => state.user.self);
+    }, [dispatch, userContext.token, profile.uploadedProfilePictureURL]);
 
     // Mantine Hook for maintaining modal displayed/not displayed state
     const [opened, { open, close }] = useDisclosure(false);

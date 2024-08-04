@@ -52,8 +52,19 @@ router.post('/fetch-user', jwtCheck, async (req, res) => {
       user = await newUser.save();
       console.log("Successfully created new user")
     }
-    // return the user
-    res.json(user);
+
+    // Returning the user-uploaded image if they've uploaded their own profile picture - and the one from Auth0 if they haven't
+    let imageLink;
+    if (user["uploadedProfilePicture"]) {
+      const uploadedProfilePicture = (await S3FileModel.findById(user["uploadedProfilePicture"]));
+      imageLink = (uploadedProfilePicture !== null) ? uploadedProfilePicture["url"] : user.image;
+    }
+
+    // Returning the user to the frontend
+    res.json({
+      ...stringifyUUID(user),
+      "uploadedProfilePictureURL": imageLink,
+    });
   } catch (error) {
     console.log("Error occurred: ", error);
   }

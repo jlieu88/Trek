@@ -27,7 +27,7 @@ const TripCover = ({ tripName, tripOwner, tripMembers, photoUrl }: TripCoverProp
             console.log(data);
             setOwnerName(data.name);
             setOwnerEmail(data.email);
-            setOwnerPfp(data.image);
+            setOwnerPfp((data.uploadedProfilePictureURL && data.uploadedProfilePictureURL !== "") ? data.uploadedProfilePictureURL : data.image);
         })();
 
 

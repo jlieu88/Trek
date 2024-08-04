@@ -143,6 +143,11 @@ export const formatUsers = async (data: any): Promise<any> => {
     try {
         // Adding a "uploadedProfilePictureURL" field, mapping the value of "uploadedProfilePicture" to its corresponding URL
         if (data.hasOwnProperty("uploadedProfilePicture")) {
+            if (data["uploadedProfilePicture"] === null) {
+                // User wants to remove profile picture
+                data["uploadedProfilePictureURL"] = "";
+                return data;
+            }
             const uploadedProfilePicture: any = await S3FileModel.findById(data["uploadedProfilePicture"]);
             if (uploadedProfilePicture === null) {
                 console.error("uploadedProfilePicture for user not found: ObjectID = " + data["uploadedProfilePicture"]);

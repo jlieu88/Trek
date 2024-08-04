@@ -348,7 +348,7 @@ router.put('/:subtoken/picture', upload.single("uploadedProfilePicture"), async 
   try {
     userData = await userModel.findOneAndUpdate(
       {"sub": req.params.subtoken}, 
-      {"uploadedProfilePicture": (uploadedProfilePicture !== undefined) ? uploadedProfilePicture["_id"] : undefined},
+      {"uploadedProfilePicture": (uploadedProfilePicture !== undefined) ? uploadedProfilePicture["_id"] : null},
       {new: true}
     );
   } catch (error: any) {

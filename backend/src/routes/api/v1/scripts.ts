@@ -16,7 +16,7 @@ interface Address {
     postcode?: string,
     country?: string,
     country_code?: string,
-};
+}
 
 // Function to detect if any of the provided props in "newData" have a different value than those in "originalData"
 export const isEdited = (newData: any, originalData: any, fields: string[]): boolean => {
@@ -266,6 +266,7 @@ export async function storeAreaIfNotExists(osm_id: string, osm_type: string): Pr
                 destination_type: 'area',
                 name: area.name,
                 display_name: area.display_name,
+                countrycode: area.address?.country_code,
                 ...(timezone && {
                     timezone: timezone.iana_timezone
                 }),

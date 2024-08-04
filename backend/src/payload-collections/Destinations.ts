@@ -92,6 +92,11 @@ const Destinations: CollectionConfig = {
                     },
                 },
                 {
+                    name: 'countrycode',
+                    type: 'text',
+                    required: false
+                },
+                {
                     name: 'main_photo',
                     type: 'relationship',
                     relationTo: 'media',
@@ -136,7 +141,7 @@ const Destinations: CollectionConfig = {
         {
             path: "/upsert/osm",
             method: "post",
-            handler: async (req, res, next) => {
+            handler: async (req, res, _next) => {
                 // get the osm_id and osm_type from the request body
                 const { osm_id, osm_type } = req.body;
                 if (!osm_id || !osm_type) {

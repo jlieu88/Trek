@@ -34,9 +34,9 @@ function UserProfileCard() {
     }, [userContext, dispatch, isAuthenticated]);
 
     useEffect(() => {
-        setTwitterLink(profile.links.filter(link => link.type === "twitter")[0]?.url ?? "twitter.com/")
-        setYoutubeLink(profile.links.filter(link => link.type === "youtube")[0]?.url ?? "youtube.com/")
-        setInstagramLink(profile.links.filter(link => link.type === "instagram")[0]?.url ?? "instagram.com/")
+        setTwitterLink(profile.links?.filter(link => link.type === "twitter")[0]?.url ?? "")
+        setYoutubeLink(profile.links?.filter(link => link.type === "youtube")[0]?.url ?? "")
+        setInstagramLink(profile.links?.filter(link => link.type === "instagram")[0]?.url ?? "")
 
     }, [profile.links])
 
@@ -82,13 +82,13 @@ function UserProfileCard() {
             </Group>
 
             <Group mt="md" justify="center">
-                <ActionIcon component="a" size="lg" color="gray" variant="subtle" href={"https://" + twitterLink} aria-label="Open in a new tab" >
+                <ActionIcon component="a" size="lg" color="gray" variant="subtle" href={"https://twitter.com/" + twitterLink} >
                     <IconBrandTwitter  style={{ width: rem(18), height: rem(18) }} stroke={1.5}  />
                 </ActionIcon>
-                <ActionIcon component="a" size="lg" color="gray" variant="subtle" href={"https://" + youtubeLink} aria-label="Open in a new tab" >
+                <ActionIcon component="a" size="lg" color="gray" variant="subtle" href={"https://youtube.com/@" + youtubeLink}  >
                     <IconBrandYoutube style={{ width: rem(18), height: rem(18) }} stroke={1.5} />
                 </ActionIcon>
-                <ActionIcon component="a" size="lg" color="gray" variant="subtle" href={"https://" + instagramLink} aria-label="Open in a new tab" >
+                <ActionIcon component="a" size="lg" color="gray" variant="subtle" href={"https://instagram.com/" + instagramLink}  >
                     <IconBrandInstagram style={{ width: rem(18), height: rem(18) }} stroke={1.5} />
                 </ActionIcon>
             </Group>

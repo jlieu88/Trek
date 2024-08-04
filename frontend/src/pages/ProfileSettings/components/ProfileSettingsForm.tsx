@@ -133,26 +133,26 @@ const ProfileSettingsForm = () => {
                 <Container px={0} mb={'50px'}>
                     <Title order={4} mb={'15px'}>Link Social Accounts</Title>
                     <TextInput
-                        label="Facebook"
-                        placeholder="facebook.com/username"
+                        label="Facebook Handle"
+                        placeholder="Your Facebook Username"
                         key={form.key('facebook')}
                         {...form.getInputProps('facebook')}
                     />
                     <TextInput
-                        label="Instagram"
-                        placeholder="instagram.com/username"
+                        label="Instagram Handle"
+                        placeholder="Your Instagram Username"
                         key={form.key('instagram')}
                         {...form.getInputProps('instagram')}
                     />
                     <TextInput
-                        label="Twitter"
-                        placeholder="twitter.com/username"
+                        label="Twitter Handle"
+                        placeholder="Your Twitter Profile Name"
                         key={form.key('twitter')}
                         {...form.getInputProps('twitter')}
                     />
                     <TextInput
-                        label="YouTube"
-                        placeholder="youtube.com/username"
+                        label="YouTube Handle"
+                        placeholder="Your YouTube Channel Name"
                         key={form.key('youtube')}
                         {...form.getInputProps('youtube')}
                     />

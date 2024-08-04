@@ -30,9 +30,6 @@ const ExploreAreaApp = () => {
         document.title = `Explore ${exploreData?.destination.properties.name} | Trek`;
     }, []);
 
-    // const mapboxClient = mbxStatic({ accessToken: "REDACTED" });
-
-
     const { slug } = useParams<{ slug: string }>();
     const [exploreData, setExploreData] = useState<ExploreWithDestination | null>(null);
 

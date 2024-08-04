@@ -85,7 +85,8 @@ const populateTripUsers = async(userSub: string, tripUUID: string) => {
         sub: data.sub,
         name: data.name,
         username: data.username,
-        profilePicture: data.image,
+        image: data.image,
+        uploadedProfilePictureURL: data.uploadedProfilePictureURL,
         email: data.email,
     }
     console.log(basicUser);

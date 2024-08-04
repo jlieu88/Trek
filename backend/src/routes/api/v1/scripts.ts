@@ -114,7 +114,7 @@ export const formatTrips = async (data: any): Promise<any> => {
         }
 
         if (data.hasOwnProperty("owner")) {
-            data["ownerUser"] = await getUserData(data.owner);
+            data["ownerUser"] = await formatUsers(stringifyUUID(await getUserData(data.owner)));
         }
 
         if (data.hasOwnProperty("members")) {
@@ -122,7 +122,7 @@ export const formatTrips = async (data: any): Promise<any> => {
             for (const member of data.members) {
                 const userData = await getUserData(member);
                 if (userData) {
-                    data["nonOwnerUsers"].push(userData);
+                    data["nonOwnerUsers"].push(await formatUsers(stringifyUUID(userData)));
                 }
             }
         }
@@ -159,7 +159,7 @@ export const formatUsers = async (data: any): Promise<any> => {
 // Helper function to pull relevant user data from database for use in trips
 const getUserData = async (data: any): Promise<any> => {
     const user = await userModel.findOne({ sub: data })
-        .select('sub name username image');
+        .select('sub name username image uploadedProfilePicture');
 
     return user;
 }

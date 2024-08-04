@@ -31,7 +31,8 @@ const TripOverviewApp = () => {
 
 
     const trip = useSelector(selectTrip(tripUUID));
-    const tripMembers: BasicUser[] = (useSelector(selectTrip(tripUUID))?.nonOwnerUsers || []) as BasicUser[];
+    // const tripMembers: BasicUser[] = (useSelector(selectTrip(tripUUID))?.nonOwnerUsers || []) as BasicUser[];
+    const tripMembers: BasicUser[] = (trip?.nonOwnerUsers) ? trip.nonOwnerUsers : []; // Does the same thing as the line above
     const [modalOpened, { open: modalOpen, close: modalClose }] = useDisclosure(false);
 
     const autoplay = useRef(Autoplay({ delay: 2000 }));
@@ -74,7 +75,7 @@ const TripOverviewApp = () => {
                                 <TripCover
                                     tripName={trip.name}
                                     tripOwner={typeof trip.owner === 'string' ? trip.owner : trip.owner.sub}
-                                    tripMembers={trip.nonOwnerUsers ? [trip.ownerUser, ...trip.nonOwnerUsers] : [trip.ownerUser]}
+                                    tripMembers={trip.nonOwnerUsers ? trip.nonOwnerUsers : [trip.ownerUser]}
                                     photoUrl={trip.mainImageURL} />
 
                                 <Box pt={20} px={30}>

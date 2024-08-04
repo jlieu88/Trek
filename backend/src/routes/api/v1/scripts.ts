@@ -127,6 +127,25 @@ export const formatTrips = async (data: any): Promise<any> => {
             // Adding a field called "areasNames", which maps each area's ObjectId to its corresponding destination's name
             data["areaNames"] = await formatDestinations(data.areas);
         }
+
+        const destObjs = [];
+        const destIDs = data.dest;
+        for (const destID of destIDs) {
+            const query = {
+                '_id': {
+                    equals: destID
+                }
+            }
+            const destination = await payload.find<'destinations'>({
+                collection: 'destinations',
+                where: query
+            });
+            if ((destination.docs as any).length > 0) {
+                destObjs.push(destination.docs[0]);
+            }
+        }
+        data["destObjs"] = destObjs;
+
     } catch (error: any) {
         console.error("Error processing trip data for response: " + error);
     }
@@ -290,7 +309,7 @@ export function getOsmTypeString(osm_type: string): string {
 
 /**
  * Converts an OSM Address object to a single string for display purposes.
- * 
+ *
  * @param address The address object returned from the OSM API.
  */
 function getAddressAsString(address: Address) {
@@ -303,7 +322,7 @@ function getAddressAsString(address: Address) {
     console.log("address is ", stringifiedAddr);
 
     return stringifiedAddr;
-} 
+}
 
 
 /**

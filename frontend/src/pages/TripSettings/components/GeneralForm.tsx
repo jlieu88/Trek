@@ -11,6 +11,7 @@ import { Feature } from 'geojson';
 import { AreaMultiselect } from "@components/destination-search-boxes/AreaMultiselect";
 import { Notifications, notifications } from '@mantine/notifications';
 import ImageSubmission from "./ImageSubmission";
+import {Destination} from "@trek-types/destination.ts";
 
 
 
@@ -23,9 +24,8 @@ const GeneralForm = (): JSX.Element => {
 
     const [name, setName] = useState(trip.name);
     const [desc, setDesc] = useState(trip.desc);
-    const [dests, setDests] = useState(trip.dest);
+    const [dests, setDests] = useState<(Destination | Feature)[]>(trip.destObjs);
 
-    const [selectedDestinations, setSelectedDestinations] = useState<Feature[]>([]);
     const [dateRange, setDateRange] = useState<[Date | null, Date | null]>(
         trip.date ?
             [new Date(trip.date.start), new Date(trip.date.end)]
@@ -36,7 +36,7 @@ const GeneralForm = (): JSX.Element => {
     useEffect(() => {
         setName(trip.name);
         setDesc(trip.desc);
-        setDests(trip.dest);
+        setDests(trip.destObjs);
         setDateRange([new Date(trip.date ? trip.date.start : 0), new Date(trip.date ? trip.date.end : 0)]);
     }, [trip]);
 
@@ -45,7 +45,7 @@ const GeneralForm = (): JSX.Element => {
             ...trip,
             name: name,
             desc: desc,
-            dest: dests,
+            destObjs: dests as Destination[],
             date: {
                 start: dateRange[0] || new Date(0),
                 end: dateRange[1] || new Date(0)
@@ -100,8 +100,8 @@ const GeneralForm = (): JSX.Element => {
             <Title order={5}>Locations</Title>
 
             <AreaMultiselect
-                selectedFeatures={selectedDestinations}
-                setSelectedFeatures={setSelectedDestinations}
+                selectedFeatures={dests}
+                setSelectedFeatures={setDests}
                 pillsInputProps={{
                     w: "50%",
                     miw: "300px",

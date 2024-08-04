@@ -8,6 +8,7 @@ import { upload, tripPictureFields } from "../../../middlewares/s3";
 import cors from "cors";
 import mongoose from "mongoose";
 import { jwtDecode } from "jwt-decode";
+import {Feature} from "geojson";
 const { auth } = require('express-oauth2-jwt-bearer');
 require('dotenv').config();
 const router = express.Router();
@@ -95,8 +96,8 @@ async function returnTripIfPublic(req: Request, res: Response, next: NextFunctio
 /* GET a particular trip given UUID if authorized. */
 router.get('/:uuid', returnTripIfPublic, async function (req: Request, res: Response, _next: NextFunction) {
   // TODO: properly type this in the future
-  const payload = (req as any).auth.payload;
-  const sub = payload.sub;
+  const reqPayload = (req as any).auth.payload;
+  const sub = reqPayload.sub;
   let data = null;
   try {
     let uuid = new mongoose.Types.UUID(req.params.uuid);
@@ -143,33 +144,6 @@ router.get('/', jwtCheck, async function (req: Request, res: Response, next: Nex
   } catch (error) {
     return res.status(500).send("Error occurred: " + error);
   }
-});
-
-/* GET a particular trip given UUID if authorized. */
-router.get('/:uuid', returnTripIfPublic, async function (req: Request, res: Response, _next: NextFunction) {
-  // TODO: properly type this in the future
-  let data = null;
-  try {
-    let uuid = new mongoose.Types.UUID(req.params.uuid);
-    data = await tripModel.findById(uuid);
-
-  } catch (error: any) {
-    console.error("Error in getting trip by UUID: " + req.params.uuid);
-    console.error(error);
-    return res.status(500).send();
-  }
-
-  if (data === null) {
-    return res.status(404).send();
-  }
-
-  const payload = (req as any).auth.payload;
-  const sub = payload.sub;
-  if (data.owner !== sub && !data.members.includes(sub)) {
-    return res.status(401).send();
-  }
-
-  res.json(await formatTrips(removeFields(data, ["trip_items", "__v"])));
 });
 
 /* GET a particular trip's itinerary information (ie. trip_items) given UUID if authorized. */
@@ -569,6 +543,19 @@ router.put('/:uuid', jwtCheck, async function (req: Request, res: Response, _nex
   //   (req.body["areas"] as any[]).map(area => storeAreaIfNotExists(area["OsmId"], area["OsmType"])
   // ));
 
+  console.log(req.body["destObjs"]);
+  const newDests: string[] = [];
+  for (const featureOrDest of req.body["destObjs"]) {
+    if ('_id' in featureOrDest) {
+      newDests.push(featureOrDest._id);
+    } else {
+      const feature = featureOrDest as Feature;
+      newDests.push(await storeAreaIfNotExists(feature.properties?.osm_id as string, feature.properties?.osm_type as string) as string);
+    }
+  }
+  delete req.body["destObjs"];
+  console.log(newDests);
+
   // Updating the trip in the database
   tripData = new tripModel({
     date: {
@@ -577,6 +564,7 @@ router.put('/:uuid', jwtCheck, async function (req: Request, res: Response, _nex
     },
     ...tripData,
     ...req.body,
+    dest: newDests,
     // WARNING: This breaks the endpoint since areas is sent as an array of object IDs
     // areas: areas.map(OsmId => new mongoose.Types.ObjectId(OsmId))
   });

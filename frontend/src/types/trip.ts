@@ -17,6 +17,7 @@ export interface BasicTrip {
 
 export interface Trip extends BasicTrip {
     dest: string[],
+    destObjs: Destination[];
     budget: TripBudget,
     /** @deprecated expenditures are to be deprecated, use TripBudget */
     expenditures: Expenditure[],

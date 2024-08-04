@@ -31,6 +31,7 @@ const emptyTrip: Trip = {
     date: {end: new Date(0), start: new Date(0)},
     desc: "",
     dest: [],
+    destObjs: [],
     areas: [],
     areaNames: [],
     // destination: "",

@@ -59,8 +59,8 @@ export const AreaMultiselect = ({ selectedFeatures, setSelectedFeatures, pillsIn
     };
 
     const values = selectedFeatures.map((feature, index) => (
-        <Pill key={index} withRemoveButton onRemove={() => handleValueRemove(String(feature.id))}>
-            {getCountryFlagEmoji(feature.properties?.countrycode)} {feature.properties?.name}
+        <Pill key={index} withRemoveButton onRemove={() => handleValueRemove(String(feature.properties?.osm_id))}>
+            {getCountryFlagEmoji(feature.properties?.countrycode ?? "")} {feature.properties?.name}
         </Pill>
     ));
 

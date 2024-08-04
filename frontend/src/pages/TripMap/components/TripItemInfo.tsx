@@ -1,7 +1,7 @@
 import {Tabs} from "@mantine/core";
 import {IconBus, IconClock, IconMapPin, IconNotebook, IconReceipt} from "@tabler/icons-react";
 import {RichTextEditor} from "@mantine/tiptap";
-import {useEffect, useMemo, useState} from "react";
+import {useContext, useEffect, useMemo, useState} from "react";
 import {HocuspocusProvider} from "@hocuspocus/provider";
 import {useEditor} from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
@@ -11,6 +11,8 @@ import {TripItemWithDestination} from "src/hooks/TripItem";
 import "./TripItemInfo.css";
 import {useSelector} from "react-redux";
 import {User} from "src/interfaces";
+import {UserContext} from "../../../App.tsx";
+import {useParams} from "react-router-dom";
 
 
 
@@ -24,11 +26,18 @@ const TripItemInfo = ({selectedWithDest}: {selectedWithDest: TripItemWithDestina
     const item = selectedWithDest.tripItem;
     const dest = selectedWithDest.destination;
 
-    const provider = useMemo(() => new HocuspocusProvider({
+    const userContext = useContext(UserContext);
+    const tripId = useParams().uuid;
+
+    const provider = useMemo(() => {console.log("trying token", userContext.token); return new HocuspocusProvider({
         name: item?.key ?? "",
         url: `${uri}/collaboration`,
-        connect: true 
-    }), [item]);
+        connect: true,
+        token: userContext.token,
+        parameters: {
+            id: tripId
+        }
+    })}, [item, userContext.token]);
 
     const editor = useEditor({
         extensions: [

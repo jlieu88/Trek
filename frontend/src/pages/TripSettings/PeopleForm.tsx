@@ -116,8 +116,8 @@ const ShareTripModal = (): JSX.Element => {
 
     return (
         <>
-            {success && <Success msg="Successfully Updated Members!" />}
-            {success === false && <Failure msg="Something went wrong..." />}
+            {success && <Success msg={<p>Successfully Updated Members!</p>} />}
+            {success === false && <Failure msg={<p>Something went wrong...</p>} />}
             <Modal opened={opened} onClose={close} title="Share Trip" centered>
                 <Box style={{ padding: "0em 1em" }}>
                     <TagsInput

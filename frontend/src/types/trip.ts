@@ -41,6 +41,7 @@ export interface Trip extends BasicTrip {
     areas: Area[],
     /** @deprecated areaNames is deprecated, use areas */
     areaNames: string[],
+    private: boolean,
 }
 
 export interface TripBudget {

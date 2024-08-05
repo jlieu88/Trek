@@ -560,7 +560,7 @@ router.put('/:uuid', jwtCheck, async function (req: Request, res: Response, _nex
   }
 
   // Removing the "trip_items", "owner", and other unchanged fields before responding with the trip data
-  res.json(await formatTrips(removeFields(tripData, ["private", "trip_items", "__v"])));
+  res.json(await formatTrips(removeFields(tripData, ["trip_items", "__v"])));
 });
 
 /* DELETE a trip's information given uuid and if authorized. */

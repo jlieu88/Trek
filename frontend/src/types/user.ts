@@ -5,7 +5,7 @@ export interface PublicUser {
     /** UUID */
     _id: string;
     username: string;
-    profilePicture: string;
+    image: string;
 
 }
 

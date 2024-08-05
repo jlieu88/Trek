@@ -57,7 +57,7 @@ router.get('/', jwtCheck, async function (req: Request, res: Response, next: Nex
     const tripUUIDS: string[] = user?.trips ?? [];
     const basicTrips = [];
     for (const uuid of tripUUIDS) {
-      const trip = stringifyUUID(await tripModel.findById(uuid, 'name mainImage photos desc'));
+      const trip = stringifyUUID(await tripModel.findById(uuid, 'name mainImage photos desc members owner'));
       if (trip) basicTrips.push(await formatTrips(trip));
     }
 

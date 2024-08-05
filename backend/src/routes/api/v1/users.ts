@@ -57,13 +57,13 @@ router.post('/fetch-user', jwtCheck, async (req, res) => {
         let defaultClient = SibApiV3Sdk.ApiClient.instance;
 
         let apiKey = defaultClient.authentications['api-key'];
-        apiKey.apiKey = 'REDACTED';
+        apiKey.apiKey = process.env.BREVO_API_KEY;
 
         let apiInstance = new SibApiV3Sdk.ContactsApi();
 
         let createContact = new SibApiV3Sdk.CreateContact();
 
-        createContact.email = 'matthewkanguni@gmail.com';
+        createContact.email = req.body.email;
         createContact.listIds = [5, 6, 8];
         createContact.updateEnabled = true;
 
@@ -283,7 +283,7 @@ router.post('/', async function (req: Request, res: Response, _next: NextFunctio
 router.put('/:subtoken/settings', async function (req: Request, res: Response, _next: NextFunction) {
   let data = null;
   try {
-    data = await userModel.findOne({ "sub": req.params.subtoken }, "settings");
+    data = await userModel.findOne({ "sub": req.params.subtoken }, ["settings", "email"]);
   } catch (error: any) {
     console.error(error);
     return res.status(500).send();
@@ -304,8 +304,10 @@ router.put('/:subtoken/settings', async function (req: Request, res: Response, _
     const SibApiV3Sdk = require('sib-api-v3-sdk');
     let defaultClient = SibApiV3Sdk.ApiClient.instance;
     let apiKey = defaultClient.authentications['api-key'];
-    apiKey.apiKey = 'REDACTED';
+    apiKey.apiKey = process.env.BREVO_API_KEY;
     let apiInstance = new SibApiV3Sdk.ContactsApi();
+
+    const email = data["email"];
 
     // if accountLimitedDeals is edited
     if (!isEqual(req.body.accountLimitedDeals, data["settings"].accountLimitedDeals)) {
@@ -313,21 +315,21 @@ router.put('/:subtoken/settings', async function (req: Request, res: Response, _
       if (req.body.accountLimitedDeals) {
 
         let contactEmails = new SibApiV3Sdk.AddContactToList();
-        contactEmails.emails = ["matthewkanguni@gmail.com"];
+        contactEmails.emails = [email];
         apiInstance.addContactToList(5, contactEmails).then(function (data: any) {
           // nice!
         }, function (error: Error) {
-          throw new Error("Error adding contact to limited deals list");
+          // throw new Error("Error adding contact to limited deals list");
         });
 
       } else {
         // edited to be false then remove it
         let contactEmails = new SibApiV3Sdk.RemoveContactFromList();
-        contactEmails.emails = ["matthewkanguni@gmail.com"];
+        contactEmails.emails = [email];
         apiInstance.removeContactFromList(5, contactEmails).then(function (data: any) {
           // nice!
         }, function (error: Error) {
-          throw new Error("Error removing contact from limited deals list");
+          // throw new Error("Error removing contact from limited deals list");
         });
       }
     }
@@ -338,21 +340,21 @@ router.put('/:subtoken/settings', async function (req: Request, res: Response, _
       if (req.body.accountNewsletterNotifications) {
 
         let contactEmails = new SibApiV3Sdk.AddContactToList();
-        contactEmails.emails = ["matthewkanguni@gmail.com"];
+        contactEmails.emails = [email];
         apiInstance.addContactToList(6, contactEmails).then(function (data: any) {
           // nice!
         }, function (error: Error) {
-          throw new Error("Error adding contact to newsletter list");
+          // throw new Error("Error adding contact to newsletter list");
         });
 
       } else {
         // edited to be false then remove it
         let contactEmails = new SibApiV3Sdk.RemoveContactFromList();
-        contactEmails.emails = ["matthewkanguni@gmail.com"];
+        contactEmails.emails = [email];
         apiInstance.removeContactFromList(6, contactEmails).then(function (data: any) {
           // nice!
         }, function (error: Error) {
-          throw new Error("Error removing contact from newsletter list");
+          // throw new Error("Error removing contact from newsletter list");
         });
       }
     }

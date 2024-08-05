@@ -80,6 +80,7 @@ function App() {
         autoConnect: true,
         authHeaders: { Authorization: "Bearer " + userContext.token },
         clientId: clientId,
+        logLevel: 0 // Logging of authorization issues disabled
     }), [userContext.token]);
 
     const spaces = useMemo(() => new Spaces(client), [client]);

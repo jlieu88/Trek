@@ -67,7 +67,7 @@ const MapboxTripMap = ({markers, callback}: {markers: Array<{marker: Marker, key
     }, [markers]);
 
     return (
-        <div ref={mapContainer} className="w-full h-full">Map is loading...</div>
+        <div ref={mapContainer} className="w-full h-full" />
     );
 };
 

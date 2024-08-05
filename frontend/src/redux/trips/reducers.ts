@@ -29,7 +29,6 @@ const emptyTrip: Trip = {
         /** @deprecated Use tripMemberSummary */
         tripMemberPayments: []
     },
-    date: {end: new Date(0), start: new Date(0)},
     desc: "",
     dest: [],
     destObjs: [],

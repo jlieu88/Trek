@@ -539,8 +539,10 @@ router.put('/:uuid', jwtCheck, async function (req: Request, res: Response, _nex
   delete req.body["destObjs"];
   console.log(newDests);
 
+
+
   // Updating the trip in the database
-  tripData = new tripModel({
+  tripData = {
     date: {
       start: new Date(req.body.date.start * 1000),
       end: new Date(req.body.date.end * 1000)
@@ -550,17 +552,20 @@ router.put('/:uuid', jwtCheck, async function (req: Request, res: Response, _nex
     dest: newDests,
     // WARNING: This breaks the endpoint since areas is sent as an array of object IDs
     // areas: areas.map(OsmId => new mongoose.Types.ObjectId(OsmId))
-  });
+  };
   tripData.isNew = false;
+  delete tripData["_id"];
+
   try {
-    await tripData.save();
+    // await tripData.save();
+    tripData = await tripModel.findByIdAndUpdate(req.params.uuid, tripData, {new: true});
   } catch (error: any) {
     console.error(error);
     return res.status(400).send();
   }
 
   // Removing the "trip_items", "owner", and other unchanged fields before responding with the trip data
-  res.json(await formatTrips(removeFields(tripData, ["private", "trip_items", "__v"])));
+  res.json(await formatTrips(removeFields(tripData, ["trip_items", "__v"])));
 });
 
 /* DELETE a trip's information given uuid and if authorized. */

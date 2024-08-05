@@ -19,11 +19,14 @@ import { getTripAsync } from "../../redux/trips/thunks.ts";
 import { AppDispatch } from "../../redux/store.ts";
 import { Trip } from "@trek-types/trip.ts";
 import { UserContext } from "../../App.tsx";
+import {useParams} from "react-router-dom";
 
 const TripOverviewApp = () => {
     const dispatch = useDispatch<AppDispatch>();
     const userContext = useContext(UserContext);
     const trip = useSelector((state: {trip: {current: Trip}}) => state.trip.current);
+    const tripUUID = useParams().uuid as string;
+
 
     /** Set Page Title To "Trip Overview" */
     useEffect(() => {
@@ -31,8 +34,11 @@ const TripOverviewApp = () => {
     }, []);
     
     useEffect(() => {
-        dispatch(getTripAsync({uuid: trip._id, token: userContext.token}));
-    }, []);
+        if (trip && trip._id === tripUUID) {
+            return;
+        }
+        dispatch(getTripAsync({uuid: tripUUID, token: userContext.token}));
+    }, [userContext.token, dispatch]);
 
     const tripMembers: BasicUser[] = (trip?.nonOwnerUsers) ? trip.nonOwnerUsers : [];
     const [modalOpened, { open: modalOpen, close: modalClose }] = useDisclosure(false);
@@ -66,7 +72,6 @@ const TripOverviewApp = () => {
             </Timeline.Item>
         ));
 
-        if (trip.owner != "") {
             return (
                 <>
                     <Grid m={0} p={0} align="stretch">
@@ -185,11 +190,6 @@ const TripOverviewApp = () => {
                 </>
             );
 
-        } else {
-            return (
-                <div className="flex h-screen items-center justify-center text-center text-7xl font-bold text-red-800">Either you are not authenticated, or this trip is private!</div>
-            );
-        }
     } else {
         console.log("Trip does not exist");
     }

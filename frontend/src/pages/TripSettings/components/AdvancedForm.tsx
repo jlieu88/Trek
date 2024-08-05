@@ -24,9 +24,11 @@ const AdvancedForm = (): JSX.Element => {
     const trip = useSelector((state: { trip: { current: Trip } }) => state.trip.current);
 
     const [selectedCurrency, setSelectedCurrency] = useState("CAD");
+    const [isPrivate, setIsPrivate] = useState(trip.private);
 
     useEffect(() => {
         setSelectedCurrency(trip.budget.baseCurrency);
+        setIsPrivate(trip.private);
     }, [trip])
 
     function handleSubmit() {
@@ -36,7 +38,7 @@ const AdvancedForm = (): JSX.Element => {
                 ...trip.budget,
                 baseCurrency: selectedCurrency
             },
-
+            private: isPrivate,
         }
         dispatch(putTripAsync({ uuid: trip._id, token: token, trip: toPut })).unwrap()
             .then(() => {
@@ -118,6 +120,12 @@ const AdvancedForm = (): JSX.Element => {
                 miw="300px"
                 maw="700px"
                 allowDeselect={false}
+                value={isPrivate ? 'Private': 'Public'}
+                onChange={(val) => {
+                    val === 'Private'
+                        ? setIsPrivate(true)
+                        : setIsPrivate(false);
+                }}
                 data={['Private', 'Public']} />
         </Group>
 

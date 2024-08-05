@@ -165,12 +165,11 @@ const ProfileSettingsForm = () => {
 
                 </Container>
 
-                <Group justify="flex-end" mt="md">
+                <Group justify="flex-end" mt="md" className="flex justify-center items-center align-center">
+                    {success && <Success />}
+                    {success === false && <Failure />}
                     <Button type="submit">Submit</Button>
                 </Group>
-                
-                {success && <Success />}
-                {success === false && <Failure />}
             </form>
 
         </>

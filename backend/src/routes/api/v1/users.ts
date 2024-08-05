@@ -266,11 +266,6 @@ router.put('/:subtoken/settings', async function (req: Request, res: Response, _
     return res.status(404).send();
   }
 
-  /** @deprecated */
-  // Checking if the provided list of settings has any differences to the list in the database
-  // if (!isEdited(req.body, data["settings"], ["accountLimitedDeals", "accountNewsletterNotifications", "privateAccount"])) {
-  //   return res.status(304).send();
-  // }
 
   data["settings"] = { ...data["settings"], ...req.body };
   try {
@@ -305,11 +300,6 @@ router.put('/:sub/experience', async function (req: Request, res: Response, _nex
     return res.status(404).send();
   }
   
-  /** @deprecated */
-  // Checking if the provided list of settings has any differences to the list in the database
-  // if (!isEdited(req.body, data["experience"], Object.keys(req.body))) {
-  //   return res.status(304).send();
-  // }
 
   data["experience"] = { ...data["experience"], ...req.body };
   try {
@@ -378,11 +368,6 @@ router.put('/:subtoken', async function(req: Request, res: Response, next: NextF
 
   let userData = data;
   
-  /** @deprecated */
-  // Checking if the provided list of user data has any differences to the list in the database
-  // if (!isEdited(req.body, userData, ["name", "email", "description", "links", "interests", "home", "currentlyAt", "trips"])) {
-  //   return res.status(304).send();
-  // }
 
   // Updating various fields in the user data obtained from the database
   userData = new userModel({ ...userData, ...req.body });

@@ -23,7 +23,7 @@ export interface Trip extends BasicTrip {
     budget: TripBudget,
     /** @deprecated expenditures are to be deprecated, use TripBudget */
     expenditures: Expenditure[],
-    date: { start: Date, end: Date },
+    date?: { start: Date, end: Date },
     todo: string[],
     image: string,
     url: string,

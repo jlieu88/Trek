@@ -23,10 +23,12 @@ const TripCover = ({ tripName, tripOwner, tripMembers, photoUrl }: TripCoverProp
             const response = await fetch(`${uri}/api/v1/users/id/${tripOwner}`, {
                 method:"GET",
             }  );
-            const data = await response.json();
-            setOwnerName(data.name);
-            setOwnerEmail(data.email);
-            setOwnerPfp((data.uploadedProfilePictureURL && data.uploadedProfilePictureURL !== "") ? data.uploadedProfilePictureURL : data.image);
+            if (response.ok) {
+                const data = await response.json();
+                setOwnerName(data.name);
+                setOwnerEmail(data.email);
+                setOwnerPfp((data.uploadedProfilePictureURL && data.uploadedProfilePictureURL !== "") ? data.uploadedProfilePictureURL : data.image);
+            }
         })();
 
 

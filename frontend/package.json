@@ -16,6 +16,7 @@
     "@hello-pangea/dnd": "^16.6.0",
     "@heroicons/react": "^2.1.5",
     "@hocuspocus/provider": "^2.13.5",
+    "@karmaniverous/serify-deserify": "^2.0.9",
     "@mantine/carousel": "^7.10.1",
     "@mantine/charts": "^7.10.1",
     "@mantine/code-highlight": "^7.10.1",

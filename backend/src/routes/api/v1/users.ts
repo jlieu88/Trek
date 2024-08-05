@@ -66,6 +66,9 @@ router.post('/fetch-user', jwtCheck, async (req, res) => {
         createContact.email = req.body.email;
         createContact.listIds = [5, 6, 8];
         createContact.updateEnabled = true;
+        createContact.attributes = {
+          "NAME": req.body.name,
+        }
 
         apiInstance.createContact(createContact).then(function (data: any) {
           // nice!

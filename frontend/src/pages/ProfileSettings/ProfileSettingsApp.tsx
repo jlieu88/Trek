@@ -1,6 +1,6 @@
 import {useEffect} from 'react';
 import { Flex, Stack, Title } from '@mantine/core';
-import ProfileCompletionCard from './components/ProfileCompletionCard';
+// import ProfileCompletionCard from './components/ProfileCompletionCard';
 import ProfileSettingsForm from './components/ProfileSettingsForm';
 import UploadProfilePicture from './components/UploadProfilePicture';
 // import { useAuth0 } from '@auth0/auth0-react';
@@ -10,7 +10,7 @@ const ProfileSettingsApp = () => {
     /** Set Page Title To "Profile Settings" */
     useEffect(() => {
         document.title = "Profile Settings";
-      }, []);
+    }, []);
 
 
     return (
@@ -34,7 +34,7 @@ const ProfileSettingsApp = () => {
             >
                 <Title order={2}>Profile Settings</Title>
 
-                <ProfileCompletionCard />
+                {/* <ProfileCompletionCard /> */}
 
                 <Flex
                     justify="flex-end"

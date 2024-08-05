@@ -6,11 +6,14 @@ import {getAuthdUserAsync, putUserAsync} from "../../../redux/users/thunks.ts";
 import {User} from "@trek-types/user.ts";
 import {AppDispatch} from '../../../redux/store.ts';
 import {useAuth0} from "@auth0/auth0-react";
+import Success from '@components/alerts/Success.tsx';
+import Failure from '@components/alerts/Failure.tsx';
 
 const ProfileSettingsForm = () => {
     const dispatch = useDispatch<AppDispatch>();
     const {user, getAccessTokenSilently, isAuthenticated} = useAuth0()
     const [subtoken, setSubToken] = useState("");
+    const [success, setSuccess] = useState<boolean|null>(null);
     if (user && user.sub && subtoken !== user.sub) {
         setSubToken(user?.sub);
     }
@@ -82,7 +85,10 @@ const ProfileSettingsForm = () => {
         if (values.instagram.trim() !== '') links.push({ type: 'instagram', url: values.instagram});
         if (values.twitter.trim() !== '') links.push({ type: 'twitter', url: values.twitter});
         if (values.youtube.trim() !== '') links.push({ type: 'youtube', url: values.youtube});
-        dispatch(putUserAsync({...profile, sub: sub, name:values.name, home:values.home, currentlyAt:values.currentlyAt, description:values.bio, links:links, interests:interests}));
+        setSuccess(null);
+        dispatch(putUserAsync({...profile, sub: sub, name:values.name, home:values.home, currentlyAt:values.currentlyAt, description:values.bio, links:links, interests:interests})).unwrap()
+            .then(() => setSuccess(true))
+            .catch(() => setSuccess(false));
     }
 
     return (
@@ -159,14 +165,12 @@ const ProfileSettingsForm = () => {
 
                 </Container>
 
-
-
-                <Group justify="flex-end" mt="md">
+                <Group justify="flex-end" mt="md" className="flex justify-center items-center align-center">
+                    {success && <Success />}
+                    {success === false && <Failure />}
                     <Button type="submit">Submit</Button>
                 </Group>
             </form>
-
-
 
         </>
     )

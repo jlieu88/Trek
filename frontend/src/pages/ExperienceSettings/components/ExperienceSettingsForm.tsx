@@ -155,6 +155,7 @@ const ExperienceSettingsForm = () => {
     }
     return (
         <>
+            <Box mt="lg"></Box>
             {success && <Success />}
             {success === false && <Failure />}
             <form onSubmit={form.onSubmit(handleSubmit)}>

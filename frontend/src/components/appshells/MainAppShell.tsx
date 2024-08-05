@@ -1,6 +1,6 @@
 import { AppShell, Container, Group, Image, Space } from '@mantine/core';
 import { useHeadroom } from '@mantine/hooks';
-import TrekLogo from '../../assets/Trek.svg';
+import TrekLogo from '../../assets/Trek-Dark.svg';
 import { Outlet } from 'react-router';
 import { UserDropdown } from './components/UserDropdown.tsx';
 import { Link } from 'react-router-dom';

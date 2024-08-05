@@ -73,6 +73,7 @@ const LandingPageTitle = () => {
 
     return (
         <div className="w-full">
+
             <motion.section
                 variants={container}
                 initial="hidden"
@@ -80,24 +81,58 @@ const LandingPageTitle = () => {
                 className="flex flex-col items-center justify-center text-[#004015] gap-2"
             >
                 <div className="flex items-center">
-                    <motion.p variants={leftItem} className="text-[70px] font-semibold font-lexend">Travel</motion.p>
-                    <motion.span variants={topItem} className="inline-flex items-center text-[#7AEA9F] ml-4">
-                        <IconRoute strokeWidth={2} size={60} />
+                    <motion.p
+                        variants={leftItem}
+                        className="text-[70px] font-semibold font-lexend"
+                    >
+                        Travel
+                    </motion.p>
+                    <motion.span
+                        variants={topItem}
+                        className="inline-flex items-center text-[#7AEA9F] ml-4"
+                    >
+                        <IconRoute strokeWidth={2} size={40} />
                     </motion.span>
-                    <motion.p variants={leftItem} className="font-semibold font-lexend text-[70px] ml-4">the Way</motion.p>
+                    <motion.p
+                        variants={leftItem}
+                        className="font-semibold font-lexend text-[50px] sm:text-[70px] ml-4"
+                    >
+                        the Way
+                    </motion.p>
                 </div>
                 <div className="flex items-center -mt-8">
-                    <motion.p variants={rightItem} className="font-semibold font-lexend text-[70px]">You Want</motion.p>
-                    <motion.span variants={diagnalItem} className="inline-flex items-center text-[#7AEA9F] ml-2">
-                        <IconPointer strokeWidth={2} size={60} />
+                    <motion.p
+                        variants={rightItem}
+                        className="font-semibold font-lexend text-[50px] sm:text-[70px]"
+                    >
+                        You Want
+                    </motion.p>
+                    <motion.span
+                        variants={diagnalItem}
+                        className="inline-flex items-center text-[#7AEA9F] ml-2"
+                    >
+                        <IconPointer strokeWidth={2} size={40} />
                     </motion.span>
                 </div>
                 <div className="flex items-center -mt-8">
-                    <motion.span variants={bottomRotateItem} className="inline-flex items-center text-[#7AEA9F]">
-                        <IconSparkles strokeWidth={2} size={60} />
+                    <motion.span
+                        variants={bottomRotateItem}
+                        className="inline-flex items-center text-[#7AEA9F]"
+                    >
+                        <IconSparkles strokeWidth={2} size={40} />
                     </motion.span>
-                    <motion.p variants={leftItem} className="font-semibold font-lexend text-[70px] ml-2">with</motion.p>
-                    <motion.p variants={leftItem} className="font-medium font-poetsen text-[70px] ml-4">Trek</motion.p>
+                    <motion.p
+                        variants={leftItem}
+                        className="font-semibold font-lexend text-[50px] sm:text-[70px] ml-2"
+                    >
+                        with
+                    </motion.p>
+                    <motion.p
+                        variants={leftItem}
+                        className="font-medium font-poetsen text-[50px] sm:text-[70px] ml-4"
+                    >
+                        Trek
+                    </motion.p>
                 </div>
             </motion.section>
         </div>

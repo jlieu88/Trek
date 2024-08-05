@@ -5,7 +5,7 @@ import { IconChecklist, IconSettings, IconMap, IconClock, IconHome2, IconListChe
 import mobileClasses from './NavbarSimple.module.css';
 import { Link } from 'react-router-dom';
 import { UserDropdown } from './components/UserDropdown';
-import TrekLogo from '@assets/Trek.svg';
+import TrekLogo from '@assets/Trek-Dark.svg';
 import { useParams } from 'react-router-dom';
 import { useAuth0 } from "@auth0/auth0-react";
 import LoginButton from "../LoginButton";
@@ -142,7 +142,7 @@ const TripAppShell = () => {
                             </Box>
                         </AppShell.Section>
 
-                        <AppShell.Section visibleFrom='sm' p={0}>
+                        <AppShell.Section visibleFrom='sm' p={10}>
 
                             <Center>
                                 <UserDropdown isNavbar />

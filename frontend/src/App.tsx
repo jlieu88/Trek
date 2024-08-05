@@ -33,11 +33,12 @@ import { nanoid } from "@reduxjs/toolkit";
 import { Realtime } from "ably";
 import Spaces from "@ably/spaces";
 import { SpacesProvider } from "@ably/spaces/react";
-import '@mantine/notifications/styles.css';
-import TripTodoApp from "./pages/TripTodo/TripTodoApp.tsx";
+import LegalPagesApp from "./pages/LegalPages/LegalPagesApp.tsx";
 
 const theme = createTheme({
-
+    defaultRadius: "xl",
+    primaryColor: "teal",
+    fontFamily: "Lexend, sans-serif",
 });
 
 const uri = import.meta.env.PROD ? window.location.origin : "http://localhost:3000";
@@ -97,6 +98,10 @@ function App() {
                                     {/** Explore Destination Page Preview */}
                                     <Route path="/explore/:id/preview" element={<ExploreAreaPreviewApp />} />
                                     <Route path="/unauthorized" element={<Error401App />} />
+                                    {/** Legal Pages */}
+                                    <Route path="/legal/terms" element={<LegalPagesApp id={"terms"} />} />
+                                    <Route path="/legal/privacy" element={<LegalPagesApp id={"privacy"} />} />
+                                    <Route path="/legal/copyright" element={<LegalPagesApp id={"copyright"} />} />
                                 </Route>
 
                                     /** Trip App Pages */
@@ -108,7 +113,6 @@ function App() {
                                         <Route path="timeline" element={<TripTimelineApp />} />
                                     </Route>
                                     <Route path="overview" element={<TripOverviewApp />} />
-                                    <Route path="todo" element={<TripTodoApp />} />
                                     <Route index element={<Navigate to="overview" replace />} />
 
                                 </Route>

@@ -1,5 +1,5 @@
 import {Tabs} from "@mantine/core";
-import {IconBus, IconClock, IconMapPin, IconNotebook, IconReceipt} from "@tabler/icons-react";
+import {IconClock, IconMapPin, IconNotebook} from "@tabler/icons-react";
 import {RichTextEditor} from "@mantine/tiptap";
 import {useContext, useEffect, useMemo, useState} from "react";
 import {HocuspocusProvider} from "@hocuspocus/provider";
@@ -68,12 +68,6 @@ const TripItemInfo = ({selectedWithDest}: {selectedWithDest: TripItemWithDestina
                     <Tabs.Tab value="schedule" leftSection={<IconClock/>}>
                         Schedule
                     </Tabs.Tab>
-                    <Tabs.Tab value="budget" leftSection={<IconReceipt/>}>
-                        Budget
-                    </Tabs.Tab>
-                    <Tabs.Tab value="transport" leftSection={<IconBus/>}>
-                        Transportation
-                    </Tabs.Tab>
                     <Tabs.Tab value="notes" leftSection={<IconNotebook/>}>
                         Notes
                     </Tabs.Tab>
@@ -93,16 +87,6 @@ const TripItemInfo = ({selectedWithDest}: {selectedWithDest: TripItemWithDestina
                                 <span><b>To:</b> {(item.date.end).toUTCString()}</span>
                             </>
                         }
-                    </Tabs.Panel>
-                    <Tabs.Panel value="budget" className="py-2">
-                        <h1 className="font-bold text-2xl py-2">Budget</h1>
-                        <span><b>Your Expenditures: $5</b></span>
-                        <br/>
-                        <span>Total Expenditures: $25</span>
-                    </Tabs.Panel>
-                    <Tabs.Panel value="transport" className="py-2">
-                        <h1 className="font-bold text-2xl py-2">Transportation</h1>
-                        <p>This feature is coming soon!</p>
                     </Tabs.Panel>
                     <Tabs.Panel value="notes" className="py-2">
                         <h1 className="font-bold text-2xl">Notes</h1>

@@ -141,7 +141,7 @@ const TripAppShell = () => {
                             </Box>
                         </AppShell.Section>
 
-                        <AppShell.Section visibleFrom='sm' p={0}>
+                        <AppShell.Section visibleFrom='sm' p={10}>
 
                             <Center>
                                 <UserDropdown isNavbar />

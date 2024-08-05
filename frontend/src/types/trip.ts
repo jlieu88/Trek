@@ -1,4 +1,4 @@
-import { Area, Destination } from "./destination";
+import { Area, Destination, SimpleDestination } from "./destination";
 import { BasicUser } from "./user";
 import { UserUploadedImage } from "./userUploadedImage";
 
@@ -19,7 +19,7 @@ export interface BasicTrip {
 
 export interface Trip extends BasicTrip {
     dest: string[],
-    destObjs: Destination[];
+    destObjs: SimpleDestination[];
     budget: TripBudget,
     /** @deprecated expenditures are to be deprecated, use TripBudget */
     expenditures: Expenditure[],
@@ -44,6 +44,7 @@ export interface Trip extends BasicTrip {
     /** @deprecated areaNames is deprecated, use areas */
     areaNames: string[],
     private: boolean,
+    startObj?: SimpleDestination,
 }
 
 export interface TripBudget {

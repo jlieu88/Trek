@@ -54,7 +54,7 @@ const emptyTrip: Trip = {
     trip_items: [],
     mainImageURL: "",
     photoURLs: [],
-    private: true
+    private: true,
 };
 
 const INITIAL_STATE = {

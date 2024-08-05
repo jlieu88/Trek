@@ -213,19 +213,6 @@ router.post('/', [upload.single("mainImage"), jwtCheck], async function (req: Re
       });
     }
 
-
-    const startLoc = {
-      item_type: "destinations",
-      item_id: startLocationId,
-      key: new mongoose.Types.UUID()
-    };
-
-    const endLoc = {
-      item_type: "destinations",
-      item_id: destinationLocationId,
-      key: new mongoose.Types.UUID()
-    };
-
     data = await tripModel.create({
       "_id": uuid,
       "owner": sub,
@@ -244,7 +231,8 @@ router.post('/', [upload.single("mainImage"), jwtCheck], async function (req: Re
         tripTotalPayments: 0,
         tripMemberPayments: []
       },
-      "trip_items": [startLoc, endLoc],
+      "dest": [destinationLocationId],
+      "trip_items": [],
     });
 
     const ownerTrips = (await userModel.findOne({ "sub": sub }))?.trips;

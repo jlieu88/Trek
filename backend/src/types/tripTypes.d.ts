@@ -77,7 +77,8 @@ export interface Trip extends Document {
     trip_items: Array<TripItemInterface>,
     map: MapInterface,
     // TODO decide with team what to do, current s3 file keys
-    photos: Array<string>
+    photos: Array<string>,
+    startLocation: string
 }
 
 export interface Location extends Document {

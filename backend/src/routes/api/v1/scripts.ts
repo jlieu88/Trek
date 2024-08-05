@@ -132,23 +132,39 @@ export const formatTrips = async (data: any): Promise<any> => {
             data["areaNames"] = await formatDestinations(data.areas);
         }
 
+
+        // Fetching destinations from their ideas to return
         const destObjs = [];
         const destIDs = data.dest;
         for (const destID of destIDs) {
             const query = {
                 '_id': {
                     equals: destID
-                }
+                },
             }
             const destination = await payload.find<'destinations'>({
                 collection: 'destinations',
-                where: query
+                where: query,
+                depth: 4
             });
             if ((destination.docs as any).length > 0) {
                 destObjs.push(destination.docs[0]);
             }
         }
         data["destObjs"] = destObjs;
+
+        // Fetching starting location as a destination
+        const startDestQuery = await payload.find<'destinations'>({
+            collection: 'destinations',
+            where: {
+                '_id': {
+                    equals: data.start
+                }
+            }
+        });
+        if (((startDestQuery.docs) as any).length > 0) {
+            data["startObj"] = startDestQuery.docs[0];
+        }
 
     } catch (error: any) {
         console.error("Error processing trip data for response: " + error);
@@ -226,7 +242,7 @@ export async function storeAreaIfNotExists(osm_id: string, osm_type: string): Pr
                     equals: osm_id
                 },
                 'properties.osm_type': {
-                    equals: osm_type
+                    equals: osm_type.toLowerCase()
                 }
             }
         ]

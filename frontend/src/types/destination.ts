@@ -24,12 +24,12 @@ export interface Destination extends Feature<Point> {
     properties: TrekGeoJSONProperties;
 }
 
-// export interface Destination {
-//     id: string;
-//     type: 'Feature';
-//     geometry: [number, number] | null;
-//     properties: TrekGeoJSONProperties;
-// }
+export interface SimpleDestination {
+    id: string;
+    type: 'Feature';
+    geometry: [number, number] | null;
+    properties: TrekGeoJSONProperties;
+}
 
 export interface Place extends Destination {
     properties: TrekGeoJSONProperties & {

@@ -26,7 +26,6 @@ const jwtCheck = auth({
 /* GET list of trips. */
 // TODO migrate to users.ts
 router.get('/', jwtCheck, async function (req: Request, res: Response, next: NextFunction) {
-  console.log("Attempting to get list of tripsasdjaksdjklas");
   const payload = (req as any).auth.payload;
   const sub = payload.sub;
   try {
@@ -50,6 +49,41 @@ router.get('/', jwtCheck, async function (req: Request, res: Response, next: Nex
     return res.json(basicTrips);
   } catch (error) {
     return res.status(500).send("Error occurred: " + error);
+  }
+});
+
+/* GET subset of trips for pagination, page number provided as a URL param */
+router.get('/paginated', jwtCheck, async function (req: Request, res: Response, next: NextFunction) {
+  // Authenticating the user
+  const token = req.headers.authorization;
+  if (!token) {
+    return res.status(401).send({ "error": "Missing authentication" });
+  }
+  const sub = jwtDecode(token)["sub"];
+
+  // Constants for pagination, and retrieving page number from the URL params
+  const TRIPS_PER_PAGE = 6;
+  const pageNumber = (req.query["page"]) ? Math.floor(Number(req.query["page"])) : 0;
+
+  try {
+    // Getting list of trips in user
+    const user = await userModel.findOne({ "sub": sub });
+    if (user === null) {
+      return res.status(404).json({ error: { message: "User not found" } });
+    } if (!user?.trips) {
+      return res.status(404).json({ error: { message: "There are no trips found for this user" } });
+    }
+
+    // Slicing the array to find only the trips in the current page, and querying MongoDB using the $in operator
+    const tripUUIDS: string[] = user?.trips.slice(pageNumber * TRIPS_PER_PAGE, (pageNumber + 1) * TRIPS_PER_PAGE) ?? [];
+    const basicTrips = tripModel.find({ "_id": { "$in": tripUUIDS } });
+    res.json({ 
+      "trips": basicTrips, 
+      "pages": Math.ceil(user?.trips.length / TRIPS_PER_PAGE) 
+    });
+  } catch (error: any) {
+    console.error("Error getting paginated trips:\n" + error);
+    return res.status(500).send();
   }
 });
 
@@ -400,7 +434,6 @@ router.put('/:uuid/management', jwtCheck, async function (req: Request, res: Res
 router.put("/:uuid/picture", [tripPictureFields, jwtCheck], async function (req: Request, res: Response, _next: NextFunction) {
   // Establishing that the user is logged-in
   const token = req.headers.authorization;
-  console.log(token);
   if (!token) {
     return res.status(401).send({ "error": "Missing authentication" });
   }

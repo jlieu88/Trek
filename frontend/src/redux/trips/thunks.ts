@@ -10,6 +10,14 @@ export const getTripsAsync = createAsyncThunk(
     }
 );
 
+// pageNum starts at 0
+export const getTripsPaginatedAsync = createAsyncThunk(
+    tripActions.GET_TRIPS,
+    async ({token, pageNum = 0}: {token: string, pageNum: number}) => {
+        return await TripsService.getTripsPaginated({token, pageNum});
+    }
+);
+
 export const getTripAsync = createAsyncThunk(
     tripActions.GET_TRIP,
   async ({ uuid, token }: {uuid: string, token: string}) => {

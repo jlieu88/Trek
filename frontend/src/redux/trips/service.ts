@@ -5,8 +5,18 @@ const API_URL = `${hostname}/api/v1/`;
 
 
 const getTrips = async({token}: {token: string}) => {
-    console.log("token is " + token)
     const response = await fetch(`${API_URL}trips`, {
+        method: 'GET',
+        headers: {
+            "Content-Type": 'application/json',
+            "Authorization": `Bearer ${token}`,
+        },
+    });
+    return response.json();
+};
+
+const getTripsPaginated = async({token, pageNum}: {token: string, pageNum: number}) => {
+    const response = await fetch(`${API_URL}trips?` + new URLSearchParams({"page": String(pageNum)}).toString(), {
         method: 'GET',
         headers: {
             "Content-Type": 'application/json',
@@ -114,6 +124,7 @@ const putPhotos = async (token: string, tripUUID: string, data: FormData) => {
 
 export default {
     getTrips,
+    getTripsPaginated,
     getTrip,
     putTrip,
     getMap,

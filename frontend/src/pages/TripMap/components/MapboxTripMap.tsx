@@ -10,7 +10,7 @@ const MapboxTripMap = ({markers, callback}: {markers: Array<{marker: Marker, key
     const map = useRef<mapboxgl.Map | null>(null);
     const [lng, setLng] = useState(-123.113952);
     const [lat, setLat] = useState(49.2608724);
-    const [zoom, setZoom] = useState(9);
+    const [zoom, setZoom] = useState(5);
 
     useEffect(() => {
         if (map.current || !mapContainer.current) return; // initialize map only once

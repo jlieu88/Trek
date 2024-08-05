@@ -1,16 +1,14 @@
-import { useContext, useEffect, useRef } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
 import { Box, Image, Text, Title, Grid, Timeline, Spoiler, AspectRatio, Paper, ScrollArea, Button } from "@mantine/core";
 import { Carousel } from "@mantine/carousel";
 import classes from "./Overview.module.css"
 import { IconMapPin, IconMapPinFilled, IconReplace } from "@tabler/icons-react";
 import Autoplay from 'embla-carousel-autoplay';
 import StartAreaCard from "../../components/cards/area-card/StartAreaCard.tsx";
-import AreaCard from "../../components/cards/area-card/AreaCard.tsx";
 import CostChart, { CostChartProps } from "./components/budget/CostChart";
 import PaymentChart from "./components/budget/PaymentChart";
 import TripCover from "./components/TripCover";
 import { useDispatch, useSelector } from "react-redux";
-import { ar0, ar1, ar2 } from "@trek-types/examples/destinationExamples.ts";
 import { BarChart } from '@mantine/charts';
 import { BasicUser } from "@trek-types/user.ts";
 import ReconcilePaymentModal from "./components/budget/ReconcilePaymentModal.tsx";
@@ -20,6 +18,10 @@ import { AppDispatch } from "../../redux/store.ts";
 import { Trip } from "@trek-types/trip.ts";
 import { UserContext } from "../../App.tsx";
 import {useParams} from "react-router-dom";
+import MapboxTripMap from "../TripMap/components/MapboxTripMap.tsx";
+import DestinationCard from "@components/cards/destination-card/DestinationCard.tsx";
+import {Marker} from "mapbox-gl";
+import {Destination, SimpleDestination} from "@trek-types/destination.ts";
 
 const TripOverviewApp = () => {
     const dispatch = useDispatch<AppDispatch>();
@@ -38,13 +40,39 @@ const TripOverviewApp = () => {
             return;
         }
         dispatch(getTripAsync({uuid: tripUUID, token: userContext.token}));
-    }, [userContext.token, dispatch]);
+    }, [userContext.token, dispatch, trip, tripUUID]);
 
     const tripMembers: BasicUser[] = (trip?.nonOwnerUsers) ? trip.nonOwnerUsers : [];
     const [modalOpened, { open: modalOpen, close: modalClose }] = useDisclosure(false);
     const autoplay = useRef(Autoplay({ delay: 2000 }));
     // TODO: fetch areas from trip after destination endpoint is implemented
-    const tmpAreas = [ar0, ar1, ar2];
+    // const tmpAreas = [ar0, ar1, ar2];
+    const [areas, setAreas] = useState<SimpleDestination[]>(trip.destObjs);
+    const [markers, setMarkers] = useState<Array<{marker: Marker, key: string}>>([]);
+
+    useEffect(() => {
+        setAreas(trip.destObjs);
+    }, [trip.destObjs]);
+
+    useEffect(() => {
+        const tempMarkers = [];
+        const start = trip.startObj;
+        if (start && start.geometry) {
+            tempMarkers.push({
+                marker: new Marker().setLngLat(start.geometry),
+                key: "" // not needed for this page
+            });
+        }
+        for (const destObj of trip.destObjs ?? []) {
+            if (destObj.geometry) {
+                tempMarkers.push({
+                    marker: new Marker().setLngLat(destObj.geometry),
+                    key: "" // not needed for this page
+                })
+            }
+            }
+        setMarkers(tempMarkers);
+    }, [trip]);
 
 
     if (trip) {
@@ -66,9 +94,10 @@ const TripOverviewApp = () => {
             </Carousel.Slide>
         ));
 
-        const areaCards = tmpAreas && tmpAreas.map((area, index) => (
+        const areaCards = areas && areas.map((area, index) => (
             <Timeline.Item key={index} bullet={<IconMapPin size={20} />} lineVariant="dashed">
-                <AreaCard area={area} />
+                {/* <AreaCard area={area} /> */}
+                <DestinationCard destination={{...area, _id: area.id, geometry: {type: "Point", coordinates: area.geometry ?? [-123.113952, 49.2608724]}}} isWishlist={false} />
             </Timeline.Item>
         ));
 
@@ -162,7 +191,7 @@ const TripOverviewApp = () => {
 
                         <Grid.Col span={"auto"} p={0}>
                             <Box w={"100%"} h={"400px"}>
-
+                                <MapboxTripMap markers={markers} callback={() => ""} />
                             </Box>
 
                             <Box pt={20} px={30} pb={30}>
@@ -174,7 +203,7 @@ const TripOverviewApp = () => {
                                     <Timeline bulletSize={36} lineWidth={2} className={classes.timeline}>
 
                                         <Timeline.Item bullet={<IconMapPinFilled size={20} />} lineVariant="dashed">
-                                            <StartAreaCard />
+                                            <StartAreaCard dest={trip.startObj as unknown as Destination} />
                                         </Timeline.Item>
 
                                         {areaCards}

@@ -19,6 +19,7 @@ interface DestinationCardProps {
 }
 
 const DestinationCard: React.FC<DestinationCardProps> = ({ destination, isWishlist }) => {
+    console.log(destination);
 
 
     const uri = import.meta.env.PROD ? window.location.origin : "http://localhost:3000";
@@ -57,6 +58,7 @@ const DestinationCard: React.FC<DestinationCardProps> = ({ destination, isWishli
         }
     }, [destination]);
 
+    console.log(imageUrl);
 
     return (
         <Card shadow="sm" padding="lg" radius="md" p={0} h={150} w={"100%"} withBorder>

@@ -182,7 +182,7 @@ export async function upsertDestination(feature: NominatimResponseFeature): Prom
         and: [
             {
                 'properties.osm_id': {
-                    equals: Number(feature.osm_id)
+                    equals: String(feature.osm_id)
                 },
             },
             {

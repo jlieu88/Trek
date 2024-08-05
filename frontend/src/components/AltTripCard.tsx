@@ -1,5 +1,6 @@
 import { IconShare3 } from '@tabler/icons-react';
 import { Card, Image, Text, Group, Button, ActionIcon, Avatar, AspectRatio } from '@mantine/core';
+import { useMediaQuery } from '@mantine/hooks';
 import classes from './BadgeCard.module.css';
 import { Link } from 'react-router-dom';
 import {useSelector} from "react-redux";
@@ -10,6 +11,7 @@ import {useSelector} from "react-redux";
 import {State} from "@trek-types/redux.ts";
 
 function AltTripCard({uuid}: {uuid: string}) {
+    
     const trips = useSelector((state: State) => state.trip.basicTrips);
     const trip = trips.find(trip => trip._id === uuid);
     const users = trip ? [...trip.nonOwnerUsers] : [];
@@ -23,12 +25,13 @@ function AltTripCard({uuid}: {uuid: string}) {
     console.log(firstUsers);
     const remainingUsers = (users.slice(3).length) ?? 0;
     const remainingUsersGT0 = remainingUsers > 0;
+    const isPhoneScreen = useMediaQuery('(max-width: 600px)');
 
     return (
-        <Card withBorder radius="md" p="md" className={classes.card} w="auto" mx={"calc(30% - 50px)"}>
+        <Card withBorder radius="md" p="md" className={classes.card} style={{ width: (isPhoneScreen) ? "135px" : "300px" }} >
             <Card.Section>
-                <AspectRatio ratio={1080 / 720} w={"100%"} mx="auto">
-                    <Image src={trip?.mainImageURL} alt={trip?.name} height={180} />
+                <AspectRatio ratio={1080 / 720} w={"100%"} >
+                    <Image src={trip?.mainImageURL} alt={trip?.name} fit="cover" />
                 </AspectRatio>
             </Card.Section>
 

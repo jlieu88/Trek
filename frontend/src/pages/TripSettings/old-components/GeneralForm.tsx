@@ -7,7 +7,7 @@ import classes from "./Forms.module.css";
 import '@mantine/dates/styles.css';
 import '@mantine/dropzone/styles.css';
 import {useDispatch, useSelector} from "react-redux";
-import {putPhotoAsync, putTripAsync} from "../../../redux/trips/thunks.ts";
+import {putPhotosAsync, putTripAsync} from "../../../redux/trips/thunks.ts";
 import {Trip} from "@trek-types/trip.ts";
 import {AppDispatch} from '../../../redux/store.ts';
 import { UserContext } from '../../../App.tsx';
@@ -59,8 +59,8 @@ const GeneralForm = (): JSX.Element => {
 
     return (
         <>
-            {success && <Success msg={"Successfully Updated General Information!"} />}
-            {success === false && <Failure msg={"Failed to Update General Information."}/>}
+            {success && <Success msg={<p>Successfully Updated General Information!</p>} />}
+            {success === false && <Failure msg={<p>Failed to Update General Information.</p>}/>}
             <Box className={classes.spacer}>
                 <Box className={classes.leftBox}>
                     <h2 className={classes.title}>General</h2>
@@ -128,7 +128,7 @@ const ImageSubmission = (): JSX.Element => {
             formData.append("photos", file);
         }
 
-        dispatch(putPhotoAsync({
+        dispatch(putPhotosAsync({
             token: token,
             tripUUID: trip._id,
             data: formData,

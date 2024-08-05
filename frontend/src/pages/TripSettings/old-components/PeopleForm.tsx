@@ -4,40 +4,45 @@ import classes from "./Forms.module.css";
 import ProfileBanner from "./ProfileBanner.tsx";
 import { useDispatch, useSelector } from "react-redux";
 import { Trip } from "@trek-types/trip.ts";
-import { BasicUser, User } from "@trek-types/user.ts";
+import { User } from "@trek-types/user.ts";
 import { useContext, useEffect, useState } from "react";
 import UsersService from "../../../redux/users/service.ts";
 import { AppDispatch } from "../../../redux/store.ts";
 import { putTripAsync } from "../../../redux/trips/thunks.ts";
 import { UserContext } from "../../../App.tsx";
 import { useParams } from "react-router-dom";
-import { selectTrip } from "../../../redux/selector/tripSelector.ts";
+import {getUserBySubAsync} from "../../../redux/users/thunks.ts";
+import {clearRequested} from "../../../redux/users/reducers.ts";
+import Success from "@components/alerts/Success.tsx";
+import Failure from "@components/alerts/Failure.tsx";
 
 // React component for listing all the people already in the trip, and for adding more if necessary
 const PeopleForm = (): JSX.Element => {
-    const tripUUID = useParams().uuid || "";
-    const nonOwnerUsers: BasicUser[] = (useSelector(selectTrip(tripUUID))?.nonOwnerUsers || []) as User[];
-    const ownerUser: BasicUser = (useSelector(selectTrip(tripUUID))?.ownerUser) as User;
-    const [companions, setCompanions] = useState<User[]>([]);
-    const members = [...nonOwnerUsers, ownerUser];
+    const dispatch = useDispatch<AppDispatch>();
+    const trip = useSelector((state: {trip: {current: Trip}}) => state.trip.current);
+    const owner = useSelector((state: {trip: {current: Trip}}) => state.trip.current.ownerUser.sub);
+    console.log(owner);
 
-    const fetchCompanions = async () => {
-        const companionsData = await Promise.all(members.map(async member => {
-            return await UsersService.getUserBySub(member.sub);
-        }));
-        setCompanions(companionsData);
-    };
 
     useEffect(() => {
-        fetchCompanions();
-    }, [nonOwnerUsers, ownerUser]);
+        dispatch(clearRequested());
+        if (trip.members === undefined) return;
+        for (const sub of trip.members) {
+            if (sub && sub !== trip.owner) {
+                dispatch(getUserBySubAsync(sub));
+            }
+        }
+        dispatch(getUserBySubAsync(owner));
+    }, [dispatch, trip.members]);
+
+    const companions = useSelector((state: {user: {requestedUsers: User[]}}) => state.user.requestedUsers);
 
     useEffect(() => {
         setCards(
             companions.map((user, index) => (
                 <Grid.Col span={4} key={index}>
                     <ProfileBanner
-                        imgSrc={user.image}
+                        imgSrc={(user.uploadedProfilePictureURL && user.uploadedProfilePictureURL !== "") ? user.uploadedProfilePictureURL : user.image}
                         username={user.username}
                         contact={user.email}
                         funfact={user.description}
@@ -56,7 +61,7 @@ const PeopleForm = (): JSX.Element => {
             <Grid className={classes.memberSpacer}>
                 {cards}
                 <Grid.Col span={4}>
-                    <ShareTripModal onUpdate={fetchCompanions} />
+                    <ShareTripModal />
                 </Grid.Col>
             </Grid>
         </>
@@ -64,7 +69,7 @@ const PeopleForm = (): JSX.Element => {
 };
 
 // React component for a button with an "add" symbol
-const ShareTripModal = ({ onUpdate }: { onUpdate: () => void }): JSX.Element => {
+const ShareTripModal = (): JSX.Element => {
     const tripUUID = useParams().uuid as string;
     const dispatch = useDispatch<AppDispatch>();
     const token = useContext(UserContext).token;
@@ -72,6 +77,7 @@ const ShareTripModal = ({ onUpdate }: { onUpdate: () => void }): JSX.Element => 
     const trip = useSelector((state: { trip: { current: Trip } }) => state.trip.current);
     const [usernames, setUsernames] = useState(trip.nonOwnerUsers?.map(user => user.username) || []);
     const [opened, { open, close }] = useDisclosure(false);
+    const [success, setSuccess] = useState<boolean | undefined>(undefined);
 
     useEffect(() => {
         const newUsernames = trip.nonOwnerUsers
@@ -101,13 +107,16 @@ const ShareTripModal = ({ onUpdate }: { onUpdate: () => void }): JSX.Element => 
                 }
             }
         }
-        await dispatch(putTripAsync({ token: token, uuid: tripUUID, trip: { ...trip, members } }));
-        onUpdate();
+        dispatch(putTripAsync({ token: token, uuid: tripUUID, trip: { ...trip, members } })).unwrap()
+            .then(() => setSuccess(true))
+            .catch(() => setSuccess(false));
         close();
     };
 
     return (
         <>
+            {success && <Success msg={<p>Successfully Updated Members!</p>} />}
+            {success === false && <Failure msg={<p>Something went wrong...</p>} />}
             <Modal opened={opened} onClose={close} title="Share Trip" centered>
                 <Box style={{ padding: "0em 1em" }}>
                     <TagsInput

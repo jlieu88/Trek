@@ -113,13 +113,17 @@ export const formatTrips = async (data: any): Promise<any> => {
             data["photoURLs"] = photos;
         }
 
-        data.ownerUser = await getUserData(data.owner);
+        if (data.hasOwnProperty("owner")) {
+            data["ownerUser"] = await formatUsers(stringifyUUID(await getUserData(data.owner)));
+        }
 
-        data.nonOwnerUsers = [];
-        for (const member of data.members) {
-            const userData = await getUserData(member);
-            if (userData) {
-                data.nonOwnerUsers.push(userData);
+        if (data.hasOwnProperty("members")) {
+            data["nonOwnerUsers"] = [];
+            for (const member of data.members) {
+                const userData = await getUserData(member);
+                if (userData) {
+                    data["nonOwnerUsers"].push(await formatUsers(stringifyUUID(userData)));
+                }
             }
         }
 
@@ -158,6 +162,11 @@ export const formatUsers = async (data: any): Promise<any> => {
     try {
         // Adding a "uploadedProfilePictureURL" field, mapping the value of "uploadedProfilePicture" to its corresponding URL
         if (data.hasOwnProperty("uploadedProfilePicture")) {
+            if (data["uploadedProfilePicture"] === null) {
+                // User wants to remove profile picture
+                data["uploadedProfilePictureURL"] = "";
+                return data;
+            }
             const uploadedProfilePicture: any = await S3FileModel.findById(data["uploadedProfilePicture"]);
             if (uploadedProfilePicture === null) {
                 console.error("uploadedProfilePicture for user not found: ObjectID = " + data["uploadedProfilePicture"]);
@@ -174,7 +183,7 @@ export const formatUsers = async (data: any): Promise<any> => {
 // Helper function to pull relevant user data from database for use in trips
 const getUserData = async (data: any): Promise<any> => {
     const user = await userModel.findOne({ sub: data })
-        .select('sub name username image');
+        .select('sub name username image uploadedProfilePicture');
 
     return user;
 }

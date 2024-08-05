@@ -1,28 +1,59 @@
 import {Application} from "express";
 import expressWs from "express-ws";
-import http from "http";
 import { fetchPayload, Server, storePayload } from "@hocuspocus/server";
 import {Database} from "@hocuspocus/extension-database";
-import { tripModel } from "./routes/mongodb/schemas/tripModel";
 import {notesModel} from "./routes/mongodb/schemas/notesModel";
-import StarterKit from "@tiptap/starter-kit"
-import Collaboration from "@tiptap/extension-collaboration"
-import CollaborationCursor from "@tiptap/extension-collaboration-cursor"
 import * as Y from 'yjs';
-import {TiptapTransformer} from "@hocuspocus/transformer"
-import { Types } from "mongoose";
+import {jwtDecode} from "jwt-decode";
+import {tripModel} from "./routes/mongodb/schemas/tripModel";
+const { auth } = require("express-oauth2-jwt-bearer");
 
-// Be very careful! There is a SECURITY vulnerability if HOSTNAME is not set as an
-// environment variable on production.
-const ORIGIN = process.env.HOSTNAME ? process.env.HOSTNAME : "http://localhost:5173";
+const jwtCheck = auth({
+    audience: process.env.API_AUDIENCE,
+    issuerBaseURL: process.env.ISSUER_BASE_URL,
+    tokenSigningAlg: 'RS256'
+});
 
 export default function addSockets(origApp: Application) {
     const { app } = expressWs(origApp);
     const hocusServer = Server.configure({
+        async onConnect(data) {
+            const id = data.requestParameters.get("id");
+            console.log("New connection with id", id);
+            const trip = await tripModel.findById(id);
+            if (trip === null) {
+                throw new Error("Could not find trip");
+            }
+
+            if (trip.private === false) {
+                data.connection.requiresAuthentication = false;
+                data.connection.readOnly = true;
+            }
+        },
+        async onAuthenticate(data) {
+            const id = data.requestParameters.get("id");
+            if (!id) {
+                throw new Error("Missing params");
+            }
+            console.log("New auth for id", id);
+
+            const trip = await tripModel.findById(id);
+            if (trip === null) {
+                throw new Error("Could not find trip");
+            }
+            const {token} = data;
+
+            const sub = jwtDecode(token as string)["sub"];
+            if (!sub) {
+                throw new Error("Missing sbu");
+            }
+            if (trip.private && !trip.members.includes(sub)) {
+                throw new Error("Member is not authorized to edit this trip");
+            }
+        },
         extensions: [
             new Database({
               fetch: async (data: fetchPayload) => {
-
                 if (data.documentName == "") {
                     // Data has not loaded yet
                     return null;
@@ -52,15 +83,9 @@ export default function addSockets(origApp: Application) {
         ]
     });
 
-    app.ws("/collaboration", (ws, req) => {
-        const context = {
-            user: {
-                id: 1234,
-                name: "Test"
-            }
-        };
+    app.ws("/collaboration", async (ws, req) => {
 
-        hocusServer.handleConnection(ws, req, context);
+        hocusServer.handleConnection(ws, req);
      });
 
     return app;

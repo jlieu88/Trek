@@ -4,14 +4,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Destination } from "@trek-types/destination";
 import { getIconForCategory, getColorForCategory } from "@utils/place";
-
-// some placeholder user data for now
-interface User {
-    name: string;
-    email: string;
-    id: string;
-    profilePicture: string;
-}
+import { BasicUser } from "@trek-types/user";
 
 interface DestinationCardProps {
     destination: Destination;
@@ -25,22 +18,22 @@ interface DestinationCardProps {
     // }
 }
 
-
-
-
 const DestinationCard: React.FC<DestinationCardProps> = ({ destination, isWishlist }) => {
 
     /** @todo These should be from the Redux store */
     const [isLiked, setIsLiked] = useState(false);
     const [isSaved, setIsSaved] = useState(false);
-    const [wishlistAddedBy, setWishlistAddedBy] = useState<User | false>(false);
+    const [wishlistAddedBy, setWishlistAddedBy] = useState<BasicUser | false>(false);
     useEffect(() => {
         if (isWishlist) {
             setWishlistAddedBy({
+                username: "gKiczales",
                 name: "Gregor Kiczales",
+                sub: "",
                 email: "gregor@cs.ubc.ca",
-                id: "1",
-                profilePicture: "https://www.cs.ubc.ca/sites/default/files/styles/profile_page/public/people/gregor-kiczales-2023-profile.jpg?h=8c577723&itok=HQl4iF8Z"
+                _id: "1",
+                image: "https://www.cs.ubc.ca/sites/default/files/styles/profile_page/public/people/gregor-kiczales-2023-profile.jpg?h=8c577723&itok=HQl4iF8Z",
+                uploadedProfilePictureURL: "https://www.cs.ubc.ca/sites/default/files/styles/profile_page/public/people/gregor-kiczales-2023-profile.jpg?h=8c577723&itok=HQl4iF8Z"
             })
         }
         console.log("Wishlist: " + isWishlist);
@@ -165,17 +158,12 @@ const DestinationCard: React.FC<DestinationCardProps> = ({ destination, isWishli
 
                             {wishlistAddedBy && <Tooltip label={`Added by ${wishlistAddedBy.name}`}>
                                 <Link to="#">
-                                    <Avatar src={wishlistAddedBy.profilePicture} size={30} radius="xl" />
+                                    <Avatar src={(wishlistAddedBy.uploadedProfilePictureURL && wishlistAddedBy.uploadedProfilePictureURL !== "") ? wishlistAddedBy.uploadedProfilePictureURL : wishlistAddedBy.image} size={30} radius="xl" />
                                 </Link>
                             </Tooltip>
                             }
                         </Group>
                     </Flex>
-
-
-
-
-
 
                     {/* </Stack> */}
 

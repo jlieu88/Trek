@@ -2,15 +2,13 @@ import { BasicTrip } from "./trip";
 
 export interface PublicUser {
     name: string;
-    /** UUID */
-    _id: string;
+    _id: string; // UUID
     username: string;
-    profilePicture: string;
-
+    image: string;
+    uploadedProfilePictureURL?: string,
 }
 
 export interface BasicUser extends PublicUser {
-    /** UUID */
     email: string;
     sub: string,
 }
@@ -74,13 +72,5 @@ export interface User extends BasicUser {
     currentlyAt: string;
     settings: Settings;
     experience: UserExperience;
-    image: string;
-    uploadedProfilePictureURL: string,
-    /* old */
-    // image: {
-    //     photo: string,
-    //     _id: string
-    // },
+    uploadedProfilePicture: string,
 }
-
-

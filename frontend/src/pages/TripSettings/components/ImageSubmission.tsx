@@ -9,7 +9,7 @@ import { useContext } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { UserContext } from "../../../App";
 import { AppDispatch } from "../../../redux/store";
-import { putPhotoAsync } from "../../../redux/trips/thunks";
+import { putPhotosAsync } from "../../../redux/trips/thunks";
 import classes from "./Forms.module.css";
 
 
@@ -28,7 +28,7 @@ const ImageSubmission = (): JSX.Element => {
             formData.append("photos", file);
         }
 
-        dispatch(putPhotoAsync({
+        dispatch(putPhotosAsync({
             token: token,
             tripUUID: trip._id,
             data: formData,

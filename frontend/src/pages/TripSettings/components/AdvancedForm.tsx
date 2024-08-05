@@ -45,7 +45,7 @@ const AdvancedForm = (): JSX.Element => {
                 notifications.show({
                     color: "green",
                     title: "Trip Updated",
-                    message: 'Your trip is now updated!',
+                    message: 'Budget Successfully Updated!',
                     radius: 'lg'
                 })
             })

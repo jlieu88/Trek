@@ -11,6 +11,7 @@ import { UserContext } from "../../../App";
 import { AppDispatch } from "../../../redux/store";
 import { putPhotosAsync } from "../../../redux/trips/thunks";
 import classes from "./Forms.module.css";
+import { notifications, Notifications } from "@mantine/notifications";
 
 
 // Code attribution: Mantine documentation, https://mantine.dev/x/dropzone/
@@ -32,39 +33,57 @@ const ImageSubmission = (): JSX.Element => {
             token: token,
             tripUUID: trip._id,
             data: formData,
-        }));
+        })).unwrap()
+            .then(() => {
+                notifications.show({
+                    color: "green",
+                    title: "Trip Updated",
+                    message: 'Image Successfully Uploaded!',
+                    radius: 'lg'
+                })
+            })
+            .catch(() =>
+                notifications.show({
+                    color: "red",
+                    title: "Trip Update Failed",
+                    message: 'Please try again later',
+                    radius: 'lg'
+                }));
     }
 
     return (
-        <Dropzone
-            onDrop={(files) => handleSubmit(files)}
-            onReject={(files) => console.log("rejected files", files)}
-            maxSize={MAX_IMAGE_SIZE}
-            accept={["image/png", "image/jpeg", "image/sgv+xml", "image/gif"]}
-            multiple={true}
-            className={classes.dropZone}
-        >
-            <Group gap="xl" mih={220} style={{ pointerEvents: "none" }}>
-                <Dropzone.Accept>
-                    <IconUpload className={classes.uploadIcon} stroke={1.5} />
-                </Dropzone.Accept>
-                <Dropzone.Reject>
-                    <IconX className={classes.rejectIcon} stroke={1.5} />
-                </Dropzone.Reject>
-                <Dropzone.Idle>
-                    <IconPhoto className={classes.photoIcon} stroke={1.5} />
-                </Dropzone.Idle>
+        <>
+            <Notifications limit={5} />
+            <Dropzone
+                onDrop={(files) => handleSubmit(files)}
+                onReject={(files) => console.log("rejected files", files)}
+                maxSize={MAX_IMAGE_SIZE}
+                accept={["image/png", "image/jpeg", "image/sgv+xml", "image/gif"]}
+                multiple={true}
+                className={classes.dropZone}
+            >
+                <Group gap="xl" mih={220} style={{ pointerEvents: "none" }}>
+                    <Dropzone.Accept>
+                        <IconUpload className={classes.uploadIcon} stroke={1.5} />
+                    </Dropzone.Accept>
+                    <Dropzone.Reject>
+                        <IconX className={classes.rejectIcon} stroke={1.5} />
+                    </Dropzone.Reject>
+                    <Dropzone.Idle>
+                        <IconPhoto className={classes.photoIcon} stroke={1.5} />
+                    </Dropzone.Idle>
 
-                <div>
-                    <Text size="lg" inline>
-                        Drag images here or click to select image file
-                    </Text>
-                    <Text size="sm" c="dimmed" inline mt={7}>
-                        Your file should not exceed 5mb
-                    </Text>
-                </div>
-            </Group>
-        </Dropzone>
+                    <div>
+                        <Text size="lg" inline>
+                            Drag images here or click to select image file
+                        </Text>
+                        <Text size="sm" c="dimmed" inline mt={7}>
+                            Your file should not exceed 5mb
+                        </Text>
+                    </div>
+                </Group>
+            </Dropzone>
+        </>
     );
 }
 

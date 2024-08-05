@@ -34,6 +34,8 @@ import { Realtime } from "ably";
 import Spaces from "@ably/spaces";
 import { SpacesProvider } from "@ably/spaces/react";
 import LegalPagesApp from "./pages/LegalPages/LegalPagesApp.tsx";
+import '@mantine/notifications/styles.css';
+import TripTodoApp from "./pages/TripTodo/TripTodoApp.tsx";
 
 const theme = createTheme({
     defaultRadius: "xl",
@@ -113,6 +115,7 @@ function App() {
                                         <Route path="timeline" element={<TripTimelineApp />} />
                                     </Route>
                                     <Route path="overview" element={<TripOverviewApp />} />
+                                    <Route path="todo" element={<TripTodoApp />} />
                                     <Route index element={<Navigate to="overview" replace />} />
 
                                 </Route>

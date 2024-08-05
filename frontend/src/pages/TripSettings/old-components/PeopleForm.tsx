@@ -1,18 +1,18 @@
-import { Box, Button, Grid, Modal, TagsInput, TextInput } from "@mantine/core";
+import { Box, Button, Divider, Grid, Modal, TagsInput, TextInput, Title } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
 import classes from "./Forms.module.css";
-import ProfileBanner from "./components/ProfileBanner.tsx";
+import ProfileBanner from "./ProfileBanner.tsx";
 import { useDispatch, useSelector } from "react-redux";
 import { Trip } from "@trek-types/trip.ts";
 import { User } from "@trek-types/user.ts";
 import { useContext, useEffect, useState } from "react";
-import UsersService from "../../redux/users/service.ts";
-import { AppDispatch } from "../../redux/store.ts";
-import { putTripAsync } from "../../redux/trips/thunks.ts";
-import { UserContext } from "../../App.tsx";
+import UsersService from "../../../redux/users/service.ts";
+import { AppDispatch } from "../../../redux/store.ts";
+import { putTripAsync } from "../../../redux/trips/thunks.ts";
+import { UserContext } from "../../../App.tsx";
 import { useParams } from "react-router-dom";
-import {getUserBySubAsync} from "../../redux/users/thunks.ts";
-import {clearRequested} from "../../redux/users/reducers.ts";
+import {getUserBySubAsync} from "../../../redux/users/thunks.ts";
+import {clearRequested} from "../../../redux/users/reducers.ts";
 import Success from "@components/alerts/Success.tsx";
 import Failure from "@components/alerts/Failure.tsx";
 
@@ -42,7 +42,7 @@ const PeopleForm = (): JSX.Element => {
             companions.map((user, index) => (
                 <Grid.Col span={4} key={index}>
                     <ProfileBanner
-                        imgSrc={user.image}
+                        imgSrc={(user.uploadedProfilePictureURL && user.uploadedProfilePictureURL !== "") ? user.uploadedProfilePictureURL : user.image}
                         username={user.username}
                         contact={user.email}
                         funfact={user.description}
@@ -56,15 +56,14 @@ const PeopleForm = (): JSX.Element => {
 
     return (
         <>
-            <Box className={classes.spacer}>
-                <h2 className={classes.title}>People</h2>
-                <Grid className={classes.memberSpacer}>
-                    {cards}
-                    <Grid.Col span={4}>
-                        <ShareTripModal />
-                    </Grid.Col>
-                </Grid>
-            </Box>
+            <Title order={3}>Trip Companions</Title>
+            <Divider my="md" />
+            <Grid className={classes.memberSpacer}>
+                {cards}
+                <Grid.Col span={4}>
+                    <ShareTripModal />
+                </Grid.Col>
+            </Grid>
         </>
     );
 };

@@ -1,6 +1,6 @@
 import {Text, Button, Box} from '@mantine/core';
 import { modals } from '@mantine/modals';
-import classes from "./../Forms.module.css";
+import classes from "./Forms.module.css";
 import {useDispatch} from "react-redux";
 import {AppDispatch} from "../../../redux/store.ts";
 import {deleteTripAsync} from "../../../redux/trips/thunks.ts";

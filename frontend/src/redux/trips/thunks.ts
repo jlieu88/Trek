@@ -38,19 +38,19 @@ export const populateTripUsersAsync = createAsyncThunk(
     }
 );
 
-export const putPhotoAsync = createAsyncThunk(
-    tripActions.PUT_PICTURE,
-    async (payload: {token: string, tripUUID: string, data: FormData}) => {
-        return await TripsService.putPhoto(payload.token, payload.tripUUID, payload.data);
+export const getPhotosAsync = createAsyncThunk(
+    tripActions.GET_PICTURE,
+    async (payload: {tripUUID: string}) => {
+        return await TripsService.getPhotos(payload.tripUUID);
     }
 );
 
-// export const getPhotoAsync = createAsyncThunk(
-//     tripActions.GET_PICTURE,
-//     async (payload: {s3Key: string, tripUUID: string}) => {
-//         return await TripsService.getPhoto(payload.s3Key, payload.tripUUID);
-//     }
-// );
+export const putPhotosAsync = createAsyncThunk(
+    tripActions.PUT_PICTURE,
+    async (payload: {token: string, tripUUID: string, data: FormData}) => {
+        return await TripsService.putPhotos(payload.token, payload.tripUUID, payload.data);
+    }
+);
 
 export const createTripAsync = createAsyncThunk(
     tripActions.POST_TRIP,

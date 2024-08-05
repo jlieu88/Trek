@@ -30,7 +30,7 @@ interface BudgetModalProps {
 interface BudgetRecord {
     sub: string;
     name: string;
-    profilePicture: string;
+    image: string;
     estimatedCost: number;
     actualCost: number;
     payment: number;
@@ -55,7 +55,7 @@ const BudgetModal: React.FC<BudgetModalProps> = ({ name, budget, opened, index, 
             return {
                 sub: member.sub,
                 name: member.name,
-                profilePicture: member.profilePicture,
+                image: (member.uploadedProfilePictureURL && member.uploadedProfilePictureURL !== "") ? member.uploadedProfilePictureURL : member.image,
                 estimatedCost: memberBudget.estimated_cost,
                 actualCost: memberBudget.cost,
                 payment: memberBudget.paid_cost,
@@ -72,7 +72,7 @@ const BudgetModal: React.FC<BudgetModalProps> = ({ name, budget, opened, index, 
                 budgetRecords.push({
                     sub: member.sub,
                     name: member.name,
-                    profilePicture: member.profilePicture,
+                    image: (member.uploadedProfilePictureURL && member.uploadedProfilePictureURL !== "") ? member.uploadedProfilePictureURL : member.image,
                     estimatedCost: 0,
                     actualCost: 0,
                     payment: 0,
@@ -111,7 +111,7 @@ const BudgetModal: React.FC<BudgetModalProps> = ({ name, budget, opened, index, 
                 Cell: ({ cell, row }) => {
                     return (
                         <Group gap="sm">
-                            <Avatar size={40} src={row.original.profilePicture} radius={40} />
+                            <Avatar size={40} src={row.original.image} radius={40} />
                             <div>
                                 <Text fz="sm" fw={500}>
                                     {cell.getValue<string>()}

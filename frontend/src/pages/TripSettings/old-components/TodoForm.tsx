@@ -2,10 +2,10 @@ import { Box, Button, List, TextInput } from "@mantine/core";
 import classes from "./Forms.module.css";
 import {useDispatch, useSelector} from "react-redux";
 import {useContext, useEffect, useState} from "react";
-import {putTripAsync} from "../../redux/trips/thunks.ts";
+import {putTripAsync} from "../../../redux/trips/thunks.ts";
 import {Trip} from "@trek-types/trip.ts";
-import {AppDispatch} from "../../redux/store.ts";
-import { UserContext } from "../../App.tsx";
+import {AppDispatch} from "../../../redux/store.ts";
+import { UserContext } from "../../../App.tsx";
 
 // React component for listing all the people already in the trip, and for adding more if necessary
 const TodoForm = (): JSX.Element => {

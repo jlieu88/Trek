@@ -16,7 +16,7 @@ interface Address {
     postcode?: string,
     country?: string,
     country_code?: string,
-};
+}
 
 // Function to detect if any of the provided props in "newData" have a different value than those in "originalData"
 export const isEdited = (newData: any, originalData: any, fields: string[]): boolean => {
@@ -113,13 +113,17 @@ export const formatTrips = async (data: any): Promise<any> => {
             data["photoURLs"] = photos;
         }
 
-        data.ownerUser = await getUserData(data.owner);
+        if (data.hasOwnProperty("owner")) {
+            data["ownerUser"] = await formatUsers(stringifyUUID(await getUserData(data.owner)));
+        }
 
-        data.nonOwnerUsers = [];
-        for (const member of data.members) {
-            const userData = await getUserData(member);
-            if (userData) {
-                data.nonOwnerUsers.push(userData);
+        if (data.hasOwnProperty("members")) {
+            data["nonOwnerUsers"] = [];
+            for (const member of data.members) {
+                const userData = await getUserData(member);
+                if (userData) {
+                    data["nonOwnerUsers"].push(await formatUsers(stringifyUUID(userData)));
+                }
             }
         }
 
@@ -127,6 +131,25 @@ export const formatTrips = async (data: any): Promise<any> => {
             // Adding a field called "areasNames", which maps each area's ObjectId to its corresponding destination's name
             data["areaNames"] = await formatDestinations(data.areas);
         }
+
+        const destObjs = [];
+        const destIDs = data.dest;
+        for (const destID of destIDs) {
+            const query = {
+                '_id': {
+                    equals: destID
+                }
+            }
+            const destination = await payload.find<'destinations'>({
+                collection: 'destinations',
+                where: query
+            });
+            if ((destination.docs as any).length > 0) {
+                destObjs.push(destination.docs[0]);
+            }
+        }
+        data["destObjs"] = destObjs;
+
     } catch (error: any) {
         console.error("Error processing trip data for response: " + error);
     }
@@ -139,6 +162,11 @@ export const formatUsers = async (data: any): Promise<any> => {
     try {
         // Adding a "uploadedProfilePictureURL" field, mapping the value of "uploadedProfilePicture" to its corresponding URL
         if (data.hasOwnProperty("uploadedProfilePicture")) {
+            if (data["uploadedProfilePicture"] === null) {
+                // User wants to remove profile picture
+                data["uploadedProfilePictureURL"] = "";
+                return data;
+            }
             const uploadedProfilePicture: any = await S3FileModel.findById(data["uploadedProfilePicture"]);
             if (uploadedProfilePicture === null) {
                 console.error("uploadedProfilePicture for user not found: ObjectID = " + data["uploadedProfilePicture"]);
@@ -155,7 +183,7 @@ export const formatUsers = async (data: any): Promise<any> => {
 // Helper function to pull relevant user data from database for use in trips
 const getUserData = async (data: any): Promise<any> => {
     const user = await userModel.findOne({ sub: data })
-        .select('sub name username image');
+        .select('sub name username image uploadedProfilePicture');
 
     return user;
 }
@@ -247,6 +275,7 @@ export async function storeAreaIfNotExists(osm_id: string, osm_type: string): Pr
                 destination_type: 'area',
                 name: area.name,
                 display_name: area.display_name,
+                countrycode: area.address?.country_code,
                 ...(timezone && {
                     timezone: timezone.iana_timezone
                 }),
@@ -290,7 +319,7 @@ export function getOsmTypeString(osm_type: string): string {
 
 /**
  * Converts an OSM Address object to a single string for display purposes.
- * 
+ *
  * @param address The address object returned from the OSM API.
  */
 function getAddressAsString(address: Address) {
@@ -303,7 +332,7 @@ function getAddressAsString(address: Address) {
     console.log("address is ", stringifiedAddr);
 
     return stringifiedAddr;
-} 
+}
 
 
 /**

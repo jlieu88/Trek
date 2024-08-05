@@ -24,20 +24,13 @@ const TripCover = ({ tripName, tripOwner, tripMembers, photoUrl }: TripCoverProp
                 method:"GET",
             }  );
             const data = await response.json();
-            console.log(data);
             setOwnerName(data.name);
             setOwnerEmail(data.email);
-            setOwnerPfp(data.image);
+            setOwnerPfp((data.uploadedProfilePictureURL && data.uploadedProfilePictureURL !== "") ? data.uploadedProfilePictureURL : data.image);
         })();
 
 
     }, [tripOwner])
-
-    if (!photoUrl) {
-        console.log("No photo url provided, using default");
-        photoUrl = DefaultPhoto;
-        console.log(photoUrl);
-    }
 
     if (!photoUrl) {
         console.log("No photo url provided, using default");

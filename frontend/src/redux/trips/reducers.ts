@@ -3,18 +3,19 @@ import {
     createTripAsync,
     deleteTripAsync,
     getMapAsync,
+    getPhotosAsync,
     // getPhotoAsync,
     getTripAsync,
     getTripsAsync,
     populateTripUsersAsync,
-    putPhotoAsync,
+    putPhotosAsync,
     putTripAsync
 } from "./thunks.ts";
 import {BasicTrip, Trip} from "@trek-types/trip.ts";
 import {BasicUser} from "@trek-types/user.ts";
 
 const emptyUser: BasicUser = {
-    email: "", _id: "", name: "", profilePicture: "", username: "", sub: ""
+    email: "", _id: "", name: "", image: "", uploadedProfilePictureURL: "", username: "", sub: ""
 };
 
 const emptyTrip: Trip = {
@@ -31,6 +32,7 @@ const emptyTrip: Trip = {
     date: {end: new Date(0), start: new Date(0)},
     desc: "",
     dest: [],
+    destObjs: [],
     areas: [],
     areaNames: [],
     // destination: "",
@@ -52,6 +54,7 @@ const emptyTrip: Trip = {
     trip_items: [],
     mainImageURL: "",
     photoURLs: [],
+    private: true
 };
 
 const INITIAL_STATE = {
@@ -123,22 +126,12 @@ const tripsSlice = createSlice({
                 state.current = action.payload;
                 state.status = 'idle';
             })
-            .addCase(putPhotoAsync.fulfilled, (state, action) => {
-                state.current = {...state.current, ...action.payload}
+            .addCase(putPhotosAsync.fulfilled, (state, action) => {
+                state.current = {...state.current, ...action.payload};
             })
-            // .addCase(getPhotoAsync.fulfilled, (state, action) => {
-            //     if (!state.current.photos) {
-            //         state.current.photos = [action.payload.photo];
-            //         return;
-            //     }
-            //     const existingPhotoIndex = state.current.photos.findIndex(photo => photo.key === action.payload.photo.key);
-            //
-            //     if (existingPhotoIndex !== -1) {
-            //         state.current.photos[existingPhotoIndex] = action.payload.photo;
-            //     } else {
-            //         state.current.photos.push(action.payload.photo);
-            //     }
-            // })
+            .addCase(getPhotosAsync.fulfilled, (state, action) => {
+                state.current = {...state.current, ...action.payload};
+            })
     }
 });
 

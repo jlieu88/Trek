@@ -10,6 +10,6 @@ export const tripActions = {
     PUT_TRIP_MAP: 'trips/:uuid/map',
     DELETE_TRIP: 'trips/:uuid',
     POPULATE_TRIP_USERS: 'populate_trip_users',
-    PUT_PICTURE: 'trips/:uuid/picture'
-    // GET_PICTURE: 'get_picture'
+    PUT_PICTURE: 'PUT trips/:uuid/picture',
+    GET_PICTURE: 'trips/:uuid/picture',
 };

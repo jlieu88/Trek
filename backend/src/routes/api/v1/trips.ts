@@ -8,6 +8,7 @@ import { upload, tripPictureFields } from "../../../middlewares/s3";
 import cors from "cors";
 import mongoose from "mongoose";
 import { jwtDecode } from "jwt-decode";
+import {Feature} from "geojson";
 const { auth } = require('express-oauth2-jwt-bearer');
 require('dotenv').config();
 const router = express.Router();
@@ -21,23 +22,6 @@ const jwtCheck = auth({
 });
 
 /* NOTE: these endpoints are all /api/v1/ */
-
-// TODO: TEMPORARY S3 FILE ENDPOINT UNTIL IT IS ELABORATED ON MORE
-router.get('/s3/:key', async function (req: Request, res: Response, next: NextFunction) {
-  let data = null;
-  try {
-    data = await S3FileModel.findOne({ key: req.params.key });
-  } catch (error: any) {
-    console.error(error);
-    return res.status(500).send();
-  }
-
-  if (data === null) {
-    return res.status(404).send();
-  }
-
-  res.json(data);
-});
 
 /* GET list of trips. */
 // TODO migrate to users.ts
@@ -95,8 +79,8 @@ async function returnTripIfPublic(req: Request, res: Response, next: NextFunctio
 /* GET a particular trip given UUID if authorized. */
 router.get('/:uuid', returnTripIfPublic, async function (req: Request, res: Response, _next: NextFunction) {
   // TODO: properly type this in the future
-  const payload = (req as any).auth.payload;
-  const sub = payload.sub;
+  const reqPayload = (req as any).auth.payload;
+  const sub = reqPayload.sub;
   let data = null;
   try {
     let uuid = new mongoose.Types.UUID(req.params.uuid);
@@ -145,33 +129,6 @@ router.get('/', jwtCheck, async function (req: Request, res: Response, next: Nex
   }
 });
 
-/* GET a particular trip given UUID if authorized. */
-router.get('/:uuid', returnTripIfPublic, async function (req: Request, res: Response, _next: NextFunction) {
-  // TODO: properly type this in the future
-  let data = null;
-  try {
-    let uuid = new mongoose.Types.UUID(req.params.uuid);
-    data = await tripModel.findById(uuid);
-
-  } catch (error: any) {
-    console.error("Error in getting trip by UUID: " + req.params.uuid);
-    console.error(error);
-    return res.status(500).send();
-  }
-
-  if (data === null) {
-    return res.status(404).send();
-  }
-
-  const payload = (req as any).auth.payload;
-  const sub = payload.sub;
-  if (data.owner !== sub && !data.members.includes(sub)) {
-    return res.status(401).send();
-  }
-
-  res.json(await formatTrips(removeFields(data, ["trip_items", "__v"])));
-});
-
 /* GET a particular trip's itinerary information (ie. trip_items) given UUID if authorized. */
 router.get('/:uuid/trip_items', async function (req: Request, res: Response, _next: NextFunction) {
   // TODO: integrate with Auth0
@@ -199,10 +156,9 @@ router.get('/:uuid/timeline', async function (req: Request, res: Response, next:
 
 /* GET a particular trip's picture given UUID if authorized. */
 router.get('/:uuid/picture', async function (req: Request, res: Response, _next: NextFunction) {
-  // TODO: integrate with Auth0
   let data = null;
   try {
-    data = await tripModel.findById(req.params.uuid, "mainImage photos");
+    data = await tripModel.findById(req.params.uuid, "owner members mainImage photos");
   } catch (error: any) {
     console.error(error);
     return res.status(500).send();
@@ -515,7 +471,8 @@ router.put("/:uuid/picture", [tripPictureFields, jwtCheck], async function (req:
   // Replacing fields in the trip data
   data = new tripModel({
     ...stringifyUUID(data),
-    "mainImage": (mainImage) ? mainImage["_id"] : data["mainImage"],
+    // "mainImage": (mainImage) ? mainImage["_id"] : data["mainImage"],   // TODO: implement actual way to send mainImage through, currently just first photo
+    "mainImage": (photos.length > 0) ? photos[0]["_id"] : data["mainImage"],
     "photos": (photos.length > 0) ? photos.map(elem => elem["_id"]) : data["photos"],
   });
   data.isNew = false;
@@ -526,7 +483,7 @@ router.put("/:uuid/picture", [tripPictureFields, jwtCheck], async function (req:
     return res.status(400).send();
   }
 
-  return res.status(200).send();
+  return res.json(await formatTrips(removeFields(data, ["name", "desc", "budget", "expenditures", "date", "todo", "url", "areas", "start", "dest"])));
 });
 
 /* PUT (update) a trip's information given uuid and if authorized. */
@@ -569,27 +526,46 @@ router.put('/:uuid', jwtCheck, async function (req: Request, res: Response, _nex
   //   (req.body["areas"] as any[]).map(area => storeAreaIfNotExists(area["OsmId"], area["OsmType"])
   // ));
 
+  console.log(req.body["destObjs"]);
+  const newDests: string[] = [];
+  for (const featureOrDest of req.body["destObjs"]) {
+    if ('_id' in featureOrDest) {
+      newDests.push(featureOrDest._id);
+    } else {
+      const feature = featureOrDest as Feature;
+      newDests.push(await storeAreaIfNotExists(feature.properties?.osm_id as string, feature.properties?.osm_type as string) as string);
+    }
+  }
+  delete req.body["destObjs"];
+  console.log(newDests);
+
+
+
   // Updating the trip in the database
-  tripData = new tripModel({
+  tripData = {
     date: {
       start: new Date(req.body.date.start * 1000),
       end: new Date(req.body.date.end * 1000)
     },
     ...tripData,
     ...req.body,
+    dest: newDests,
     // WARNING: This breaks the endpoint since areas is sent as an array of object IDs
     // areas: areas.map(OsmId => new mongoose.Types.ObjectId(OsmId))
-  });
+  };
   tripData.isNew = false;
+  delete tripData["_id"];
+
   try {
-    await tripData.save();
+    // await tripData.save();
+    tripData = await tripModel.findByIdAndUpdate(req.params.uuid, tripData, {new: true});
   } catch (error: any) {
     console.error(error);
     return res.status(400).send();
   }
 
   // Removing the "trip_items", "owner", and other unchanged fields before responding with the trip data
-  res.json(await formatTrips(removeFields(tripData, ["private", "trip_items", "__v"])));
+  res.json(await formatTrips(removeFields(tripData, ["trip_items", "__v"])));
 });
 
 /* DELETE a trip's information given uuid and if authorized. */

@@ -2,34 +2,23 @@ import { Paper, Avatar, Button, Modal, Title, Stack, Group, Text } from '@mantin
 import {useDispatch, useSelector} from "react-redux";
 import {useContext, useEffect} from "react";
 import {getUserAsync, putUserPictureAsync} from "../../../redux/users/thunks.ts";
-import {User} from "@trek-types/user.ts";
+import {BasicUser} from "@trek-types/user.ts";
 import {AppDispatch} from '../../../redux/store.ts';
 import {UserContext} from '../../../App.tsx';
-// import {useAuth0} from "@auth0/auth0-react";
 import { useDisclosure } from '@mantine/hooks';
 import { Dropzone } from '@mantine/dropzone';
 import { IconPhoto, IconUpload, IconX } from '@tabler/icons-react';
 import classes from "./ProfileCompletionCard.module.css";
 
 function UploadProfilePicture() {
-    // const {user} = useAuth0();
     const dispatch = useDispatch<AppDispatch>();
     const userContext = useContext(UserContext);
+    const profile = useSelector((state: {user: {self: BasicUser}}) => state.user.self);
 
     useEffect(() => {
-        // const token = userContext.token;
-        // const subtoken = userContext.subtoken;
-        // const name = user?.name ?? "";
-        // const email = user?.email ?? "";
-        // const picture = user?.picture ?? "";
-        // dispatch(getAuthdUserAsync({token, subtoken, name, picture, email}));
-        // dispatch(getUserPictureAsync({token}));
-
         // FIXME: token doesn't exist when reloaded on the current page
         dispatch(getUserAsync({token: userContext.token}));
-    }, [dispatch, userContext.token]);
-
-    const profile = useSelector((state: {user: {self: User}}) => state.user.self);
+    }, [dispatch, userContext.token, profile.uploadedProfilePictureURL]);
 
     // Mantine Hook for maintaining modal displayed/not displayed state
     const [opened, { open, close }] = useDisclosure(false);
@@ -45,12 +34,19 @@ function UploadProfilePicture() {
         }));
     };
 
+    const handleDelete = () => {
+        dispatch(putUserPictureAsync({
+            token: userContext.token,
+            data: new FormData(),
+        }));
+    };
+
     return (
         <>
             <Modal opened={opened} onClose={close} title="Authentication">
                 <Dropzone className={classes.dropZone}
                     onDrop={(files) => handleSubmit(files)}
-                    onReject={(files) => console.log("rejected files", files)}
+                    onReject={(files) => console.error("Image files rejected, too large or wrong format ", files)}
                     maxSize={MAX_IMAGE_SIZE}
                     accept={["image/png", "image/jpeg", "image/sgv+xml", "image/gif"]}
                     multiple={false}
@@ -91,7 +87,7 @@ function UploadProfilePicture() {
                     <Button variant="filled" fullWidth mt="md" onClick={open}>
                         Upload Profile Picture
                     </Button>
-                    <Button variant="default" fullWidth mt="md">
+                    <Button variant="default" fullWidth mt="md" onClick={handleDelete}>
                         Remove Profile Picture
                     </Button>
                 </Paper>

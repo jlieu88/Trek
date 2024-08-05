@@ -1,7 +1,7 @@
 import {useState} from 'react';
 import { AppShell, Text, ScrollArea, rem, Tooltip, UnstyledButton, Stack, Center, Box, Burger, Group, Image, useMantineTheme, LoadingOverlay } from '@mantine/core';
 import { useDisclosure, useMediaQuery } from '@mantine/hooks';
-import { IconChecklist, IconSettings, IconMap, IconClock, IconHome2 } from '@tabler/icons-react';
+import { IconChecklist, IconSettings, IconMap, IconClock, IconHome2, IconListCheck } from '@tabler/icons-react';
 import mobileClasses from './NavbarSimple.module.css';
 import { Link } from 'react-router-dom';
 import { UserDropdown } from './components/UserDropdown';
@@ -74,6 +74,7 @@ const TripAppShell = () => {
 
     const data = [
         { link: `/trip/${uuid}/overview`, label: 'Overview', icon: IconChecklist },
+        { link: `/trip/${uuid}/todo`, label: 'To-Do', icon: IconListCheck },
         { link: `/trip/${uuid}/map`, label: 'Map', icon: IconMap },
         { link: `/trip/${uuid}/timeline`, label: 'Timeline', icon: IconClock },
         { link: `/trip/${uuid}/settings`, label: 'Settings', icon: IconSettings },

@@ -1,6 +1,6 @@
 import { Paper, Avatar, Button, Modal, Title, Stack, Group, Text } from '@mantine/core';
 import {useDispatch, useSelector} from "react-redux";
-import {useContext, useEffect} from "react";
+import {useContext, useEffect, useState} from "react";
 import {getUserAsync, putUserPictureAsync} from "../../../redux/users/thunks.ts";
 import {BasicUser} from "@trek-types/user.ts";
 import {AppDispatch} from '../../../redux/store.ts';
@@ -9,11 +9,14 @@ import { useDisclosure } from '@mantine/hooks';
 import { Dropzone } from '@mantine/dropzone';
 import { IconPhoto, IconUpload, IconX } from '@tabler/icons-react';
 import classes from "./ProfileCompletionCard.module.css";
+import Success from '@components/alerts/Success.tsx';
+import Failure from '@components/alerts/Failure.tsx';
 
 function UploadProfilePicture() {
     const dispatch = useDispatch<AppDispatch>();
     const userContext = useContext(UserContext);
     const profile = useSelector((state: {user: {self: BasicUser}}) => state.user.self);
+    const [success, setSuccess] = useState<boolean|null>(null);
 
     useEffect(() => {
         // FIXME: token doesn't exist when reloaded on the current page
@@ -27,18 +30,25 @@ function UploadProfilePicture() {
     const handleSubmit = (files: File[]) => {
         const formData = new FormData();
         formData.append("uploadedProfilePicture", files[0]);
+        close();
         
+        setSuccess(null);
         dispatch(putUserPictureAsync({
             token: userContext.token,
             data: formData,
-        }));
+        })).unwrap()
+            .then(() => setSuccess(true))
+            .catch(() => setSuccess(false));
     };
 
     const handleDelete = () => {
+        setSuccess(null);
         dispatch(putUserPictureAsync({
             token: userContext.token,
             data: new FormData(),
-        }));
+        })).unwrap()
+            .then(() => setSuccess(true))
+            .catch(() => setSuccess(false));
     };
 
     return (
@@ -91,6 +101,9 @@ function UploadProfilePicture() {
                         Remove Profile Picture
                     </Button>
                 </Paper>
+
+                {success && <Success />}
+                {success === false && <Failure />}
             </Stack>
         </>
     );

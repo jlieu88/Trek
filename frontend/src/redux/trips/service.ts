@@ -16,7 +16,7 @@ const getTrips = async({token}: {token: string}) => {
 };
 
 const getTripsPaginated = async({token, pageNum}: {token: string, pageNum: number}) => {
-    const response = await fetch(`${API_URL}trips?` + new URLSearchParams({"page": String(pageNum)}).toString(), {
+    const response = await fetch(`${API_URL}trips/paginated?` + new URLSearchParams({"page": String(pageNum)}).toString(), {
         method: 'GET',
         headers: {
             "Content-Type": 'application/json',

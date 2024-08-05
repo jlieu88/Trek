@@ -1,5 +1,6 @@
 export const tripActions = {
     GET_TRIPS: 'trips/:subtoken',
+    GET_TRIPS_PAGINATED: 'trips/paginated',
     GET_USER_TRIPS: 'trips/:username',
     GET_TRIP: 'GET trips/:uuid',
     GET_TRIP_MAP: 'trips/:uuid/map',

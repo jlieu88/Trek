@@ -7,6 +7,7 @@ import {
     // getPhotoAsync,
     getTripAsync,
     getTripsAsync,
+    getTripsPaginatedAsync,
     populateTripUsersAsync,
     putPhotosAsync,
     putTripAsync
@@ -61,7 +62,8 @@ const INITIAL_STATE = {
     basicTrips: [],
     current: emptyTrip,
     error: null,
-    status: "idle"
+    status: "idle",
+    totalPages: 0,
 };
 
 const tripsSlice = createSlice({
@@ -74,6 +76,7 @@ const tripsSlice = createSlice({
     },
     extraReducers: (builder) => {
         builder
+            // Getting all the trips, not used anymore
             .addCase(getTripsAsync.fulfilled, (state, action) => {
                 console.log("payload is " + JSON.stringify(action.payload))
                 state.status = "fulfilled";
@@ -84,6 +87,21 @@ const tripsSlice = createSlice({
                 state.status = "rejected";
             })
             .addCase(getTripsAsync.pending, (state) => {
+                state.status = "pending";
+            })
+            // Getting a subset of trips for pagination
+            .addCase(getTripsPaginatedAsync.fulfilled, (state, action) => {
+                state.status = "fulfilled";
+                if (action.payload["trips"]) {
+                    state.basicTrips = action.payload["trips"];
+                    state.basicUUIDS = action.payload["trips"].map((trip: BasicTrip) => trip._id);
+                }
+                state.totalPages = action.payload["pages"];
+            })
+            .addCase(getTripsPaginatedAsync.rejected, (state) => {
+                state.status = "rejected";
+            })
+            .addCase(getTripsPaginatedAsync.pending, (state) => {
                 state.status = "pending";
             })
             .addCase(getTripAsync.fulfilled, (state, action) => {

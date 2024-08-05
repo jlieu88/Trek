@@ -76,8 +76,9 @@ router.get('/paginated', jwtCheck, async function (req: Request, res: Response, 
 
     // Slicing the array to find only the trips in the current page, and querying MongoDB using the $in operator
     const tripUUIDS: string[] = user?.trips.slice(pageNumber * TRIPS_PER_PAGE, (pageNumber + 1) * TRIPS_PER_PAGE) ?? [];
-    const basicTrips = tripModel.find({ "_id": { "$in": tripUUIDS } });
-    res.json({ 
+    const tripData = await tripModel.find({ "_id": { "$in": tripUUIDS } });
+    const basicTrips = await Promise.all(tripData.map(trip => formatTrips(stringifyUUID(trip))));
+    return res.json({
       "trips": basicTrips, 
       "pages": Math.ceil(user?.trips.length / TRIPS_PER_PAGE) 
     });

@@ -12,7 +12,7 @@ export const getTripsAsync = createAsyncThunk(
 
 // pageNum starts at 0
 export const getTripsPaginatedAsync = createAsyncThunk(
-    tripActions.GET_TRIPS,
+    tripActions.GET_TRIPS_PAGINATED,
     async ({token, pageNum = 0}: {token: string, pageNum: number}) => {
         return await TripsService.getTripsPaginated({token, pageNum});
     }

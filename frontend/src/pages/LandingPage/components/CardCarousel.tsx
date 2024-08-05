@@ -30,7 +30,7 @@ const HorizontalScrollCardCarousel = () => {
                     transition={{ duration: 0.5, delay: 0.2 }}
                     className="absolute top-20"
                 >
-                    <h1 className="lg:text-6xl text-3xl font-semibold font-lexen mb-10">Explore from Thousands of Destinations</h1>
+                    <h1 className="font-lexen text-center lg:text-6xl text-3xl font-semibold mb-10">Explore from Thousands of Destinations</h1>
                     <p className="text-xl text-center text-balance max-w-5xl mx-auto">
                         Read our travel guide from thousands of cities around the world. Find the best places to visit, eat, and stay, and get inspired for your next adventure.
                     </p>

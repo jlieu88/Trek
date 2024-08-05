@@ -2,6 +2,7 @@ import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import { Destination } from '@trek-types/destination';
 import { PaginatedResponse } from '@trek-types/payloadApiResponse';
 import { ExploreWithDestination } from 'src/pages/ExploreArea/ExploreAreaApp';
+import { Legal } from 'src/pages/LegalPages/LegalPagesApp';
 
 export const payloadApi = createApi({
   reducerPath: 'payloadApi',
@@ -28,7 +29,11 @@ export const payloadApi = createApi({
       keepUnusedDataFor: 60
     }),
 
+    getLegalPage: builder.query<Legal, string>({
+      query: (id) => `legal/${id}`,
+    }),
+
   }),
 });
 
-export const { useGetExploreQuery, useLazyUpsertOsmDestinationQuery, useLazyGetDestinationQuery, useGetDestinationQuery } = payloadApi;
+export const { useGetExploreQuery, useLazyUpsertOsmDestinationQuery, useLazyGetDestinationQuery, useGetDestinationQuery, useGetLegalPageQuery } = payloadApi;

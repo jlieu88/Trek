@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { AppShell, Burger, Group, ScrollArea, Image, Box, LoadingOverlay } from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
-import TrekLogo from '../../assets/Trek.svg';
+import TrekLogo from '../../assets/Trek-Dark.svg';
 import { IconUser, IconSparkles, IconSettings, IconLogout } from '@tabler/icons-react';
 import classes from './NavbarSimple.module.css';
 import UserButton from './components/UserButton';

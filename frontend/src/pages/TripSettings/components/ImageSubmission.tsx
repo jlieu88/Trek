@@ -38,7 +38,7 @@ const ImageSubmission = (): JSX.Element => {
                 notifications.show({
                     color: "green",
                     title: "Trip Updated",
-                    message: 'Your trip is now updated!',
+                    message: 'Image Successfully Uploaded!',
                     radius: 'lg'
                 })
             })

@@ -57,7 +57,7 @@ const GeneralForm = (): JSX.Element => {
                 notifications.show({
                     color: "green",
                     title: "Trip Updated",
-                    message: 'Your trip is now updated!',
+                    message: 'Trip Information Successfully Updated!',
                     radius: 'lg'
                 })
             })

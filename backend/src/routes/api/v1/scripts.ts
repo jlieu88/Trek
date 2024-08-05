@@ -29,7 +29,7 @@ export const isEdited = (newData: any, originalData: any, fields: string[]): boo
 };
 
 // Helper function for object and array equality
-const isEqual = (newData: any, originalData: any): boolean => {
+export const isEqual = (newData: any, originalData: any): boolean => {
     try {
         if (Array.isArray(newData) && Array.isArray(originalData)) {
             for (let i = 0; i < Math.max(newData.length, originalData.length); i++) {

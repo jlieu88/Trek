@@ -14,6 +14,7 @@ function AltTripCard({uuid}: {uuid: string}) {
     const trip = trips.find(trip => trip._id === uuid);
     const users = trip ? [...trip.nonOwnerUsers, trip.ownerUser] : [];
     const firstUsers = users.slice(0, 3);
+    console.log(firstUsers);
     const remainingUsers = (users.slice(3).length) ?? 0;
     const remainingUsersGT0 = remainingUsers > 0;
 
@@ -39,7 +40,9 @@ function AltTripCard({uuid}: {uuid: string}) {
                 <Avatar.Group>
                     {
                         firstUsers?.map(user => {
-                            return <Avatar src={user.profilePicture} />
+                            const u = user.uploadedProfilePictureURL;
+                            const i = user.image;
+                            return <Avatar src={ (u && u != "") ? u : i } />
                         })
                     }
                     {remainingUsersGT0 && (

@@ -412,6 +412,7 @@ router.put('/:uuid/management', jwtCheck, async function (req: Request, res: Res
 router.put("/:uuid/picture", [tripPictureFields, jwtCheck], async function (req: Request, res: Response, _next: NextFunction) {
   // Establishing that the user is logged-in
   const token = req.headers.authorization;
+  console.log(token);
   if (!token) {
     return res.status(401).send({ "error": "Missing authentication" });
   }
@@ -431,7 +432,7 @@ router.put("/:uuid/picture", [tripPictureFields, jwtCheck], async function (req:
   }
 
   // Checking if the user is authenticated to edit trip data
-  if (!data["members"].includes(sub)) {
+  if (!data["members"].includes(sub) && sub != data.owner) {
     return res.status(401).send({ "error": "Unauthorized" });
   }
 

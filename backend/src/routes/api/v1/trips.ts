@@ -593,11 +593,9 @@ router.put('/:uuid', jwtCheck, async function (req: Request, res: Response, _nex
 /* DELETE a trip's information given uuid and if authorized. */
 router.delete('/:uuid', jwtCheck, async function (req: Request, res: Response, _next: NextFunction) {
   const token = req.headers.authorization;
-
   if (!token) {
     return res.status(401).send({ "error": "Missing authentication" });
   }
-
   const sub = jwtDecode(token)["sub"];
 
   let data = null;
@@ -616,7 +614,15 @@ router.delete('/:uuid', jwtCheck, async function (req: Request, res: Response, _
     return res.status(401).send({ "error": "Unauthorized" });
   }
 
-  await tripModel.deleteOne({ "_id": req.params.uuid });
+  try {
+    // Deleting both the trip, as well as the entry in the UserModel.trips field using the $pull operator
+    await tripModel.deleteOne({ "_id": req.params.uuid });
+    await userModel.findOneAndUpdate({ "sub": sub }, { "$pull": { trips: req.params.uuid } })
+  } catch (error) {
+    console.error("Error deleting a trip: " + error);
+    return res.status(500).send();
+  }
+
   return res.status(200).send({ status: "success" });
 });
 

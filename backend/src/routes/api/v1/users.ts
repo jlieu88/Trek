@@ -1,12 +1,12 @@
 import express, { NextFunction, Request, Response } from "express";
 import { v4 as uuidv4 } from 'uuid';
 import { tripModel } from "../../mongodb/schemas/tripModel";
-import {userModel} from "../../mongodb/schemas/userModel";
+import { userModel } from "../../mongodb/schemas/userModel";
 import { S3FileModel } from "../../mongodb/schemas/s3FileModel";
 import { upload } from "../../../middlewares/s3";
-import { formatUsers, isEdited, removeFields, stringifyUUID } from "./scripts";
+import { formatUsers, isEdited, isEqual, removeFields, stringifyUUID } from "./scripts";
 import cors from "cors";
-import {jwtDecode} from "jwt-decode";
+import { jwtDecode } from "jwt-decode";
 const { auth } = require('express-oauth2-jwt-bearer');
 require('dotenv').config();
 const router = express.Router();
@@ -31,7 +31,7 @@ router.post('/fetch-user', jwtCheck, async (req, res) => {
         }
       })
     }
-    let user = await userModel.findOne({"sub": req.body.sub});
+    let user = await userModel.findOne({ "sub": req.body.sub });
 
     if (!user) {
       if (!req.body.sub) {
@@ -51,6 +51,33 @@ router.post('/fetch-user', jwtCheck, async (req, res) => {
       });
       user = await newUser.save();
       console.log("Successfully created new user")
+
+      try {
+        const SibApiV3Sdk = require('sib-api-v3-sdk');
+        let defaultClient = SibApiV3Sdk.ApiClient.instance;
+
+        let apiKey = defaultClient.authentications['api-key'];
+        apiKey.apiKey = 'REDACTED';
+
+        let apiInstance = new SibApiV3Sdk.ContactsApi();
+
+        let createContact = new SibApiV3Sdk.CreateContact();
+
+        createContact.email = 'matthewkanguni@gmail.com';
+        createContact.listIds = [5, 6, 8];
+        createContact.updateEnabled = true;
+
+        apiInstance.createContact(createContact).then(function (data: any) {
+          // nice!
+        }, function (error: Error) {
+          throw new Error("Error creating contact for email list");
+        });
+
+      } catch (error: any) {
+        console.error(error);
+        return res.status(500).send();
+      }
+
     }
 
     // Returning the user-uploaded image if they've uploaded their own profile picture - and the one from Auth0 if they haven't
@@ -76,7 +103,7 @@ router.get('/id/:userSub', async function (req: Request, res: Response, _next: N
   console.log("Getting user " + req.params.userSub);
   let data = null;
   try {
-    data = await userModel.findOne({sub: req.params.userSub});
+    data = await userModel.findOne({ sub: req.params.userSub });
   } catch (error: any) {
     console.error(error);
     return res.status(500).send();
@@ -96,10 +123,10 @@ router.get('/id/:userSub', async function (req: Request, res: Response, _next: N
 });
 
 /* GET a user. */
-router.get('/:subtoken', async function(req: Request, res: Response, next: NextFunction) {
+router.get('/:subtoken', async function (req: Request, res: Response, next: NextFunction) {
   let data = null;
   try {
-    data = await userModel.findOne({"sub": req.params.subtoken});
+    data = await userModel.findOne({ "sub": req.params.subtoken });
   } catch (error: any) {
     console.error(error);
     return res.status(500).send();
@@ -119,10 +146,10 @@ router.get('/:subtoken', async function(req: Request, res: Response, next: NextF
 });
 
 /* GET a basic user by username. */
-router.get('/username/:username', async function(req: Request, res: Response, next: NextFunction) {
+router.get('/username/:username', async function (req: Request, res: Response, next: NextFunction) {
   let data = null;
   try {
-    data = await userModel.findOne({"username": req.params.username});
+    data = await userModel.findOne({ "username": req.params.username });
   } catch (error: any) {
     console.error(error);
     return res.status(500).send();
@@ -172,7 +199,7 @@ router.get('/:subtoken/trips', async function (req: Request, res: Response, _nex
     }
 
     const data = await tripModel.find({ "owner": req.params.subtoken }, "_id name desc image");
-    res.json({"trips": data.map(trip => stringifyUUID(trip))});
+    res.json({ "trips": data.map(trip => stringifyUUID(trip)) });
   } catch (error: any) {
     console.error(error);
     return res.status(500).send();
@@ -187,7 +214,7 @@ router.get('/', jwtCheck, async function (req: Request, res: Response, _next: Ne
     return res.status(401).send({ "error": "Missing authentication" });
   }
   const sub = jwtDecode(token)["sub"];
-  
+
   // Getting user data from MongoDB
   let data = null;
   try {
@@ -212,13 +239,13 @@ router.get('/settings', jwtCheck, async function (req: Request, res: Response, _
 
   const token = req.headers.authorization;
   let sub = null;
-  if(token) {
+  if (token) {
     sub = jwtDecode(token)["sub"];
   }
 
   let data = null;
   try {
-    data = await userModel.findOne({sub: sub}, "settings");
+    data = await userModel.findOne({ sub: sub }, "settings");
     return res.status(200).send(data);
   } catch (error) {
     console.log("error")
@@ -256,7 +283,7 @@ router.post('/', async function (req: Request, res: Response, _next: NextFunctio
 router.put('/:subtoken/settings', async function (req: Request, res: Response, _next: NextFunction) {
   let data = null;
   try {
-    data = await userModel.findOne({ "sub": req.params.subtoken}, "settings");
+    data = await userModel.findOne({ "sub": req.params.subtoken }, "settings");
   } catch (error: any) {
     console.error(error);
     return res.status(500).send();
@@ -271,13 +298,81 @@ router.put('/:subtoken/settings', async function (req: Request, res: Response, _
     return res.status(304).send();
   }
 
+
+  try {
+
+    const SibApiV3Sdk = require('sib-api-v3-sdk');
+    let defaultClient = SibApiV3Sdk.ApiClient.instance;
+    let apiKey = defaultClient.authentications['api-key'];
+    apiKey.apiKey = 'REDACTED';
+    let apiInstance = new SibApiV3Sdk.ContactsApi();
+
+    // if accountLimitedDeals is edited
+    if (!isEqual(req.body.accountLimitedDeals, data["settings"].accountLimitedDeals)) {
+      // edited to be true then add it
+      if (req.body.accountLimitedDeals) {
+
+        let contactEmails = new SibApiV3Sdk.AddContactToList();
+        contactEmails.emails = ["matthewkanguni@gmail.com"];
+        apiInstance.addContactToList(5, contactEmails).then(function (data: any) {
+          // nice!
+        }, function (error: Error) {
+          throw new Error("Error adding contact to limited deals list");
+        });
+
+      } else {
+        // edited to be false then remove it
+        let contactEmails = new SibApiV3Sdk.RemoveContactFromList();
+        contactEmails.emails = ["matthewkanguni@gmail.com"];
+        apiInstance.removeContactFromList(5, contactEmails).then(function (data: any) {
+          // nice!
+        }, function (error: Error) {
+          throw new Error("Error removing contact from limited deals list");
+        });
+      }
+    }
+
+    // if accountNewsletterNotifications is edited
+    if (!isEqual(req.body.accountNewsletterNotifications, data["settings"].accountNewsletterNotifications)) {
+      // edited to be true then add it
+      if (req.body.accountNewsletterNotifications) {
+
+        let contactEmails = new SibApiV3Sdk.AddContactToList();
+        contactEmails.emails = ["matthewkanguni@gmail.com"];
+        apiInstance.addContactToList(6, contactEmails).then(function (data: any) {
+          // nice!
+        }, function (error: Error) {
+          throw new Error("Error adding contact to newsletter list");
+        });
+
+      } else {
+        // edited to be false then remove it
+        let contactEmails = new SibApiV3Sdk.RemoveContactFromList();
+        contactEmails.emails = ["matthewkanguni@gmail.com"];
+        apiInstance.removeContactFromList(6, contactEmails).then(function (data: any) {
+          // nice!
+        }, function (error: Error) {
+          throw new Error("Error removing contact from newsletter list");
+        });
+      }
+    }
+  } catch (error: any) {
+    console.error(error);
+    return res.status(500).send();
+  }
+
+
   data["settings"] = { ...data["settings"], ...req.body };
   try {
     await data.save();
+
+
   } catch (error: any) {
     console.error(error);
     return res.status(400).send();
   }
+
+
 
   res.json(data["settings"]);
 });
@@ -289,7 +384,7 @@ router.put('/:sub/experience', async function (req: Request, res: Response, _nex
   if (token) {
     const sub = jwtDecode(token)["sub"];
     if (sub !== req.params.sub) {
-      return res.status(401).send({message: "Your sub token does not match the one provided"})
+      return res.status(401).send({ message: "Your sub token does not match the one provided" })
     }
   }
 
@@ -319,10 +414,10 @@ router.put('/:sub/experience', async function (req: Request, res: Response, _nex
   res.json(data["experience"]);
 });
 
-router.put('/:subtoken/picture', upload.single("uploadedProfilePicture"), async function(req: Request, res: Response, next: NextFunction) {
+router.put('/:subtoken/picture', upload.single("uploadedProfilePicture"), async function (req: Request, res: Response, next: NextFunction) {
   let data = null;
   try {
-    data = await userModel.findOne({"sub": req.params.subtoken}, "image uploadedProfilePicture");
+    data = await userModel.findOne({ "sub": req.params.subtoken }, "image uploadedProfilePicture");
   } catch (error: any) {
     return res.status(500).send();
   }
@@ -347,9 +442,9 @@ router.put('/:subtoken/picture', upload.single("uploadedProfilePicture"), async 
   let userData;
   try {
     userData = await userModel.findOneAndUpdate(
-      {"sub": req.params.subtoken}, 
-      {"uploadedProfilePicture": (uploadedProfilePicture !== undefined) ? uploadedProfilePicture["_id"] : null},
-      {new: true}
+      { "sub": req.params.subtoken },
+      { "uploadedProfilePicture": (uploadedProfilePicture !== undefined) ? uploadedProfilePicture["_id"] : null },
+      { new: true }
     );
   } catch (error: any) {
     console.error(error);
@@ -362,10 +457,10 @@ router.put('/:subtoken/picture', upload.single("uploadedProfilePicture"), async 
 
 /* TODO: discuss if based off username or authentication */
 /* PUT (edit) a user's profile information. */
-router.put('/:subtoken', async function(req: Request, res: Response, next: NextFunction) {
+router.put('/:subtoken', async function (req: Request, res: Response, next: NextFunction) {
   let data = null;
   try {
-    data = await userModel.findOne({"sub": req.params.subtoken});
+    data = await userModel.findOne({ "sub": req.params.subtoken });
   } catch (error: any) {
     return res.status(500).send();
   }

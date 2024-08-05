@@ -300,7 +300,7 @@ router.put('/:uuid/trip_items', jwtCheck, async function (req: Request, res: Res
   }
 
   // Checking if the user is authenticated to edit trip data
-  if (!data["members"].includes(sub)) {
+  if (!data["members"].includes(sub) && data["owner"] !== sub) {
     return res.status(401).send({ "error": "Unauthorized" });
   }
 
@@ -344,7 +344,7 @@ router.put('/:uuid/budget', jwtCheck, async function (req: Request, res: Respons
   }
 
   // Checking if the user is authenticated to edit trip data
-  if (!data["members"].includes(sub)) {
+  if (!data["members"].includes(sub) && data["owner"] !== sub) {
     return res.status(401).send({ "error": "Unauthorized" });
   }
 
@@ -387,7 +387,7 @@ router.put('/:uuid/management', jwtCheck, async function (req: Request, res: Res
   }
 
   // Checking if the user is authenticated to edit trip data
-  if (!data["members"].includes(sub)) {
+  if (!data["members"].includes(sub) && data["owner"] !== sub) {
     return res.status(401).send({ "error": "Unauthorized" });
   }
 
@@ -432,7 +432,7 @@ router.put("/:uuid/picture", [tripPictureFields, jwtCheck], async function (req:
   }
 
   // Checking if the user is authenticated to edit trip data
-  if (!data["members"].includes(sub) && sub != data.owner) {
+  if (!data["members"].includes(sub) && data["owner"] !== sub) {
     return res.status(401).send({ "error": "Unauthorized" });
   }
 

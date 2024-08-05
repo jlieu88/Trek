@@ -45,7 +45,7 @@ export const AreaMultiselect = ({ selectedFeatures, setSelectedFeatures, pillsIn
     }, [searchQuery, trigger]);
 
     const handleValueSelect = (val: string) => {
-        const selectedFeature = data?.features.find((feature) => String(feature.id) === val) || null;
+        const selectedFeature = data?.features.find((feature) => String(feature.properties?.osm_id) === val) || null;
         if (selectedFeature && !selectedFeatures.some(feature => String(feature.properties?.osm_id) === String(selectedFeature.properties?.osm_id))) {
             console.log("Adding to selected features");
             setSelectedFeatures([...selectedFeatures, selectedFeature]);
@@ -72,7 +72,7 @@ export const AreaMultiselect = ({ selectedFeatures, setSelectedFeatures, pillsIn
         const state = feature.properties?.state || "";
 
         return (
-            <Combobox.Option value={String(feature.id)} key={index}>
+            <Combobox.Option value={String(feature.properties?.osm_id)} key={index}>
                 <Group gap="sm">
                     {selectedFeatures.some(selected => selected.id === feature.id) ? <IconCheck size={12} /> : null}
                     <span>{flagEmoji}{name}{(province || state) ? (`, ${(province || state)}`) : ""}</span>

@@ -12,6 +12,17 @@ interface UserAvatarListProps {
 }
 const UserAvatarList = ({ users, limit }: UserAvatarListProps) => {
 
+
+    const getUniqueUsers = (users: BasicUser[]) => {
+        const seen = new Set();
+        return users.filter(user => {
+            const duplicate = seen.has(user._id);
+            seen.add(user._id);
+            return !duplicate;
+        });
+    }
+
+    users = getUniqueUsers(users);
     const firstUsers = users.slice(0, limit);
     const remainingUsers = users.slice(limit);
 

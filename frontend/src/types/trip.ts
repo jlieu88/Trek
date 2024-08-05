@@ -13,6 +13,8 @@ export interface BasicTrip {
     // Additional fields for convenience in frontend, added by formatTrips()
     photoURLs: string[],
     mainImageURL: string,
+    ownerUser: BasicUser,
+    nonOwnerUsers: BasicUser[],
 }
 
 export interface Trip extends BasicTrip {

@@ -45,10 +45,10 @@ const TripCover = ({ tripName, tripOwner, tripMembers, photoUrl }: TripCoverProp
             <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
 
             <Stack className="absolute bottom-0 w-full p-8" justify="flex-end">
-                <Text lineClamp={2} className="text-3xl text-white">
+                <Text lineClamp={2} className="text-3xl text-white" style={{color: 'white'}}>
                     {tripName}
                 </Text>
-                <Group justify="space-between" className="text-3xl text-white">
+                <Group justify="space-between" className="text-3xl text-white" >
 
                     <Group>
                         <Avatar

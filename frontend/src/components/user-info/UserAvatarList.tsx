@@ -29,7 +29,7 @@ const UserAvatarList = ({ users, limit }: UserAvatarListProps) => {
     const firstUsersAvatars = firstUsers.map((user, index) => {
         return (
             <Tooltip label={user ? user.name : ""} key={user ? user._id : index} withArrow>
-                <Avatar src={user ? user.image : ""} radius="xl" />
+                <Avatar src={user ? user.profilePicture : ""} radius="xl" />
             </Tooltip>)
     });
 

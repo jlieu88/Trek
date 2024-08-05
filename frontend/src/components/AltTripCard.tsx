@@ -39,7 +39,7 @@ function AltTripCard({uuid}: {uuid: string}) {
                 <Avatar.Group>
                     {
                         firstUsers?.map(user => {
-                            return <Avatar src={user.image} />
+                            return <Avatar src={user.profilePicture} />
                         })
                     }
                     {remainingUsersGT0 && (

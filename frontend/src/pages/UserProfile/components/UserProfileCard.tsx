@@ -52,7 +52,7 @@ function UserProfileCard() {
                 </Link>
             </Flex>
             <Avatar
-                src={profile.image}
+                src={(profile.uploadedProfilePictureURL && profile.uploadedProfilePictureURL !== "") ? profile.uploadedProfilePictureURL : profile.image}
                 size={120}
                 radius={120}
                 mx="auto"

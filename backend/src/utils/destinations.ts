@@ -1,14 +1,7 @@
 import payload from "payload";
 import { Where } from "payload/types";
-import axios from "axios";
-import * as fs from 'fs';
-import * as path from 'path';
-import { sanitize } from "sanitize-filename-ts";
-import { randomUUID } from "crypto";
 import { downloadImageFromWikipedia } from "./wikipedia";
-import { Destination } from "../types/payload-types";
 import { NominatimResponseFeature } from "../types/osm";
-// import { JSDOM } from 'jsdom';
 
 /**
  * Stores the feature in the database as a Database if it does not already exist.
@@ -92,6 +85,7 @@ export async function upsertDestinationFromOsmID(osm_id: string, osm_type: strin
                 destination_type: determineDestinationType(feature.type, feature.class),
                 name: feature.name || feature.display_name,
                 display_name: feature.display_name,
+                countrycode: feature.address?.country_code,
                 ... (photoId && {
                     main_photo: photoId
                 }),
@@ -116,7 +110,7 @@ export async function upsertDestinationFromOsmID(osm_id: string, osm_type: strin
 }
 
 /**
- * 
+ *
  */
 export async function getTimezone(lat: number, lon: number): Promise<string> {
     const timezoneResult = await fetch(`https://api.geotimezone.com/public/timezone?latitude=${lat}&longitude=${lon}`);

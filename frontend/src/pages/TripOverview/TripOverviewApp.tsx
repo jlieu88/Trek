@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useContext, useEffect, useRef } from "react";
 import { Box, Image, Text, Title, Grid, Timeline, Spoiler, AspectRatio, Paper, ScrollArea, Button } from "@mantine/core";
 import { Carousel } from "@mantine/carousel";
 import classes from "./Overview.module.css"
@@ -9,31 +9,39 @@ import AreaCard from "../../components/cards/area-card/AreaCard.tsx";
 import CostChart, { CostChartProps } from "./components/budget/CostChart";
 import PaymentChart from "./components/budget/PaymentChart";
 import TripCover from "./components/TripCover";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { ar0, ar1, ar2 } from "@trek-types/examples/destinationExamples.ts";
-import { useParams } from "react-router-dom";
-import { selectTrip } from "../../redux/selector/tripSelector.ts";
 import { BarChart } from '@mantine/charts';
 import { BasicUser } from "@trek-types/user.ts";
 import ReconcilePaymentModal from "./components/budget/ReconcilePaymentModal.tsx";
 import { useDisclosure } from "@mantine/hooks";
-
-
+import { getTripAsync } from "../../redux/trips/thunks.ts";
+import { AppDispatch } from "../../redux/store.ts";
+import { Trip } from "@trek-types/trip.ts";
+import { UserContext } from "../../App.tsx";
+import {useParams} from "react-router-dom";
 
 const TripOverviewApp = () => {
+    const dispatch = useDispatch<AppDispatch>();
+    const userContext = useContext(UserContext);
+    const trip = useSelector((state: {trip: {current: Trip}}) => state.trip.current);
+    const tripUUID = useParams().uuid as string;
 
-    const tripUUID = useParams().uuid || "";
 
     /** Set Page Title To "Trip Overview" */
     useEffect(() => {
         document.title = "Trip Overview";
     }, []);
+    
+    useEffect(() => {
+        if (trip && trip._id === tripUUID) {
+            return;
+        }
+        dispatch(getTripAsync({uuid: tripUUID, token: userContext.token}));
+    }, [userContext.token, dispatch]);
 
-
-    const trip = useSelector(selectTrip(tripUUID));
-    const tripMembers: BasicUser[] = (useSelector(selectTrip(tripUUID))?.nonOwnerUsers || []) as BasicUser[];
+    const tripMembers: BasicUser[] = (trip?.nonOwnerUsers) ? trip.nonOwnerUsers : [];
     const [modalOpened, { open: modalOpen, close: modalClose }] = useDisclosure(false);
-
     const autoplay = useRef(Autoplay({ delay: 2000 }));
     // TODO: fetch areas from trip after destination endpoint is implemented
     const tmpAreas = [ar0, ar1, ar2];
@@ -64,7 +72,6 @@ const TripOverviewApp = () => {
             </Timeline.Item>
         ));
 
-        if (trip.owner != "") {
             return (
                 <>
                     <Grid m={0} p={0} align="stretch">
@@ -74,7 +81,7 @@ const TripOverviewApp = () => {
                                 <TripCover
                                     tripName={trip.name}
                                     tripOwner={typeof trip.owner === 'string' ? trip.owner : trip.owner.sub}
-                                    tripMembers={trip.nonOwnerUsers ? [trip.ownerUser, ...trip.nonOwnerUsers] : [trip.ownerUser]}
+                                    tripMembers={trip.nonOwnerUsers ? trip.nonOwnerUsers : [trip.ownerUser]}
                                     photoUrl={trip.mainImageURL} />
 
                                 <Box pt={20} px={30}>
@@ -183,11 +190,6 @@ const TripOverviewApp = () => {
                 </>
             );
 
-        } else {
-            return (
-                <div className="flex h-screen items-center justify-center text-center text-7xl font-bold text-red-800">Either you are not authenticated, or this trip is private!</div>
-            );
-        }
     } else {
         console.log("Trip does not exist");
     }

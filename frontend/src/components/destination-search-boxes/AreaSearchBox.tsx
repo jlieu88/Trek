@@ -40,8 +40,7 @@ export const AreaSearchBox = ({ selectedFeature, setSelectedFeature, label, plac
 
 
     const options = (data?.features || []).map((feature, index) => {
-
-
+        
         const flag = getCountryFlagEmoji(feature.properties?.countrycode);
         const flagEmoji = flag ? (flag + " ") : "";
         const name = feature.properties?.name || "";

@@ -7,10 +7,10 @@ import classes from "./Forms.module.css";
 import '@mantine/dates/styles.css';
 import '@mantine/dropzone/styles.css';
 import {useDispatch, useSelector} from "react-redux";
-import {putPhotoAsync, putTripAsync} from "../../redux/trips/thunks.ts";
+import {putPhotosAsync, putTripAsync} from "../../../redux/trips/thunks.ts";
 import {Trip} from "@trek-types/trip.ts";
-import {AppDispatch} from '../../redux/store.ts';
-import { UserContext } from '../../App.tsx';
+import {AppDispatch} from '../../../redux/store.ts';
+import { UserContext } from '../../../App.tsx';
 import Failure from "@components/alerts/Failure.tsx";
 import Success from "@components/alerts/Success.tsx";
 
@@ -128,7 +128,7 @@ const ImageSubmission = (): JSX.Element => {
             formData.append("photos", file);
         }
 
-        dispatch(putPhotoAsync({
+        dispatch(putPhotosAsync({
             token: token,
             tripUUID: trip._id,
             data: formData,

@@ -7,9 +7,9 @@ import Success from "@components/alerts/Success.tsx";
 import Failure from "@components/alerts/Failure.tsx";
 import {useDispatch, useSelector} from "react-redux";
 import {BudgetCategory, Trip} from "@trek-types/trip.ts";
-import {putTripAsync} from "../../redux/trips/thunks.ts";
-import {AppDispatch} from "../../redux/store.ts";
-import {UserContext} from "../../App.tsx";
+import {putTripAsync} from "../../../redux/trips/thunks.ts";
+import {AppDispatch} from "../../../redux/store.ts";
+import {UserContext} from "../../../App.tsx";
 
 // Type for categories state
 type CategoryState = {

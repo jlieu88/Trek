@@ -1,4 +1,4 @@
-import { ActionIcon, Anchor, Avatar, Box, Card, Container, Flex, Group, HoverCard, Image, rem, Stack, Text, Tooltip } from "@mantine/core";
+import { ActionIcon, Anchor, Avatar, Box, Card, Container, Flex, Group, HoverCard, rem, Stack, Text, Tooltip } from "@mantine/core";
 import { Icon, IconBookmark, IconBookmarkFilled, IconHeart, IconHeartFilled, IconInfoCircle, IconPlus, IconSquareRoundedMinus } from "@tabler/icons-react";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
@@ -20,7 +20,7 @@ interface DestinationCardProps {
 
 const DestinationCard: React.FC<DestinationCardProps> = ({ destination, isWishlist }) => {
 
- 
+
     const uri = import.meta.env.PROD ? window.location.origin : "http://localhost:3000";
 
     /** @todo These should be from the Redux store */
@@ -73,12 +73,10 @@ const DestinationCard: React.FC<DestinationCardProps> = ({ destination, isWishli
                         style={{ overflow: "hidden", display: "flex", flexShrink: 0 }}
                         pos={"relative"}>
 
-                        <Image
+                        <img
                             src={`${uri}${imageUrl}`}
                             alt={`Image of ${destination.properties.name}`}
-                            width="100%"
-                            height="100%"
-                            object-fit="cover"
+                            style={{ objectFit:'cover' }}
                         />
                         {artist &&
                             <Stack className="absolute bottom-0" justify="flex-end" align="flex-end">

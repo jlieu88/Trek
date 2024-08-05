@@ -1,4 +1,4 @@
-import { Card, Container, Stack, Group, ActionIcon, Text, Flex, Image, Anchor, HoverCard } from "@mantine/core";
+import { Card, Container, Stack, Group, ActionIcon, Text, Flex, Anchor, HoverCard } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
 import { IconCoins, IconClock, IconInfoCircle } from "@tabler/icons-react";
 import { Destination } from "@trek-types/destination";
@@ -89,12 +89,10 @@ const DestinationTripItemCard: React.FC<DestinationTripItemCardProps> = ({ desti
                         style={{ overflow: "hidden", display: "flex", flexShrink: 0 }}
                         pos={"relative"}>
 
-                        <Image
+                        <img
                             src={`${uri}${imageUrl}`}
                             alt={`Image of ${destination.properties.name}`}
-                            width="100%"
-                            height="100%"
-                            object-fit="cover"
+                            style={{ objectFit:'cover'}}
                         />
                         {artist &&
                             <Stack className="absolute bottom-0" justify="flex-end" align="flex-end">

@@ -75,7 +75,7 @@ const LandingPageApp = () => {
                         initial={{ opacity: 0, y: 20 }}
                         animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
                         transition={{ duration: 0.5, delay: 0.2 }}
-                        className="absolute top-20"
+                        className="top-20 pt-10 pb-10"
                     >
                         <h1 className="font-lexen text-center lg:text-6xl text-3xl font-semibold mb-10">Explore from Thousands of Destinations</h1>
                         <p className="text-xl text-center text-balance max-w-5xl mx-auto">

@@ -83,7 +83,6 @@ const DestinationTripItemCard: React.FC<DestinationTripItemCardProps> = ({ desti
                     <Container
                         w={200}
                         maw={"30%"}
-                        h="100%"
                         p={0}
                         m={0}
                         style={{ overflow: "hidden", display: "flex", flexShrink: 0 }}
@@ -92,7 +91,7 @@ const DestinationTripItemCard: React.FC<DestinationTripItemCardProps> = ({ desti
                         <img
                             src={`${uri}${imageUrl}`}
                             alt={`Image of ${destination.properties.name}`}
-                            style={{ objectFit:'cover'}}
+                            style={{ objectFit:'cover', height:'100%' }}
                         />
                         {artist &&
                             <Stack className="absolute bottom-0" justify="flex-end" align="flex-end">

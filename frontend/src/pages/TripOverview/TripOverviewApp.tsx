@@ -17,16 +17,16 @@ import { getTripAsync } from "../../redux/trips/thunks.ts";
 import { AppDispatch } from "../../redux/store.ts";
 import { Trip } from "@trek-types/trip.ts";
 import { UserContext } from "../../App.tsx";
-import {useParams} from "react-router-dom";
+import { useParams } from "react-router-dom";
 import MapboxTripMap from "../TripMap/components/MapboxTripMap.tsx";
 import DestinationCard from "@components/cards/destination-card/DestinationCard.tsx";
-import {Marker} from "mapbox-gl";
-import {Destination, SimpleDestination} from "@trek-types/destination.ts";
+import { Marker } from "mapbox-gl";
+import { Destination, SimpleDestination } from "@trek-types/destination.ts";
 
 const TripOverviewApp = () => {
     const dispatch = useDispatch<AppDispatch>();
     const userContext = useContext(UserContext);
-    const trip = useSelector((state: {trip: {current: Trip}}) => state.trip.current);
+    const trip = useSelector((state: { trip: { current: Trip } }) => state.trip.current);
     const tripUUID = useParams().uuid as string;
 
 
@@ -34,12 +34,12 @@ const TripOverviewApp = () => {
     useEffect(() => {
         document.title = "Trip Overview";
     }, []);
-    
+
     useEffect(() => {
         if (trip && trip._id === tripUUID) {
             return;
         }
-        dispatch(getTripAsync({uuid: tripUUID, token: userContext.token}));
+        dispatch(getTripAsync({ uuid: tripUUID, token: userContext.token }));
     }, [userContext.token, dispatch, trip, tripUUID]);
 
     const tripMembers: BasicUser[] = (trip?.nonOwnerUsers) ? trip.nonOwnerUsers : [];
@@ -48,7 +48,7 @@ const TripOverviewApp = () => {
     // TODO: fetch areas from trip after destination endpoint is implemented
     // const tmpAreas = [ar0, ar1, ar2];
     const [areas, setAreas] = useState<SimpleDestination[]>(trip.destObjs);
-    const [markers, setMarkers] = useState<Array<{marker: Marker, key: string}>>([]);
+    const [markers, setMarkers] = useState<Array<{ marker: Marker, key: string }>>([]);
 
     useEffect(() => {
         setAreas(trip.destObjs);
@@ -70,7 +70,7 @@ const TripOverviewApp = () => {
                     key: "" // not needed for this page
                 })
             }
-            }
+        }
         setMarkers(tempMarkers);
     }, [trip]);
 
@@ -97,30 +97,31 @@ const TripOverviewApp = () => {
         const areaCards = areas && areas.map((area, index) => (
             <Timeline.Item key={index} bullet={<IconMapPin size={20} />} lineVariant="dashed">
                 {/* <AreaCard area={area} /> */}
-                <DestinationCard destination={{...area, _id: area.id, geometry: {type: "Point", coordinates: area.geometry ?? [-123.113952, 49.2608724]}}} isWishlist={false} />
+                <DestinationCard destination={{ ...area, _id: area.id, geometry: { type: "Point", coordinates: area.geometry ?? [-123.113952, 49.2608724] } }} isWishlist={false} />
             </Timeline.Item>
         ));
 
-            return (
-                <>
-                    <Grid m={0} p={0} align="stretch">
-                        <Grid.Col span={6} p={0}>
-                            <Paper shadow="xl" h={"100%"} withBorder p={0}>
+        return (
+            <>
+                <Grid m={0} p={0} align="stretch">
+                    <Grid.Col span={{base: 12, md: 6, lg: 6}}>
+                        <Paper shadow="xl" radius={0} h={"100%"} withBorder p={0}>
 
-                                <TripCover
-                                    tripName={trip.name}
-                                    tripOwner={typeof trip.owner === 'string' ? trip.owner : trip.owner.sub}
-                                    tripMembers={trip.nonOwnerUsers ? trip.nonOwnerUsers : [trip.ownerUser]}
-                                    photoUrl={trip.mainImageURL} />
+                            <TripCover
+                                tripName={trip.name}
+                                tripOwner={typeof trip.owner === 'string' ? trip.owner : trip.owner.sub}
+                                tripMembers={trip.nonOwnerUsers ? trip.nonOwnerUsers : [trip.ownerUser]}
+                                photoUrl={trip.mainImageURL} />
 
-                                <Box pt={20} px={30}>
-                                    <Spoiler maxHeight={60} showLabel="Show more" hideLabel="Hide">
-                                        <Text mt={10} size="md">
-                                            {trip.desc}
-                                        </Text>
-                                    </Spoiler>
-                                </Box>
+                            <Box pt={20} px={30}>
+                                <Spoiler maxHeight={60} showLabel="Show more" hideLabel="Hide">
+                                    <Text mt={10} size="md">
+                                        {trip.desc}
+                                    </Text>
+                                </Spoiler>
+                            </Box>
 
+                            {trip.budget.tripTotalGroupCost !== 0 && (<>
                                 <Box pt={20} px={30}>
                                     <Title order={3} pb={10}>Trip Budget</Title>
 
@@ -154,7 +155,7 @@ const TripOverviewApp = () => {
                                         gridAxis="none"
                                     />
 
-                                    <ReconcilePaymentModal opened={modalOpened} close={modalClose} />
+                                    <ReconcilePaymentModal tripMemberSummary={trip.budget.tripMemberSummary} opened={modalOpened} close={modalClose} />
 
                                     <Button
                                         mt={20}
@@ -166,58 +167,57 @@ const TripOverviewApp = () => {
                                         Reconcile Payments
                                     </Button>
                                 </Box>
+                            </>)
+                            }
 
-                                {trip.photoURLs && trip.photoURLs.length !== 0 &&
-                                    (<Box pt={20} px={30}>
-                                        <Title order={3} pb={10}>Photos</Title>
+                            {trip.photoURLs && trip.photoURLs.length !== 0 &&
+                                (<Box pt={20} px={30}>
+                                    <Title order={3} pb={10}>Photos</Title>
 
-                                        <Carousel
-                                            withIndicators
-                                            slideSize={{ base: '100%', sm: '50%', md: '33.333333%' }}
-                                            loop
-                                            align="start"
-                                            plugins={[autoplay.current]}
-                                            onMouseEnter={autoplay.current.stop}
-                                            onMouseLeave={autoplay.current.reset}
-                                        >
-                                            {slides}
-                                        </Carousel>
-                                    </Box>)}
+                                    <Carousel
+                                        withIndicators
+                                        slideSize={{ base: '100%', sm: '50%', md: '33.333333%' }}
+                                        loop
+                                        align="start"
+                                        plugins={[autoplay.current]}
+                                        onMouseEnter={autoplay.current.stop}
+                                        onMouseLeave={autoplay.current.reset}
+                                    >
+                                        {slides}
+                                    </Carousel>
+                                </Box>)}
+                        </Paper>
+                    </Grid.Col>
 
-                            </Paper>
+                    <Grid.Col span={"auto"} p={0} h={"100vh"}>
+                        <Box w={"100%"} h={"400px"}>
+                            <MapboxTripMap markers={markers} callback={() => ""} />
+                        </Box>
 
+                        <Box pt={20} px={30} pb={30}>
+                            <Title order={3}>Trip Locations</Title>
 
-                        </Grid.Col>
-
-                        <Grid.Col span={"auto"} p={0}>
-                            <Box w={"100%"} h={"400px"}>
-                                <MapboxTripMap markers={markers} callback={() => ""} />
-                            </Box>
-
-                            <Box pt={20} px={30} pb={30}>
-                                <Title order={3}>Trip Locations</Title>
-
-                                <ScrollArea.Autosize mah={700} scrollbars="y" mx="auto">
-
-
-                                    <Timeline bulletSize={36} lineWidth={2} className={classes.timeline}>
-
-                                        <Timeline.Item bullet={<IconMapPinFilled size={20} />} lineVariant="dashed">
-                                            <StartAreaCard dest={trip.startObj as unknown as Destination} />
-                                        </Timeline.Item>
-
-                                        {areaCards}
-
-                                    </Timeline>
-                                </ScrollArea.Autosize>
-                            </Box>
+                            <ScrollArea.Autosize mah={700} scrollbars="y" mx="auto">
 
 
-                        </Grid.Col>
-                    </Grid >
+                                <Timeline bulletSize={36} lineWidth={2} className={classes.timeline}>
 
-                </>
-            );
+                                    <Timeline.Item bullet={<IconMapPinFilled size={20} />} lineVariant="dashed">
+                                        <StartAreaCard dest={trip.startObj as unknown as Destination} />
+                                    </Timeline.Item>
+
+                                    {areaCards}
+
+                                </Timeline>
+                            </ScrollArea.Autosize>
+                        </Box>
+
+
+                    </Grid.Col>
+                </Grid >
+
+            </>
+        );
 
     } else {
         console.log("Trip does not exist");

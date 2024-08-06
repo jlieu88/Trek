@@ -43,7 +43,8 @@ const BudgetModal: React.FC<BudgetModalProps> = ({ name, budget, opened, index, 
     const { socket, yarray, ydoc } = useSocket();
     const tripUUID = useParams().uuid || "";
     const tripMembers: BasicUser[] = (useSelector(selectTrip(tripUUID))?.nonOwnerUsers || []) as BasicUser[];
-    const [selectedCurrency, setSelectedCurrency] = useState<string>('CAD');
+    const baseCurrency: string = (useSelector(selectTrip(tripUUID))?.budget?.baseCurrency || 'CAD') as string;
+    const [selectedCurrency, setSelectedCurrency] = useState<string>(budget?.currency || 'CAD');
     const [selectedBudgetCategory, setSelectedBudgetCategory] = useState<BudgetCategory>(budget?.category || 'Other');
 
     const budgetRecords = useMemo(() => {
@@ -81,7 +82,33 @@ const BudgetModal: React.FC<BudgetModalProps> = ({ name, budget, opened, index, 
         });
     }
 
+    const uri = import.meta.env.PROD ? window.location.origin : "http://localhost:3000";
+    const [conversionRate, setConversionRate] = useState<number>(1);
     const [tableData, setTableData] = useState<BudgetRecord[]>([]);
+
+    useEffect(() => {
+        const fetchConversionRate = async () => {
+            try {
+                const response = await fetch(`${uri}/api/v1/budget/currency`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        from: selectedCurrency,
+                        to: baseCurrency,
+                        amount: 1
+                    })
+                });
+                const data = await response.json();
+                setConversionRate(data.amount);
+            } catch (error) {
+                console.error('Error fetching conversion rate:', error);
+            }
+        };
+
+        fetchConversionRate();
+    }, [selectedCurrency, baseCurrency]);
 
     useEffect(() => {
         if (opened) {
@@ -245,6 +272,9 @@ const BudgetModal: React.FC<BudgetModalProps> = ({ name, budget, opened, index, 
                 estimated_cost: record.estimatedCost,
                 cost: record.actualCost,
                 paid_cost: record.payment,
+                estimated_cost_base_currency_amount: record.estimatedCost * conversionRate,
+                cost_base_currency_amount: record.actualCost * conversionRate,
+                payment_base_currency_amount: record.payment * conversionRate
             }
         });
 
@@ -252,14 +282,17 @@ const BudgetModal: React.FC<BudgetModalProps> = ({ name, budget, opened, index, 
 
         // total cost is the sum of all member costs (if 0, then it's the sum of all estimated costs)
         const totalCost = groupMemberBudgets.reduce((sum, item) => {
-            return sum + (item.cost !== 0 ? item.cost : item.estimated_cost);
+            return sum + (item.cost_base_currency_amount !== 0 ? item.cost_base_currency_amount : item.estimated_cost_base_currency_amount);
         }, 0);
-        
+
+
+        console.log("Total Cost is ", totalCost);
+
         const newBudget: Budget = {
             currency: selectedCurrency,
             category: selectedBudgetCategory || 'Other',
             totalCost: totalCost,
-            totalPaidCost: groupMemberBudgets.reduce((acc, curr) => acc + curr.paid_cost, 0),
+            totalPaidCost: groupMemberBudgets.reduce((acc, curr) => acc + (curr.payment_base_currency_amount || 0), 0),
             membersBudget: groupMemberBudgets
         }
 

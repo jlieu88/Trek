@@ -44,7 +44,8 @@ export interface GroupMemberBudget {
     cost: number;
     /** Paid cost is "payment" */
     paid_cost: number;
-    /** Payment date/basecurrencyvalue is deprecated */
-    // paymentDate: Date;
-    // paymentBaseCurrencyValue: number;
+    payment_date?: Date;
+    estimated_cost_base_currency_amount: number;
+    cost_base_currency_amount: number;
+    payment_base_currency_amount?: number;
 }

@@ -4,14 +4,10 @@ import { TripItem, MemberBudget, MemberBudgetSummary, CategoryBudgetSummary } fr
 
 export async function fetchTripItemsFromDatabase(roomId: string): Promise<Y.Doc> {
     const trip = await tripModel.findById(roomId);
-    // console.log(JSON.stringify(trip.trip_items));
     if (trip && trip.trip_items) {
         // Convert trip_items to a Yjs-compatible format (Uint8Array)
-        // console.log("A");
         const ydoc = new Y.Doc();
-        // console.log("B");
         const yArray = ydoc.getArray('items');
-        // console.log("C");
         const tripItemsWithoutNotes = trip.trip_items.map((item: any) => {
             return {
                 _id: item._id,
@@ -23,10 +19,7 @@ export async function fetchTripItemsFromDatabase(roomId: string): Promise<Y.Doc>
             }
         });
 
-        // console.log(JSON.stringify(tripItemsWithoutNotes));
-
         yArray.insert(0, JSON.parse(JSON.stringify(tripItemsWithoutNotes))); // Insert trip items into the Yjs array
-        // console.log("Fetched trip items from database. Nice!");
         return ydoc;
     }
     throw new Error("Trip not found in database!");

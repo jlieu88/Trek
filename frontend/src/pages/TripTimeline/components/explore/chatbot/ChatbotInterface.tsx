@@ -18,8 +18,6 @@ const ChatbotInterface = () => {
     const [messages, setMessages] = useState<Message[]>([]);
     const [ongoingStreamMessage, setOngoingStreamMessage] = useState<string | null>(null);
     const [userInput, setUserInput] = useState<string>('');
-    // const [isInputDisabled, setIsInputDisabled] = useState<boolean>(false);
-    // const [isScrollable, setIsScrollable] = useState<boolean>(true);
     const [maxCharsLabel, setMaxCharsLabel] = useState<string>('');
     const viewport = useRef<HTMLDivElement>(null);
     const userContext = useContext(UserContext);
@@ -192,7 +190,6 @@ const ChatbotInterface = () => {
                     onChange={handleUserInput}
                     label={maxCharsLabel}
                     value={userInput}
-                    // disabled={isInputDisabled}
                     mx={20}
                     c="green"
                     rightSection={

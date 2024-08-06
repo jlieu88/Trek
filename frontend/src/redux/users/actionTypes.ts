@@ -2,7 +2,6 @@ export const userActions = {
     GET_AUTHD_USER: 'POST users/fetch-user',
     GET_USER: 'GET users/:subtoken',
     GET_USERNAME: 'GET by usr users/:username',
-    // GET_USER_PIC: 'users/:username/picture',
     GET_SETTINGS: 'users/settings',
     // POST_USER: 'users/',
     PUT_SETTINGS: 'users/:subtoken/settings',

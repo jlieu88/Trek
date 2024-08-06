@@ -5,14 +5,7 @@ import {useSelector} from "react-redux";
 import {User} from "@trek-types/user.ts";
 
 export function AccountProfileCard() {
-    // const dispatch = useDispatch<AppDispatch>();
-
-    // useEffect(() => {
-    //     dispatch(getAuthdUserAsync());
-    // }, []);
-
     const profile = useSelector((state: {user: {self: User}}) => state.user.self);
-    // console.log(profile);
     return (
         <div>
             <Card withBorder radius="md" p="xl" className={classes.card}>

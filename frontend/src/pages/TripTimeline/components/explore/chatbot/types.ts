@@ -1,5 +1,3 @@
-// export type ChatItem = Message | StreamingMessage;
-
 import { Destination } from "@trek-types/destination";
 
 export interface Message {
@@ -9,10 +7,3 @@ export interface Message {
     timestamp: Date;
     destinations?: Destination[];
 }
-
-// export interface StreamingMessage {
-//     id: number;
-//     streamReader: ReadableStreamDefaultReader<Uint8Array>;
-//     sender: 'assistant';
-//     timestamp: Date;
-// }

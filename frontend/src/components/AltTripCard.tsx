@@ -4,10 +4,6 @@ import { useMediaQuery } from '@mantine/hooks';
 import classes from './BadgeCard.module.css';
 import { Link } from 'react-router-dom';
 import {useSelector} from "react-redux";
-// import {useEffect} from "react";
-// import {getTripAsync} from "../redux/trips/thunks.ts";
-// import {BasicTrip, Trip} from "@trek-types/trip.ts";
-// import {AppDispatch} from '../redux/store.ts';
 import {State} from "@trek-types/redux.ts";
 
 function AltTripCard({uuid}: {uuid: string}) {

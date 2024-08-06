@@ -124,24 +124,22 @@ export const updateTripBudget = async (tripId: string) => {
                     trip.budget.tripBudgetCategoriesGroupCost[6].value += item.budget.totalCost;
                 }
 
+                // add member payments to tripMemberSummary
                 item.budget.membersBudget.forEach((memberBudget: MemberBudget) => {
 
-                    if (memberBudget.paid_cost > 0) {
+                    const memberIndex = trip.budget.tripMemberSummary.findIndex((memberSummary: MemberBudgetSummary) => memberSummary.member === memberBudget.member);
 
-                        const memberPayment = {
+                    if (memberIndex === -1) {
+                        trip.budget.tripMemberSummary.push({
                             member: memberBudget.member,
-                            totalCost: memberBudget.cost,
-                            totalPayment: memberBudget.paid_cost
-                        }
-
-                        const memberIndex = trip.budget.tripMemberSummary.findIndex((memberSummary: MemberBudgetSummary) => memberPayment.member === memberSummary.member);
-
-                        if (memberIndex === -1) {
-                            trip.budget.tripMemberSummary.push(memberPayment as MemberBudgetSummary);
-                        } else {
-                            trip.budget.tripMemberSummary[memberIndex].value += memberBudget.paid_cost;
-                        }
+                            totalCost: memberBudget.cost_base_currency_amount || memberBudget.estimated_cost_base_currency_amount,
+                            totalPayment: memberBudget.payment_base_currency_amount
+                        } as MemberBudgetSummary);
+                    } else {
+                        trip.budget.tripMemberSummary[memberIndex].totalCost += (memberBudget.cost_base_currency_amount || memberBudget.estimated_cost_base_currency_amount);
+                        trip.budget.tripMemberSummary[memberIndex].totalPayment += memberBudget.payment_base_currency_amount;
                     }
+
                 });
                 console.log("totalCost ", totalCost);
                 console.log("totalPaidCost ", totalPaidCost);

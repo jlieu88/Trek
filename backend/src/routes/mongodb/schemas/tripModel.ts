@@ -28,8 +28,10 @@ const memberBudgetSchema = new mongoose.Schema<TripTypes.MemberBudget>({
 	estimated_cost: { type: Number, required: true, default: 0 },
 	cost: { type: Number, required: true, default: 0 },
 	paid_cost: { type: Number, required: true, default: 0 },
-	payment_date: Date,
-	payment_base_currency_amount: Number,
+	payment_date: { type: Date, required: false },
+	estimated_cost_base_currency_amount: { type: Number, required: true, default: 0 },
+    cost_base_currency_amount: { type: Number, required: true, default: 0 },
+	payment_base_currency_amount: { type: Number, required: true, default: 0 },
 }, {
 	_id: false,
 });

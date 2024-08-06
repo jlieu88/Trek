@@ -31,6 +31,8 @@ export interface MemberBudget extends Document {
     cost: number,
     paid_cost: number,
     payment_date: Date,
+    estimated_cost_base_currency_amount: number;
+    cost_base_currency_amount: number;
     payment_base_currency_amount: number,
 }
 

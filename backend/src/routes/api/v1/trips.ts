@@ -536,20 +536,9 @@ router.put('/:uuid', jwtCheck, async function (req: Request, res: Response, _nex
     return res.status(401).send({ "error": "Unauthorized" });
   }
 
-  // Checking if the provided list of fields has any differences compared to the trip from the database
   let tripData = stringifyUUID(data);
-  if (!isEdited(req.body, tripData, ["name", "desc", "areas", "expenditures", "date", "todo", "photos"])) {
-    return res.status(304).send();
-  }
   delete req.body["mainImage"];
 
-  // WARNING: This breaks the endpoint since areas is sent as an array of object IDs
-  // Updating the "areas" field of the trip and adding locations to database if they don't already exist
-  // const areas = await Promise.all(
-  //   (req.body["areas"] as any[]).map(area => storeAreaIfNotExists(area["OsmId"], area["OsmType"])
-  // ));
-
-  console.log(req.body["destObjs"]);
   const newDests: string[] = [];
   for (const featureOrDest of req.body["destObjs"]) {
     if ('_id' in featureOrDest) {
@@ -560,15 +549,12 @@ router.put('/:uuid', jwtCheck, async function (req: Request, res: Response, _nex
     }
   }
   delete req.body["destObjs"];
-  console.log(newDests);
-
-
 
   // Updating the trip in the database
   tripData = {
     date: {
-      start: new Date(req.body.date.start * 1000),
-      end: new Date(req.body.date.end * 1000)
+      start: new Date((req.body.date?.start ?? 0) * 1000),
+      end: new Date((req.body.date?.end ?? 0) * 1000)
     },
     ...tripData,
     ...req.body,

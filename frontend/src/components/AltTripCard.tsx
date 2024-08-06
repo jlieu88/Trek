@@ -5,9 +5,11 @@ import classes from './BadgeCard.module.css';
 import { Link } from 'react-router-dom';
 import {useSelector} from "react-redux";
 import {State} from "@trek-types/redux.ts";
+import {notifications} from "@mantine/notifications";
+import DefaultPhoto from "@assets/default-trip-cover.jpg"
 
 function AltTripCard({uuid}: {uuid: string}) {
-    
+
     const trips = useSelector((state: State) => state.trip.basicTrips);
     const trip = trips.find(trip => trip._id === uuid);
     const users = trip ? [...trip.nonOwnerUsers] : [];
@@ -23,11 +25,22 @@ function AltTripCard({uuid}: {uuid: string}) {
     const remainingUsersGT0 = remainingUsers > 0;
     const isPhoneScreen = useMediaQuery('(max-width: 600px)');
 
+    function handleShare() {
+        const origin = window.location.origin;
+        navigator.clipboard.writeText(origin + `/trip/${uuid}/overview`);
+        notifications.show({
+            color: 'green',
+            title: 'Trip link copied to clipboard!',
+            message: '',
+            radius: 'lg'
+        });
+    }
+
     return (
         <Card withBorder radius="md" p="md" className={classes.card} style={{ width: (isPhoneScreen) ? "135px" : "300px" }} >
             <Card.Section>
                 <AspectRatio ratio={1080 / 720} w={"100%"} >
-                    <Image src={trip?.mainImageURL} alt={trip?.name} fit="cover" />
+                    <Image src={(trip?.mainImageURL && trip?.mainImageURL !== "") ? trip?.mainImageURL : DefaultPhoto } alt={trip?.name} fit="cover" />
                 </AspectRatio>
             </Card.Section>
 
@@ -64,7 +77,7 @@ function AltTripCard({uuid}: {uuid: string}) {
                         View Trip
                     </Button>
                 </Link>
-                <ActionIcon variant="default" radius="md" size={36}>
+                <ActionIcon variant="default" radius="md" size={36} onClick={handleShare}>
                     <IconShare3 stroke={1.5} />
                 </ActionIcon>
             </Group>

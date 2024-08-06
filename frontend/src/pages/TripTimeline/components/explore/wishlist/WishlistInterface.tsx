@@ -26,7 +26,7 @@ const WishlistInterface = () => {
                         {...provided.dragHandleProps}
                         ref={provided.innerRef}
                     >
-                        <DestinationCard destination={destination} isWishlist={true} />
+                        <DestinationCard destination={destination} />
                     </div>
                 )}
             </Draggable>

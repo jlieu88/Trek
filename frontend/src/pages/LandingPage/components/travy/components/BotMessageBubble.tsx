@@ -60,7 +60,7 @@ const BotMessageBubble: React.FC<BotMessageBubbleProps> = ({ stream, setIsInputD
                 <Container p={0} mt={10}>
                     <Stack>
                         {destinations.slice(0, currentCardIndex + 1).map((destination, index) => (
-                            <DestinationCard key={index} destination={destination} isWishlist={false} />
+                            <DestinationCard key={index} destination={destination} />
                         ))}
                     </Stack>
                 </Container>

@@ -30,12 +30,12 @@ const CostChart = ({ chartName, legendTitle, data, currency }: CostChartProps) =
     // to string up to 2 decimal places
     const totalCostString = totalCost.toFixed(2) + " " + currency;
 
-    const listItems = data.map((item) => {
+    const listItems = data.map((item, index) => {
         const name = item.name;
         const CategoryIcon = getIconForCategory(name);
         return (
             <List.Item
-                key={name}
+            key={name + index}
                 icon={<Tooltip label={name}>
                     <ThemeIcon color={getColorForCategory(item.name)} size={24} radius="xl">
                         <CategoryIcon style={{ width: rem(16), height: rem(16) }} />

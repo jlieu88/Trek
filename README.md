@@ -67,7 +67,7 @@
   - [User Email List Management](#user-email-list-management)
   - [Extensive Documentation](#extensive-documentation)
   - [Legal, Academic, and Terms of Service Compliance](#legal-academic-and-terms-of-service-compliance)
-  - [Multi-Level Accesses with an Admin Panel Interface](#multi-level-accesses-with-an-admin-panel-interface)
+  - [Admin Panel Interface](#admin-panel-interface)
   - [Streaming Responses with Chatbot](#streaming-responses-with-chatbot)
 - [Next Steps](#next-steps)
 - [Development Team (Group 4) 🧍](#development-team-group-4-)
@@ -80,6 +80,7 @@
 - [How to Access our Demo ‼️](#how-to-access-our-demo-️)
   - [Course Staff Demo Account Credentials](#course-staff-demo-account-credentials)
   - [Signing into Trek](#signing-into-trek)
+  - [Signing into the Trek Admin Panel (Course Staff Only)](#signing-into-the-trek-admin-panel-course-staff-only)
 - [Repository Structure](#repository-structure)
   - [Important Directories and Explanation](#important-directories-and-explanation)
 - [Images](#images)
@@ -211,7 +212,7 @@ any push to our main project_# (final_project) or project_#-dev
 
 ### Legal, Academic, and Terms of Service Compliance
 
-### Multi-Level Accesses with an Admin Panel Interface
+### Admin Panel Interface
 
 ### Streaming Responses with Chatbot
 
@@ -279,9 +280,26 @@ There are two interfaces that are availble for demo: Trek, and Trek Admin Panel.
 
 Anyone is able to visit and create their own account (OAuth 2.0 with GDPR and CCPA Compliance) with Trek, or the course staff can use the credentials provided by us.
 
-For the Trek Admin Panel, credentials are provided for the course staff. The Trek Admin Panel is unavailable for open public access.
+On the other hand, the Trek Admin Panel is unavailable for open public access. Credentials are provided for the course staff or other authorized users only.
 
 ### Course Staff Demo Account Credentials
+
+The course staff is provided with 2 Trek user accounts (1 Gmail, 1 trek.wyfx.ca Email) and additionally 1 Admin Panel user account (a total of 3). To retrieve credentials (username and password) for these accounts, follow the steps below:
+
+1. Visit the [Canvas Project Group Page](https://canvas.ubc.ca/groups/646800).
+
+<img src="/images/demo/1.png">
+
+2. Click on 'Files' on the Side Menu.
+
+<img src="/images/demo/2.png">
+
+3. Click on File <i>Demo Access Credentials.pdf</i> to view all demo account credentials and related information.
+
+4. Use <b>Trek Access Credentials</b> on Page 1 for logging into Trek. There are two credentials provided.
+
+5. Use <b>Trek Admin Panel Access Credentials</b> on Page 2 for logging into the Trek Admin Panel. There is one credential provided.
+
 
 
 
@@ -289,7 +307,16 @@ For the Trek Admin Panel, credentials are provided for the course staff. The Tre
 
 1. Go to [Trek](https://trek.wyfx.ca) and click *Log In*
 2. Register, or Sign-in through Google.
-3. If you are a course staff member and do not wish to register for an account, go to Canvas.
+3. If you are a course staff member and do not wish to register for an account, use the <b>Trek Access Credentials</b> mentioned in the [Course Staff Demo Account Credentials](#course-staff-demo-account-credentials) section.
+   1. If you are using the Gmail demo account, click 'Continue With Google' to sign in. 
+   2. The first time you sign in, you will be registered on the Trek mailing list and recieve a welcome email. To view this email after signing in with the demo Gmail credentials, visit [Gmail](https://mail.google.com), and log in using the same credentials.
+   3. If there are MFA or other Gmail's security related issues, please use the trek.wyfx.ca demo credentials.
+
+### Signing into the Trek Admin Panel (Course Staff Only)
+
+1. Carefully read the Important Notes section on page 2 of the <i>Demo Access Credentials.pdf</i> document regarding the Admin Panel.
+2. Go to [Trek Admin Panel](https://trek.wyfx.ca/admin).
+3. Log-in using the <b>Trek Admin Panel Access Credentials</b> mentioned in the [Course Staff Demo Account Credentials](#course-staff-demo-account-credentials) section.
 
 ## Repository Structure
 

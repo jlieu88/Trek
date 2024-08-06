@@ -1,11 +1,91 @@
 ![Production Deployment](https://github.com/ubc-cpsc455-2024S/project-04_trekkers/actions/workflows/deploy-production.yml/badge.svg)
 ![Tests](https://github.com/ubc-cpsc455-2024S/project-04_trekkers/actions/workflows/run-tests.yml/badge.svg)
 
-<a href="#">
-    <img src="images/Trek-logo-and-tagline.png" alt="Backbenchers Logo" title="Backbencers" align="right" height="60" />
-</a>
+<h1 align="center"> Trek </h1> <br>
+<p align="center">
+  <a href="https://trek.wyfx.ca">
+    <img alt="Trek" title="Trek" src="images/Trek-Slogan.png" width="450">
+  </a>
+</p>
 
-# Trek
+<p align="center">
+  A <b>personalized</b>, <b>collaborative</b>, and <b>user-experience-focused</b> trip planning solution developed through the <b>best industry practices</b>.
+</p>
+
+<div align="center">
+
+**&searr;&nbsp;&nbsp;Our Official Production Website&nbsp;&nbsp;&swarr;**
+
+[Trek](https://trek.wyfx.ca) <br />
+[Trek Admin Panel](https://trek.wyfx.ca/admin)
+
+**&searr;&nbsp;&nbsp;Our Official Documentation Website&nbsp;&nbsp;&swarr;**
+
+[Trekkers](https://ubc-cpsc455-2024s.github.io/trekkers-docs-public/)
+
+</div>
+
+![AWS](https://img.shields.io/badge/AWS-%23FF9900.svg?style=for-the-badge&logo=amazon-aws&logoColor=white)
+![Amazon EC2 Badge](https://img.shields.io/badge/Amazon%20EC2-F90?logo=amazonec2&logoColor=fff&style=for-the-badge)
+![AWS Lambda Badge](https://img.shields.io/badge/AWS%20Lambda-F90?logo=awslambda&logoColor=fff&style=for-the-badge)
+![Amazon S3 Badge](https://img.shields.io/badge/Amazon%20S3-569A31?logo=amazons3&logoColor=fff&style=for-the-badge)
+![Auth0 Badge](https://img.shields.io/badge/Auth0-EB5424?logo=auth0&logoColor=fff&style=for-the-badge)
+![Brevo Badge](https://img.shields.io/badge/Brevo-0B996E?logo=brevo&logoColor=fff&style=for-the-badge)
+![Cloudflare](https://img.shields.io/badge/Cloudflare-F38020?style=for-the-badge&logo=Cloudflare&logoColor=white)
+![ChatGPT](https://img.shields.io/badge/chatGPT-74aa9c?style=for-the-badge&logo=openai&logoColor=white)
+![Docusaurus Badge](https://img.shields.io/badge/Docusaurus-3ECC5F?logo=docusaurus&logoColor=fff&style=for-the-badge) ![Express Badge](https://img.shields.io/badge/Express-000?logo=express&logoColor=fff&style=for-the-badge) ![Git Badge](https://img.shields.io/badge/Git-F05032?logo=git&logoColor=fff&style=for-the-badge)
+![Socket.io Badge](https://img.shields.io/badge/Socket.io-010101?logo=socketdotio&logoColor=fff&style=for-the-badge)
+![NodeJS](https://img.shields.io/badge/node.js-6DA55F?style=for-the-badge&logo=node.js&logoColor=white)
+![Nodemon](https://img.shields.io/badge/NODEMON-%23323330.svg?style=for-the-badge&logo=nodemon&logoColor=%BBDEAD)
+![Nginx](https://img.shields.io/badge/nginx-%23009639.svg?style=for-the-badge&logo=nginx&logoColor=white)
+![Raspberry Pi](https://img.shields.io/badge/-RaspberryPi-C51A4A?style=for-the-badge&logo=Raspberry-Pi)
+![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-%234ea94b.svg?style=for-the-badge&logo=mongodb&logoColor=white) ![Mongoose Badge](https://img.shields.io/badge/Mongoose-800?logo=mongoose&logoColor=fff&style=for-the-badge)
+
+
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+## Table of Contents
+
+- [Table of Contents](#table-of-contents)
+- [About This Project](#about-this-project)
+- [Task Requirements ✅](#task-requirements-)
+  - [Minimal 😌](#minimal-)
+  - [Standard 👌](#standard-)
+  - [Stretch 🔥](#stretch-)
+- [Technology Used 👨‍💻](#technology-used-)
+  - [Unit 1: HTML/CSS/JavaScript](#unit-1-htmlcssjavascript)
+  - [Unit 2: React, Redux](#unit-2-react-redux)
+  - [Unit 3: NodeJS, Express](#unit-3-nodejs-express)
+  - [Unit 4: MongoDB](#unit-4-mongodb)
+  - [Unit 5: GitHub Actions, CI/CD](#unit-5-github-actions-cicd)
+- [Above and Beyond Functionalities 📈🔥](#above-and-beyond-functionalities-)
+  - [Real-Time Collaboration Achived through Socket.io](#real-time-collaboration-achived-through-socketio)
+  - [Extensive use of AWS](#extensive-use-of-aws)
+  - [Microservices Architecture](#microservices-architecture)
+  - [In-House Geographical Information System (GIS) Database](#in-house-geographical-information-system-gis-database)
+  - [User Email List Management](#user-email-list-management)
+  - [Extensive Documentation](#extensive-documentation)
+  - [Legal, Academic, and Terms of Service Compliance](#legal-academic-and-terms-of-service-compliance)
+  - [Multi-Level Accesses with an Admin Panel Interface](#multi-level-accesses-with-an-admin-panel-interface)
+  - [Streaming Responses with Chatbot](#streaming-responses-with-chatbot)
+- [Next Steps](#next-steps)
+- [Development Team (Group 4) 🧍](#development-team-group-4-)
+  - [Jacob Zhu :octocat: 📧](#jacob-zhu-octocat-)
+  - [**Justin Lieu**  :octocat:  📧](#justin-lieu--octocat--)
+  - [**Kevin Xu**  :octocat:  📧](#kevin-xu--octocat--)
+  - [**Matthew Kang**  :octocat: 📧](#matthew-kang--octocat-)
+  - [**William Xiao** :octocat: 📧](#william-xiao-octocat-)
+- [Course Team 🧠](#course-team-)
+- [How to Access our Demo ‼️](#how-to-access-our-demo-️)
+  - [Course Staff Demo Account Credentials](#course-staff-demo-account-credentials)
+  - [Signing into Trek](#signing-into-trek)
+- [Repository Structure](#repository-structure)
+  - [Important Directories and Explanation](#important-directories-and-explanation)
+- [Images](#images)
+- [References](#references)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
 ## About This Project
 
@@ -15,10 +95,10 @@ real-time collaboration, interactive maps, and personalized recommendations!
 With Trek, you'll easily be able to create and share the perfect trip.
 
 
-## Task Requirements
+## Task Requirements ✅
 Last Updated August 5, 2024
 
-### Minimal
+### Minimal 😌
 - User profiles & accounts
   - [X] Users can create, view, edit, and delete profiles
     - User profile pages
@@ -35,7 +115,7 @@ Last Updated August 5, 2024
   - [X] Users can use APIs to fetch destination information
   - [X] Users can display trip details and routes on a map
 
-### Standard
+### Standard 👌
 - Users
   - [X] Users can set and update travel preferences in their profiles
   - [X] Users can set and update privacy settings
@@ -55,7 +135,7 @@ Last Updated August 5, 2024
       to complete this on our work session Jul 28.
   - [X] Generates personalized trip recommendations based on analyzed user data
     - (Jul 26) See the point above this one
-### Stretch
+### Stretch 🔥
 - Trips
   - [ ] Users can duplicate existing trip itineraries for new trips
   - [ ] Users can set transportation of getting to an item of an itinerary
@@ -71,20 +151,27 @@ Last Updated August 5, 2024
   - [X] Chatbot can adapt to user preferences and give personalized responses
   - [X] Chatbot collects user feedback for continuous improvement
 
-## Technology Used
-### Unit 1: HTML/CSS/JavaScript
+## Technology Used 👨‍💻
+
+### Unit 1: HTML/CSS/JavaScript 
+![HTML5 Badge](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=fff&style=for-the-badge) ![CSS3 Badge](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=fff&style=for-the-badge) ![JavaScript Badge](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=000&style=for-the-badge)
+
 HTML, CSS, and JavaScript played a major role in our project, as they are the
 founding blocks of the libraries we depend on. HTML and CSS were used for
 styling the website, while most of our frontend code and all of our backend code
 was written in TypeScript and then compiled to JavaScript.
 
 ### Unit 2: React, Redux
+![React Badge](https://img.shields.io/badge/React-61DAFB?logo=react&logoColor=000&style=for-the-badge) ![Redux Badge](https://img.shields.io/badge/Redux-764ABC?logo=redux&logoColor=fff&style=for-the-badge)
+
 We used React as our primary frontend development tool in addition with
 React-Router for having URL paths to facilitate sharing. Redux was used to store
 our UI state across all of our pages, and we used asynchronous thunks to store
 our UI's state that needed to persist across pages.
 
 ### Unit 3: NodeJS, Express
+![Node.js Badge](https://img.shields.io/badge/Node.js-5FA04E?logo=nodedotjs&logoColor=fff&style=for-the-badge) ![Express Badge](https://img.shields.io/badge/Express-000?logo=express&logoColor=fff&style=for-the-badge)
+
 Express with NodeJS was our backend system. We used Express to handle most of
 our API calls under /api/v1/..., while also connecting our Express server with
 PayloadCMS to manage content (e.g. destinations, admins, images). Lastly, we
@@ -92,43 +179,119 @@ used Express with express-ws and socket.io to facilitate WebSocket connections
 for our realtime collaborative features.
 
 ### Unit 4: MongoDB
+![MongoDB Badge](https://img.shields.io/badge/MongoDB-47A248?logo=mongodb&logoColor=fff&style=for-the-badge) ![Mongoose Badge](https://img.shields.io/badge/Mongoose-800?logo=mongoose&logoColor=fff&style=for-the-badge)
+
 MongoDB was used to store all of our data (i.e. trips, users, trip items, etc.).
 Our Mongo database was updated using Mongoose and PayloadCMS schemas. We also
 used three MongoDB Atlas clusters for our project (Production, Development, QA
 testing).
 
 ### Unit 5: GitHub Actions, CI/CD
+![GitHub Badge](https://img.shields.io/badge/GitHub-181717?logo=github&logoColor=fff&style=for-the-badge) ![GitHub Actions Badge](https://img.shields.io/badge/GitHub%20Actions-2088FF?logo=githubactions&logoColor=fff&style=for-the-badge) 
+
 GitHub Actions was integrated into all of our workflows, with actions
 automatically triggered on certain events (PRs, pushes) and deployment. We build
 any push to our main project_# (final_project) or project_#-dev
 (final_project-dev) branches. Any pushes to a -dev branch gets automatically deployed to our self-hosted dev server (https://trek-dev.wyfx.ca), and pushes to a project branch get automatically deployed to our production EC2 instance at https://trek.wyfx.ca.
 
 
-## Above and Beyond
+## Above and Beyond Functionalities 📈🔥
+
+### Real-Time Collaboration Achived through Socket.io
+
+### Extensive use of AWS
+
+### Microservices Architecture
+
+### In-House Geographical Information System (GIS) Database
+
+### User Email List Management
+
+### Extensive Documentation
+
+### Legal, Academic, and Terms of Service Compliance
+
+### Multi-Level Accesses with an Admin Panel Interface
+
+### Streaming Responses with Chatbot
+
 
 ## Next Steps
 
-## Development Team (Group 4)
+## Development Team (Group 4) 🧍
 
-- **Jacob Zhu** [:octocat:](https://github.com/JacobZhu-zjc) [📧](mailto:jzhu46@student.ubc.ca) - "Too sleepy for my own good..."
-- **Justin Lieu**  [:octocat: ](https://github.com/jlieu88) [📧](mailto:jlieu@student.ubc.ca) - "I love drinking coffee"
-- **Kevin Xu**  [:octocat: ](https://github.com/lebeanshoe) [📧](mailto:kxu20@student.ubc.ca) - "I love cats and dogs"
-- **Matthew Kang**  [:octocat:](https://github.com/kang-matthew) [📧](mailto:matt0410@students.cs.ubc.ca) - "I like software"
-- **William Xiao** [:octocat:](https://github.com/Mooncey) [📧](mailto:munce@students.cs.ubc.ca) - "operating systems nerd"
+<table border="1">
+    <caption>Trek Development Team</caption>
+    <tbody>
+        <tr>
+            <td align="center" valign="top" width="14.28%"><img src="images/profile-pic/1.png" height="60" />
+            <sub><b>Jacob Zhu</b></sub><br />
+            <i></i>
+            </td>
+            <td align="center" valign="top" width="14.28%"><img src="images/profile-pic/2.png" height="60" />
+            <sub><b>Justin Lieu</b></sub></td>
+            <td align="center" valign="top" width="14.28%"><img src="images/profile-pic/3.png" height="60" />
+            <sub><b>Kevin Xu</b></sub></td></td>
+            <td align="center" valign="top" width="14.28%"><img src="images/profile-pic/4.png" height="60" />
+            <sub><b>Matthew Kang</b></sub></td></td></td>
+            <td align="center" valign="top" width="14.28%"><img src="images/profile-pic/5.png" height="60" />
+            <sub><b>William Xiao</b></sub></td></td></td>
+        </tr>
+    </tbody>
+</table>
+
+### Jacob Zhu [:octocat:](https://github.com/JacobZhu-zjc) [📧](mailto:jzhu46@student.ubc.ca)
+
+"Too sleepy for my own good..."
 
 
-## Course Team
+### **Justin Lieu**  [:octocat: ](https://github.com/jlieu88) [📧](mailto:jlieu@student.ubc.ca)
+
+"I love drinking coffee"
+
+
+### **Kevin Xu**  [:octocat: ](https://github.com/lebeanshoe) [📧](mailto:kxu20@student.ubc.ca)
+
+"I love cats and dogs"
+
+### **Matthew Kang**  [:octocat:](https://github.com/kang-matthew) [📧](mailto:matt0410@students.cs.ubc.ca)
+
+"I like software"
+
+### **William Xiao** [:octocat:](https://github.com/Mooncey) [📧](mailto:munce@students.cs.ubc.ca)
+
+
+"operating systems nerd"
+
+
+## Course Team 🧠
 
 <a href="https://www.ubc.ca/">
 <img src="https://brand3.sites.olt.ubc.ca/files/2018/09/5NarrowLogo_ex_768.png" alt="Coast Capital Savings Logo" align="left" height="60" width="auto" />
 </a> 
 
 The project is facilitated and supported by the **CPSC 455** course offered by the Computer Science department of the **University of British Columbia**. The coruse is instructed by 	
-**Ian McLean** and **Dr. Firas Moosvi**, and the Teaching Assistants for **Team Trek (Group 4)** are ...
+**Ian McLean** and **Dr. Firas Moosvi**, and the Teaching Assistants for **Team Trek (Group 4)** are Justin Jiao and Michelle Kim.
+
+## How to Access our Demo ‼️
+
+There are two interfaces that are availble for demo: Trek, and Trek Admin Panel. 
+
+Anyone is able to visit and create their own account (OAuth 2.0 with GDPR and CCPA Compliance) with Trek, or the course staff can use the credentials provided by us.
+
+For the Trek Admin Panel, credentials are provided for the course staff. The Trek Admin Panel is unavailable for open public access.
+
+### Course Staff Demo Account Credentials
+
+
+
+### Signing into Trek
+
+1. Go to [Trek](https://trek.wyfx.ca) and click *Log In*
+2. Register, or Sign-in through Google.
+3. If you are a course staff member and do not wish to register for an account, go to Canvas.
 
 ## Repository Structure
-
-Refer to the ***Trek Installation and Deployment Guide*** (to be written) on the Project Wiki for a detailed explanation of the repository structure.
 
 ```
 .
@@ -139,9 +302,8 @@ Refer to the ***Trek Installation and Deployment Guide*** (to be written) on the
 │   ├── ...
 ├── backend          🔙 Backend directory
 │   ├── ...
-├── database         🚜 Database Schema
+├── lambdas          ƛ Lambdas direcotry
 │   ├── ...
-├── tests            🧪 Tests
 └── images
 ```
 
@@ -151,11 +313,7 @@ Refer to the ***Trek Installation and Deployment Guide*** (to be written) on the
 
 `backend/` is where the back-end code is in.
 
-`documentation/` is where all PDF documentations that are not in the project wiki are located in.
-
-`database/` is where database scripts are in.
-
-`backend/test/` and `frontend/test/` are where the tests are in.
+`lambdas/` is where additional lambda microservices are in.
 
 
 

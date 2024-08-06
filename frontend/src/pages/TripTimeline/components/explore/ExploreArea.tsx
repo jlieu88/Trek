@@ -1,10 +1,11 @@
-import { Text, ActionIcon, Button, Container, em, Flex, rem, Title, useMantineTheme } from "@mantine/core"
+import { ActionIcon, Button, Container, em, Flex, Title, useMantineTheme } from "@mantine/core"
 import SearchInterface from "./search/SearchInterface"
 import { useEffect, useState } from "react";
 import ChatbotInterface from "./chatbot/ChatbotInterface";
 import { useMediaQuery } from "@mantine/hooks";
-import { IconCalendarEvent, IconMapSearch, IconMessage, IconNotebook } from "@tabler/icons-react";
+import { IconListCheck, IconMapSearch, IconMessage, IconNotebook } from "@tabler/icons-react";
 import ItineraryArea from "../itinerary/ItineraryArea";
+import TodoInterface from "./todo/TodoInterface";
 
 
 const ExploreArea = () => {
@@ -21,7 +22,7 @@ const ExploreArea = () => {
             console.log("inside " + exploreMode);
         }
         console.log(exploreMode);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [isXs]);
 
     return (
@@ -46,12 +47,15 @@ const ExploreArea = () => {
                         <ActionIcon variant="transparent" size={"md"} area-label="Ask Travy" c={exploreMode === "travy" ? "black" : "grey"} onClick={() => { setExploreMode('travy') }}>
                             <IconMessage />
                         </ActionIcon>
+                        <ActionIcon variant="transparent" size={"md"} area-label="To-Do" c={exploreMode === "todo" ? "black" : "grey"} onClick={() => { setExploreMode('todo') }}>
+                            <IconListCheck />
+                        </ActionIcon>
                     </Flex>
 
-                    <Button variant="transparent">
+                    {/* <Button variant="transparent">
                         <IconCalendarEvent style={{ color: "grey", width: rem(20), height: rem(20) }} />
                         <Text ml={5} fw="700" c="dimmed" size="sm">8/7/2024</Text>
-                    </Button>
+                    </Button> */}
                 </Flex>
 
 
@@ -79,17 +83,24 @@ const ExploreArea = () => {
                         onClick={() => { setExploreMode('travy') }}>
                         <Title order={4}>Ask Travy</Title>
                     </Button>
+                    <Button variant="transparent"
+                        p={0}
+                        c={exploreMode === "todo" ? "black" : "grey"}
+                        size="xs"
+                        onClick={() => { setExploreMode('todo') }}>
+                        <Title order={4}>To-Do</Title>
+                    </Button>
                 </Flex>
             </Container>
 
             <Container pb={10} m={0} h={"95%"}>
                 {exploreMode === "search" ?
                     <SearchInterface />
-                    // : (exploreMode === 'wishlist' ?
-                    //     <WishlistInterface />
+                    : (exploreMode === 'todo' ?
+                        <TodoInterface />
                         : (exploreMode === 'travy' ?
                             <ChatbotInterface />
-                            : <ItineraryArea />)}
+                            : <ItineraryArea />))}
             </Container>
         </Container>
     )

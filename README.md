@@ -226,16 +226,21 @@ any push to our main project_# (final_project) or project_#-dev
     <tbody>
         <tr>
             <td align="center" valign="top" width="14.28%"><img src="images/profile-pic/1.png" height="60" />
+            <br />
             <sub><b>Jacob Zhu</b></sub><br />
             <i></i>
             </td>
             <td align="center" valign="top" width="14.28%"><img src="images/profile-pic/2.png" height="60" />
+            <br />
             <sub><b>Justin Lieu</b></sub></td>
             <td align="center" valign="top" width="14.28%"><img src="images/profile-pic/3.png" height="60" />
+            <br />
             <sub><b>Kevin Xu</b></sub></td></td>
             <td align="center" valign="top" width="14.28%"><img src="images/profile-pic/4.png" height="60" />
+            <br />
             <sub><b>Matthew Kang</b></sub></td></td></td>
             <td align="center" valign="top" width="14.28%"><img src="images/profile-pic/5.png" height="60" />
+            <br />
             <sub><b>William Xiao</b></sub></td></td></td>
         </tr>
     </tbody>

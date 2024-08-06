@@ -3,7 +3,7 @@ import { motion, useMotionValue, useTransform, animate } from "framer-motion";
 import { Container, Paper, Stack, Text } from "@mantine/core";
 import DestinationCard from "../../../../../components/cards/destination-card/DestinationCard";
 import classes from './markdownRenderer.module.css';
-import { p5, p7, p9 } from "@trek-types/examples/destinationExamples";
+import { d1, d2, d3 } from "@trek-types/examples/destinationExamples";
 
 interface BotMessageBubbleProps {
     stream: string;
@@ -50,7 +50,7 @@ const BotMessageBubble: React.FC<BotMessageBubbleProps> = ({ stream, setIsInputD
         return controls.stop;
     }, [stream]);
 
-    const destinations = [p5, p7, p9]; // Array of destinations for easier mapping
+    const destinations = [d1, d2, d3]; // Array of destinations for easier mapping
 
     return (
         <Paper shadow="xs" radius="lg" p={20}>

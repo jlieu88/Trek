@@ -10,6 +10,7 @@ import {getAuthdUserAsync} from "../../../redux/users/thunks.ts";
 import {UserContext} from "../../../App.tsx";
 import {State} from "@trek-types/redux.ts";
 import {resetStatus} from "../../../redux/trips/reducers.ts";
+import {Notifications} from "@mantine/notifications";
 
 let attempts = 0;
 
@@ -59,6 +60,7 @@ const PaginatedTrips = () => {
 
     return (
         <>
+            <Notifications limit={1}/>
             <Container mt={100}>
                 <Flex justify="flex-end" mb={10}>
                     <Link to={"/create-trip"}>

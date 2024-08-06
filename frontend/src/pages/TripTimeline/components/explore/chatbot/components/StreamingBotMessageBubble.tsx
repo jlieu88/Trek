@@ -85,7 +85,7 @@ const StreamingBotMessageBubble: React.FC<BotMessageBubbleProps> = ({ streamRead
                     {/* Formatted list of destinations */}
                     <Stack>
                         {destinations.slice(0, currentCardIndex + 1).map((destination, index) => (
-                            <DestinationCard key={index} destination={destination} isWishlist={false} />
+                            <DestinationCard key={index} destination={destination} />
                         ))}
                     </Stack>
                 </Container>

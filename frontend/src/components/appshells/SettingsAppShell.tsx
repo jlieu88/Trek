@@ -14,7 +14,8 @@ import { useAuth0 } from "@auth0/auth0-react";
 const SettingsAppShell = () => {
     const [opened, { toggle }] = useDisclosure();
     const [active, setActive] = useState('Billing');
-    const { isAuthenticated, isLoading, error, loginWithRedirect } = useAuth0();
+    const { logout, isAuthenticated, isLoading, error, loginWithRedirect } = useAuth0();
+
 
 
     const data = [
@@ -85,7 +86,7 @@ const SettingsAppShell = () => {
                     </AppShell.Section>
                     <AppShell.Section>
                         <div className={classes.footer}>
-                            <a href="#" className={classes.link} onClick={(event) => event.preventDefault()}>
+                            <a href="#" className={classes.link} onClick={() => logout({ logoutParams: {returnTo: window.location.origin }})}>
                                 <IconLogout className={classes.linkIcon} stroke={1.5} />
                                 <span>Logout</span>
                             </a>

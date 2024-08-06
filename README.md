@@ -14,6 +14,100 @@ the group chat? Trek is designed for you, making it easy with
 real-time collaboration, interactive maps, and personalized recommendations!
 With Trek, you'll easily be able to create and share the perfect trip.
 
+
+## Task Requirements
+Last Updated August 5, 2024
+
+### Minimal
+- User profiles & accounts
+  - [X] Users can create, view, edit, and delete profiles
+    - User profile pages
+    - Authentication page (and/or other third-party integrations)
+    - User settings page
+    - Persistent user data storage in MongoDB
+- Trips
+  - [X] Users can create, manage, and modify trips
+    - Trip creation / editing page
+    - Page to view all the trips for a user
+    - Store user trip information in Mongo when done
+  - [X] Users can delete trips
+  - [X] Users can share trip iternaries with others, with different access levels
+  - [X] Users can use APIs to fetch destination information
+  - [X] Users can display trip details and routes on a map
+
+### Standard
+- Users
+  - [X] Users can set and update travel preferences in their profiles
+  - [X] Users can set and update privacy settings
+- Trips
+  - [X] Users can interact with a map to modify trip routes and details
+    - (Jul 26) We are planning to complete this standard goal during our group
+      work session on July 28. The design is already prepared, which gives us
+      confidence we have the technical ability to accomplish it by the deadline.
+- Trip Budgets
+  - [X] Users can manage trip budgets (e.g. transportation, housing. etc.)
+    - (Jul 26)
+- Trip Recommendations
+  - [X] Collects and stores user data for personalized trip recommendations
+  - [X] Analyzes user data using AI to identify patterns and preferences
+    - (Jul 26) We already have a proof-of-concept for this, however the
+      development work is not done yet. Since we have the design we are aiming
+      to complete this on our work session Jul 28.
+  - [X] Generates personalized trip recommendations based on analyzed user data
+    - (Jul 26) See the point above this one
+### Stretch
+- Trips
+  - [ ] Users can duplicate existing trip itineraries for new trips
+  - [ ] Users can set transportation of getting to an item of an itinerary
+  - [ ] Users can see weather information of a destination
+- Trip Budgets
+  - [X] Users get personalized budget alerts and recommendations to stay within a budget
+- Trip Recommendations
+  - [ ] Users can give feedback on generated recommendations
+  - [ ] User feedback can affect future recommendations
+  - [ ] Comprehensive documentation is provided to the users about how trip recommendations work
+- Chatbot
+  - [X] Integrated chatbot gives users help with trip planning tasks and gives suggestions based on user input
+  - [X] Chatbot can adapt to user preferences and give personalized responses
+  - [X] Chatbot collects user feedback for continuous improvement
+
+## Technology Used
+### Unit 1: HTML/CSS/JavaScript
+HTML, CSS, and JavaScript played a major role in our project, as they are the
+founding blocks of the libraries we depend on. HTML and CSS were used for
+styling the website, while most of our frontend code and all of our backend code
+was written in TypeScript and then compiled to JavaScript.
+
+### Unit 2: React, Redux
+We used React as our primary frontend development tool in addition with
+React-Router for having URL paths to facilitate sharing. Redux was used to store
+our UI state across all of our pages, and we used asynchronous thunks to store
+our UI's state that needed to persist across pages.
+
+### Unit 3: NodeJS, Express
+Express with NodeJS was our backend system. We used Express to handle most of
+our API calls under /api/v1/..., while also connecting our Express server with
+PayloadCMS to manage content (e.g. destinations, admins, images). Lastly, we
+used Express with express-ws and socket.io to facilitate WebSocket connections
+for our realtime collaborative features.
+
+### Unit 4: MongoDB
+MongoDB was used to store all of our data (i.e. trips, users, trip items, etc.).
+Our Mongo database was updated using Mongoose and PayloadCMS schemas. We also
+used three MongoDB Atlas clusters for our project (Production, Development, QA
+testing).
+
+### Unit 5: GitHub Actions, CI/CD
+GitHub Actions was integrated into all of our workflows, with actions
+automatically triggered on certain events (PRs, pushes) and deployment. We build
+any push to our main project_# (final_project) or project_#-dev
+(final_project-dev) branches. Any pushes to a -dev branch gets automatically deployed to our self-hosted dev server (https://trek-dev.wyfx.ca), and pushes to a project branch get automatically deployed to our production EC2 instance at https://trek.wyfx.ca.
+
+
+## Above and Beyond
+
+## Next Steps
+
 ## Development Team (Group 4)
 
 - **Jacob Zhu** [:octocat:](https://github.com/JacobZhu-zjc) [📧](mailto:jzhu46@student.ubc.ca) - "Too sleepy for my own good..."
@@ -63,65 +157,10 @@ Refer to the ***Trek Installation and Deployment Guide*** (to be written) on the
 
 `backend/test/` and `frontend/test/` are where the tests are in.
 
-## Task Requirements
-Last Updated July 26, 2024
 
-### Minimal
-- User profiles & accounts
-  - [X] Users can create, view, edit, and delete profiles
-    - User profile pages
-    - Authentication page (and/or other third-party integrations)
-    - User settings page
-    - Persistent user data storage in MongoDB
-- Trips
-  - [X] Users can create, manage, and modify trips
-    - Trip creation / editing page
-    - Page to view all the trips for a user
-    - Store user trip information in Mongo when done
-  - [X] Users can delete trips
-  - [X] Users can share trip iternaries with others, with different access levels
-  - [X] Users can use APIs to fetch destination information
-  - [X] Users can display trip details and routes on a map
- 
-### Standard
-- Users
-  - [X] Users can set and update travel preferences in their profiles
-  - [X] Users can set and update privacy settings
-- Trips
-  - [ ] Users can interact with a map to modify trip routes and details
-    - (Jul 26) We are planning to complete this standard goal during our group
-      work session on July 28. The design is already prepared, which gives us
-      confidence we have the technical ability to accomplish it by the deadline.
-- Trip Budgets
-  - [ ] Users can manage trip budgets (e.g. transportation, housing. etc.) 
-    - (Jul 26)
-- Trip Recommendations
-  - [X] Collects and stores user data for personalized trip recommendations
-  - [ ] Analyzes user data using AI to identify patterns and preferences
-    - (Jul 26) We already have a proof-of-concept for this, however the
-      development work is not done yet. Since we have the design we are aiming
-      to complete this on our work session Jul 28.
-  - [ ] Generates personalized trip recommendations based on analyzed user data
-    - (Jul 26) See the point above this one
-### Stretch
-- Trips
-  - [ ] Users can duplicate existing trip itineraries for new trips
-  - [ ] Users can set transportation of getting to an item of an itinerary
-  - [ ] Users can see weather information of a destination
-- Trip Budgets
-  - [ ] Users get personalized budget alerts and recommendations to stay within a budget
-- Trip Recommendations
-  - [ ] Users can give feedback on generated recommendations
-  - [ ] User feedback can affect future recommendations
-  - [ ] Comprehensive documentation is provided to the users about how trip recommendations work
-- Chatbot
-  - [ ] Integrated chatbot gives users help with trip planning tasks and gives suggestions based on user input
-  - [ ] Chatbot can adapt to user preferences and give personalized responses
-  - [ ] Chatbot collects user feedback for continuous improvement
 
 ## Images
 
-<!-- insert sketches here later -->
 <img src="images/455 Project - Mockup for UI 1.png" width="1200px">
 <img src="images/455 Project - Mockup for UI 2.png" width="1200px">
 <img src="images/455 Project - Mockup for UI 3.png" width="1200px">

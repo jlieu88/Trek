@@ -4,12 +4,7 @@
 import { UnstyledButton, Group, Avatar, Text } from '@mantine/core';
 import classes from './UserButton.module.css';
 import {useSelector} from "react-redux";
-
-interface user {
-    name: string,
-    email: string,
-    image: string,
-}
+import { BasicUser } from '@trek-types/user';
 
 export function UserButton() {
     // const dispatch = useDispatch<AppDispatch>();
@@ -17,13 +12,14 @@ export function UserButton() {
     //     dispatch(getAuthdUserAsync());
     // }, []);
 
-    const profile = useSelector((state: {user: {self: user}}) => state.user.self);
-    // console.log(profile);
+    const profile = useSelector((state: {user: {self: BasicUser}}) => state.user.self);
+    const imageLink = (profile.uploadedProfilePictureURL && profile.uploadedProfilePictureURL !== "") ? profile.uploadedProfilePictureURL : profile.image;
+
     return (
         <UnstyledButton className={classes.user}>
             <Group>
                 <Avatar
-                    src={profile.image}
+                    src={imageLink}
                     radius="xl"
                 />
 

@@ -7,6 +7,11 @@ import store from "./redux/store.ts";
 import DeploymentEnv from './components/DeploymentEnv.tsx';
 import '@mantine/carousel/styles.css';
 import '@mantine/charts/styles.css';
+import '@mantine/core/styles.css'
+import '@mantine/dates/styles.css';
+import 'mantine-react-table/styles.css';
+import '@mantine/core/styles.css';
+import '@mantine/tiptap/styles.css';
 import {BrowserRouter} from "react-router-dom";
 import Auth0ProviderWithHistory from "./auth/Auth0ProviderWithHistory.tsx";
 

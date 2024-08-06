@@ -5,10 +5,7 @@ import classes from './WelcomeDisplay.module.css';
 
 
 const WelcomeDisplay = () => {
-
     const theme = useMantineTheme();
-
-
     const featuresData = [
         {
             title: '24/7 Availability',
@@ -32,7 +29,7 @@ const WelcomeDisplay = () => {
 
     const features = featuresData.map((feature) => (
         <Grid.Col span={4}>
-            <Card key={feature.title} h={"100%"} shadow="md" radius="md" padding="sm">
+            <Card h={"100%"} shadow="md" radius="md" padding="sm">
                 <feature.icon
                     style={{ width: rem(48), height: rem(48) }}
                     stroke={1.25}
@@ -48,18 +45,11 @@ const WelcomeDisplay = () => {
         </Grid.Col>
     ));
 
-
-    return (<>
-
+    return (
         <Stack h={"100%"} justify='center'>
-
-
             <Center>
                 <Group>
-                    <Avatar
-                        src={Travy}
-                        size={'xl'}
-                    />
+                    <Avatar src={Travy} size={'xl'} />
 
                     <div style={{ flex: 1 }}>
                         <Text size="lg">
@@ -76,11 +66,8 @@ const WelcomeDisplay = () => {
             <Grid align='stretch'>
                 {features}
             </Grid>
-
-
         </Stack>
-    </>);
-
+    );
 }
 
 export default WelcomeDisplay;

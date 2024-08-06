@@ -9,12 +9,13 @@ export interface HeroProps {
 
 export function Hero({ name, main_photo }: HeroProps) {
 
+  const uri = import.meta.env.PROD ? window.location.origin : "http://localhost:3000";
 
   return (
     <Box className={classes.wrapper}
       style={{
         backgroundImage: (main_photo && typeof main_photo === "object" && main_photo.sizes?.tablet?.url)
-          ? `url('http://localhost:3000${main_photo.sizes.tablet.url}')` : ''
+          ? `url('${uri}/${main_photo.sizes.tablet.url}')` : ''
       }}
       pt={100}
       w={"100vw"}>

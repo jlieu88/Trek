@@ -22,7 +22,17 @@ const getAuthdUser = async(token: string, subtoken: string, name: string, email:
     if (response.ok) {
         return await response.json();
     }
-    return Promise.reject("not authenitcated");
+    return Promise.reject("not authenticated");
+}
+
+const getAuthorizedUserAsync = async (token: string) => {
+    const response = await fetch(`${API_URL}users/`, {
+        method: 'GET',
+        headers: {
+            "Authorization": `Bearer ${token}`,
+        },
+    });
+    return await response.json();
 }
 
 const getUser = async(username: string) => {
@@ -32,11 +42,14 @@ const getUser = async(username: string) => {
     return response.json();
 }
 
-const getUserSettings = async() => {
+const getUserSettings = async(token: string) => {
     const response = await fetch(`${API_URL}users/settings`, {
-        method: 'GET'
+        method: 'GET',
+        headers: {
+            'Authorization': `Bearer: ${token}`
+        }
     });
-    return response.json();
+    return await response.json();
 }
 
 const putUser = async(user: User) => {
@@ -50,24 +63,25 @@ const putUser = async(user: User) => {
     return await response.json();
 }
 
-const putUserSettings = async(username: string, settings: Settings) => {
-    const response = await fetch(`${API_URL}users/${username}/settings`, {
+const putUserSettings = async(token: string, settings: Settings) => {
+    const subtoken = jwtDecode(token)["sub"];
+    const response = await fetch(`${API_URL}users/${subtoken}/settings`, {
         method: 'PUT',
         headers: {
-            'Content-Type': 'application/json'
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer: ${token}`
         },
         body: JSON.stringify(settings)
     });
     return await response.json();
 }
 
-const getUserBySub = async(subtoken: string) => {
-    console.log(subtoken);
-    const response = await fetch(`${API_URL}users/id/${subtoken}`, {
-        method: 'GET',
-    });
-    return await response.json();
-}
+// const getUserByID = async(uuid: string) => {
+//     const response = await fetch(`${API_URL}users/id/${uuid}`, {
+//         method: 'GET',
+//     });
+//     return await response.json();
+// }
 
 const putUserExperience = async(token: string, exp: UserExperience) => {
     const decoded = jwtDecode(token);
@@ -83,12 +97,68 @@ const putUserExperience = async(token: string, exp: UserExperience) => {
     return await response.json();
 }
 
+const getUserBySub = async(subtoken: string) => {
+    const response = await fetch(`${API_URL}users/id/${subtoken}`, {
+        method: 'GET',
+    });
+    return await response.json();
+}
+
+// const putUserExperience = async(token: string, exp: UserExperience) => {
+//     const decoded = jwtDecode(token);
+//     const sub = decoded["sub"];
+//     const response = await fetch(`${API_URL}users/${sub}/experience`, {
+//         method: 'PUT',
+//         headers: {
+//             "Authorization": `Bearer ${token}`,
+//             'Content-Type': 'application/json',
+//         },
+//         body: JSON.stringify(exp)
+//     });
+//     return await response.json();
+// }
+
+const getUserByUsername = async(username: string) => {
+    const response = await fetch(`${API_URL}users/username/${username}`, {
+        method: 'GET',
+    });
+    return await response.json();
+}
+
+const getUserPicture = async (token: string) => {
+    const subtoken = jwtDecode(token)["sub"];
+    const response = await fetch(`${API_URL}users/${subtoken}/picture`, {
+        method: 'GET',
+        headers: {
+            "Authorization": `Bearer ${token}`,
+        },
+    });
+    return await response.json();
+};
+
+const putUserPicture = async (token: string, data: FormData) => {
+    const subtoken = jwtDecode(token)["sub"];
+    const response = await fetch(`${API_URL}users/${subtoken}/picture`, {
+        method: 'PUT',
+        headers: {
+            // "Content-Type": "multipart/form-data",
+            "Authorization": `Bearer ${token}`,
+        },
+        body: data,
+    });
+    return await response.json();
+};
+
 export default {
     getAuthdUser,
+    getAuthorizedUserAsync,
     getUser,
     getUserSettings,
     putUser,
     putUserSettings,
     getUserBySub,
-    putUserExperience
+    putUserExperience,
+    getUserByUsername,
+    getUserPicture,
+    putUserPicture,
 }

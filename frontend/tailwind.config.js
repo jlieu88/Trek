@@ -4,12 +4,14 @@ export default {
   theme: {
     extend: {
       colors: {
-        'trek-green-dark' : '#004015',
-        'trek-green-light' : '#7AEA9F'
+        'trek-green-dark': '#004015',
+        'trek-green-light': '#7AEA9F'
       }
     },
     fontFamily: {
-      'sans': 'PoetsenOne'
+      'sans': 'PoetsenOne',
+      'poetsen': ["PoetsenOne", "sans-serif"],
+      'lexend': ["Lexend", "sans-serif"],
     }
   },
   plugins: [],

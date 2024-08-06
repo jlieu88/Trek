@@ -1,29 +1,51 @@
 import { IconShare3 } from '@tabler/icons-react';
-import { Card, Image, Text, Group, Button, ActionIcon, Avatar } from '@mantine/core';
+import { Card, Image, Text, Group, Button, ActionIcon, Avatar, AspectRatio } from '@mantine/core';
+import { useMediaQuery } from '@mantine/hooks';
 import classes from './BadgeCard.module.css';
 import { Link } from 'react-router-dom';
-import {/*useDispatch,*/ useSelector} from "react-redux";
+import {useSelector} from "react-redux";
 // import {useEffect} from "react";
 // import {getTripAsync} from "../redux/trips/thunks.ts";
 // import {BasicTrip, Trip} from "@trek-types/trip.ts";
 // import {AppDispatch} from '../redux/store.ts';
 import {State} from "@trek-types/redux.ts";
+import {notifications} from "@mantine/notifications";
+import DefaultPhoto from "@assets/default-trip-cover.jpg"
 
 function AltTripCard({uuid}: {uuid: string}) {
-    // const dispatch = useDispatch<AppDispatch>();
-
-    // console.log("Refreshing alttripcard");
-    // useEffect(() => {
-        // console.log("Sending getTripAsync with uuid" + uuid);
-        // dispatch(getTripAsync(uuid));
-    // }, [uuid]);
 
     const trips = useSelector((state: State) => state.trip.basicTrips);
     const trip = trips.find(trip => trip._id === uuid);
+    const users = trip ? [...trip.nonOwnerUsers] : [];
+    // Including the owner if they haven't been included already
+    if (trip && trip?.ownerUser !== null) {
+        if (!users.map(user => user.sub).includes(trip.ownerUser.sub)) {
+            users.push(trip.ownerUser);
+        }
+    }
+    const firstUsers = users.slice(0, 3);
+    console.log(firstUsers);
+    const remainingUsers = (users.slice(3).length) ?? 0;
+    const remainingUsersGT0 = remainingUsers > 0;
+    const isPhoneScreen = useMediaQuery('(max-width: 600px)');
+
+    function handleShare() {
+        const origin = window.location.origin;
+        navigator.clipboard.writeText(origin + `/trip/${uuid}/overview`);
+        notifications.show({
+            color: 'green',
+            title: 'Trip link copied to clipboard!',
+            message: '',
+            radius: 'lg'
+        });
+    }
+
     return (
-        <Card withBorder radius="md" p="md" className={classes.card}>
+        <Card withBorder radius="md" p="md" className={classes.card} style={{ width: (isPhoneScreen) ? "135px" : "300px" }} >
             <Card.Section>
-                <Image src={trip?.mainImage} alt={trip?.name} height={180} />
+                <AspectRatio ratio={1080 / 720} w={"100%"} >
+                    <Image src={(trip?.mainImageURL && trip?.mainImageURL !== "") ? trip?.mainImageURL : DefaultPhoto } alt={trip?.name} fit="cover" />
+                </AspectRatio>
             </Card.Section>
 
             <Card.Section className={classes.section} mt="md">
@@ -40,10 +62,16 @@ function AltTripCard({uuid}: {uuid: string}) {
             {/* TODO: Change so it pulls from list of users associated with trip*/}
             <Card.Section className={classes.section}>
                 <Avatar.Group>
-                    <Avatar src="https://www.cs.ubc.ca/sites/default/files/styles/profile_page/public/people/gregor-kiczales-2023-profile.jpg?h=8c577723&itok=HQl4iF8Z" />
-                    <Avatar src="https://www.cs.ubc.ca/sites/default/files/styles/profile_page/public/people/photo_2010.jpeg?itok=CrQV58Be" />
-                    <Avatar src="https://pbs.twimg.com/profile_images/487564770401210368/DIC26oA__400x400.jpeg" />
-                    <Avatar>+5</Avatar>
+                    {
+                        firstUsers?.map(user => {
+                            const u = user.uploadedProfilePictureURL;
+                            const i = user.image;
+                            return <Avatar src={ (u && u != "") ? u : i } />
+                        })
+                    }
+                    {remainingUsersGT0 && (
+                        <Avatar>+{remainingUsers}</Avatar>
+                    )}
                 </Avatar.Group>
             </Card.Section>
 
@@ -53,7 +81,7 @@ function AltTripCard({uuid}: {uuid: string}) {
                         View Trip
                     </Button>
                 </Link>
-                <ActionIcon variant="default" radius="md" size={36}>
+                <ActionIcon variant="default" radius="md" size={36} onClick={handleShare}>
                     <IconShare3 stroke={1.5} />
                 </ActionIcon>
             </Group>

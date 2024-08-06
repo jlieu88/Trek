@@ -1,4 +1,4 @@
-import { ActionIcon, Box, Card, Container, Flex, Group, Image, Text, Tooltip } from "@mantine/core";
+import { ActionIcon, Box, Card, Container, Flex, Group, Text, Tooltip } from "@mantine/core";
 import { IconBookmark, IconBookmarkFilled, IconHeart, IconHeartFilled } from "@tabler/icons-react";
 import { useState } from "react";
 import { Area } from "../../../types/destination";
@@ -16,6 +16,10 @@ const AreaCard = ({ area }: AreaCardProps) => {
     const [isLiked, setIsLiked] = useState(false);
     const [isSaved, setIsSaved] = useState(false);
 
+    const uri = import.meta.env.PROD ? window.location.origin : "http://localhost:3000";
+    const imageUrl = area.properties.main_photo ? (area.properties.main_photo.sizes?.thumbnail?.url || area.properties.main_photo.url) : undefined;
+    console.log(area.properties.main_photo);
+
     return (
         <Card shadow="sm" padding="lg" radius="md" p={0} h={150} withBorder>
 
@@ -29,12 +33,14 @@ const AreaCard = ({ area }: AreaCardProps) => {
                         p={0}
                         style={{ overflow: "hidden", display: "flex", flexShrink: 0 }}
                         pos={"relative"}>
-                        <Image
-                            src={area.properties.main_photo}
+                        <img
+                            // src={area.properties.main_photo}
+                            src={`${uri}${imageUrl}`}
                             alt={area.properties.name}
-                            width="100%"
-                            height="100%"
-                            object-fit="cover"
+                            style={{ objectFit:'cover' }}
+                            // width="100%"
+                            // height="100%"
+                            // object-fit="cover"
                         />
                     </Container>}
 
@@ -56,7 +62,7 @@ const AreaCard = ({ area }: AreaCardProps) => {
 
                         <Box flex={1}>
                             <Text size="xs" c="dimmed" lineClamp={3}>
-                                {area.properties.description}
+                                {area.properties.display_name ?? "A place on Earth"}
                             </Text>
                         </Box>
 

@@ -143,6 +143,10 @@ const MapboxMap = () => {
         }
     });
 
+    useEffect(() => {
+        console.log('selectedDestination', JSON.stringify(selectedDestination));
+    }, [selectedDestination]);
+
     return (
         <div className='h-full' style={{ position: 'relative' }}>
             <div ref={mapContainer} className="h-full" />
@@ -158,7 +162,7 @@ const MapboxMap = () => {
                         {(provided) => (
                             <div {...provided.droppableProps} ref={provided.innerRef}>
 
-                                <Draggable draggableId={"1231233"} index={0} key={1231233}>
+                                <Draggable draggableId={selectedDestination.id?.toString() || ''} index={0} key={selectedDestination.id}>
                                     {(provided, snapshot) => (
                                         <div
                                             className={cx(classes.item, { [classes.itemDragging]: snapshot.isDragging })}

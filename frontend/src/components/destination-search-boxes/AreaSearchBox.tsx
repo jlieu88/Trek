@@ -41,15 +41,14 @@ export const AreaSearchBox = ({ selectedFeature, setSelectedFeature, label, plac
 
     const options = (data?.features || []).map((feature, index) => {
 
-
-        const flag = getCountryFlagEmoji(feature.properties?.countrycode);
+        const flag = getCountryFlagEmoji(feature.properties?.countrycode ?? "");
         const flagEmoji = flag ? (flag + " ") : "";
         const name = feature.properties?.name || "";
         const province = feature.properties?.province || "";
         const state = feature.properties?.state || "";
 
         return (
-            <Combobox.Option value={String(feature.id)} key={index}>
+            <Combobox.Option value={String(feature.properties?.osm_id)} key={index}>
                 {flagEmoji}{name}{(province || state) ? (`, ${(province || state)}`) : ""}
             </Combobox.Option>)
     });
@@ -57,8 +56,8 @@ export const AreaSearchBox = ({ selectedFeature, setSelectedFeature, label, plac
     return (<>
         <Combobox
             onOptionSubmit={(optionValue) => {
-                setSelectedFeature(data?.features.find((feature) => String(feature.id) === optionValue) || null);
-                setValue(data?.features.find((feature) => String(feature.id) === optionValue)?.properties?.name || '');
+                setSelectedFeature(data?.features.find((feature) => String(feature.properties?.osm_id) === optionValue) || null);
+                setValue(data?.features.find((feature) => String(feature.properties?.osm_id) === optionValue)?.properties?.name || '');
                 combobox.closeDropdown();
             }}
             withinPortal={false}

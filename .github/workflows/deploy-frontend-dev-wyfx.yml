@@ -25,13 +25,12 @@ jobs:
          npm run build
   
       - name: Upload to server
-        uses: appleboy/scp-action@v0.1.7
+        uses: burnett01/rsync-deployments@7.0.1
         with:
-          host: ${{ secrets.WYFX_HOST }}
-          username: ${{ secrets.WYFX_USERNAME }}
-          password: ${{ secrets.WYFX_PASSWORD }}
-          port: ${{ secrets.WYFX_PORT }}
-          source: "frontend/dist/*"
-          target: "app"
-          overwrite: true
-          strip_components: 2
+          switches: -avzr --delete
+          remote_host: ${{ secrets.WYFX_HOST }}
+          remote_user: ${{ secrets.WYFX_USERNAME }}
+          remote_key: ${{ secrets.WYFX_SSH_KEY }}
+          remote_port: ${{ secrets.WYFX_PORT }}
+          remote_path: "app"
+          path: "frontend/dist/*"

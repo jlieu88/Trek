@@ -5,8 +5,18 @@ const API_URL = `${hostname}/api/v1/`;
 
 
 const getTrips = async({token}: {token: string}) => {
-    console.log("token is " + token)
     const response = await fetch(`${API_URL}trips`, {
+        method: 'GET',
+        headers: {
+            "Content-Type": 'application/json',
+            "Authorization": `Bearer ${token}`,
+        },
+    });
+    return response.json();
+};
+
+const getTripsPaginated = async({token, pageNum}: {token: string, pageNum: number}) => {
+    const response = await fetch(`${API_URL}trips/paginated?` + new URLSearchParams({"page": String(pageNum)}).toString(), {
         method: 'GET',
         headers: {
             "Content-Type": 'application/json',
@@ -52,7 +62,6 @@ const putTrip = async(uuid: string, token: string, trip: Trip) => {
     return await response.json();
 };
 
-
 const postTrip = async(token: string, data: object) => {
     const response = await fetch(`${API_URL}trips/`, {
         method: 'POST',
@@ -75,13 +84,6 @@ const deleteTrip = async(token: string, tripUUID: string) => {
     return await response.json();
 };
 
-// const getPhoto = async(s3Key: string, tripUUID: string) => {
-//     const response = await fetch(`${API_URL}trips/s3/${s3Key}`, {
-//         method: 'GET'
-//     });
-//     return {photo: await response.json(), tripUUID: tripUUID};
-// }
-
 // UUID is user uuid
 const populateTripUsers = async(userSub: string, tripUUID: string) => {
     const response = await fetch(`${API_URL}users/id/${userSub}`, {
@@ -90,31 +92,45 @@ const populateTripUsers = async(userSub: string, tripUUID: string) => {
     const data = await response.json();
     const basicUser = {
         _id: data._id,
+        sub: data.sub,
         name: data.name,
         username: data.username,
-        profilePicture: data.image,
+        image: data.image,
+        uploadedProfilePictureURL: data.uploadedProfilePictureURL,
         email: data.email,
     }
     console.log(basicUser);
     return {tripUUID: tripUUID, user: basicUser};
 }
 
+const getPhotos = async(tripUUID: string) => {
+    const response = await fetch(`${API_URL}trips/${tripUUID}/picture`, {
+        method: 'GET'
+    });
+    return await response.json();
+}
 
-
-// const getPhoto = async(s3Key: string, tripUUID: string) => {
-//     const response = await fetch(`${API_URL}trips/s3/${s3Key}`, {
-//         method: 'GET'
-//     });
-//     return {photo: await response.json(), tripUUID: tripUUID};
-// }
+const putPhotos = async (token: string, tripUUID: string, data: FormData) => {    
+    const response = await fetch(`${API_URL}trips/${tripUUID}/picture`, {
+        method: 'PUT',
+        headers: {
+            // "Content-Type": "multipart/form-data",
+            "Authorization": `Bearer ${token}`,
+        },
+        body: data,
+    });
+    return await response.json();
+}
 
 export default {
     getTrips,
+    getTripsPaginated,
     getTrip,
     putTrip,
     getMap,
     populateTripUsers,
-    // getPhoto,
+    getPhotos,
+    putPhotos,
     postTrip,
     deleteTrip,
 }

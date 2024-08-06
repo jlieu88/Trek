@@ -184,7 +184,7 @@ function CreateTripForm() {
         if (status === 'pending') setPending(true);
         if (status === 'idle' && pending === true) { // check that it WAS pending so it doesnt redirect immediately after loading
             setPending(false);
-            navigate(`/trip/${uuid}/details`);
+            navigate(`/trip/${uuid}/overview`);
         }
     }, [status])
 

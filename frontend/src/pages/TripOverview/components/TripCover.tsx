@@ -15,27 +15,24 @@ const TripCover = ({ tripName, tripOwner, tripMembers, photoUrl }: TripCoverProp
     const [ownerName, setOwnerName] = useState<string>("");
     const [ownerEmail, setOwnerEmail] = useState<string>("");
     const [ownerPfp, setOwnerPfp] = useState<string>("");
+    const uri = import.meta.env.PROD ? window.location.origin : "http://localhost:3000";
+
     useEffect(() => {
         (async () => {
             console.log(tripOwner);
-            const response = await fetch(`http://localhost:3000/api/v1/users/id/${tripOwner}`, {
+            const response = await fetch(`${uri}/api/v1/users/id/${tripOwner}`, {
                 method:"GET",
             }  );
-            const data = await response.json();
-            console.log(data);
-            setOwnerName(data.name);
-            setOwnerEmail(data.email);
-            setOwnerPfp(data.image);
+            if (response.ok) {
+                const data = await response.json();
+                setOwnerName(data.name);
+                setOwnerEmail(data.email);
+                setOwnerPfp((data.uploadedProfilePictureURL && data.uploadedProfilePictureURL !== "") ? data.uploadedProfilePictureURL : data.image);
+            }
         })();
 
 
     }, [tripOwner])
-
-    if (!photoUrl) {
-        console.log("No photo url provided, using default");
-        photoUrl = DefaultPhoto;
-        console.log(photoUrl);
-    }
 
     if (!photoUrl) {
         console.log("No photo url provided, using default");
@@ -50,10 +47,10 @@ const TripCover = ({ tripName, tripOwner, tripMembers, photoUrl }: TripCoverProp
             <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
 
             <Stack className="absolute bottom-0 w-full p-8" justify="flex-end">
-                <Text lineClamp={2} className="text-3xl text-white">
+                <Text lineClamp={2} className="text-3xl text-white" style={{color: 'white'}}>
                     {tripName}
                 </Text>
-                <Group justify="space-between" className="text-3xl text-white">
+                <Group justify="space-between" className="text-3xl text-white" >
 
                     <Group>
                         <Avatar

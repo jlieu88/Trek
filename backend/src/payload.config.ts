@@ -11,8 +11,9 @@ import Destinations from './payload-collections/Destinations'
 import Media from './payload-collections/Media'
 import { Icon } from './graphics/Icon'
 import { Logo } from './graphics/Logo'
-import { lexicalEditor } from '@payloadcms/richtext-lexical'
+import { HTMLConverterFeature, lexicalEditor } from '@payloadcms/richtext-lexical'
 import { DestinationDetails } from './payload-collections/DestinationDetails'
+import { LegalPages } from './payload-collections/LegalPages'
 
 export default buildConfig({
   admin: {
@@ -35,8 +36,15 @@ export default buildConfig({
   },
   cors: ['*'],
 
-  editor: lexicalEditor({}),
-  collections: [Admins, Destinations, DestinationDetails, Media],
+  editor: lexicalEditor({
+    features: ({ defaultFeatures }) => [
+      ...defaultFeatures,
+      // The HTMLConverter Feature is the feature which manages the HTML serializers.
+      // If you do not pass any arguments to it, it will use the default serializers.
+      HTMLConverterFeature({}),
+    ],
+  }),
+  collections: [Admins, Destinations, DestinationDetails, Media, LegalPages],
   typescript: {
     outputFile: path.resolve(__dirname, 'payload-types.ts'),
   },

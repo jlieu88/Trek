@@ -10,6 +10,14 @@ export const getTripsAsync = createAsyncThunk(
     }
 );
 
+// pageNum starts at 0
+export const getTripsPaginatedAsync = createAsyncThunk(
+    tripActions.GET_TRIPS_PAGINATED,
+    async ({token, pageNum = 0}: {token: string, pageNum: number}) => {
+        return await TripsService.getTripsPaginated({token, pageNum});
+    }
+);
+
 export const getTripAsync = createAsyncThunk(
     tripActions.GET_TRIP,
   async ({ uuid, token }: {uuid: string, token: string}) => {
@@ -26,8 +34,7 @@ export const getMapAsync = createAsyncThunk(
 
 export const putTripAsync = createAsyncThunk(
     tripActions.PUT_TRIP,
-    async (payload: {uuid: string, token: string, trip: Trip},) => {
-        // console.log(payload.trip);
+    async (payload: {uuid: string, token: string, trip: Trip}) => {
         return await TripsService.putTrip(payload.uuid, payload.token, payload.trip);
     }
 );
@@ -39,12 +46,19 @@ export const populateTripUsersAsync = createAsyncThunk(
     }
 );
 
-// export const getPhotoAsync = createAsyncThunk(
-//     tripActions.GET_PICTURE,
-//     async (payload: {s3Key: string, tripUUID: string}) => {
-//         return await TripsService.getPhoto(payload.s3Key, payload.tripUUID);
-//     }
-// );
+export const getPhotosAsync = createAsyncThunk(
+    tripActions.GET_PICTURE,
+    async (payload: {tripUUID: string}) => {
+        return await TripsService.getPhotos(payload.tripUUID);
+    }
+);
+
+export const putPhotosAsync = createAsyncThunk(
+    tripActions.PUT_PICTURE,
+    async (payload: {token: string, tripUUID: string, data: FormData}) => {
+        return await TripsService.putPhotos(payload.token, payload.tripUUID, payload.data);
+    }
+);
 
 export const createTripAsync = createAsyncThunk(
     tripActions.POST_TRIP,
@@ -59,10 +73,3 @@ export const deleteTripAsync = createAsyncThunk(
         return await TripsService.deleteTrip(payload.token, payload.tripUUID);
     }
 );
-
-// export const getPhotoAsync = createAsyncThunk(
-//     tripActions.GET_PICTURE,
-//     async(payload: {s3Key: string, tripUUID: string}) => {
-//         return await TripsService.getPhoto(payload.s3Key, payload.tripUUID);
-//     }
-// )

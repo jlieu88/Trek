@@ -1,4 +1,4 @@
-import { Box, Text, Center, Button, Group, Modal, Paper, Stack, Textarea, ScrollArea, Flex } from "@mantine/core";
+import {Box, Text, Center, CloseButton, Button, Group, Modal, Stack, Textarea, ScrollArea, Flex, Card} from "@mantine/core";
 import { Trip } from "@trek-types/trip";
 import { useContext, useEffect, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
@@ -72,6 +72,7 @@ const TodoInterface = () => {
                         maw={600}
                         maxRows={3}
                         minRows={3}
+                        radius={15}
                         autosize />
                     <Group justify="flex-end">
                         <Button variant="light" color="lime" onClick={handleAdd}>Add item</Button>
@@ -84,7 +85,16 @@ const TodoInterface = () => {
                     <Button onClick={open} maw={400}>Add a To-Do</Button>
                 </Group>
                 <ScrollArea.Autosize type="scroll" mah={'70vh'} m={0} my={20} flex={1} viewportRef={viewport}>
-                    {todo && todo.map((item, index) => <Paper shadow={'xl'} my={"xl"} p={"lg"} key={index} onClick={() => handleDelete(index)}>{item}</Paper>)}
+                    {todo && todo.map((item, index) => {
+                        return (
+                            <Card shadow="xl" my="xl" p="lg" key={index}>
+                                <div className="flex justify-between">
+                                    {item}
+                                    <CloseButton onClick={() => handleDelete(index)}/>
+                                </div>
+                            </Card>
+                        );
+                    })}
                 </ScrollArea.Autosize>
                 {todo.length === 0 &&
                     (<Center w={"100%"} h={"100%"} mt={"xl"}>

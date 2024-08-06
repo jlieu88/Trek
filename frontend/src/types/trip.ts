@@ -36,7 +36,7 @@ export interface Trip extends BasicTrip {
     /** all members of the trip including owner */
     nonOwnerUsers: BasicUser[],
     /** Trip Items holding transporation or destination */
-    trip_items: TripItem[],
+    trip_items?: TripItem[],
     /** @deprecated map is deprecated, use TripItems */
     map: Map,
     /** General Areas for Overview */

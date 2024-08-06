@@ -40,6 +40,7 @@ const AdvancedForm = (): JSX.Element => {
             },
             private: isPrivate,
         }
+        delete toPut.trip_items;
         dispatch(putTripAsync({ uuid: trip._id, token: token, trip: toPut })).unwrap()
             .then(() => {
                 notifications.show({
@@ -130,7 +131,7 @@ const AdvancedForm = (): JSX.Element => {
         </Group>
 
         <Group justify="flex-end" my="xl">
-            <Button variant="filled" color="green" radius="xl" onClick={handleSubmit}>Update Trip</Button>
+            <Button variant="filled" color="green" radius="xl" onClick={handleSubmit}>Update Advanced Settings</Button>
         </Group>
 
 

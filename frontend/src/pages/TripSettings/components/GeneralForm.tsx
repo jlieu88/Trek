@@ -52,6 +52,7 @@ const GeneralForm = (): JSX.Element => {
             },
             owner: trip.owner.sub as string,
         };
+        delete toPut.trip_items;
         dispatch(putTripAsync({ uuid: trip._id, token: token, trip: toPut })).unwrap()
             .then(() => {
                 notifications.show({

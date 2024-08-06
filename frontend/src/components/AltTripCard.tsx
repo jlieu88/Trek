@@ -20,7 +20,6 @@ function AltTripCard({uuid}: {uuid: string}) {
         }
     }
     const firstUsers = users.slice(0, 3);
-    console.log(firstUsers);
     const remainingUsers = (users.slice(3).length) ?? 0;
     const remainingUsersGT0 = remainingUsers > 0;
     const isPhoneScreen = useMediaQuery('(max-width: 600px)');
@@ -59,10 +58,10 @@ function AltTripCard({uuid}: {uuid: string}) {
             <Card.Section className={classes.section}>
                 <Avatar.Group>
                     {
-                        firstUsers?.map(user => {
+                        firstUsers?.map((user, index) => {
                             const u = user.uploadedProfilePictureURL;
                             const i = user.image;
-                            return <Avatar src={ (u && u != "") ? u : i } />
+                            return <Avatar key={index} src={ (u && u != "") ? u : i } />
                         })
                     }
                     {remainingUsersGT0 && (

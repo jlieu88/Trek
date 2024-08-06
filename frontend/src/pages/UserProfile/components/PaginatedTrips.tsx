@@ -51,7 +51,7 @@ const PaginatedTrips = () => {
             if (basicUUIDS) {
                 altTrips = [];
                 for (const trip of basicUUIDS) {
-                    altTrips.push(<AltTripCard uuid={trip} />)
+                    altTrips.push(<AltTripCard key={trip} uuid={trip} />)
                 }
                 setTripCards(altTrips);
             }

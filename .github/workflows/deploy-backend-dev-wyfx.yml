@@ -36,6 +36,7 @@ jobs:
           ISSUER_BASE_URL: ${{ vars.ISSUER_BASE_URL }}
           NODE_VERSION: ${{ vars.NODE_VERSION }}
           ABLY_API_KEY: ${{ secrets.ABLY_KEY }}
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
           NVM_DIR: /root/.nvm
         run: |
           export NODE_ENV=production
@@ -55,6 +56,7 @@ jobs:
           echo "API_AUDIENCE=$API_AUDIENCE" >> .env
           echo "ISSUER_BASE_URL=$ISSUER_BASE_URL" >> .env
           echo "ABLY_API_KEY=$ABLY_API_KEY" >> .env
+          echo "BREVO_API_KEY=$BREVO_API_KEY" >> .env
           npm install --platform=linux --arch=x64
           npm run build:prod
 

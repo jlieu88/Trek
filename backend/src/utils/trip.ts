@@ -103,25 +103,25 @@ export const updateTripBudget = async (tripId: string) => {
         trip.trip_items.forEach((item: TripItem) => {
             console.log("in for loop");
             if (item.budget) {
-                totalCost += item.budget.totalCost;
-                totalPaidCost += item.budget.totalPaidCost;
+                totalCost += item.budget.totalCost || 0;
+                totalPaidCost += item.budget.totalPaidCost || 0;
 
-                if (item.budget.category) {
+                if (item.budget.category || 'Other') {
                     const categoryIndex = trip.budget.tripBudgetCategoriesGroupCost.findIndex((categorySummary: CategoryBudgetSummary) => item.budget.category === categorySummary.category);
 
                     if (categoryIndex === -1) {
                         trip.budget.tripBudgetCategoriesGroupCost.push({
                             category: item.budget.category,
-                            value: item.budget.totalCost
+                            value: item.budget.totalCost || 0
                         } as CategoryBudgetSummary);
                     } else {
                         console.log("categoryIndex ", categoryIndex);
                         console.log("value ", item.budget.totalCost);
-                        trip.budget.tripBudgetCategoriesGroupCost[categoryIndex].value += item.budget.totalCost;
+                        trip.budget.tripBudgetCategoriesGroupCost[categoryIndex].value += item.budget.totalCost || 0;
                     }
                 } else {
                     // add it as "Other"
-                    trip.budget.tripBudgetCategoriesGroupCost[6].value += item.budget.totalCost;
+                    trip.budget.tripBudgetCategoriesGroupCost[6].value += item.budget.totalCost || 0;
                 }
 
                 // add member payments to tripMemberSummary
@@ -132,12 +132,12 @@ export const updateTripBudget = async (tripId: string) => {
                     if (memberIndex === -1) {
                         trip.budget.tripMemberSummary.push({
                             member: memberBudget.member,
-                            totalCost: memberBudget.cost_base_currency_amount || memberBudget.estimated_cost_base_currency_amount,
-                            totalPayment: memberBudget.payment_base_currency_amount
+                            totalCost: memberBudget.cost_base_currency_amount || memberBudget.estimated_cost_base_currency_amount || 0,
+                            totalPayment: memberBudget.payment_base_currency_amount || 0
                         } as MemberBudgetSummary);
                     } else {
-                        trip.budget.tripMemberSummary[memberIndex].totalCost += (memberBudget.cost_base_currency_amount || memberBudget.estimated_cost_base_currency_amount);
-                        trip.budget.tripMemberSummary[memberIndex].totalPayment += memberBudget.payment_base_currency_amount;
+                        trip.budget.tripMemberSummary[memberIndex].totalCost += (memberBudget.cost_base_currency_amount || memberBudget.estimated_cost_base_currency_amount || 0);
+                        trip.budget.tripMemberSummary[memberIndex].totalPayment += memberBudget.payment_base_currency_amount || 0;
                     }
 
                 });
@@ -152,8 +152,8 @@ export const updateTripBudget = async (tripId: string) => {
 
         await tripModel.findByIdAndUpdate(tripId, {
             budget: {
-                'tripBudgetCategoriesGroupCost': trip.budget.tripBudgetCategoriesGroupCost,
-                'tripMemberSummary': trip.budget.tripMemberSummary,
+                'tripBudgetCategoriesGroupCost': trip.budget.tripBudgetCategoriesGroupCost || 0,
+                'tripMemberSummary': trip.budget.tripMemberSummary || 0,
                 'tripTotalGroupCost': totalCost,
                 'tripTotalPayments': totalPaidCost,
             }

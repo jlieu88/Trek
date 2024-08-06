@@ -345,7 +345,7 @@ export const d1: Destination = {
 }
 
 export const d2: Destination = {
-    _id: "66b1fa25c14e5658ba7f3e6f",
+    _id: "66b211d9370fa472faa50407",
     geometry: {
         type: "Point",
         coordinates: [-123.114728, 49.2832641]
@@ -361,7 +361,7 @@ export const d2: Destination = {
 }
 
 export const d3: Destination = {
-    _id: "66b1fa25c14e5658ba7f3e6f",
+    _id: "66b211ec370fa472faa5040e",
     geometry: {
         type: "Point",
         coordinates: [-123.1266436, 49.2770494]

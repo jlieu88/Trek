@@ -9,6 +9,8 @@ export interface State {
         basicUUIDS: string[],
         basicTrips: BasicTrip[],
         status: string,
+        error: object,
+        totalPages: number,
     },
     user: {
         self: User,

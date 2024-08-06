@@ -16,7 +16,7 @@ const BotMessageBubble: React.FC<BotMessageBubbleProps> = ({ text, destinations,
 
 
     const items = destinations?.map((destination, index) => (
-        <div key={index} className="my-[30]">
+        <div key={index} className="my-3">
             <Draggable key={`${Date.now().toString()}-${destination.id}-${index}-${id}`} index={index} draggableId={`${destination.id}`}>
                 {(provided) => (
                     <div
@@ -25,7 +25,7 @@ const BotMessageBubble: React.FC<BotMessageBubbleProps> = ({ text, destinations,
                         {...provided.dragHandleProps}
                         className="my-[30]"
                     >
-                        <DestinationCard destination={destination} isWishlist={false} />
+                        <DestinationCard destination={destination} />
                     </div>
                 )}
             </Draggable>
@@ -34,7 +34,7 @@ const BotMessageBubble: React.FC<BotMessageBubbleProps> = ({ text, destinations,
 
     /**
      * replaceBracketsWithDestinationName
-     * 
+     *
      * @param message from the OpenAI API response
      * @returns string message with square brackets and content replaced by just the destination name
      *          ignores square brackets without a "||" separator

@@ -9,6 +9,7 @@ import {useSelector} from "react-redux";
 // import {BasicTrip, Trip} from "@trek-types/trip.ts";
 // import {AppDispatch} from '../redux/store.ts';
 import {State} from "@trek-types/redux.ts";
+import DefaultPhoto from "@assets/default-trip-cover.jpg"
 
 function AltTripCard({uuid}: {uuid: string}) {
     
@@ -31,7 +32,7 @@ function AltTripCard({uuid}: {uuid: string}) {
         <Card withBorder radius="md" p="md" className={classes.card} style={{ width: (isPhoneScreen) ? "135px" : "300px" }} >
             <Card.Section>
                 <AspectRatio ratio={1080 / 720} w={"100%"} >
-                    <Image src={trip?.mainImageURL} alt={trip?.name} fit="cover" />
+                    <Image src={(trip?.mainImageURL && trip?.mainImageURL !== "") ? trip?.mainImageURL : DefaultPhoto } alt={trip?.name} fit="cover" />
                 </AspectRatio>
             </Card.Section>
 

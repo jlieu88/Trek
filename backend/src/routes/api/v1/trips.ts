@@ -36,16 +36,14 @@ router.get('/', jwtCheck, async function (req: Request, res: Response, next: Nex
     if (!user?.trips) {
       return res.status(404).json({ error: { message: "There are no trips found for this user" } });
     }
-    // console.log(JSON.stringify(user));
+
     const tripUUIDS: string[] = user?.trips ?? [];
     const basicTrips = [];
     for (const uuid of tripUUIDS) {
       const trip = stringifyUUID(await tripModel.findById(uuid, 'name mainImage photos desc members owner'));
       if (trip) basicTrips.push(await formatTrips(trip));
     }
-
-    console.log("BASIC TRIPS ====================")
-    console.log(basicTrips);
+    
     return res.json(basicTrips);
   } catch (error) {
     return res.status(500).send("Error occurred: " + error);

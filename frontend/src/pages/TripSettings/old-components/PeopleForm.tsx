@@ -21,7 +21,6 @@ const PeopleForm = (): JSX.Element => {
     const dispatch = useDispatch<AppDispatch>();
     const trip = useSelector((state: {trip: {current: Trip}}) => state.trip.current);
     const owner = useSelector((state: {trip: {current: Trip}}) => state.trip.current.ownerUser.sub);
-    console.log(owner);
 
 
     useEffect(() => {
@@ -103,7 +102,7 @@ const ShareTripModal = (): JSX.Element => {
                     const user = await UsersService.getUserByUsername(username);
                     members.push(user.sub);
                 } catch (e) {
-                    console.log(username + " does not exist!");
+                    console.error(username + " does not exist!\n" + e);
                 }
             }
         }

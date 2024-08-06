@@ -35,9 +35,8 @@ const TripCover = ({ tripName, tripOwner, tripMembers, photoUrl }: TripCoverProp
     }, [tripOwner])
 
     if (!photoUrl) {
-        console.log("No photo url provided, using default");
+        // No photo URL provided, using default
         photoUrl = DefaultPhoto;
-        console.log(photoUrl);
     }
 
     return (<>

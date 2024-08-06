@@ -16,13 +16,12 @@ export const tripApi = createApi({
       try {
         accessToken = await sec.getAccessTokenSilently()();
       } catch (error) {
-        console.log(error);
+        console.error(error);
       }
       if (accessToken) {
-        console.log(accessToken);
         headers.set('Authorization', `Bearer ${accessToken}`);
       } else {
-        console.log("!!! No token found in state");
+        console.error("No token found in state");
       }
       headers.set('Content-Type', 'application/json');
       return headers;

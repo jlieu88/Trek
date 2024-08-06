@@ -60,9 +60,8 @@
   - [Unit 4: MongoDB](#unit-4-mongodb)
   - [Unit 5: GitHub Actions, CI/CD](#unit-5-github-actions-cicd)
 - [Above and Beyond Functionalities 📈🔥](#above-and-beyond-functionalities-)
-  - [Real-Time Collaboration Achived through Socket.io](#real-time-collaboration-achived-through-socketio)
+  - [Real-Time Collaboration](#real-time-collaboration)
   - [Extensive use of AWS](#extensive-use-of-aws)
-  - [Microservices Architecture](#microservices-architecture)
   - [In-House Geographical Information System (GIS) Database](#in-house-geographical-information-system-gis-database)
   - [User Email List Management](#user-email-list-management)
   - [Extensive Documentation](#extensive-documentation)
@@ -198,26 +197,64 @@ any push to our main project_# (final_project) or project_#-dev
 
 ## Above and Beyond Functionalities 📈🔥
 
-### Real-Time Collaboration Achived through Socket.io
+### Real-Time Collaboration
+We designed an event-driven system to allow users to collaborate on the trip
+timeline page with an intuitive drag-and-drop system. The event-driven system is
+powered by socket.io, and in addition we integrated the realtime server
+Hocuspocus for a collaborate rich text editor on the trip map page.
 
 ### Extensive use of AWS
-
-### Microservices Architecture
+We integrated AWS into our system far beyond that of the project requirements.
+In addition to a unique deployment using Nginx, Docker and EC2, we integrated
+multiple S3 buckets to store user vs. admin content and have a AWS Lambda setup
+with Amazon EventBridge to automatically fetch currency conversion rates.
 
 ### In-House Geographical Information System (GIS) Database
+To support fast data transfer and support the features, data we get from other
+GIS APIs are added to a Mongo collection when a user looks up a particular
+destination.
 
 ### User Email List Management
+When a user creates an account, they are added to a mailing list (with the
+ability to unsubscribe in the settings) for unique offers and newsletters. We
+integrated Brevo's API in addition to connecting our domain name to the emails
+to make them more official from Trek.
 
 ### Extensive Documentation
+We have a documentation site at
+https://ubc-cpsc455-2024s.github.io/trekkers-docs-public/ where we have
+documented every step of our project, including blogposts that discuss our
+development, API specifications, and summaries of every Q&A we have had during
+design reviews.
 
 ### Legal, Academic, and Terms of Service Compliance
+Trek is fully compliant with all terms of service agreements from the data we
+use and also supports user privacy. All of our features that require sending
+user data to other sources (e.g. our chatbot's Experience) is documented in our
+Terms of Service and can be tailored by the user to suit their privacy
+preferences.
 
 ### Admin Panel Interface
+We integrated an admin panel powered by PayloadCMS, which allows us to browse
+and modify any data (e.g. destinations, pictures) in a GUI from our site without
+having to log into our MongoDB Atlas instance.
 
 ### Streaming Responses with Chatbot
-
+Our chatbot requires no waiting time from the user as we configured Express,
+Nginx, and CloudFlare to support streaming responses. Hence, chatbot responses
+feel interactive as users can watch their questions being answered in real-time.
 
 ## Next Steps
+We have a lot of places we still want to go with Trek and may continue even
+after CPSC 455!
+
+We would like to make some UI tweaks to Trek to make it easier to use. We are
+also interested in further expanding out our email and sharing system to send
+email notifications to users in addition to a regular newsletter schedule.
+Finally, we are interested in making recommendations more heavily based on user
+data, with the user being able to tweak the responses they get back from the
+chatbot.
+
 
 ## Development Team (Group 4) 🧍
 
@@ -250,24 +287,34 @@ any push to our main project_# (final_project) or project_#-dev
 
 "Too sleepy for my own good..."
 
+- Led our Mongoose integration
 
 ### **Justin Lieu**  [:octocat: ](https://github.com/jlieu88) [📧](mailto:jlieu@student.ubc.ca)
 
 "I love drinking coffee"
+
+- Led the chatbot integration
 
 
 ### **Kevin Xu**  [:octocat: ](https://github.com/lebeanshoe) [📧](mailto:kxu20@student.ubc.ca)
 
 "I love cats and dogs"
 
+- Led documentation efforts including GitHub issues, meeting minutes, and API
+  documentation
+
 ### **Matthew Kang**  [:octocat:](https://github.com/kang-matthew) [📧](mailto:matt0410@students.cs.ubc.ca)
 
 "I like software"
+
+- Led the trip timeline collaboration, budgets, frontend UI design
 
 ### **William Xiao** [:octocat:](https://github.com/Mooncey) [📧](mailto:munce@students.cs.ubc.ca)
 
 
 "operating systems nerd"
+
+- Led the CI/CD systems and GitHub Actions
 
 
 ## Course Team 🧠

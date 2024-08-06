@@ -17,7 +17,7 @@ const BotMessageBubble: React.FC<BotMessageBubbleProps> = ({ text, destinations,
 
     const items = destinations?.map((destination, index) => (
         <div key={index} className="my-[30]">
-            <Draggable key={`${Date.now().toString()}-${destination.id}-${index}-${id}`} index={index} draggableId={`${destination.id}`}>
+            <Draggable key={`${Date.now().toString()}-${destination.id}-${index}-${id}`} index={index} draggableId={`${destination.id}-${Date.now().toString()}`}>
                 {(provided) => (
                     <div
                         ref={provided.innerRef}

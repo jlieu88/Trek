@@ -299,7 +299,6 @@ const ExperienceSettingsForm = () => {
                         ]}
                         value={exp.budgetAccommodation}
                         onChange={(value) => {
-                            console.log(value);
                             form.setFieldValue('budgetAccommodation', value);
                             setExp({...exp, budgetAccommodation: value});
                         }}

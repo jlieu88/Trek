@@ -48,7 +48,6 @@ const ExploreAreaApp = () => {
     }
 
     useEffect(() => {
-        console.log(dataFromQuery);
         if (!dataFromQuery || dataFromQuery.docs.length === 0) {
             // whatever
         } else {

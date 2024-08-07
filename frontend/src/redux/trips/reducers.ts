@@ -79,7 +79,6 @@ const tripsSlice = createSlice({
         builder
             // Getting all the trips, not used anymore
             .addCase(getTripsAsync.fulfilled, (state, action) => {
-                console.log("payload is " + JSON.stringify(action.payload))
                 state.status = "fulfilled";
                 state.basicTrips = action.payload;
                 state.basicUUIDS = action.payload.map((trip: BasicTrip) => trip._id);
@@ -106,7 +105,6 @@ const tripsSlice = createSlice({
                 state.status = "pending";
             })
             .addCase(getTripAsync.fulfilled, (state, action) => {
-                console.log("GOT TRIP");
                 state.current = {...state.current, ...action.payload, map:state.current['map']};
             })
             .addCase(putTripAsync.fulfilled, (state, action) => {
@@ -119,7 +117,6 @@ const tripsSlice = createSlice({
                 if (isOwner(action.payload.user, state.current)) { // pass trip found using tripUUID later
                     state.current = {...state.current, ownerUser: action.payload.user};
                 } else {
-                    // console.log(action.payload.user);
                     if (!state.current.nonOwnerUsers) {
                         state.current.nonOwnerUsers = [action.payload.user];
                         return;

@@ -61,7 +61,6 @@ router.post('/fetch-user', jwtCheck, async (req, res) => {
         image: req.body.picture,
       });
       user = await newUser.save();
-      console.log("Successfully created new user")
 
       try {
         const SibApiV3Sdk = require('sib-api-v3-sdk');
@@ -104,14 +103,12 @@ router.post('/fetch-user', jwtCheck, async (req, res) => {
       "uploadedProfilePictureURL": imageLink,
     });
   } catch (error) {
-    console.log("Error occurred: ", error);
+    console.error("Error occurred: ", error);
   }
 })
 
-/* TODO: add to api docs after deciding use */
 /* GET a user by id */
 router.get('/id/:userSub', async function (req: Request, res: Response, _next: NextFunction) {
-  console.log("Getting user " + req.params.userSub);
   let data = null;
   try {
     data = await userModel.findOne({ sub: req.params.userSub });
@@ -242,12 +239,8 @@ router.get('/', jwtCheck, async function (req: Request, res: Response, _next: Ne
   res.json(await formatUsers(stringifyUUID(data)));
 });
 
-/* TODO: discuss if based off username or authentication */
 /* GET authenticated user settings. */
 router.get('/settings', jwtCheck, async function (req: Request, res: Response, _next: NextFunction) {
-  console.log("Fetching user settings")
-
-
   const token = req.headers.authorization;
   let sub = null;
   if (token) {
@@ -259,7 +252,7 @@ router.get('/settings', jwtCheck, async function (req: Request, res: Response, _
     data = await userModel.findOne({ sub: sub }, "settings");
     return res.status(200).send(data);
   } catch (error) {
-    console.log("error")
+    console.error(error);
     return res.status(500).send(error);
   }
 });

@@ -27,8 +27,6 @@ const getTripsPaginated = async({token, pageNum}: {token: string, pageNum: numbe
 };
 
 const getTrip = async ({ uuid, token }: { uuid: string, token: string }) => {
-    console.log("Attempting to get trip of uuid " + uuid);
-    console.log("Gettrip: token is", token);
     const response = await fetch(`${API_URL}trips/${uuid}`, {
         method: 'GET',
         headers: {
@@ -111,7 +109,6 @@ const populateTripUsers = async(userSub: string, tripUUID: string) => {
         uploadedProfilePictureURL: data.uploadedProfilePictureURL,
         email: data.email,
     }
-    console.log(basicUser);
     return {tripUUID: tripUUID, user: basicUser};
 }
 

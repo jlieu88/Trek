@@ -15,13 +15,9 @@ const ExploreArea = () => {
     const [exploreMode, setExploreMode] = useState("search");
 
     useEffect(() => {
-        console.log(isXs);
-        console.log(em(parseFloat(theme.breakpoints.xs)));
         if (!isXs && (exploreMode === "itinerary")) {
             setExploreMode("search");
-            console.log("inside " + exploreMode);
         }
-        console.log(exploreMode);
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [isXs]);
 

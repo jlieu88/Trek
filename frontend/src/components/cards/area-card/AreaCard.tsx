@@ -18,7 +18,6 @@ const AreaCard = ({ area }: AreaCardProps) => {
 
     const uri = import.meta.env.PROD ? window.location.origin : "http://localhost:3000";
     const imageUrl = area.properties.main_photo ? (area.properties.main_photo.sizes?.thumbnail?.url || area.properties.main_photo.url) : undefined;
-    console.log(area.properties.main_photo);
 
     return (
         <Card shadow="sm" padding="lg" radius="md" p={0} h={150} withBorder>

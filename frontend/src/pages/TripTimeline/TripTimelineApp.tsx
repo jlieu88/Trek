@@ -39,9 +39,6 @@ const TripTimelineApp = () => {
 
   const handleDragEnd: OnDragEndResponder = (result) => {
     const { source, destination, draggableId } = result;
-    console.log("source", source);
-    console.log("destination", destination);
-
     if (!destination && source.droppableId === "timeline") {
       if (handler) {
         handler.remove(source.index);

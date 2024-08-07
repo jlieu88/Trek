@@ -27,7 +27,6 @@ const MapboxMap = () => {
 
     useEffect(() => {
         if (selectedFeature) {
-            console.log('selectedFeature', selectedFeature);
             const osm_id = selectedFeature.properties?.osm_id;
             const osm_type = selectedFeature.properties?.osm_type;
             if (osm_id && osm_type) {

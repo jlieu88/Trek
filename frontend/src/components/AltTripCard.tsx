@@ -24,7 +24,6 @@ function AltTripCard({uuid}: {uuid: string}) {
         }
     }
     const firstUsers = users.slice(0, 3);
-    console.log(firstUsers);
     const remainingUsers = (users.slice(3).length) ?? 0;
     const remainingUsersGT0 = remainingUsers > 0;
     const isPhoneScreen = useMediaQuery('(max-width: 600px)');

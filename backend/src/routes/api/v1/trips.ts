@@ -24,7 +24,6 @@ const jwtCheck = auth({
 /* NOTE: these endpoints are all /api/v1/ */
 
 /* GET list of trips. */
-// TODO migrate to users.ts
 router.get('/', jwtCheck, async function (req: Request, res: Response, next: NextFunction) {
   const payload = (req as any).auth.payload;
   const sub = payload.sub;
@@ -36,7 +35,6 @@ router.get('/', jwtCheck, async function (req: Request, res: Response, next: Nex
     if (!user?.trips) {
       return res.status(404).json({ error: { message: "There are no trips found for this user" } });
     }
-    // console.log(JSON.stringify(user));
     const tripUUIDS: string[] = user?.trips ?? [];
     const basicTrips = [];
     for (const uuid of tripUUIDS) {
@@ -44,8 +42,6 @@ router.get('/', jwtCheck, async function (req: Request, res: Response, next: Nex
       if (trip) basicTrips.push(await formatTrips(trip));
     }
 
-    console.log("BASIC TRIPS ====================")
-    console.log(basicTrips);
     return res.json(basicTrips);
   } catch (error) {
     return res.status(500).send("Error occurred: " + error);
@@ -179,7 +175,7 @@ router.get('/:uuid/trip_items', async function (req: Request, res: Response, _ne
   try {
     data = await tripModel.findById(req.params.uuid);
   } catch (error: any) {
-    console.log(error);
+    console.error(error);
     return res.status(500).send();
   }
 

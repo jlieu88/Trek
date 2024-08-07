@@ -47,10 +47,6 @@ const AreaGuidePreviewApp: React.FC = () => {
         depth: 4,
     });
 
-    useEffect(() => {
-        console.log(data);
-    }, [data]);
-
 
     return (
         <>

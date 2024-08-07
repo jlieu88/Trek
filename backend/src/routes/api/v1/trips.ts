@@ -552,14 +552,11 @@ router.put('/:uuid', jwtCheck, async function (req: Request, res: Response, _nex
     ...tripData,
     ...req.body,
     dest: newDests,
-    // WARNING: This breaks the endpoint since areas is sent as an array of object IDs
-    // areas: areas.map(OsmId => new mongoose.Types.ObjectId(OsmId))
   };
   tripData.isNew = false;
   delete tripData["_id"];
 
   try {
-    // await tripData.save();
     tripData = await tripModel.findByIdAndUpdate(req.params.uuid, tripData, {new: true});
   } catch (error: any) {
     console.error(error);

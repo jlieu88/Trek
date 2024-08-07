@@ -64,11 +64,9 @@ const usersSlice = createSlice({
                 }
             })
             .addCase(putUserExperienceAsync.fulfilled, (state, action) => {
-                // state.self.experience = action.payload;
                 // self.experience causes build error, temp do below
-                console.log(action.payload);
+                void action;
                 void state;
-                // (state.self as User).experience = action.payload;
             })
             .addCase(getUserPictureAsync.fulfilled, (state, action) => {
                 state.self = {...state.self, ...action.payload};

@@ -55,7 +55,6 @@ const budgetSchema = new mongoose.Schema<TripTypes.Budget>({
 const TripItemSchema = new mongoose.Schema<TripTypes.TripItem>({
 	item_type: { type: String, enum: ['destinations', 'transportations'], required: true },
 	item_id: { type: mongoose.Schema.Types.ObjectId, required: true, refPath: 'item_type' },
-	// index: { type: Number, required: true },
     key: { type: String, required: true },
 	date: { type: dateSchema, required: false },
 	duration: { type: Number, required: false },

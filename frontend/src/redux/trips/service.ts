@@ -123,7 +123,6 @@ const putPhotos = async (token: string, tripUUID: string, data: FormData) => {
     const response = await fetch(`${API_URL}trips/${tripUUID}/picture`, {
         method: 'PUT',
         headers: {
-            // "Content-Type": "multipart/form-data",
             "Authorization": `Bearer ${token}`,
         },
         body: data,

@@ -7,11 +7,6 @@ import {useSelector} from "react-redux";
 import { BasicUser } from '@trek-types/user';
 
 export function UserButton() {
-    // const dispatch = useDispatch<AppDispatch>();
-    // useEffect(() => {
-    //     dispatch(getAuthdUserAsync());
-    // }, []);
-
     const profile = useSelector((state: {user: {self: BasicUser}}) => state.user.self);
     const imageLink = (profile.uploadedProfilePictureURL && profile.uploadedProfilePictureURL !== "") ? profile.uploadedProfilePictureURL : profile.image;
 

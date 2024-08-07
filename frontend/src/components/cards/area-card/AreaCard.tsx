@@ -29,13 +29,9 @@ const AreaCard = ({ area }: AreaCardProps) => {
                         style={{ overflow: "hidden", display: "flex", flexShrink: 0 }}
                         pos={"relative"}>
                         <img
-                            // src={area.properties.main_photo}
                             src={`${uri}${imageUrl}`}
                             alt={area.properties.name}
                             style={{ objectFit:'cover' }}
-                            // width="100%"
-                            // height="100%"
-                            // object-fit="cover"
                         />
                     </Container>}
 

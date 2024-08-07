@@ -167,7 +167,6 @@ router.get('/username/:username', async function (req: Request, res: Response, n
     return res.status(404).send();
   }
 
-  // let userData = stringifyUUID(data);
   let userData = data;
   // Removing all fields other than "name", "username", "email", and "image" if the user account is private
   if (userData["settings"]["privateAccount"]) {
@@ -318,7 +317,7 @@ router.put('/:subtoken/settings', async function (req: Request, res: Response, _
         apiInstance.addContactToList(5, contactEmails).then(function (data: any) {
           // nice!
         }, function (error: Error) {
-          // throw new Error("Error adding contact to limited deals list");
+          console.error("Error adding contact to limited deals list");
         });
 
       } else {
@@ -328,7 +327,7 @@ router.put('/:subtoken/settings', async function (req: Request, res: Response, _
         apiInstance.removeContactFromList(5, contactEmails).then(function (data: any) {
           // nice!
         }, function (error: Error) {
-          // throw new Error("Error removing contact from limited deals list");
+          console.error("Error removing contact from limited deals list");
         });
       }
     }
@@ -343,7 +342,7 @@ router.put('/:subtoken/settings', async function (req: Request, res: Response, _
         apiInstance.addContactToList(6, contactEmails).then(function (data: any) {
           // nice!
         }, function (error: Error) {
-          // throw new Error("Error adding contact to newsletter list");
+          console.error("Error adding contact to newsletter list");
         });
 
       } else {
@@ -353,7 +352,7 @@ router.put('/:subtoken/settings', async function (req: Request, res: Response, _
         apiInstance.removeContactFromList(6, contactEmails).then(function (data: any) {
           // nice!
         }, function (error: Error) {
-          // throw new Error("Error removing contact from newsletter list");
+          console.error("Error removing contact from newsletter list");
         });
       }
     }

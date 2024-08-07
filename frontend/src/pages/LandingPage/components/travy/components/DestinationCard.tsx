@@ -9,13 +9,7 @@ import { BasicUser } from "@trek-types/user";
 interface DestinationCardProps {
     destination: Destination;
     /** Rest of the Props should be from Redux Store */
-    // isLiked: boolean;
-    // isSaved: boolean;
     isWishlist: boolean;
-    // wishlistAddedBy: {
-    //     name: string;
-    //     profilePicture: string;
-    // }
 }
 
 const DestinationCard: React.FC<DestinationCardProps> = ({ destination, isWishlist }) => {

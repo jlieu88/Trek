@@ -80,8 +80,6 @@ export default function addYjsSocket(origApp: Application) {
           Y.applyUpdate(roomDocuments[roomId], new Uint8Array(update));
           socket.emit('updateList', update);
           socket.to(roomId).emit('updateList', update);
-          // Optionally, persist the updated list to the database
-          // pushTripItemsToDatabase(roomId, roomDocuments[roomId]);
         }
       } catch (error: any) {
         console.error(`Error updating list:`, error.message);

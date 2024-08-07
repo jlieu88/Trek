@@ -10,11 +10,6 @@ export interface AreaMultiselectProps {
     /* state setter */
     selectedFeatures: Feature[];
     setSelectedFeatures: (locations: Feature[]) => void;
-    // label: string | undefined;
-    // placeholder: string | undefined;
-    // description: string | undefined;
-    // errorMsg: string | null;
-    // comboboxProps?: ComboboxProps
     pillsInputProps?: PillsInputProps
 }
 
@@ -109,8 +104,6 @@ export const AreaMultiselect = ({ selectedFeatures, setSelectedFeatures, pillsIn
                                     }
                                 }}
                                 onBlur={() => combobox.closeDropdown()}
-                                // rightSection={isLoading && <Loader size={18} />}
-                                // error={errorMsg ? errorMsg : undefined}
                                 onKeyDown={(event) => {
                                     if (event.key === 'Backspace' && value.length === 0) {
                                         event.preventDefault();

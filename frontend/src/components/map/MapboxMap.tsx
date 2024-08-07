@@ -78,7 +78,6 @@ const MapboxMap = () => {
                 .catch(error => {
                     console.log("in error");
                     console.error('Error..:', error);
-                    // resolve(features);
                 });
         });
     }
@@ -114,9 +113,6 @@ const MapboxMap = () => {
         }));
 
         geocoder.on('result', (event) => {
-            // event.preventDefault();
-            console.log('result', event.result);
-            console.log("resultS", event.results);
             setSelectedFeature(event.result);
         });
 

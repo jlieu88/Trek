@@ -42,10 +42,21 @@ router.post('/fetch-user', jwtCheck, async (req, res) => {
         })
       }
 
+      // Logic to check for collisions and adding numbers if exists
+      let username = req.body.email.split('@')[0];
+      let checkExists = await userModel.findOne({"username": username});
+      if(checkExists) {
+        const randomNumbers: number[] = [];
+        for (let i = 0; i < 4; i++) {
+          randomNumbers.push(Math.floor(Math.random() * 10));
+        }
+        username = username + randomNumbers.join("");
+      }
+
       let newUser = new userModel({
         sub: req.body.sub,
         name: req.body.name,
-        username: req.body.email.split('@')[0],
+        username: username,
         email: req.body.email,
         image: req.body.picture,
       });

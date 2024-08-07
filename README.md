@@ -133,20 +133,12 @@ Last Updated August 5, 2024
   - [X] Users can set and update privacy settings
 - Trips
   - [X] Users can interact with a map to modify trip routes and details
-    - (Jul 26) We are planning to complete this standard goal during our group
-      work session on July 28. The design is already prepared, which gives us
-      confidence we have the technical ability to accomplish it by the deadline.
 - Trip Budgets
   - [X] Users can manage trip budgets (e.g. transportation, housing. etc.)
-    - (Jul 26)
 - Trip Recommendations
   - [X] Collects and stores user data for personalized trip recommendations
   - [X] Analyzes user data using AI to identify patterns and preferences
-    - (Jul 26) We already have a proof-of-concept for this, however the
-      development work is not done yet. Since we have the design we are aiming
-      to complete this on our work session Jul 28.
   - [X] Generates personalized trip recommendations based on analyzed user data
-    - (Jul 26) See the point above this one
 ### Stretch 🔥
 - Trips
   - [ ] Users can duplicate existing trip itineraries for new trips
@@ -331,7 +323,7 @@ chatbot.
 
 "I love cats and dogs"
 
-- Led documentation efforts including GitHub issues, meeting minutes, and API
+- Led Redux and Ably integration, as well as documentation efforts including GitHub issues, meeting minutes, and API
   documentation
 
 ### **Matthew Kang**  [:octocat:](https://github.com/kang-matthew) [📧](mailto:matt0410@students.cs.ubc.ca)
@@ -429,13 +421,8 @@ The course staff is provided with 2 Trek user accounts (1 Gmail, 1 trek.wyfx.ca 
 
 ## Images
 
+These are our prototype images from the beginning of the course!
+
 <img src="images/455 Project - Mockup for UI 1.png" width="1200px">
 <img src="images/455 Project - Mockup for UI 2.png" width="1200px">
 <img src="images/455 Project - Mockup for UI 3.png" width="1200px">
-
-## References
-
-{Add your stuff here}
-
-
-

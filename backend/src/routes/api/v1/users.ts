@@ -282,7 +282,6 @@ router.post('/', async function (req: Request, res: Response, _next: NextFunctio
   return res.json(await formatUsers(stringifyUUID(data)));
 });
 
-/* TODO: discuss if based off username or authentication */
 /* PUT (update) a user's settings. */
 router.put('/:subtoken/settings', async function (req: Request, res: Response, _next: NextFunction) {
   let data = null;
@@ -453,7 +452,6 @@ router.put('/:subtoken/picture', upload.single("uploadedProfilePicture"), async 
   res.json(await formatUsers(removeFields(userData, ["sub", "name", "username", "image", "email", "description", "links", "interests", "home", "currentlyAt", "settings", "experience", "trips"])));
 });
 
-/* TODO: discuss if based off username or authentication */
 /* PUT (edit) a user's profile information. */
 router.put('/:subtoken', async function (req: Request, res: Response, next: NextFunction) {
   let data = null;
@@ -484,7 +482,6 @@ router.put('/:subtoken', async function (req: Request, res: Response, next: Next
   res.json(await formatUsers(removeFields(userData, ["settings", "experience", "__v"])));
 });
 
-/* TODO: discuss if based off username or authentication */
 /* DELETE a user. */
 router.delete('/:subtoken', async function (req: Request, res: Response, _next: NextFunction) {
   let data = null;

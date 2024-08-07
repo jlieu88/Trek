@@ -85,7 +85,6 @@ const GeneralForm = (): JSX.Element => {
                         onChange={(event) => {setDesc(event.currentTarget.value)}}
                         className={classes.input} />
                     <TagsInput
-                        // TODO: change how this works once Destinations API is implemented
                         label="Destinations"
                         placeholder={dests && dests.length > 0 ? "" : "Where would you like to go?"}
                         data={megaList}

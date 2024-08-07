@@ -79,7 +79,7 @@ interface Trip {
             time: number,
             cost: number
         }
-    }[], // TODO define destinations
+    }[],
     map: Map
 }
 

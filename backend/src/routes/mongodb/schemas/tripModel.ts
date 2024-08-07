@@ -95,7 +95,6 @@ const tripSchema = new mongoose.Schema<TripTypes.Trip>({
 	members: { type: [String], required: true },
 	private: { type: Boolean, required: true, default: true },
 	trip_items: { type: [TripItemSchema], required: true, default: [] },
-	// TODO decide with team what to do, currently array of s3 file keys
 	photos: [{ type: mongoose.Types.ObjectId, ref: 'S3File' }],
 	areas: { type: [mongoose.Types.ObjectId], required: true, default: [] },
 	start: { type: String, required: false }, // The start location of the trip

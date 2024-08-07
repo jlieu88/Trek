@@ -20,7 +20,6 @@ interface DestinationCardProps {
 
 const DestinationCard: React.FC<DestinationCardProps> = ({ destination, isWishlist }) => {
 
-    /** @todo These should be from the Redux store */
     const [isLiked, setIsLiked] = useState(false);
     const [isSaved, setIsSaved] = useState(false);
     const [wishlistAddedBy, setWishlistAddedBy] = useState<BasicUser | false>(false);

@@ -52,7 +52,6 @@ const TripCover = ({ tripName, tripOwner, tripMembers, photoUrl }: TripCoverProp
 
                     <Group>
                         <Avatar
-                            // TODO: change to amazon s3 link from db once set up
                             src={ownerPfp}
                             radius="xl"
                         />

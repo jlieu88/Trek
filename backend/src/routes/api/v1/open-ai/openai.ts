@@ -305,8 +305,6 @@ router.put('/:uuid/stream', jwtCheck, async (req: Request, res: Response, next: 
 });
 
 // Endpoint to get message history (ie. for when a user revisits the chatbot page)
-// TODO: on the frontend, this needs to be marked as "already streamed" hence
-// we should not stream it again...
 router.get('/:uuid', jwtCheck, async (req, res, _next) => {
     // Establishing that the user is logged-in
     const token = req.headers.authorization;

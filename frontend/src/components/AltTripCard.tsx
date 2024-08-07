@@ -58,7 +58,6 @@ function AltTripCard({uuid}: {uuid: string}) {
                 </Text>
             </Card.Section>
 
-            {/* TODO: Change so it pulls from list of users associated with trip*/}
             <Card.Section className={classes.section}>
                 <Avatar.Group>
                     {

@@ -9,10 +9,6 @@ export interface AreaCardProps {
 
 const AreaCard = ({ area }: AreaCardProps) => {
 
-    /**
-     * @todo these should be pulled from Redux store
-     * or from the backend.
-     */
     const [isLiked, setIsLiked] = useState(false);
     const [isSaved, setIsSaved] = useState(false);
 

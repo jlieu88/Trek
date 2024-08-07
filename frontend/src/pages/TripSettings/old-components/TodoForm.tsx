@@ -14,7 +14,6 @@ const TodoForm = (): JSX.Element => {
     const token = userContext.token;
 
     const trip = useSelector((state: {trip: {current: Trip}}) => state.trip.current);
-    void trip; // TODO delete
     const tripTodo = useSelector((state: {trip: {current: Trip}}) => state.trip.current.todo);
     const [todo, setTodo] = useState(tripTodo);
     const [toAdd, setToAdd] = useState('');

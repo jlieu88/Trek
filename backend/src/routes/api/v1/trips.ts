@@ -143,7 +143,6 @@ router.get('/:uuid', returnTripIfPublic, async function (req: Request, res: Resp
 });
 
 /* GET list of trips. */
-// TODO: migrate to users.ts
 router.get('/', jwtCheck, async function (req: Request, res: Response, next: NextFunction) {
   const payload = (req as any).auth.payload;
   const sub = payload.sub;
@@ -170,7 +169,6 @@ router.get('/', jwtCheck, async function (req: Request, res: Response, next: Nex
 
 /* GET a particular trip's itinerary information (ie. trip_items) given UUID if authorized. */
 router.get('/:uuid/trip_items', async function (req: Request, res: Response, _next: NextFunction) {
-  // TODO: integrate with Auth0
   let data = null;
   try {
     data = await tripModel.findById(req.params.uuid);
@@ -188,9 +186,7 @@ router.get('/:uuid/trip_items', async function (req: Request, res: Response, _ne
 
 /* GET a particular trip's timeline given UUID if authorized. */
 router.get('/:uuid/timeline', async function (req: Request, res: Response, next: NextFunction) {
-  // res.send('Get the timeline information for a given trip.');
-  // TODO: schema work still in progress
-  res.status(404).send();
+  res.status(501).send();
 });
 
 /* GET a particular trip's picture given UUID if authorized. */
@@ -305,7 +301,6 @@ router.post('/', [upload.single("mainImage"), jwtCheck], async function (req: Re
 
 /* PUT (update) a trip's itinerary information given uuid and if authorized. */
 router.put('/:uuid/trip_items', jwtCheck, async function (req: Request, res: Response, _next: NextFunction) {
-  // TODO: implement alongside sockets?
   // Establishing that the user is logged-in
   const token = req.headers.authorization;
   if (!token) {
@@ -349,7 +344,6 @@ router.put('/:uuid/trip_items', jwtCheck, async function (req: Request, res: Res
 
 /* PUT (update) a trip's budget information given uuid and if authorized. */
 router.put('/:uuid/budget', jwtCheck, async function (req: Request, res: Response, _next: NextFunction) {
-  // TODO: implement alongside sockets?
   // Establishing that the user is logged-in
   const token = req.headers.authorization;
   if (!token) {

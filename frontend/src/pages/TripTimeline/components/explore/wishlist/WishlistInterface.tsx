@@ -9,10 +9,6 @@ import cx from 'clsx';
 
 
 const WishlistInterface = () => {
-
-    /**
-    * @todo Importing Examples - Should be Redux Store
-    */
     const suggestedDestinations: Destination[] = [p11, p12, p13, ar1];
     const [state, /*handlers*/] = useListState(suggestedDestinations);
 

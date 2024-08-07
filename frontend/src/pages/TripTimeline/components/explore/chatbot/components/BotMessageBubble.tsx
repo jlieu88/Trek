@@ -36,7 +36,7 @@ const BotMessageBubble: React.FC<BotMessageBubbleProps> = ({ text, destinations,
      * replaceBracketsWithDestinationName
      *
      * @param message from the OpenAI API response
-     * @returns string message with square brackets and content replaced by just the destination name
+     * @returns string message with square brackets and content replaced by empty strings
      *          ignores square brackets without a "||" separator
      *          Country code must be 2 characters long (excluding whitespaces)
      */
@@ -44,8 +44,8 @@ const BotMessageBubble: React.FC<BotMessageBubbleProps> = ({ text, destinations,
         // Use a regular expression to match text between square brackets with "||" separator
         const regex = /\[([^|\]]+)\|\|(\S{2})\]/g;
 
-        // Replace matches with just the destination name
-        return message.replace(regex, (_match, p1) => p1.trim());
+        // Replace matches with empty strings
+        return message.replace(regex, '');
     };
 
 

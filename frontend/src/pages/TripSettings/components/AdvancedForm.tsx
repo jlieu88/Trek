@@ -107,8 +107,13 @@ const AdvancedForm = (): JSX.Element => {
 
         <Divider my="md" />
 
-
-        <Title order={5}>Trip Owner</Title>
+        <Group justify={"space-between"} w={"40%"}>
+            <Title order={5}>Trip Owner</Title>
+            
+            <Text>
+                {trip.ownerUser.username}
+            </Text>
+        </Group>
 
         <Divider my="md" />
 

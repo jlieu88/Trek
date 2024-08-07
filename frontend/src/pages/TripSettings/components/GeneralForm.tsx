@@ -90,9 +90,8 @@ const GeneralForm = (): JSX.Element => {
                     <Center
                         h={"100%"}
                         w={"100%"}
-                        bg={"gray.3"}
                         className="w-64 h-32 rounded-l-full">
-                        <Image h={"50%"} src={TrekIcon} />
+                        <img style={{ height:"50%" }} src={TrekIcon} alt={""} />
                     </Center>} /></Group>
 
         <Divider my="md" />

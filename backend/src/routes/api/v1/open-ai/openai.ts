@@ -41,9 +41,7 @@ router.put('/:uuid', jwtCheck, async (req, res, next) => {
 // Endpoint to receive and send back a message and also save messages
 router.put('/:uuid/stream', jwtCheck, async (req: Request, res: Response, next: NextFunction) => {
 
-    // console.log("REQUEST RECIEVED!");
-
-    // // Establishing that the user is logged-in
+    // Establishing that the user is logged-in
     const token = req.headers.authorization;
     if (!token) {
         return res.status(401).send({ "error": "Missing authentication" });

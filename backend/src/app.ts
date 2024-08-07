@@ -9,7 +9,6 @@ import apiV1 from './routes/api/apiV1';
 import addSockets from "./socket";
 import { upload } from './middlewares/s3';
 import {tripModel} from './routes/mongodb/schemas/tripModel';
-import addSocketIo from './socketio';
 import addYjsSocket from './yjsSocket';
 import {notesModel} from "./routes/mongodb/schemas/notesModel";
 import expressWs from "express-ws";
@@ -43,11 +42,6 @@ mongoose.connect(process.env.ATLAS_URI || '').then(
     error => console.log("Error connecting to MongoDB Atlas server: " + error)
 );
 
-// /** Left as example for how upload works. Test on Postman */
-// app.post('/test/upload', upload.array('photos', 3), function (req, res, next) {
-//     res.send('Successfully uploaded ' + (req.files?.length ?? 0) + ' files!');
-// });
-
 const start = async () => {
     // Initialize Payload
     await payload.init({
@@ -61,7 +55,6 @@ const start = async () => {
     // Websocket setup needs to do here
     const port = process.env.PORT || '3000';
 
-    // const server = addSocketIo(app); // Set up the server with Socket.IO
     const server = addYjsSocket(app); // Set up the server with Socket.IO
 
     server.listen(port, () => {

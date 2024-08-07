@@ -269,12 +269,12 @@ const BudgetModal: React.FC<BudgetModalProps> = ({ name, budget, opened, index, 
         const groupMemberBudgets: GroupMemberBudget[] = tableData.map((record: BudgetRecord) => {
             return {
                 member: record.sub,
-                estimated_cost: record.estimatedCost,
-                cost: record.actualCost,
-                paid_cost: record.payment,
-                estimated_cost_base_currency_amount: record.estimatedCost * conversionRate,
-                cost_base_currency_amount: record.actualCost * conversionRate,
-                payment_base_currency_amount: record.payment * conversionRate
+                estimated_cost: record.estimatedCost || 0,
+                cost: record.actualCost || 0,
+                paid_cost: record.payment || 0,
+                estimated_cost_base_currency_amount: (record.estimatedCost || 0) * conversionRate,
+                cost_base_currency_amount: (record.actualCost || 0) * conversionRate,
+                payment_base_currency_amount: (record.payment || 0) * conversionRate
             }
         });
 
@@ -282,7 +282,7 @@ const BudgetModal: React.FC<BudgetModalProps> = ({ name, budget, opened, index, 
 
         // total cost is the sum of all member costs (if 0, then it's the sum of all estimated costs)
         const totalCost = groupMemberBudgets.reduce((sum, item) => {
-            return sum + (item.cost_base_currency_amount !== 0 ? item.cost_base_currency_amount : item.estimated_cost_base_currency_amount);
+            return sum + (item.cost_base_currency_amount !== 0 ? item.cost_base_currency_amount : (item.estimated_cost_base_currency_amount || 0));
         }, 0);
 
 
@@ -291,7 +291,7 @@ const BudgetModal: React.FC<BudgetModalProps> = ({ name, budget, opened, index, 
         const newBudget: Budget = {
             currency: selectedCurrency,
             category: selectedBudgetCategory || 'Other',
-            totalCost: totalCost,
+            totalCost: totalCost || 0,
             totalPaidCost: groupMemberBudgets.reduce((acc, curr) => acc + (curr.payment_base_currency_amount || 0), 0),
             membersBudget: groupMemberBudgets
         }

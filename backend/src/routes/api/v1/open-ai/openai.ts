@@ -90,7 +90,34 @@ router.put('/:uuid/stream', jwtCheck, async (req: Request, res: Response, next: 
     res.setHeader('Connection', 'keep-alive');
     res.setHeader('X-Accel-Buffering', 'no');
 
-    const experience = req.body["userExperience"];
+
+    let experience = req.body["userExperience"];
+    if(experience.tosAgreement === false) {
+       experience = {
+           travelFrequency: '',
+           ageRange: 18,
+           occupation: '',
+           passports: [],
+           visas: [],
+           connectivityNeeds: '',
+           activities: [],
+           dining: [],
+           climateAndWeather: [],
+           culture: [],
+           language: '',
+           healthAndAccessibility: '',
+           safety: '',
+           travelStyle: [],
+           tripDuration: '',
+           transportPreferences: [],
+           accommodationBudget: { lo: 0, hi: 1000, _id: '' },
+           diningBudget: { lo: 0, hi: 1000, _id: '' },
+           activitiesBudget: { lo: 0, hi: 1000, _id: '' },
+           tosAgreement: false
+       }
+
+    }
+    console.log(experience);
 
     /**
      * Send the user message to OpenAI API

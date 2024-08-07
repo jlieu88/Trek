@@ -170,7 +170,7 @@ const MapboxMap = () => {
                                             {...provided.dragHandleProps}
                                             ref={provided.innerRef}
                                         >
-                                            <DestinationCard destination={selectedDestination} isWishlist={false} />
+                                            <DestinationCard destination={selectedDestination} />
                                         </div>
                                     )}
                                 </Draggable>

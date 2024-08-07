@@ -97,7 +97,7 @@ const TripOverviewApp = () => {
         const areaCards = areas && areas.map((area, index) => (
             <Timeline.Item key={index} bullet={<IconMapPin size={20} />} lineVariant="dashed">
                 {/* <AreaCard area={area} /> */}
-                <DestinationCard destination={{ ...area, _id: area.id, geometry: { type: "Point", coordinates: area.geometry ?? [-123.113952, 49.2608724] } }} isWishlist={false} />
+                <DestinationCard destination={{ ...area, _id: area.id, geometry: { type: "Point", coordinates: area.geometry ?? [-123.113952, 49.2608724] } }} />
             </Timeline.Item>
         ));
 

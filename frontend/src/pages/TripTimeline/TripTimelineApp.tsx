@@ -99,7 +99,9 @@ const TripTimelineApp = () => {
     if (source.droppableId && destination.droppableId === "timeline") {
       if (socket) {
         const tripCurrency = 'CAD' // trip.currency - hardcoded for now;
-        socket.emit('addItem', draggableId, destination.index, tripCurrency);
+        // deconstruct draggableId by (1) splitting it by '-' (dash)
+        const destId = draggableId.split('-')[0];
+        socket.emit('addItem', destId, destination.index, tripCurrency);
       }
 
       return;

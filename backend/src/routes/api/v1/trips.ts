@@ -1,4 +1,4 @@
-import express, { json, NextFunction, Request, Response } from "express";
+import express, { NextFunction, Request, Response } from "express";
 import { v4 as uuidv4 } from 'uuid';
 import { tripModel } from "../../mongodb/schemas/tripModel";
 import { S3FileModel } from "../../mongodb/schemas/s3FileModel";
@@ -24,7 +24,7 @@ const jwtCheck = auth({
 /* NOTE: these endpoints are all /api/v1/ */
 
 /* GET list of trips. */
-router.get('/', jwtCheck, async function (req: Request, res: Response, next: NextFunction) {
+router.get('/', jwtCheck, async function (req: Request, res: Response, _next: NextFunction) {
   const payload = (req as any).auth.payload;
   const sub = payload.sub;
   try {
@@ -49,7 +49,7 @@ router.get('/', jwtCheck, async function (req: Request, res: Response, next: Nex
 });
 
 /* GET subset of trips for pagination, page number provided as a URL param */
-router.get('/paginated', jwtCheck, async function (req: Request, res: Response, next: NextFunction) {
+router.get('/paginated', jwtCheck, async function (req: Request, res: Response, _next: NextFunction) {
   // Authenticating the user
   const token = req.headers.authorization;
   if (!token) {
@@ -66,7 +66,7 @@ router.get('/paginated', jwtCheck, async function (req: Request, res: Response, 
     const user = await userModel.findOne({ "sub": sub });
     if (user === null) {
       return res.status(404).json({ error: { message: "User not found" } });
-    } 
+    }
 
     let tripUUIDS: string[] = [];
     // Adding all the trips the user is/was an owner of
@@ -83,8 +83,8 @@ router.get('/paginated', jwtCheck, async function (req: Request, res: Response, 
     const tripData = await tripModel.find({ "_id": { "$in": paginatedUUIDS } });
     const basicTrips = await Promise.all(tripData.map(trip => formatTrips(stringifyUUID(trip))));
     return res.json({
-      "trips": basicTrips, 
-      "pages": Math.ceil(tripUUIDS.length / TRIPS_PER_PAGE) 
+      "trips": basicTrips,
+      "pages": Math.ceil(tripUUIDS.length / TRIPS_PER_PAGE)
     });
   } catch (error: any) {
     console.error("Error getting paginated trips:\n" + error);
@@ -143,7 +143,7 @@ router.get('/:uuid', returnTripIfPublic, async function (req: Request, res: Resp
 });
 
 /* GET list of trips. */
-router.get('/', jwtCheck, async function (req: Request, res: Response, next: NextFunction) {
+router.get('/', jwtCheck, async function (req: Request, res: Response, _next: NextFunction) {
   const payload = (req as any).auth.payload;
   const sub = payload.sub;
   try {
@@ -184,8 +184,8 @@ router.get('/:uuid/trip_items', async function (req: Request, res: Response, _ne
   res.json(data["trip_items"]);
 });
 
-/* GET a particular trip's timeline given UUID if authorized. */
-router.get('/:uuid/timeline', async function (req: Request, res: Response, next: NextFunction) {
+/* GET a particular trip's timeline given UUID if authorized. (not implemented) */
+router.get('/:uuid/timeline', async function (req: Request, res: Response, _next: NextFunction) {
   res.status(501).send();
 });
 

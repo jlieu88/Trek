@@ -60,10 +60,10 @@ const MapboxMap = () => {
                             return {
                                 id: String(feature.properties?.osm_id),
                                 type: 'Feature',
-                                place_name: `🌲 ${feature.properties?.name}`,
+                                place_name: `${feature.properties?.name}`,
                                 geometry: feature.geometry.coordinates,
                                 center: feature.geometry.coordinates,
-                                text: "hello world",
+                                text: "",
                                 properties: feature.properties
                             };
                         }

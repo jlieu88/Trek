@@ -19,11 +19,27 @@ const ChatbotInterface = () => {
     const [ongoingStreamMessage, setOngoingStreamMessage] = useState<string | null>(null);
     const [userInput, setUserInput] = useState<string>('');
     // const [isInputDisabled, setIsInputDisabled] = useState<boolean>(false);
-    // const [isScrollable, setIsScrollable] = useState<boolean>(true);
+    const [isScrollable, setIsScrollable] = useState<boolean>(true);
     const [maxCharsLabel, setMaxCharsLabel] = useState<string>('');
     const viewport = useRef<HTMLDivElement>(null);
     const userContext = useContext(UserContext);
     const token = userContext.token;
+
+    const scrollToBottom = () => {
+        if (viewport.current) {
+            viewport.current!.scrollTo({ top: viewport.current!.scrollHeight, behavior: 'instant' });
+        }
+    };
+
+    useEffect(() => {
+        scrollToBottom();
+        setIsScrollable(false);
+    }, [messages, isScrollable]);
+
+    useEffect(() => {
+        scrollToBottom();
+        setIsScrollable(false);
+    }, [ongoingStreamMessage, isScrollable]);
 
     useEffect(() => {
         const token = userContext.token;

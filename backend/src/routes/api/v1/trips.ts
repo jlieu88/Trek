@@ -549,6 +549,7 @@ router.put('/:uuid', jwtCheck, async function (req: Request, res: Response, _nex
     }
   }
   delete req.body["destObjs"];
+  delete req.body["trip_items"];
 
   // Updating the trip in the database
   tripData = {

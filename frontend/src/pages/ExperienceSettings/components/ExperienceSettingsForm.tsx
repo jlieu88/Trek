@@ -255,12 +255,14 @@ const ExperienceSettingsForm = () => {
                         label="Health and Accessibility"
                         placeholder="Describe any health or accessibility needs"
                         {...form.getInputProps('healthAndAccessibility')}
+                        radius="lg"
                     />
 
                     <Textarea
                         label="Safety"
                         placeholder="Describe any safety concerns or preferences"
                         {...form.getInputProps('safety')}
+                        radius="lg"
                     />
 
                     <Title order={4} mt="lg">Travel Style and Budget</Title>

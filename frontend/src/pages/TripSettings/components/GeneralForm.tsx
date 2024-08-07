@@ -139,7 +139,7 @@ const GeneralForm = (): JSX.Element => {
         <Group justify={"space-between"} w={"70%"}>
             <Title order={5}>Trip Description</Title>
             <Textarea
-                radius={"xl"}
+                radius="lg"
                 w={"50%"}
                 miw={"300px"}
                 value={desc}

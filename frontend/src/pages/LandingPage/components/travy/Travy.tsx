@@ -139,13 +139,11 @@ export default function Travy() {
                         className="w-full md:rounded-lg py-2 px-4 placeholder-gray-500 border border-gray-300 bg-gray-100 text-gray-500 flex items-center justify-between"
                     >
                         <span className="text-gray-500">Ask Travy a question about your Trip!</span>
-                        <div className="absolute right-4 top-4">
                             <button
                                 className="bg-gradient-to-r from-teal-400 to-lime-400 p-2 rounded-full"
                             >
                                 <IconArrowRight className="w-4 h-4" stroke={1.5} />
                             </button>
-                        </div>
                     </div>
                 </motion.div>
             </motion.div>

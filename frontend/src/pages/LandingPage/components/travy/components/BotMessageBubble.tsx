@@ -55,7 +55,7 @@ const BotMessageBubble: React.FC<BotMessageBubbleProps> = ({ stream, setIsInputD
     return (
         <Paper shadow="xs" radius="lg" p={20}>
             <Text size="sm" mb={5}>Travy:</Text>
-            <div className={classes.markdown}>
+            <div className={classes.markdown + " font-lexend"}>
                 <motion.div>{displayText}</motion.div>
                 <Container p={0} mt={10}>
                     <Stack>

@@ -52,7 +52,7 @@ const BotMessageBubble: React.FC<BotMessageBubbleProps> = ({ text, destinations,
     return (<>
         <Paper shadow="xs" radius="lg" p="md">
             <Text size="sm" mb={5}>Travy:</Text>
-            <div className={classes.markdown}>
+            <div className={classes.markdown + " font-lexend"}>
                 {/* Text from ChatGPT */}
                 <ReactMarkdown remarkPlugins={[remarkGfm]}>{replaceBracketsWithDestinationName(text)}</ReactMarkdown>
             </div>

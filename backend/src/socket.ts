@@ -47,7 +47,7 @@ export default function addSockets(origApp: Application) {
             if (!sub) {
                 throw new Error("Missing sbu");
             }
-            if (trip.private && !trip.members.includes(sub)) {
+            if (trip.private && !trip.members.includes(sub) && trip.owner !== sub) {
                 throw new Error("Member is not authorized to edit this trip");
             }
         },

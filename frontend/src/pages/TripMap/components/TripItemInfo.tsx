@@ -32,7 +32,6 @@ const TripItemInfo = ({selectedWithDest}: {selectedWithDest: TripItemWithDestina
     const provider = useMemo(() => {console.log("trying token", userContext.token); return new HocuspocusProvider({
         name: item?.key ?? "",
         url: `${uri}/collaboration`,
-        connect: true,
         token: userContext.token,
         parameters: {
             id: tripId

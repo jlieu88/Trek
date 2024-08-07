@@ -41,7 +41,7 @@ function AltTripCard({uuid}: {uuid: string}) {
     }
 
     return (
-        <Card withBorder radius="md" p="md" className={classes.card} style={{ width: (isPhoneScreen) ? "135px" : "300px", height: "410px" }} miw={300}>
+        <Card withBorder radius="md" p="md" className={classes.card} style={{ width: (isPhoneScreen) ? "135px" : "300px", height: "440px" }} miw={300}>
             <Card.Section>
                 <AspectRatio ratio={1080 / 720} w={"100%"} >
                     <Image src={(trip?.mainImageURL && trip?.mainImageURL !== "") ? trip?.mainImageURL : DefaultPhoto } alt={trip?.name} fit="cover" />

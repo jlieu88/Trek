@@ -76,9 +76,7 @@ const PaginatedTrips = () => {
                     maw={"100%"}
                     mb={"md"}
                 >
-                    <div>
                         {tripCards.map(altTrip => altTrip)}
-                    </div>
                 </Flex>
                 <Center>
                     <Pagination total={totalPages} value={activePage + 1} onChange={value => setPage(value - 1)} color="green" />

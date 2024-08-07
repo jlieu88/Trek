@@ -124,6 +124,7 @@ const ProfileSettingsForm = () => {
                         key={form.key('bio')}
                         {...form.getInputProps('bio')}
                         placeholder="Tell us a little about yourself"
+                        radius='lg'
                     />
 
                     <TagsInput

@@ -1,4 +1,4 @@
-import { Divider, TextInput, Title, Image, Center, Group, Textarea, Button } from "@mantine/core";
+import { Divider, TextInput, Title, Center, Group, Textarea, Button } from "@mantine/core";
 import TrekIcon from "@assets/T-Initial-Dark.svg";
 import { DatePickerInput } from "@mantine/dates";
 import { useContext, useEffect, useState } from "react";
@@ -90,9 +90,8 @@ const GeneralForm = (): JSX.Element => {
                     <Center
                         h={"100%"}
                         w={"100%"}
-                        bg={"gray.3"}
                         className="w-64 h-32 rounded-l-full">
-                        <Image h={"50%"} src={TrekIcon} />
+                        <img style={{ height:"50%" }} src={TrekIcon} alt={""} />
                     </Center>} /></Group>
 
         <Divider my="md" />

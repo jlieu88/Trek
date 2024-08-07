@@ -1,4 +1,4 @@
-import { Divider, TextInput, Title, Image, Center, Group, Textarea, Button } from "@mantine/core";
+import { Divider, TextInput, Title, Center, Group, Textarea, Button } from "@mantine/core";
 import TrekIcon from "@assets/T-Initial-Dark.svg";
 import { DatePickerInput } from "@mantine/dates";
 import { useContext, useEffect, useState } from "react";

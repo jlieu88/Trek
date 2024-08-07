@@ -243,11 +243,6 @@ function CreateTripForm() {
                     />
 
                 </Stepper.Step>
-                {/*<Stepper.Completed> Completed! Form values:*/}
-                {/*    <Code block mt="xl">*/}
-                {/*        {JSON.stringify(form.getValues(), null, 2)}*/}
-                {/*    </Code>*/}
-                {/*</Stepper.Completed>*/}
             </Stepper>
 
             <Group justify="flex-end" mt="xl">

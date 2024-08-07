@@ -65,7 +65,7 @@ export function UserDropdown({ isNavbar = false }: UserDropdownProps) {
 
 
             </Menu.Target>
-            <Menu.Dropdown>
+            <Menu.Dropdown style={{ 'border-radius':'20px' }} >
                 <Link to="/profile">
                     <Menu.Item
                         leftSection={

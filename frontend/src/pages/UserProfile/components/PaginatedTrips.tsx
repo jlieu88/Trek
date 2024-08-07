@@ -11,6 +11,7 @@ import {UserContext} from "../../../App.tsx";
 import {State} from "@trek-types/redux.ts";
 import {resetStatus} from "../../../redux/trips/reducers.ts";
 import {Notifications} from "@mantine/notifications";
+import { useMediaQuery } from "@mantine/hooks";
 
 let attempts = 0;
 
@@ -25,6 +26,7 @@ const PaginatedTrips = () => {
     const userContext = useContext(UserContext);
     const status = useSelector((state: {trip: {status: string}}) => state.trip.status);
     const location = useLocation();
+    const isPhoneScreen = useMediaQuery('(max-width: 600px)');
 
     useEffect(() => {
         attempts = 0;
@@ -69,7 +71,7 @@ const PaginatedTrips = () => {
                 </Flex>
                 <Flex
                     gap="sm"
-                    justify="flex-start"
+                    justify={isPhoneScreen ? "center" : "flex-start"}
                     align="flex-start"
                     direction="row"
                     wrap="wrap"

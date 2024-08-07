@@ -16,17 +16,20 @@ export interface TripMemberSummary {
     totalPayment: number;
 }
 
-export const reconcileBalances = (tripMemberSummary: TripMemberSummary[]): { transactions: Transaction[], error?: string } => {
-    
+export const reconcileBalances = (tripMemberSummary: TripMemberSummary[]): {
+    transactions: Transaction[],
+    error?: string
+} => {
+
     const balances: { [member: string]: number } = {};
 
-    tripMemberSummary.forEach(({ member, totalCost, totalPayment }) => {
+    tripMemberSummary.forEach(({member, totalCost, totalPayment}) => {
         balances[member] = (balances[member] || 0) + totalPayment - totalCost;
     });
 
     const totalBalance = Object.values(balances).reduce((acc, balance) => acc + balance, 0);
     if (totalBalance !== 0) {
-        return { transactions: [], error: "Balances do not sum to zero." };
+        return {transactions: [], error: "Balances do not sum to zero."};
     }
 
     const creditors: { member: string; balance: number }[] = [];
@@ -34,9 +37,9 @@ export const reconcileBalances = (tripMemberSummary: TripMemberSummary[]): { tra
 
     Object.entries(balances).forEach(([member, balance]) => {
         if (balance > 0) {
-            creditors.push({ member, balance });
+            creditors.push({member, balance});
         } else if (balance < 0) {
-            debtors.push({ member, balance: -balance });
+            debtors.push({member, balance: -balance});
         }
     });
 
@@ -48,7 +51,7 @@ export const reconcileBalances = (tripMemberSummary: TripMemberSummary[]): { tra
         const debtor = debtors[j];
 
         const amount = Math.min(creditor.balance, debtor.balance);
-        transactions.push({ from: debtor.member, to: creditor.member, amount });
+        transactions.push({from: debtor.member, to: creditor.member, amount});
 
         creditor.balance -= amount;
         debtor.balance -= amount;
@@ -57,5 +60,5 @@ export const reconcileBalances = (tripMemberSummary: TripMemberSummary[]): { tra
         if (debtor.balance === 0) j++;
     }
 
-    return { transactions };
+    return {transactions};
 };

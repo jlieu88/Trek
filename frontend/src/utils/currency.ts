@@ -2,14 +2,14 @@ export type CurrencyInfo = [
     string,  // Country or region
     string,  // Currency name (singular)
     string,  // Currency name (plural)
-    number | null,  // ISO code or null if not available
+        number | null,  // ISO code or null if not available
     string,  // Symbol for the currency
     string,  // Alternate symbol or abbreviation
     string,  // Subunit name (singular)
     string,  // Subunit name (plural)
     number,  // Fractional digits (ISO standard)
     number,  // Fractional digits (currency standard)
-    number | null  // Conversion factor to smallest unit or null if not applicable
+        number | null  // Conversion factor to smallest unit or null if not applicable
 ];
 
 export type CurrencyList = {
@@ -18,7 +18,7 @@ export type CurrencyList = {
 
 /**
  * Formats a number as a currency string based on the given currency code.
- * 
+ *
  * @param value - The number to be formatted.
  * @param currency - The currency code (ISO code) from the CURRENCY_LIST.
  * @returns A formatted string representing the value in the specified currency.
@@ -50,7 +50,6 @@ export function formatCurrency(value: number, currency: string): string {
 
     return `${symbol} ${formattedValue}`;
 }
-
 
 
 export const CURRENCY_LIST: CurrencyList = {

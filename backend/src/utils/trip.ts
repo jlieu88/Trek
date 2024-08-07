@@ -1,6 +1,6 @@
-import { tripModel } from "../routes/mongodb/schemas/tripModel";
+import {tripModel} from "../routes/mongodb/schemas/tripModel";
 import * as Y from 'yjs';
-import { TripItem, MemberBudget, MemberBudgetSummary, CategoryBudgetSummary } from "../types/tripTypes";
+import {CategoryBudgetSummary, MemberBudget, MemberBudgetSummary, TripItem} from "../types/tripTypes";
 
 export async function fetchTripItemsFromDatabase(roomId: string): Promise<Y.Doc> {
     const trip = await tripModel.findById(roomId);
@@ -15,7 +15,7 @@ export async function fetchTripItemsFromDatabase(roomId: string): Promise<Y.Doc>
                 item_id: item.item_id,
                 item_type: item.item_type,
                 date: item.date,
-                ...(item.budget && { budget: item.budget })
+                ...(item.budget && {budget: item.budget})
             }
         });
 
@@ -31,14 +31,14 @@ export const pushTripItemsToDatabase = async (roomId: string, ydoc: Y.Doc) => {
         const tripItems = yArray.toArray();
         const tripItemsDeserialized = deserializeTripItems(tripItems);
 
-        await tripModel.findByIdAndUpdate(roomId, { trip_items: tripItemsDeserialized }, { upsert: true });
+        await tripModel.findByIdAndUpdate(roomId, {trip_items: tripItemsDeserialized}, {upsert: true});
         await updateTripBudget(roomId);
     }
 }
 
 export const deserializeTripItems = (tripItems: any[]): any[] => {
     return tripItems.map((item) => {
-        const newItem = { ...item };
+        const newItem = {...item};
 
         if (item.date) {
             newItem.date = {};
@@ -75,18 +75,18 @@ export const updateTripBudget = async (tripId: string) => {
                     category: "Accommodation",
                     value: 0
                 }, {
-                    category: "Transportation",
-                    value: 0
-                }, {
-                    category: "Food and Restaurants",
-                    value: 0
-                }, {
-                    category: "Activities",
-                    value: 0
-                }, {
-                    category: "Gifts and Souvenirs",
-                    value: 0
-                },
+                category: "Transportation",
+                value: 0
+            }, {
+                category: "Food and Restaurants",
+                value: 0
+            }, {
+                category: "Activities",
+                value: 0
+            }, {
+                category: "Gifts and Souvenirs",
+                value: 0
+            },
                 {
                     category: "Other",
                     value: 0
@@ -150,6 +150,6 @@ export const updateTripBudget = async (tripId: string) => {
                 'tripTotalGroupCost': totalCost,
                 'tripTotalPayments': totalPaidCost,
             }
-        }, { useFindAndModify: false });
+        }, {useFindAndModify: false});
     }
 }

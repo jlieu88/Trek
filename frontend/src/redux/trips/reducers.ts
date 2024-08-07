@@ -100,13 +100,13 @@ const tripsSlice = createSlice({
                 state.status = "pending";
             })
             .addCase(getTripAsync.fulfilled, (state, action) => {
-                state.current = {...state.current, ...action.payload, map:state.current['map']};
+                state.current = {...state.current, ...action.payload, map: state.current['map']};
             })
             .addCase(putTripAsync.fulfilled, (state, action) => {
-                state.current = {...state.current, ...action.payload, map:state.current['map']}; // not good for when we implement updating maps later
+                state.current = {...state.current, ...action.payload, map: state.current['map']}; // not good for when we implement updating maps later
             })
             .addCase(getMapAsync.fulfilled, (state, action) => {
-                state.current = {...state.current, map:action.payload};
+                state.current = {...state.current, map: action.payload};
             })
             .addCase(populateTripUsersAsync.fulfilled, (state, action) => {
                 if (isOwner(action.payload.user, state.current)) { // pass trip found using tripUUID later

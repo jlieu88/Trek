@@ -1,8 +1,8 @@
-import { Card, Flex, Text } from "@mantine/core";
-import { Destination } from "@trek-types/destination";
+import {Card, Flex, Text} from "@mantine/core";
+import {Destination} from "@trek-types/destination";
 
 
-const StartAreaCard = ({dest}: {dest?: Destination}) => {
+const StartAreaCard = ({dest}: { dest?: Destination }) => {
     return (
         <Card shadow="sm" padding="lg" radius="md" p={0} withBorder>
 

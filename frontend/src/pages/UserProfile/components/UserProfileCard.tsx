@@ -1,8 +1,8 @@
-import { Avatar, Text, Paper, ActionIcon, rem, Group, Chip, Flex } from '@mantine/core';
-import { IconBrandTwitter, IconBrandYoutube, IconBrandInstagram, IconPencil} from '@tabler/icons-react';
-import { Link } from 'react-router-dom';
+import {ActionIcon, Avatar, Chip, Flex, Group, Paper, rem, Text} from '@mantine/core';
+import {IconBrandInstagram, IconBrandTwitter, IconBrandYoutube, IconPencil} from '@tabler/icons-react';
+import {Link} from 'react-router-dom';
 import {useDispatch, useSelector} from "react-redux";
-import {useEffect, useContext, useState} from "react";
+import {useContext, useEffect, useState} from "react";
 import {getAuthdUserAsync} from "../../../redux/users/thunks.ts";
 import {User} from "@trek-types/user.ts";
 import {AppDispatch} from '../../../redux/store.ts';
@@ -13,7 +13,7 @@ function UserProfileCard() {
     const dispatch = useDispatch<AppDispatch>();
     const {user, isAuthenticated} = useAuth0();
     const userContext = useContext(UserContext);
-    const profile = useSelector((state: {user: {self: User}}) => state.user.self);
+    const profile = useSelector((state: { user: { self: User } }) => state.user.self);
     const [twitterLink, setTwitterLink] = useState<string>("https://twitter.com/");
     const [youtubeLink, setYoutubeLink] = useState<string>("https://youtube.com/");
     const [instagramLink, setInstagramLink] = useState<string>("https://instagram.com/");
@@ -45,7 +45,7 @@ function UserProfileCard() {
             <Flex justify="flex-end" w="100%" gap={2}>
                 <Link to="/settings/profile">
                     <ActionIcon size="lg" color="gray" variant="subtle">
-                        <IconPencil style={{ width: rem(18), height: rem(18) }} stroke={1.5} />
+                        <IconPencil style={{width: rem(18), height: rem(18)}} stroke={1.5}/>
                     </ActionIcon>
                 </Link>
             </Flex>
@@ -71,26 +71,30 @@ function UserProfileCard() {
                     Interests
                 </Text>
                 <Flex justify="flex-start"
-                    align="flex-start"
-                    direction="row"
-                    wrap="wrap"
-                    gap='5'>
-                    {profile.interests && profile.interests.map((interest) => <Chip checked={false} variant="outline">{interest}</Chip>)}
+                      align="flex-start"
+                      direction="row"
+                      wrap="wrap"
+                      gap='5'>
+                    {profile.interests && profile.interests.map((interest) => <Chip checked={false}
+                                                                                    variant="outline">{interest}</Chip>)}
                 </Flex>
             </Group>
 
             <Group mt="md" justify="center">
-                <ActionIcon component="a" size="lg" color="gray" variant="subtle" href={"https://twitter.com/" + twitterLink} >
-                    <IconBrandTwitter  style={{ width: rem(18), height: rem(18) }} stroke={1.5}  />
+                <ActionIcon component="a" size="lg" color="gray" variant="subtle"
+                            href={"https://twitter.com/" + twitterLink}>
+                    <IconBrandTwitter style={{width: rem(18), height: rem(18)}} stroke={1.5}/>
                 </ActionIcon>
-                <ActionIcon component="a" size="lg" color="gray" variant="subtle" href={"https://youtube.com/@" + youtubeLink}  >
-                    <IconBrandYoutube style={{ width: rem(18), height: rem(18) }} stroke={1.5} />
+                <ActionIcon component="a" size="lg" color="gray" variant="subtle"
+                            href={"https://youtube.com/@" + youtubeLink}>
+                    <IconBrandYoutube style={{width: rem(18), height: rem(18)}} stroke={1.5}/>
                 </ActionIcon>
-                <ActionIcon component="a" size="lg" color="gray" variant="subtle" href={"https://instagram.com/" + instagramLink}  >
-                    <IconBrandInstagram style={{ width: rem(18), height: rem(18) }} stroke={1.5} />
+                <ActionIcon component="a" size="lg" color="gray" variant="subtle"
+                            href={"https://instagram.com/" + instagramLink}>
+                    <IconBrandInstagram style={{width: rem(18), height: rem(18)}} stroke={1.5}/>
                 </ActionIcon>
             </Group>
-        </Paper >
+        </Paper>
     );
 }
 

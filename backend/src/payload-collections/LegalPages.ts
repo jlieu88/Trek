@@ -1,5 +1,5 @@
-import { HTMLConverterFeature, lexicalEditor, lexicalHTML } from '@payloadcms/richtext-lexical'
-import type { CollectionConfig, FieldHook } from 'payload/types'
+import {HTMLConverterFeature, lexicalEditor, lexicalHTML} from '@payloadcms/richtext-lexical'
+import type {CollectionConfig, FieldHook} from 'payload/types'
 
 const format = (val: string): string =>
     val
@@ -9,7 +9,7 @@ const format = (val: string): string =>
 
 const formatSlug =
     (fallback: string): FieldHook =>
-        ({ operation, value, originalDoc, data }) => {
+        ({operation, value, originalDoc, data}) => {
             if (typeof value === 'string') {
                 return format(value)
             }
@@ -24,7 +24,6 @@ const formatSlug =
 
             return value
         }
-
 
 
 export const LegalPages: CollectionConfig = {
@@ -50,7 +49,7 @@ export const LegalPages: CollectionConfig = {
             name: 'content',
             type: 'richText',
             editor: lexicalEditor({
-                features: ({ defaultFeatures }) => [
+                features: ({defaultFeatures}) => [
                     ...defaultFeatures,
                     // The HTMLConverter Feature is the feature which manages the HTML serializers.
                     // If you do not pass any arguments to it, it will use the default serializers.
@@ -58,7 +57,7 @@ export const LegalPages: CollectionConfig = {
                 ],
             }),
         },
-        lexicalHTML('content', { name: 'content_html' }),
+        lexicalHTML('content', {name: 'content_html'}),
         {
             name: 'slug',
             label: 'Slug',

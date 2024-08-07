@@ -1,4 +1,4 @@
-import { UserUploadedImage } from "@trek-types/userUploadedImage";
+import {UserUploadedImage} from "@trek-types/userUploadedImage";
 
 
 export interface TripItem {
@@ -26,7 +26,13 @@ export interface SerializedTripItem {
     /** Photos empty for now */
 }
 
-export type BudgetCategory = "Activities" | "Accommodation" | "Food and Restaurants" | "Transportation" | "Gifts and Souvenirs" | "Other";
+export type BudgetCategory =
+    "Activities"
+    | "Accommodation"
+    | "Food and Restaurants"
+    | "Transportation"
+    | "Gifts and Souvenirs"
+    | "Other";
 
 export interface Budget {
     /** Currency Code defined by ISO 4217 */

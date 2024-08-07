@@ -1,5 +1,5 @@
-import { Avatar, Box, Button, Group, Modal, Select, Text } from "@mantine/core";
-import { useEffect, useMemo, useState } from 'react';
+import {Avatar, Box, Button, Group, Modal, Select, Text} from "@mantine/core";
+import {useEffect, useMemo, useState} from 'react';
 import {
     MRT_Cell,
     MRT_ColumnDef,
@@ -7,15 +7,15 @@ import {
     useMantineReactTable,
 } from 'mantine-react-table';
 import CurrencyAutocomplete from "@components/input-selects/CurrencyAutocomplete";
-import { Budget, GroupMemberBudget } from "@trek-types/trip-item/tripItem";
-import { useSocket } from "../../../../../../hooks/UseSocket";
+import {Budget, GroupMemberBudget} from "@trek-types/trip-item/tripItem";
+import {useSocket} from "../../../../../../hooks/UseSocket";
 import * as Y from 'yjs';
-import { BudgetCategory } from "@trek-types/trip";
-import { useSelector } from "react-redux";
-import { selectTrip } from "../../../../../../redux/selector/tripSelector";
-import { useParams } from "react-router-dom";
-import { BasicUser } from "@trek-types/user";
-import { formatCurrency } from "@utils/currency";
+import {BudgetCategory} from "@trek-types/trip";
+import {useSelector} from "react-redux";
+import {selectTrip} from "../../../../../../redux/selector/tripSelector";
+import {useParams} from "react-router-dom";
+import {BasicUser} from "@trek-types/user";
+import {formatCurrency} from "@utils/currency";
 
 interface BudgetModalProps {
     /** The name of the Destination */
@@ -37,10 +37,10 @@ interface BudgetRecord {
 }
 
 
-const BudgetModal: React.FC<BudgetModalProps> = ({ name, budget, opened, index, close }) => {
+const BudgetModal: React.FC<BudgetModalProps> = ({name, budget, opened, index, close}) => {
 
 
-    const { socket, yarray, ydoc } = useSocket();
+    const {socket, yarray, ydoc} = useSocket();
     const tripUUID = useParams().uuid || "";
     const tripMembers: BasicUser[] = (useSelector(selectTrip(tripUUID))?.nonOwnerUsers || []) as BasicUser[];
     const baseCurrency: string = (useSelector(selectTrip(tripUUID))?.budget?.baseCurrency || 'CAD') as string;
@@ -135,10 +135,10 @@ const BudgetModal: React.FC<BudgetModalProps> = ({ name, budget, opened, index, 
                 accessorKey: 'name',
                 enableEditing: false,
                 minSize: 230,
-                Cell: ({ cell, row }) => {
+                Cell: ({cell, row}) => {
                     return (
                         <Group gap="sm">
-                            <Avatar size={40} src={row.original.image} radius={40} />
+                            <Avatar size={40} src={row.original.image} radius={40}/>
                             <div>
                                 <Text fz="sm" fw={500}>
                                     {cell.getValue<string>()}
@@ -212,7 +212,6 @@ const BudgetModal: React.FC<BudgetModalProps> = ({ name, budget, opened, index, 
     );
 
 
-
     const handleSaveCell = (cell: MRT_Cell<BudgetRecord>, value: string | number) => {
 
         console.log(value);
@@ -230,7 +229,7 @@ const BudgetModal: React.FC<BudgetModalProps> = ({ name, budget, opened, index, 
         setTableData([...tableData]); //re-render with new data
     };
 
-    const editTextInput = ({ cell }: { cell: MRT_Cell<BudgetRecord> }) => ({
+    const editTextInput = ({cell}: { cell: MRT_Cell<BudgetRecord> }) => ({
         //onBlur is more efficient, but could use onChange instead
         onBlur: (event: { target: { value: string; }; }) => {
             handleSaveCell(cell, event.target.value);
@@ -256,7 +255,7 @@ const BudgetModal: React.FC<BudgetModalProps> = ({ name, budget, opened, index, 
             withRowBorders: true,
             withTableBorder: false,
         },
-        initialState: { density: 'xs' }
+        initialState: {density: 'xs'}
     });
 
     const handleSubmit = () => {
@@ -297,7 +296,7 @@ const BudgetModal: React.FC<BudgetModalProps> = ({ name, budget, opened, index, 
         }
 
         yarray.delete(index, 1);
-        yarray.insert(index, [{ ...item, budget: newBudget }]);
+        yarray.insert(index, [{...item, budget: newBudget}]);
 
         if (socket) {
             socket.emit('updateList', Y.encodeStateAsUpdate(ydoc));
@@ -308,12 +307,11 @@ const BudgetModal: React.FC<BudgetModalProps> = ({ name, budget, opened, index, 
     }
 
 
-
     return (
         <>
             <Modal opened={opened} onClose={close} title={`Budget For ${name}`} size={'auto'} centered>
 
-                <MRT_Table table={table} />
+                <MRT_Table table={table}/>
 
                 <Group justify="space-between" mt="md">
                     <Group>
@@ -325,10 +323,13 @@ const BudgetModal: React.FC<BudgetModalProps> = ({ name, budget, opened, index, 
                             allowDeselect={false}
                             data={["Activities", "Accommodation", "Food and Restaurants", "Transportation", "Gifts and Souvenirs", "Other"]}
                         />
-                        <CurrencyAutocomplete label={"Choose Budget Currency"} value={selectedCurrency} setValue={setSelectedCurrency} />
+                        <CurrencyAutocomplete label={"Choose Budget Currency"} value={selectedCurrency}
+                                              setValue={setSelectedCurrency}/>
 
                     </Group>
-                    <Button type="submit" disabled={(totalActualCost ? (totalActualCost - totalPayment) : (totalEstimatedCost - totalPayment)) < 0} onClick={handleSubmit} variant="filled" color="lime" radius="xl">Set Budget</Button>
+                    <Button type="submit"
+                            disabled={(totalActualCost ? (totalActualCost - totalPayment) : (totalEstimatedCost - totalPayment)) < 0}
+                            onClick={handleSubmit} variant="filled" color="lime" radius="xl">Set Budget</Button>
                 </Group>
 
             </Modal>

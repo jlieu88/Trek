@@ -1,8 +1,8 @@
-import { motion, useAnimation, useInView } from "framer-motion";
-import { useEffect, useRef, useState } from "react";
+import {motion, useAnimation, useInView} from "framer-motion";
+import {useEffect, useRef, useState} from "react";
 import UserMessageBubble from "./components/UserMessageBubble";
 import BotMessageBubble from "./components/BotMessageBubble";
-import { IconArrowRight } from "@tabler/icons-react";
+import {IconArrowRight} from "@tabler/icons-react";
 
 const containerVariants = {
     hidden: {
@@ -83,7 +83,7 @@ export default function Travy() {
     const [botMessageText, setBotMessageText] = useState("");
     const [userMessageVisible, setUserMessageVisible] = useState(false);
 
-    const isInView = useInView(textRef, { once: false });
+    const isInView = useInView(textRef, {once: false});
 
     useEffect(() => {
         if (isInView) {
@@ -116,7 +116,7 @@ export default function Travy() {
                             initial="hidden"
                             className="mb-4"
                         >
-                            <UserMessageBubble message="Is there anywhere I can take my friends for a night out?" />
+                            <UserMessageBubble message="Is there anywhere I can take my friends for a night out?"/>
                         </motion.div>
                         {userMessageVisible && (
                             <motion.div
@@ -125,7 +125,9 @@ export default function Travy() {
                                 animate="visible"
                                 variants={botMessage}
                             >
-                                <BotMessageBubble stream={botMessageText} setIsInputDisabled={() => { }} setIsScrollable={() => { }} />
+                                <BotMessageBubble stream={botMessageText} setIsInputDisabled={() => {
+                                }} setIsScrollable={() => {
+                                }}/>
                             </motion.div>
                         )}
                     </div>
@@ -139,11 +141,11 @@ export default function Travy() {
                         className="w-full md:rounded-lg py-2 px-4 placeholder-gray-500 border border-gray-300 bg-gray-100 text-gray-500 flex items-center justify-between"
                     >
                         <span className="text-gray-500">Ask Travy a question about your Trip!</span>
-                            <button
-                                className="bg-gradient-to-r from-teal-400 to-lime-400 p-2 rounded-full"
-                            >
-                                <IconArrowRight className="w-4 h-4" stroke={1.5} />
-                            </button>
+                        <button
+                            className="bg-gradient-to-r from-teal-400 to-lime-400 p-2 rounded-full"
+                        >
+                            <IconArrowRight className="w-4 h-4" stroke={1.5}/>
+                        </button>
                     </div>
                 </motion.div>
             </motion.div>

@@ -1,4 +1,4 @@
-import { SerializedTripItem, TripItem } from "@trek-types/trip-item/tripItem";
+import {SerializedTripItem, TripItem} from "@trek-types/trip-item/tripItem";
 
 export const deserializeTripItems = (tripItems: SerializedTripItem[]): TripItem[] => {
 
@@ -44,10 +44,16 @@ export function isTimezoneEqual(timezone1: string | undefined, timezone2: string
 
     try {
         const date = new Date();
-        const formatOptions: Intl.DateTimeFormatOptions = { timeZoneName: 'long' };
+        const formatOptions: Intl.DateTimeFormatOptions = {timeZoneName: 'long'};
 
-        const formattedTimezone1 = new Intl.DateTimeFormat('en-US', { ...formatOptions, timeZone: timezone1 }).format(date);
-        const formattedTimezone2 = new Intl.DateTimeFormat('en-US', { ...formatOptions, timeZone: timezone2 }).format(date);
+        const formattedTimezone1 = new Intl.DateTimeFormat('en-US', {
+            ...formatOptions,
+            timeZone: timezone1
+        }).format(date);
+        const formattedTimezone2 = new Intl.DateTimeFormat('en-US', {
+            ...formatOptions,
+            timeZone: timezone2
+        }).format(date);
 
         console.log("formatted timezones ", formattedTimezone1, formattedTimezone2);
         return formattedTimezone1 === formattedTimezone2;
@@ -69,7 +75,7 @@ export function getTimezoneHourDifference(timezone1: string | undefined, timezon
     }
 
     try {
-        const formatOptions: Intl.DateTimeFormatOptions = { hour: 'numeric', hour12: false, timeZone: timezone1 };
+        const formatOptions: Intl.DateTimeFormatOptions = {hour: 'numeric', hour12: false, timeZone: timezone1};
         const formattedHour1 = new Intl.DateTimeFormat('en-US', formatOptions).format(date);
 
         formatOptions.timeZone = timezone2;

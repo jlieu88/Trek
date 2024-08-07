@@ -1,7 +1,7 @@
 .payload-content h2 {
     padding-top: 10px;
     padding-bottom: 10px;
-  }
+}
 
 .payload-content ul, .payload-content ol {
     margin: 0;
@@ -36,4 +36,3 @@
     left: 0;
     color: #000;
 }
-  

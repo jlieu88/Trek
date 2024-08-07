@@ -1,6 +1,6 @@
-import { useEffect } from "react";
-import { useGetLegalPageQuery } from "../../redux/services/payloadApi";
-import { Box, Flex, Title } from "@mantine/core";
+import {useEffect} from "react";
+import {useGetLegalPageQuery} from "../../redux/services/payloadApi";
+import {Box, Flex, Title} from "@mantine/core";
 import "./index.css";
 
 
@@ -32,13 +32,13 @@ interface LegalPagesAppProps {
     id: string;
 }
 
-const LegalPagesApp = ({ id }: LegalPagesAppProps) => {
+const LegalPagesApp = ({id}: LegalPagesAppProps) => {
 
     useEffect(() => {
         document.title = "Legal";
     }, []);
 
-    const { data, error } = useGetLegalPageQuery(id);
+    const {data, error} = useGetLegalPageQuery(id);
 
     if (error) {
         console.error(error);
@@ -52,7 +52,7 @@ const LegalPagesApp = ({ id }: LegalPagesAppProps) => {
                     <Title order={2} py={"xl"}>{data?.title}</Title>
 
                     <div className="payload-content"
-                        dangerouslySetInnerHTML={{ __html: data?.content_html || "" }}
+                         dangerouslySetInnerHTML={{__html: data?.content_html || ""}}
                     />
                 </Box>
             </Flex>

@@ -1,4 +1,4 @@
-import { BasicTrip } from "./trip";
+import {BasicTrip} from "./trip";
 
 export interface PublicUser {
     name: string;
@@ -25,6 +25,7 @@ export interface SimpleBudget {
 
 export interface Settings {
     [key: string]: boolean;
+
     accountLimitedDeals: boolean,
     accountNewsletterNotifications: boolean,
     privateAccount: boolean

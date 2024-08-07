@@ -1,9 +1,9 @@
-import { combineReducers } from "redux";
+import {combineReducers} from "redux";
 import tripReducers from "./trips/reducers.ts";
 import userReducers from "./users/reducers.ts";
-import { payloadApi } from "./services/payloadApi.ts";
-import { photonApi } from "./services/photonApi.ts";
-import { tripApi } from "./services/tripApi.ts";
+import {payloadApi} from "./services/payloadApi.ts";
+import {photonApi} from "./services/photonApi.ts";
+import {tripApi} from "./services/tripApi.ts";
 
 const rootReducer = combineReducers({
     trip: tripReducers,

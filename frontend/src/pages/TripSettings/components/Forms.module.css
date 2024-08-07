@@ -3,12 +3,14 @@
     .submitButton {
         display: inline-block;
     }
+
     .leftBox {
         width: calc(50%);
         min-width: 300px;
         padding: 1em;
         text-align: center;
     }
+
     .rightBox {
         width: calc(50%);
         min-width: 300px;
@@ -16,6 +18,7 @@
         display: flex;
         justify-content: center;
     }
+
     .imageSubmissionSpacer {
         width: 100%;
         padding: 1em;
@@ -126,6 +129,7 @@ ul li {
     height: 5rem;
     color: var(--mantine-color-dimmed);
 }
+
 .submitButtonContainer {
     width: 100%;
     display: flex;

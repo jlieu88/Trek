@@ -1,11 +1,11 @@
-import { useEffect, useRef } from "react";
+import {useEffect, useRef} from "react";
 import LandingPageTitle from "./components/LandingPageTitle.tsx";
-import { Box } from "@mantine/core";
+import {Box} from "@mantine/core";
 import HorizontalScrollCardCarousel from "./components/CardCarousel.tsx";
 import GoogleDocs from "./components/ditch-the-google-docs/GoogleDocs.tsx";
 import Travy from "./components/travy/Travy.tsx";
 import TripCard from "./components/TripCard.tsx";
-import { motion, useInView } from "framer-motion";
+import {motion, useInView} from "framer-motion";
 
 
 const LandingPageApp = () => {
@@ -17,13 +17,13 @@ const LandingPageApp = () => {
 
 
     const textRef = useRef(null);
-    const isInView = useInView(textRef, { once: true })
+    const isInView = useInView(textRef, {once: true})
 
     return (
         <>
             <Box className="h-full w-full">
 
-                <LandingPageTitle />
+                <LandingPageTitle/>
 
                 <div className="bg-gradient-to-r from-[#f0f4fa] to-[#ffffff] h-screen flex items-center justify-center">
                     <div className="flex flex-col sm:flex-row w-full max-w-6xl mx-auto px-4">
@@ -32,7 +32,7 @@ const LandingPageApp = () => {
                                 Google Docs was Never Designed for Trip Planning
                             </h1>
                             <p className="text-lg text-slate-700 font-lexend">
-                                Say goodbye to chaotic planning and endless revisions.<br />
+                                Say goodbye to chaotic planning and endless revisions.<br/>
                                 Say hello to Trek, built by travellers, for travellers. Trek provides a
                                 collaborative trip planner that is easy to use, helping you effortlessly
                                 organize your travel plans with what you want to do.
@@ -40,7 +40,7 @@ const LandingPageApp = () => {
                         </div>
 
                         <div className="flex-none sm:pl-16">
-                            <GoogleDocs />
+                            <GoogleDocs/>
                         </div>
                     </div>
                 </div>
@@ -48,7 +48,7 @@ const LandingPageApp = () => {
                 <div className="bg-gradient-to-r from-[#f0f4fa] to-[#ffffff] h-screen flex items-center justify-center">
                     <div className="flex flex-col-reverse sm:flex-row w-full max-w-6xl mx-auto px-4">
                         <div className="flex-none sm:pr-16 mt-8 sm:mt-0">
-                            <Travy />
+                            <Travy/>
                         </div>
                         <div className="flex-1 sm:max-w-[50%] sm:pl-4">
                             <div className="flex items-center justify-center h-full">
@@ -58,7 +58,8 @@ const LandingPageApp = () => {
                                     </h1>
                                     <p className="text-lg text-slate-700 font-lexend">
                                         Meet Travy, your personal travel assistant. Travy is here to help you plan your
-                                        trip, answer your questions, and provide recommendations based on your preferences.
+                                        trip, answer your questions, and provide recommendations based on your
+                                        preferences.
                                     </p>
                                 </div>
                             </div>
@@ -67,19 +68,21 @@ const LandingPageApp = () => {
                 </div>
 
                 <Box visibleFrom="md">
-                    <HorizontalScrollCardCarousel />
+                    <HorizontalScrollCardCarousel/>
                 </Box>
                 <Box hiddenFrom="md">
                     <motion.div
                         ref={textRef}
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-                        transition={{ duration: 0.5, delay: 0.2 }}
+                        initial={{opacity: 0, y: 20}}
+                        animate={isInView ? {opacity: 1, y: 0} : {opacity: 0, y: 20}}
+                        transition={{duration: 0.5, delay: 0.2}}
                         className="top-20 pt-10 pb-10"
                     >
-                        <h1 className="font-lexen text-center lg:text-6xl text-3xl font-semibold mb-10">Explore from Thousands of Destinations</h1>
+                        <h1 className="font-lexen text-center lg:text-6xl text-3xl font-semibold mb-10">Explore from
+                            Thousands of Destinations</h1>
                         <p className="text-xl text-center text-balance max-w-5xl mx-auto">
-                            Read our travel guide from thousands of cities around the world. Find the best places to visit, eat, and stay, and get inspired for your next adventure.
+                            Read our travel guide from thousands of cities around the world. Find the best places to
+                            visit, eat, and stay, and get inspired for your next adventure.
                         </p>
                     </motion.div>
                     <div className="block lg:hidden">

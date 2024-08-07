@@ -5,7 +5,7 @@ const hostname = import.meta.env.PROD ? window.location.origin : "http://localho
 const API_URL = `${hostname}/api/v1/`;
 
 
-const getAuthdUser = async(token: string, subtoken: string, name: string, email: string, picture: string) => {
+const getAuthdUser = async (token: string, subtoken: string, name: string, email: string, picture: string) => {
     const response = await fetch(`${API_URL}users/fetch-user`, {
         method: "POST",
         headers: {
@@ -35,14 +35,14 @@ const getAuthorizedUserAsync = async (token: string) => {
     return await response.json();
 }
 
-const getUser = async(username: string) => {
+const getUser = async (username: string) => {
     const response = await fetch(`${API_URL}users/${username}`, {
         method: 'GET'
     });
     return response.json();
 }
 
-const getUserSettings = async(token: string) => {
+const getUserSettings = async (token: string) => {
     const response = await fetch(`${API_URL}users/settings`, {
         method: 'GET',
         headers: {
@@ -52,7 +52,7 @@ const getUserSettings = async(token: string) => {
     return await response.json();
 }
 
-const putUser = async(user: User) => {
+const putUser = async (user: User) => {
     const response = await fetch(`${API_URL}users/${user.sub}`, {
         method: 'PUT',
         headers: {
@@ -63,7 +63,7 @@ const putUser = async(user: User) => {
     return await response.json();
 }
 
-const putUserSettings = async(token: string, settings: Settings) => {
+const putUserSettings = async (token: string, settings: Settings) => {
     const subtoken = jwtDecode(token)["sub"];
     const response = await fetch(`${API_URL}users/${subtoken}/settings`, {
         method: 'PUT',
@@ -76,7 +76,7 @@ const putUserSettings = async(token: string, settings: Settings) => {
     return await response.json();
 }
 
-const putUserExperience = async(token: string, exp: UserExperience) => {
+const putUserExperience = async (token: string, exp: UserExperience) => {
     const decoded = jwtDecode(token);
     const sub = decoded["sub"];
     const response = await fetch(`${API_URL}users/${sub}/experience`, {
@@ -90,14 +90,14 @@ const putUserExperience = async(token: string, exp: UserExperience) => {
     return await response.json();
 }
 
-const getUserBySub = async(subtoken: string) => {
+const getUserBySub = async (subtoken: string) => {
     const response = await fetch(`${API_URL}users/id/${subtoken}`, {
         method: 'GET',
     });
     return await response.json();
 }
 
-const getUserByUsername = async(username: string) => {
+const getUserByUsername = async (username: string) => {
     const response = await fetch(`${API_URL}users/username/${username}`, {
         method: 'GET',
     });

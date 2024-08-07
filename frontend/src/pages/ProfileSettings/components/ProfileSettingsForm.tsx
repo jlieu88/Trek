@@ -13,7 +13,7 @@ const ProfileSettingsForm = () => {
     const dispatch = useDispatch<AppDispatch>();
     const {user, getAccessTokenSilently, isAuthenticated} = useAuth0()
     const [subtoken, setSubToken] = useState("");
-    const [success, setSuccess] = useState<boolean|null>(null);
+    const [success, setSuccess] = useState<boolean | null>(null);
     if (user && user.sub && subtoken !== user.sub) {
         setSubToken(user?.sub);
     }
@@ -25,7 +25,7 @@ const ProfileSettingsForm = () => {
                     if (isAuthenticated) {
                         const token = await getAccessTokenSilently();
                         const name = user?.name ?? "";
-                        const email= user?.email ?? "";
+                        const email = user?.email ?? "";
                         const picture = user?.picture ?? "";
                         dispatch(getAuthdUserAsync({token, subtoken, name: name, email: email, picture: picture}));
                     }
@@ -39,7 +39,7 @@ const ProfileSettingsForm = () => {
         }
     }, [dispatch, getAccessTokenSilently, subtoken]);
 
-    const profile = useSelector((state: {user: {self: User}}) => state.user.self);
+    const profile = useSelector((state: { user: { self: User } }) => state.user.self);
     const [interests, setInterests] = useState(profile.interests);
 
     const form = useForm({
@@ -78,22 +78,40 @@ const ProfileSettingsForm = () => {
         return link ? link.url : undefined;
     }
 
-    async function handleSubmit(values: {name: string, home: string, currentlyAt: string, bio: string, facebook: string, twitter: string, youtube: string, instagram: string}) {
+    async function handleSubmit(values: {
+        name: string,
+        home: string,
+        currentlyAt: string,
+        bio: string,
+        facebook: string,
+        twitter: string,
+        youtube: string,
+        instagram: string
+    }) {
         const sub = user?.sub ?? "";
         const links = [];
-        if (values.facebook.trim() !== '') links.push({ type: 'facebook', url: values.facebook});
-        if (values.instagram.trim() !== '') links.push({ type: 'instagram', url: values.instagram});
-        if (values.twitter.trim() !== '') links.push({ type: 'twitter', url: values.twitter});
-        if (values.youtube.trim() !== '') links.push({ type: 'youtube', url: values.youtube});
+        if (values.facebook.trim() !== '') links.push({type: 'facebook', url: values.facebook});
+        if (values.instagram.trim() !== '') links.push({type: 'instagram', url: values.instagram});
+        if (values.twitter.trim() !== '') links.push({type: 'twitter', url: values.twitter});
+        if (values.youtube.trim() !== '') links.push({type: 'youtube', url: values.youtube});
         setSuccess(null);
-        dispatch(putUserAsync({...profile, sub: sub, name:values.name, home:values.home, currentlyAt:values.currentlyAt, description:values.bio, links:links, interests:interests})).unwrap()
+        dispatch(putUserAsync({
+            ...profile,
+            sub: sub,
+            name: values.name,
+            home: values.home,
+            currentlyAt: values.currentlyAt,
+            description: values.bio,
+            links: links,
+            interests: interests
+        })).unwrap()
             .then(() => setSuccess(true))
             .catch(() => setSuccess(false));
     }
 
     return (
         <>
-            <form onSubmit={form.onSubmit(handleSubmit)} >
+            <form onSubmit={form.onSubmit(handleSubmit)}>
 
                 <Container px={0} mb={'50px'} mr={'50px'}>
                     <Title order={4} mb={'15px'}>Basic Information</Title>
@@ -167,8 +185,8 @@ const ProfileSettingsForm = () => {
                 </Container>
 
                 <Group justify="flex-end" mt="md" className="flex justify-center items-center align-center">
-                    {success && <Success />}
-                    {success === false && <Failure />}
+                    {success && <Success/>}
+                    {success === false && <Failure/>}
                     <Button type="submit">Submit</Button>
                 </Group>
             </form>

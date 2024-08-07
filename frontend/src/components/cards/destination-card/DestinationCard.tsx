@@ -1,12 +1,12 @@
-import { ActionIcon, Anchor, Box, Card, Container, Flex, Group, HoverCard, Stack, Text } from "@mantine/core";
-import { IconInfoCircle } from "@tabler/icons-react";
-import { Destination } from "@trek-types/destination";
+import {ActionIcon, Anchor, Box, Card, Container, Flex, Group, HoverCard, Stack, Text} from "@mantine/core";
+import {IconInfoCircle} from "@tabler/icons-react";
+import {Destination} from "@trek-types/destination";
 
 interface DestinationCardProps {
     destination: Destination;
 }
 
-const DestinationCard: React.FC<DestinationCardProps> = ({ destination  }) => {
+const DestinationCard: React.FC<DestinationCardProps> = ({destination}) => {
     const uri = import.meta.env.PROD ? window.location.origin : "http://localhost:3000";
 
     const imageUrl = destination.properties.main_photo ? (destination.properties.main_photo.sizes?.thumbnail?.url || destination.properties.main_photo.url) : undefined;
@@ -22,26 +22,28 @@ const DestinationCard: React.FC<DestinationCardProps> = ({ destination  }) => {
                         h="100%"
                         p={0}
                         m={0}
-                        style={{ overflow: "hidden", display: "flex", flexShrink: 0 }}
+                        style={{overflow: "hidden", display: "flex", flexShrink: 0}}
                         pos={"relative"}>
 
                         <img
                             src={`${uri}${imageUrl}`}
                             alt={`Image of ${destination.properties.name}`}
-                            style={{ objectFit:'cover' }}
+                            style={{objectFit: 'cover'}}
                         />
                         {artist &&
                             <Stack className="absolute bottom-0" justify="flex-end" align="flex-end">
 
                                 <HoverCard width={200} shadow="md">
                                     <HoverCard.Target>
-                                        <ActionIcon variant="light" color="white" size="sm" radius="xl" aria-label="Settings">
-                                            <IconInfoCircle style={{ width: '70%', height: '70%' }} stroke={3} />
+                                        <ActionIcon variant="light" color="white" size="sm" radius="xl"
+                                                    aria-label="Settings">
+                                            <IconInfoCircle style={{width: '70%', height: '70%'}} stroke={3}/>
                                         </ActionIcon>
                                     </HoverCard.Target>
                                     <HoverCard.Dropdown>
                                         <Text size="xs">Photo by {artist}</Text>
-                                        <Text size="xs" tt="uppercase"><Anchor target="_blank" href={destination.properties.main_photo?.license_url || ''}>{destination.properties.main_photo?.license}</Anchor></Text>
+                                        <Text size="xs" tt="uppercase"><Anchor target="_blank"
+                                                                               href={destination.properties.main_photo?.license_url || ''}>{destination.properties.main_photo?.license}</Anchor></Text>
                                     </HoverCard.Dropdown>
                                 </HoverCard>
                             </Stack>}

@@ -1,5 +1,5 @@
-import { Feature, Point } from 'geojson';
-import { Media } from './payload-types';
+import {Feature, Point} from 'geojson';
+import {Media} from './payload-types';
 
 
 interface TrekGeoJSONProperties {

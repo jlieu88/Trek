@@ -1,6 +1,6 @@
 // export type ChatItem = Message | StreamingMessage;
 
-import { Destination } from "@trek-types/destination";
+import {Destination} from "@trek-types/destination";
 
 export interface Message {
     id: number;

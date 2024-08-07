@@ -1,22 +1,23 @@
-import express, { NextFunction, Request, Response } from "express";
+import express, {NextFunction, Request, Response} from "express";
 import cors from "cors";
-import { messageModel } from "../../../mongodb/schemas/messageModel";
-import { tripModel } from "../../../mongodb/schemas/tripModel";
-import { jwtDecode } from "jwt-decode";
-const { auth } = require('express-oauth2-jwt-bearer');
+import {messageModel} from "../../../mongodb/schemas/messageModel";
+import {tripModel} from "../../../mongodb/schemas/tripModel";
+import {jwtDecode} from "jwt-decode";
+import OpenAI from 'openai';
+import payload from "payload";
+import {Feature, Geometry} from "geojson";
+import {determineDestinationType, upsertDestination} from "../../../../utils/destinations";
+import {NominatimResponse} from "../../../../types/osm";
+import {SYSTEM_PROMPT} from "./prompt";
+import {Readable} from "stream";
+import {Message} from "../../../../types/openAi";
+import {Destination} from "../../../../types/payload-types";
+
+const {auth} = require('express-oauth2-jwt-bearer');
 require('dotenv').config();
 const router = express.Router();
 router.use(cors());
 router.use(express.json());
-import OpenAI from 'openai';
-import payload from "payload";
-import { Feature, Geometry } from "geojson";
-import { determineDestinationType, upsertDestination } from "../../../../utils/destinations";
-import { NominatimResponse } from "../../../../types/osm";
-import { SYSTEM_PROMPT } from "./prompt";
-import { Readable } from "stream";
-import { Message } from "../../../../types/openAi";
-import { Destination } from "../../../../types/payload-types";
 
 const jwtCheck = auth({
     audience: process.env.API_AUDIENCE,
@@ -30,12 +31,12 @@ const OPENAI_API_KEY = process.env.OPENAI_API_KEY;
 
 // Endpoint to recieve user message
 router.put('/:uuid', jwtCheck, async (req, res, next) => {
-    const { uuid } = req.params;
-    const { text, userExperience } = req.body;
+    const {uuid} = req.params;
+    const {text, userExperience} = req.body;
 
     // Store the message in MongoDB here
 
-    res.status(200).send({ message: 'Message received' });
+    res.status(200).send({message: 'Message received'});
 });
 
 // Endpoint to receive and send back a message and also save messages
@@ -44,7 +45,7 @@ router.put('/:uuid/stream', jwtCheck, async (req: Request, res: Response, next: 
     // Establishing that the user is logged-in
     const token = req.headers.authorization;
     if (!token) {
-        return res.status(401).send({ "error": "Missing authentication" });
+        return res.status(401).send({"error": "Missing authentication"});
     }
     const sub = jwtDecode(token)["sub"];
 
@@ -63,13 +64,13 @@ router.put('/:uuid/stream', jwtCheck, async (req: Request, res: Response, next: 
 
     // Checking if the user is authenticated to access chat history for a trip
     if (!sub || !data["members"].includes(sub)) {
-        return res.status(401).send({ "error": "This user is not authorized to access this Trip's data" });
+        return res.status(401).send({"error": "This user is not authorized to access this Trip's data"});
     }
 
     // Setting up input for OpenAI API
     const userInput: string = req.body["text"];
-    const openai = new OpenAI({ apiKey: OPENAI_API_KEY });
-    const prevMessages = await messageModel.find({ "sub": sub, "tripUUID": req.params.uuid });
+    const openai = new OpenAI({apiKey: OPENAI_API_KEY});
+    const prevMessages = await messageModel.find({"sub": sub, "tripUUID": req.params.uuid});
 
     // Log user message in the background
     messageModel.create({
@@ -90,29 +91,29 @@ router.put('/:uuid/stream', jwtCheck, async (req: Request, res: Response, next: 
 
 
     let experience = req.body["userExperience"];
-    if(experience.tosAgreement === false) {
-       experience = {
-           travelFrequency: '',
-           ageRange: 18,
-           occupation: '',
-           passports: [],
-           visas: [],
-           connectivityNeeds: '',
-           activities: [],
-           dining: [],
-           climateAndWeather: [],
-           culture: [],
-           language: '',
-           healthAndAccessibility: '',
-           safety: '',
-           travelStyle: [],
-           tripDuration: '',
-           transportPreferences: [],
-           accommodationBudget: { lo: 0, hi: 1000, _id: '' },
-           diningBudget: { lo: 0, hi: 1000, _id: '' },
-           activitiesBudget: { lo: 0, hi: 1000, _id: '' },
-           tosAgreement: false
-       }
+    if (experience.tosAgreement === false) {
+        experience = {
+            travelFrequency: '',
+            ageRange: 18,
+            occupation: '',
+            passports: [],
+            visas: [],
+            connectivityNeeds: '',
+            activities: [],
+            dining: [],
+            climateAndWeather: [],
+            culture: [],
+            language: '',
+            healthAndAccessibility: '',
+            safety: '',
+            travelStyle: [],
+            tripDuration: '',
+            transportPreferences: [],
+            accommodationBudget: {lo: 0, hi: 1000, _id: ''},
+            diningBudget: {lo: 0, hi: 1000, _id: ''},
+            activitiesBudget: {lo: 0, hi: 1000, _id: ''},
+            tosAgreement: false
+        }
 
     }
     console.log(experience);
@@ -123,7 +124,7 @@ router.put('/:uuid/stream', jwtCheck, async (req: Request, res: Response, next: 
     const completion = await openai.chat.completions.create({
         model: 'gpt-3.5-turbo',
         messages: [
-            { role: 'system', content: SYSTEM_PROMPT },
+            {role: 'system', content: SYSTEM_PROMPT},
             {
                 role: 'system',
                 content: "Here are the travel preferences of the user, as well as some other pertinent information about them: \n"
@@ -151,7 +152,7 @@ router.put('/:uuid/stream', jwtCheck, async (req: Request, res: Response, next: 
                 role: ((message.sender === "user") ? "user" : "assistant") as "user" | "assistant",
                 content: (message.text === null) ? "" : message.text,
             })),
-            { role: "user", content: userInput }
+            {role: "user", content: userInput}
         ],
         stream: true
     });
@@ -223,7 +224,7 @@ router.get('/:uuid', jwtCheck, async (req, res, _next) => {
     // Establishing that the user is logged-in
     const token = req.headers.authorization;
     if (!token) {
-        return res.status(401).send({ "error": "Missing authentication" });
+        return res.status(401).send({"error": "Missing authentication"});
     }
     const sub = jwtDecode(token)["sub"];
 
@@ -242,13 +243,13 @@ router.get('/:uuid', jwtCheck, async (req, res, _next) => {
 
     // Checking if the user is authenticated to access chat history for a trip
     if (!sub || !data["members"].includes(sub)) {
-        return res.status(401).send({ "error": "This user is not authorized to access this Trip's data" });
+        return res.status(401).send({"error": "This user is not authorized to access this Trip's data"});
     }
 
     type MessageWithDestination = Message & { destinationsResolved?: Destination[] };
 
 
-    const messages: Message[] = await messageModel.find({ "sub": sub, "tripUUID": req.params.uuid }).lean();
+    const messages: Message[] = await messageModel.find({"sub": sub, "tripUUID": req.params.uuid}).lean();
     const messagesResolved: MessageWithDestination[] = [];
 
     // replaces message.destinations with the actual destination objects
@@ -266,7 +267,7 @@ router.get('/:uuid', jwtCheck, async (req, res, _next) => {
                 .filter(result => result.status === "fulfilled")
                 .map(result => result.value as any as Destination);
 
-            messagesResolved.push({ ...message, destinationsResolved: fulfilledResults });
+            messagesResolved.push({...message, destinationsResolved: fulfilledResults});
         } else {
             messagesResolved.push(message);
         }
@@ -293,9 +294,9 @@ const findTextBetweenBrackets = (message: string): string[] => {
     return matches;
 };
 
-/** 
+/**
  * findPairsBetweenBrackets
- * 
+ *
  * @param message from the OpenAI API response
  * @returns [string, string][] array of pairs of destination names and country codes
  *          ignores square brackets without a "||" separator
@@ -316,12 +317,11 @@ const findPairsBetweenBrackets = (message: string): [string, string][] => {
 };
 
 
-
 /**
- * 
- * @param name 
- * @param countrycode 
- * @returns 
+ *
+ * @param name
+ * @param countrycode
+ * @returns
  */
 const findDestination = async (name: string, countrycode: string): Promise<any> => {
     const nominatimQuery = `https://nominatim.openstreetmap.org/search?q=${name}&format=json&extratags=1&accept-language=en&countrycodes=${countrycode}`;

@@ -1,7 +1,7 @@
 import payload from "payload";
-import { Where } from "payload/types";
-import { downloadImageFromWikipedia } from "./wikipedia";
-import { NominatimResponseFeature } from "../types/osm";
+import {Where} from "payload/types";
+import {downloadImageFromWikipedia} from "./wikipedia";
+import {NominatimResponseFeature} from "../types/osm";
 
 /**
  * Stores the feature in the database as a Database if it does not already exist.
@@ -78,7 +78,7 @@ export async function upsertDestinationFromOsmID(osm_id: string, osm_type: strin
                 name: feature.name || feature.display_name,
                 display_name: feature.display_name,
                 countrycode: feature.address?.country_code,
-                ... (photoId && {
+                ...(photoId && {
                     main_photo: photoId
                 }),
                 ...(timezone && {

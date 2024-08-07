@@ -1,6 +1,6 @@
 import payload from "payload";
-import { CollectionConfig } from "payload/types";
-import { upsertDestinationFromOsmID } from "../utils/destinations";
+import {CollectionConfig} from "payload/types";
+import {upsertDestinationFromOsmID} from "../utils/destinations";
 
 const Destinations: CollectionConfig = {
     slug: 'destinations',
@@ -20,7 +20,7 @@ const Destinations: CollectionConfig = {
             name: 'type',
             type: 'select',
             options: [
-                { label: 'Feature', value: 'Feature' },
+                {label: 'Feature', value: 'Feature'},
             ],
             required: true,
         },
@@ -65,9 +65,9 @@ const Destinations: CollectionConfig = {
                     name: 'destination_type',
                     type: 'select',
                     options: [
-                        { label: 'POI', value: 'poi' },
-                        { label: 'Address', value: 'address' },
-                        { label: 'Area', value: 'area' },
+                        {label: 'POI', value: 'poi'},
+                        {label: 'Address', value: 'address'},
+                        {label: 'Area', value: 'area'},
                     ],
                     required: true,
                 },
@@ -143,7 +143,7 @@ const Destinations: CollectionConfig = {
             method: "post",
             handler: async (req, res, _next) => {
                 // get the osm_id and osm_type from the request body
-                const { osm_id, osm_type } = req.body;
+                const {osm_id, osm_type} = req.body;
                 if (!osm_id || !osm_type) {
                     return res.status(400).send("osm_id and osm_type required");
                 }

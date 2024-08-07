@@ -1,8 +1,8 @@
-import React, { useState, useEffect } from 'react';
-import { Text } from '@mantine/core';
-import { reconcileBalances, Transaction, TripMemberSummary } from '../../../../hooks/ReconcileBudget';
+import React, {useEffect, useState} from 'react';
+import {Text} from '@mantine/core';
+import {reconcileBalances, Transaction, TripMemberSummary} from '../../../../hooks/ReconcileBudget';
 
-const ReconcileBalancesComponent: React.FC<{ tripMemberSummary: TripMemberSummary[] }> = ({ tripMemberSummary }) => {
+const ReconcileBalancesComponent: React.FC<{ tripMemberSummary: TripMemberSummary[] }> = ({tripMemberSummary}) => {
     const [transactions, setTransactions] = useState<Transaction[]>([]);
     const [isError, setIsError] = useState<boolean>(false);
     const [errorMessage, setErrorMessage] = useState<string>('');

@@ -1,4 +1,4 @@
-import mongoose, { Document, Schema, model } from 'mongoose';
+import {Document, model, Schema} from 'mongoose';
 
 export interface ICurrencyConversion extends Document {
     currencyCode: string;
@@ -27,4 +27,4 @@ const USDCurrencyConversion = model<ICurrencyConversion>('USDCurrencyConversion'
 const CADCurrencyConversion = model<ICurrencyConversion>('CADCurrencyConversion', CurrencyConversionSchema);
 
 
-export { USDCurrencyConversion, CADCurrencyConversion };
+export {USDCurrencyConversion, CADCurrencyConversion};

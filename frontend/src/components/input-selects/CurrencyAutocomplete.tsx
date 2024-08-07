@@ -1,7 +1,6 @@
-
-import { Autocomplete, AutocompleteProps } from '@mantine/core';
-import React, { useEffect } from 'react';
-import { CURRENCY_MAP, CURRENCY_NAMES, getFormattedCurrencyName } from '@utils/currency';
+import {Autocomplete, AutocompleteProps} from '@mantine/core';
+import React, {useEffect} from 'react';
+import {CURRENCY_MAP, CURRENCY_NAMES, getFormattedCurrencyName} from '@utils/currency';
 
 export interface CurrencyAutocompleteProps {
     /** ISO Currency String */
@@ -11,7 +10,7 @@ export interface CurrencyAutocompleteProps {
     props?: AutocompleteProps;
 }
 
-const CurrencyAutocomplete: React.FC<CurrencyAutocompleteProps> = ({ label, value, setValue, props }) => {
+const CurrencyAutocomplete: React.FC<CurrencyAutocompleteProps> = ({label, value, setValue, props}) => {
 
     const [searchText, setSearchText] = React.useState('');
 

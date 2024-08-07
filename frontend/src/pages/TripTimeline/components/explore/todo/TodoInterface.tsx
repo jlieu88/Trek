@@ -1,13 +1,25 @@
-import {Box, Text, Center, CloseButton, Button, Group, Modal, Stack, Textarea, ScrollArea, Flex, Card} from "@mantine/core";
-import { Trip } from "@trek-types/trip";
-import { useContext, useEffect, useRef, useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
-import { useParams } from "react-router-dom";
-import { UserContext } from "../../../../../App";
-import { AppDispatch } from "../../../../../redux/store";
-import { getTripAsync, putTripAsync } from "../../../../../redux/trips/thunks";
-import { useDisclosure } from "@mantine/hooks";
-
+import {
+    Box,
+    Button,
+    Card,
+    Center,
+    CloseButton,
+    Flex,
+    Group,
+    Modal,
+    ScrollArea,
+    Stack,
+    Text,
+    Textarea
+} from "@mantine/core";
+import {Trip} from "@trek-types/trip";
+import {useContext, useEffect, useRef, useState} from "react";
+import {useDispatch, useSelector} from "react-redux";
+import {useParams} from "react-router-dom";
+import {UserContext} from "../../../../../App";
+import {AppDispatch} from "../../../../../redux/store";
+import {getTripAsync, putTripAsync} from "../../../../../redux/trips/thunks";
+import {useDisclosure} from "@mantine/hooks";
 
 
 const TodoInterface = () => {
@@ -18,7 +30,7 @@ const TodoInterface = () => {
     const userContext = useContext(UserContext);
     const token = userContext.token;
     const trip = useSelector((state: { trip: { current: Trip } }) => state.trip.current);
-    const [opened, { open, close }] = useDisclosure(false);
+    const [opened, {open, close}] = useDisclosure(false);
     const tripTodo = useSelector((state: { trip: { current: Trip } }) => state.trip.current.todo);
     const [todo, setTodo] = useState(tripTodo);
     const [toAdd, setToAdd] = useState('');
@@ -33,7 +45,7 @@ const TodoInterface = () => {
         const newTodo = [...todo, toAdd];
         setTodo(newTodo);
         setToAdd('');
-        dispatch(putTripAsync({ uuid: trip._id, token: token, trip: { ...trip, todo: newTodo } }));
+        dispatch(putTripAsync({uuid: trip._id, token: token, trip: {...trip, todo: newTodo}}));
         close();
     }
 
@@ -42,7 +54,7 @@ const TodoInterface = () => {
             return index !== i
         });
         setTodo(newTodo);
-        dispatch(putTripAsync({ uuid: trip._id, token: token, trip: { ...trip, todo: newTodo } }));
+        dispatch(putTripAsync({uuid: trip._id, token: token, trip: {...trip, todo: newTodo}}));
     }
 
     /** Set Page Title To "Trip To-Do" */
@@ -54,7 +66,7 @@ const TodoInterface = () => {
         if (trip && trip._id === tripUUID) {
             return;
         }
-        dispatch(getTripAsync({ uuid: tripUUID, token: token }));
+        dispatch(getTripAsync({uuid: tripUUID, token: token}));
     }, [dispatch, token]);
 
 
@@ -73,7 +85,7 @@ const TodoInterface = () => {
                         maxRows={3}
                         minRows={3}
                         radius={15}
-                        autosize />
+                        autosize/>
                     <Group justify="flex-end">
                         <Button variant="light" color="lime" onClick={handleAdd}>Add item</Button>
                     </Group>

@@ -1,16 +1,16 @@
-import { Box, Button, Divider, Grid, Modal, TagsInput, TextInput, Title } from "@mantine/core";
-import { useDisclosure } from "@mantine/hooks";
+import {Box, Button, Divider, Grid, Modal, TagsInput, TextInput, Title} from "@mantine/core";
+import {useDisclosure} from "@mantine/hooks";
 import classes from "../components/Forms.module.css";
 import ProfileBanner from "./ProfileBanner.tsx";
-import { useDispatch, useSelector } from "react-redux";
-import { Trip } from "@trek-types/trip.ts";
-import { User } from "@trek-types/user.ts";
-import { useContext, useEffect, useState } from "react";
+import {useDispatch, useSelector} from "react-redux";
+import {Trip} from "@trek-types/trip.ts";
+import {User} from "@trek-types/user.ts";
+import {useContext, useEffect, useState} from "react";
 import UsersService from "../../../redux/users/service.ts";
-import { AppDispatch } from "../../../redux/store.ts";
-import { putTripAsync } from "../../../redux/trips/thunks.ts";
-import { UserContext } from "../../../App.tsx";
-import { useParams } from "react-router-dom";
+import {AppDispatch} from "../../../redux/store.ts";
+import {putTripAsync} from "../../../redux/trips/thunks.ts";
+import {UserContext} from "../../../App.tsx";
+import {useParams} from "react-router-dom";
 import {getUserBySubAsync} from "../../../redux/users/thunks.ts";
 import {clearRequested} from "../../../redux/users/reducers.ts";
 import Success from "@components/alerts/Success.tsx";
@@ -19,8 +19,8 @@ import Failure from "@components/alerts/Failure.tsx";
 // React component for listing all the people already in the trip, and for adding more if necessary
 const PeopleForm = (): JSX.Element => {
     const dispatch = useDispatch<AppDispatch>();
-    const trip = useSelector((state: {trip: {current: Trip}}) => state.trip.current);
-    const owner = useSelector((state: {trip: {current: Trip}}) => state.trip.current.ownerUser.sub);
+    const trip = useSelector((state: { trip: { current: Trip } }) => state.trip.current);
+    const owner = useSelector((state: { trip: { current: Trip } }) => state.trip.current.ownerUser.sub);
     console.log(owner);
 
 
@@ -35,7 +35,7 @@ const PeopleForm = (): JSX.Element => {
         dispatch(getUserBySubAsync(owner));
     }, [dispatch, trip.members]);
 
-    const companions = useSelector((state: {user: {requestedUsers: User[]}}) => state.user.requestedUsers);
+    const companions = useSelector((state: { user: { requestedUsers: User[] } }) => state.user.requestedUsers);
 
     useEffect(() => {
         setCards(
@@ -57,11 +57,11 @@ const PeopleForm = (): JSX.Element => {
     return (
         <>
             <Title order={3}>Trip Companions</Title>
-            <Divider my="md" />
+            <Divider my="md"/>
             <Grid className={classes.memberSpacer}>
                 {cards}
                 <Grid.Col span={4}>
-                    <ShareTripModal />
+                    <ShareTripModal/>
                 </Grid.Col>
             </Grid>
         </>
@@ -76,7 +76,7 @@ const ShareTripModal = (): JSX.Element => {
 
     const trip = useSelector((state: { trip: { current: Trip } }) => state.trip.current);
     const [usernames, setUsernames] = useState(trip.nonOwnerUsers?.map(user => user.username) || []);
-    const [opened, { open, close }] = useDisclosure(false);
+    const [opened, {open, close}] = useDisclosure(false);
     const [success, setSuccess] = useState<boolean | undefined>(undefined);
 
     useEffect(() => {
@@ -111,7 +111,7 @@ const ShareTripModal = (): JSX.Element => {
         if (!members.includes(trip.ownerUser["sub"])) {
             members.push(trip.ownerUser["sub"]);
         }
-        dispatch(putTripAsync({ token: token, uuid: tripUUID, trip: { ...trip, members } })).unwrap()
+        dispatch(putTripAsync({token: token, uuid: tripUUID, trip: {...trip, members}})).unwrap()
             .then(() => setSuccess(true))
             .catch(() => setSuccess(false));
         close();
@@ -119,10 +119,10 @@ const ShareTripModal = (): JSX.Element => {
 
     return (
         <>
-            {success && <Success msg={<p>Successfully Updated Members!</p>} />}
-            {success === false && <Failure msg={<p>Something went wrong...</p>} />}
+            {success && <Success msg={<p>Successfully Updated Members!</p>}/>}
+            {success === false && <Failure msg={<p>Something went wrong...</p>}/>}
             <Modal opened={opened} onClose={close} title="Share Trip" centered>
-                <Box style={{ padding: "0em 1em" }}>
+                <Box style={{padding: "0em 1em"}}>
                     <TagsInput
                         label="Edit members in trip"
                         value={usernames.filter((member) => member !== trip.owner)}
@@ -131,9 +131,10 @@ const ShareTripModal = (): JSX.Element => {
                     <TextInput
                         label="Set new owner"
                         placeholder="Member username"
-                        classNames={{ root: classes.importantModalInput }}
+                        classNames={{root: classes.importantModalInput}}
                     />
-                    <Button className={classes.modalInput} style={{ float: "right", marginBottom: "1em" }} onClick={handleSubmit}>
+                    <Button className={classes.modalInput} style={{float: "right", marginBottom: "1em"}}
+                            onClick={handleSubmit}>
                         Submit
                     </Button>
                 </Box>

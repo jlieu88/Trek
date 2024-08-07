@@ -1,7 +1,7 @@
-import { Destination } from "@trek-types/destination";
-import { TripItem } from "@trek-types/trip-item/tripItem";
-import { useEffect, useRef, useState } from "react";
-import { useLazyGetDestinationQuery } from "../redux/services/payloadApi";
+import {Destination} from "@trek-types/destination";
+import {TripItem} from "@trek-types/trip-item/tripItem";
+import {useEffect, useRef, useState} from "react";
+import {useLazyGetDestinationQuery} from "../redux/services/payloadApi";
 
 export type TripItemWithDestination = { tripItem: TripItem; destination: Destination | null | undefined };
 
@@ -21,18 +21,18 @@ export const useFetchMultipleDestinations = (tripItems: TripItem[]) => {
             setIsLoading(true);
             Promise.all(tripItems.map(async (item) => {
                 if (cacheRef.current.has(item.item_id)) {
-                    return { tripItem: item, destination: cacheRef.current.get(item.item_id) };
+                    return {tripItem: item, destination: cacheRef.current.get(item.item_id)};
                 } else {
                     try {
                         const destination = await trigger(item.item_id).unwrap();
                         cacheRef.current.set(item.item_id, destination);
                         if (!destination) {
-                            return { tripItem: item, destination: null };
+                            return {tripItem: item, destination: null};
                         } else {
-                            return { tripItem: item, destination };
+                            return {tripItem: item, destination};
                         }
                     } catch (fetchError) {
-                        return { tripItem: item, destination: null }; // or handle the error differently
+                        return {tripItem: item, destination: null}; // or handle the error differently
                     }
                 }
             }))
@@ -42,5 +42,5 @@ export const useFetchMultipleDestinations = (tripItems: TripItem[]) => {
         }
     }, [tripItems, trigger]);
 
-    return { destinationPairs, isLoading, error };
+    return {destinationPairs, isLoading, error};
 };

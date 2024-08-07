@@ -1,7 +1,7 @@
 import payload from "payload";
-import { S3FileModel } from "../../mongodb/schemas/s3FileModel";
-import { isDeepStrictEqual } from "util";
-import { userModel } from "../../mongodb/schemas/userModel";
+import {S3FileModel} from "../../mongodb/schemas/s3FileModel";
+import {isDeepStrictEqual} from "util";
+import {userModel} from "../../mongodb/schemas/userModel";
 
 interface Address {
     tourism?: string,
@@ -59,8 +59,8 @@ export const isEqual = (newData: any, originalData: any): boolean => {
 
 // Helper function to convert MongoDB objects into normal JS objects, if the input is a MongoDB object
 const reduceMongoObject = (data: any): any => {
-    if ({ ...data }.hasOwnProperty("_doc")) {
-        return { ...data }.hasOwnProperty("_doc");
+    if ({...data}.hasOwnProperty("_doc")) {
+        return {...data}.hasOwnProperty("_doc");
     }
     return data;
 };
@@ -204,7 +204,7 @@ export const formatUsers = async (data: any): Promise<any> => {
 
 // Helper function to pull relevant user data from database for use in trips
 const getUserData = async (data: any): Promise<any> => {
-    const user = await userModel.findOne({ sub: data })
+    const user = await userModel.findOne({sub: data})
         .select('sub name username image uploadedProfilePicture');
 
     return user;

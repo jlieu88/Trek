@@ -1,12 +1,13 @@
 import {Application} from "express";
 import expressWs from "express-ws";
-import { fetchPayload, Server, storePayload } from "@hocuspocus/server";
+import {fetchPayload, Server, storePayload} from "@hocuspocus/server";
 import {Database} from "@hocuspocus/extension-database";
 import {notesModel} from "./routes/mongodb/schemas/notesModel";
 import * as Y from 'yjs';
 import {jwtDecode} from "jwt-decode";
 import {tripModel} from "./routes/mongodb/schemas/tripModel";
-const { auth } = require("express-oauth2-jwt-bearer");
+
+const {auth} = require("express-oauth2-jwt-bearer");
 
 const jwtCheck = auth({
     audience: process.env.API_AUDIENCE,
@@ -15,7 +16,7 @@ const jwtCheck = auth({
 });
 
 export default function addSockets(origApp: Application) {
-    const { app } = expressWs(origApp);
+    const {app} = expressWs(origApp);
     const hocusServer = Server.configure({
         async onConnect(data) {
             const id = data.requestParameters.get("id");
@@ -51,32 +52,32 @@ export default function addSockets(origApp: Application) {
         },
         extensions: [
             new Database({
-              fetch: async (data: fetchPayload) => {
-                if (data.documentName == "") {
-                    // Data has not loaded yet
-                    return null;
-                }
-                const dbData = await notesModel.findOne({ trip_item_key: data.documentName });
-                if (dbData) {
-                    return dbData.notes;
-                } else {
-                    const notes = Y.encodeStateAsUpdate(new Y.Doc());
-                    return notes;
-                }
-              },
-              store: async (data: storePayload) => {
-                const dbData = await notesModel.findOne({ trip_item_key: data.documentName });
+                fetch: async (data: fetchPayload) => {
+                    if (data.documentName == "") {
+                        // Data has not loaded yet
+                        return null;
+                    }
+                    const dbData = await notesModel.findOne({trip_item_key: data.documentName});
+                    if (dbData) {
+                        return dbData.notes;
+                    } else {
+                        const notes = Y.encodeStateAsUpdate(new Y.Doc());
+                        return notes;
+                    }
+                },
+                store: async (data: storePayload) => {
+                    const dbData = await notesModel.findOne({trip_item_key: data.documentName});
 
-                if (dbData) {
-                  dbData.notes = data.state;
-                  await dbData.save();
-                } else {
-                    await notesModel.create({
-                        trip_item_key: data.documentName,
-                        notes: data.state
-                    })
-                }
-              },
+                    if (dbData) {
+                        dbData.notes = data.state;
+                        await dbData.save();
+                    } else {
+                        await notesModel.create({
+                            trip_item_key: data.documentName,
+                            notes: data.state
+                        })
+                    }
+                },
             })
         ]
     });
@@ -84,7 +85,7 @@ export default function addSockets(origApp: Application) {
     app.ws("/collaboration", async (ws, req) => {
 
         hocusServer.handleConnection(ws, req);
-     });
+    });
 
     return app;
 }

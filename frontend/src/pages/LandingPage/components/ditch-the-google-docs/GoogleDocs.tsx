@@ -1,6 +1,6 @@
-import { DocumentTextIcon } from "@heroicons/react/20/solid";
-import { motion, useInView, useAnimation } from "framer-motion";
-import { useEffect, useRef } from "react";
+import {DocumentTextIcon} from "@heroicons/react/20/solid";
+import {motion, useAnimation, useInView} from "framer-motion";
+import {useEffect, useRef} from "react";
 import AnimText from "./components/AnimatedText";
 
 const containerVariants = {
@@ -38,7 +38,7 @@ const itemVariants = {
 export default function GoogleDocs() {
 
     const textRef = useRef(null);
-    const isInView = useInView(textRef, { once: true });
+    const isInView = useInView(textRef, {once: true});
     const controls = useAnimation();
 
     useEffect(() => {
@@ -62,7 +62,7 @@ export default function GoogleDocs() {
                     variants={itemVariants}
                     className="flex items-center space-x-2"
                 >
-                    <DocumentTextIcon className="h-8 w-8 text-indigo-700" />
+                    <DocumentTextIcon className="h-8 w-8 text-indigo-700"/>
                     <span className="text-slate-700">Untitled document</span>
                 </motion.div>
                 <motion.div
@@ -80,7 +80,7 @@ export default function GoogleDocs() {
                     variants={itemVariants}
                     className="inline h-full w-full p-8 text-lg text-slate-900"
                 >
-                    <AnimText delay={1} />
+                    <AnimText delay={1}/>
                 </motion.span>
             </motion.div>
         </motion.div>

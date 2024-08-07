@@ -1,6 +1,6 @@
-import { User } from "@trek-types/user.ts";
-import { BasicTrip, Trip } from "@trek-types/trip.ts";
-import { tripApi } from "../redux/services/tripApi";
+import {User} from "@trek-types/user.ts";
+import {BasicTrip, Trip} from "@trek-types/trip.ts";
+import {tripApi} from "../redux/services/tripApi";
 
 export interface State {
     [tripApi.reducerPath]: ReturnType<typeof tripApi.reducer>,

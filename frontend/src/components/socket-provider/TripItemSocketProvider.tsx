@@ -1,8 +1,8 @@
-import { useListState, UseListStateHandlers } from '@mantine/hooks';
-import { SerializedTripItem, TripItem } from '@trek-types/trip-item/tripItem';
-import { deserializeTripItems } from '@utils/tripItem';
-import React, { createContext, useEffect, useState } from 'react';
-import io, { Socket } from 'socket.io-client';
+import {useListState, UseListStateHandlers} from '@mantine/hooks';
+import {SerializedTripItem, TripItem} from '@trek-types/trip-item/tripItem';
+import {deserializeTripItems} from '@utils/tripItem';
+import React, {createContext, useEffect, useState} from 'react';
+import io, {Socket} from 'socket.io-client';
 import * as Y from 'yjs';
 
 interface SocketContextType {
@@ -16,7 +16,11 @@ interface SocketContextType {
 
 const SocketContext = createContext<SocketContextType | undefined>(undefined);
 
-export const SocketProvider: React.FC<{ url: string; room: string; children: React.ReactNode }> = ({ url, room, children }) => {
+export const SocketProvider: React.FC<{ url: string; room: string; children: React.ReactNode }> = ({
+                                                                                                       url,
+                                                                                                       room,
+                                                                                                       children
+                                                                                                   }) => {
     const [socket, setSocket] = useState<Socket | null>(null);
     const [isConnected, setIsConnected] = useState(false);
     const [ydoc] = useState(() => new Y.Doc());
@@ -63,10 +67,8 @@ export const SocketProvider: React.FC<{ url: string; room: string; children: Rea
     }, [url, room]);
 
 
-
-
     return (
-        <SocketContext.Provider value={{ socket, itemList, handler, isConnected, yarray, ydoc }}>
+        <SocketContext.Provider value={{socket, itemList, handler, isConnected, yarray, ydoc}}>
             {children}
         </SocketContext.Provider>
     );

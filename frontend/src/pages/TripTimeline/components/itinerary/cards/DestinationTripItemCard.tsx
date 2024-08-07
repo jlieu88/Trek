@@ -121,13 +121,13 @@ const DestinationTripItemCard: React.FC<DestinationTripItemCardProps> = ({ desti
                             </Text>
                         </Container>
                         <Group gap={"xs"}>
-                            <BudgetModal budget={budget} name={destination.properties.name} index={index} open={budgetOpen} close={budgetClose} opened={budgetOpened} />
-                            <ActionIcon onClick={budgetOpen} variant="transparent" size="sm" aria-label="Budget" c={"dimmed"} p={0}>
-                                <IconCoins size={16} />
-                            </ActionIcon>
                             <TimeModal date={date} timezone={destination.properties.timezone} previousEndTime={previousEndTime} opened={timeOpened} name={destination.properties.name} index={index} close={timeClose} />
                             <ActionIcon onClick={timeOpen} variant="transparent" size="sm" aria-label="Time" c={"dimmed"} p={0}>
                                 <IconClock size={16} />
+                            </ActionIcon>
+                            <BudgetModal budget={budget} name={destination.properties.name} index={index} open={budgetOpen} close={budgetClose} opened={budgetOpened} />
+                            <ActionIcon onClick={budgetOpen} variant="transparent" size="sm" aria-label="Budget" c={"dimmed"} p={0}>
+                                <IconCoins size={16} />
                             </ActionIcon>
                         </Group>
                     </Stack>

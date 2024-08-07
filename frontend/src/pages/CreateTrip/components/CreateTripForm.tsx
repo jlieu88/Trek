@@ -233,7 +233,7 @@ function CreateTripForm() {
 
                 </Stepper.Step>
 
-                <Stepper.Step label="Co-trippers" description="What should the trip be named?">
+                <Stepper.Step label="Trip Name" description="What should the trip be named?">
                     <TextInput
                         label="Trip Name"
                         placeholder="My Awesome Trip"
@@ -252,7 +252,7 @@ function CreateTripForm() {
                     </Button>
                 )}
                 {active !== 2 && <Button variant="filled" color="green" radius="xl" onClick={nextStep}>
-                                    {pending ? <Loader color='white'></Loader> : <></>}
+                                    {pending ? <Loader size='xs' color='white'></Loader> : <></>}
                                     {active === 2 ? "Create Trip" : "Next"}
                                 </Button>}
                 {active === 2 && <Button variant="filled" color="green" radius="xl" onClick={handleSubmit}>Create Trip</Button>}

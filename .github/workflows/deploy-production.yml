@@ -109,7 +109,7 @@ jobs:
             aws ecr get-login-password --region us-east-1 | sudo docker login --username AWS --password-stdin ${{ steps.login-ecr.outputs.registry }}
             sudo docker pull ${{ steps.login-ecr.outputs.registry }}/trek
             sudo docker stop trek && sudo docker rm trek
-            sudo docker image prune -a
+            sudo docker image prune -af
             sudo docker run --restart unless-stopped --env-file .env --detach --name trek --env "VIRTUAL_HOST=trek.wyfx.ca" --env LETSENCRYPT_HOST=trek.wyfx.ca ${{ steps.login-ecr.outputs.registry }}/trek
 
 

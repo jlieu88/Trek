@@ -288,26 +288,34 @@ chatbot.
 "Too sleepy for my own good..."
 
 - Led our Mongoose integration
+- Signficantly supported bugfixing and documentation efforts
+- Completed the AWS S3 integration with the project
 
 ### **Justin Lieu**  [:octocat: ](https://github.com/jlieu88) [📧](mailto:jlieu@student.ubc.ca)
 
 "I love drinking coffee"
 
-- Led the chatbot integration
+- Led the chatbot and Auth0 integration
+- Significantly supported the frontend design
+- Implemented many API endpoints
 
 
 ### **Kevin Xu**  [:octocat: ](https://github.com/lebeanshoe) [📧](mailto:kxu20@student.ubc.ca)
 
 "I love cats and dogs"
 
-- Led documentation efforts including GitHub issues, meeting minutes, and API
+- Led the integration of Redux and thunks into our design
+- Significantly supported documentation efforts including GitHub issues, meeting minutes, and API
   documentation
+- Redesigned many frontend components with HTML, CSS, JavaScript styling
 
 ### **Matthew Kang**  [:octocat:](https://github.com/kang-matthew) [📧](mailto:matt0410@students.cs.ubc.ca)
 
 "I like software"
 
-- Led the trip timeline collaboration, budgets, frontend UI design
+- Led the trip timeline collaboration and budgets
+- Primary frontend UI designer
+- Set up documentation site, initial Google Slides, shared Trekkers Google Drive, AWS account
 
 ### **William Xiao** [:octocat:](https://github.com/Mooncey) [📧](mailto:munce@students.cs.ubc.ca)
 
@@ -315,6 +323,8 @@ chatbot.
 "operating systems nerd"
 
 - Led the CI/CD systems and GitHub Actions
+- Integrated the Hocuspocus collaboration system
+- Set up Brevo for mail sending, Express backend
 
 
 ## Course Team 🧠

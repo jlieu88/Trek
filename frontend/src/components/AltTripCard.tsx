@@ -41,20 +41,20 @@ function AltTripCard({uuid}: {uuid: string}) {
     }
 
     return (
-        <Card withBorder radius="md" p="md" className={classes.card} style={{ width: (isPhoneScreen) ? "135px" : "300px" }} >
+        <Card withBorder radius="md" p="md" className={classes.card} style={{ width: (isPhoneScreen) ? "135px" : "300px", height: "440px" }} miw={300}>
             <Card.Section>
                 <AspectRatio ratio={1080 / 720} w={"100%"} >
                     <Image src={(trip?.mainImageURL && trip?.mainImageURL !== "") ? trip?.mainImageURL : DefaultPhoto } alt={trip?.name} fit="cover" />
                 </AspectRatio>
             </Card.Section>
 
-            <Card.Section className={classes.section} mt="md">
+            <Card.Section className={classes.section} mt="md" style={{height: "250px"}}>
                 <Group justify="apart">
-                    <Text fz="lg" fw={500}>
+                    <Text fz="lg" fw={500} lineClamp={1}>
                         {trip?.name}
                     </Text>
                 </Group>
-                <Text fz="sm" mt="xs">
+                <Text fz="sm" mt="xs" lineClamp={2}>
                     {trip?.desc}
                 </Text>
             </Card.Section>

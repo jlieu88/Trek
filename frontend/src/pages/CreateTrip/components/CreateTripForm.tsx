@@ -252,7 +252,7 @@ function CreateTripForm() {
                     </Button>
                 )}
                 {active !== 2 && <Button variant="filled" color="green" radius="xl" onClick={nextStep}>
-                                    {pending ? <Loader size='xs' color='white'></Loader> : <></>}
+                                    {pending ? <Loader size='xs' color='white' mr={5}></Loader> : <></>}
                                     {active === 2 ? "Create Trip" : "Next"}
                                 </Button>}
                 {active === 2 && <Button variant="filled" color="green" radius="xl" onClick={handleSubmit}>Create Trip</Button>}

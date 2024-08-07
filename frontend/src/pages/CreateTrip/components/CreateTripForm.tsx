@@ -1,5 +1,5 @@
 import { useEffect, useState, useContext } from 'react';
-import { Stepper, Button, Group, TextInput, Code, Checkbox, Text, UnstyledButton, NativeSelect, rem, TagsInput, Loader } from '@mantine/core';
+import { Stepper, Button, Group, TextInput, Checkbox, Text, UnstyledButton, NativeSelect, rem, Loader } from '@mantine/core';
 import { useForm } from '@mantine/form';
 import classes from './CreateTripForm.module.css';
 import { AreaSearchBox } from '@components/destination-search-boxes/AreaSearchBox';
@@ -233,7 +233,7 @@ function CreateTripForm() {
 
                 </Stepper.Step>
 
-                <Stepper.Step label="Co-trippers" description="Who will you be travelling with?">
+                <Stepper.Step label="Co-trippers" description="What should the trip be named?">
                     <TextInput
                         label="Trip Name"
                         placeholder="My Awesome Trip"
@@ -242,21 +242,12 @@ function CreateTripForm() {
                         {...form.getInputProps('tripName')}
                     />
 
-                    <TagsInput
-                        label="Trip Companions"
-                        placeholder="Enter email addresses of people you want to share this trip with"
-                        //acceptValueOnBlur={false} // why is this red?
-                        mt="md"
-                        key={form.key('tripShareToEmails')}
-                        {...form.getInputProps('tripShareToEmails')}
-                    />
                 </Stepper.Step>
-                <Stepper.Completed>
-                    Completed! Form values:
-                    <Code block mt="xl">
-                        {JSON.stringify(form.getValues(), null, 2)}
-                    </Code>
-                </Stepper.Completed>
+                {/*<Stepper.Completed> Completed! Form values:*/}
+                {/*    <Code block mt="xl">*/}
+                {/*        {JSON.stringify(form.getValues(), null, 2)}*/}
+                {/*    </Code>*/}
+                {/*</Stepper.Completed>*/}
             </Stepper>
 
             <Group justify="flex-end" mt="xl">
@@ -265,11 +256,11 @@ function CreateTripForm() {
                         Back
                     </Button>
                 )}
-                {active !== 3 && <Button variant="filled" color="green" radius="xl" onClick={nextStep}>
+                {active !== 2 && <Button variant="filled" color="green" radius="xl" onClick={nextStep}>
                                     {pending ? <Loader color='white'></Loader> : <></>}
                                     {active === 2 ? "Create Trip" : "Next"}
                                 </Button>}
-                {active === 3 && <Button variant="filled" color="green" radius="xl" onClick={handleSubmit}>Create Trip</Button>}
+                {active === 2 && <Button variant="filled" color="green" radius="xl" onClick={handleSubmit}>Create Trip</Button>}
             </Group>
         </>
     );

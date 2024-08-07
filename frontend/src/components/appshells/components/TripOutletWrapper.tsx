@@ -20,9 +20,7 @@ const TripOutletWrapper = ({tripError}: {tripError: any}) => {
             space?.enter({ name, memberColor });
     }, [space]);
     return (
-        // <SpaceProvider name={spaceName}>
             <Outlet />
-        // </SpaceProvider>
     );
 };
 

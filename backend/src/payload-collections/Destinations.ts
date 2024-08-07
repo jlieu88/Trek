@@ -149,13 +149,11 @@ const Destinations: CollectionConfig = {
                 }
                 try {
                     const destinationId = await upsertDestinationFromOsmID(osm_id, osm_type);
-                    console.log("destinationId: ", destinationId);
                     const destination = await payload.findByID({
                         collection: 'destinations',
                         id: destinationId,
                         depth: 4,
                     });
-                    console.log("destination: ", destination);
                     res.status(200).send(destination);
                 } catch {
                     res.status(500).send("Error upserting destination");

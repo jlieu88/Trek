@@ -9,10 +9,3 @@ export interface Message {
     timestamp: Date;
     destinations?: Destination[];
 }
-
-// export interface StreamingMessage {
-//     id: number;
-//     streamReader: ReadableStreamDefaultReader<Uint8Array>;
-//     sender: 'assistant';
-//     timestamp: Date;
-// }

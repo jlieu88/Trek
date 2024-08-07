@@ -10,7 +10,7 @@ import { State } from "@trek-types/redux.ts";
 import GeneralForm from "./components/GeneralForm.tsx";
 import AdvancedForm from "./components/AdvancedForm.tsx";
 import { Box } from "@mantine/core";
-import PeopleForm from "./old-components/PeopleForm.tsx";
+import PeopleForm from "./components/PeopleForm.tsx";
 
 // React component for Trip Settings (Details) page
 const TripSettingsApp = (): JSX.Element => {

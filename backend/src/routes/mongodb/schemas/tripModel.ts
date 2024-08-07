@@ -55,7 +55,6 @@ const budgetSchema = new mongoose.Schema<TripTypes.Budget>({
 const TripItemSchema = new mongoose.Schema<TripTypes.TripItem>({
 	item_type: { type: String, enum: ['destinations', 'transportations'], required: true },
 	item_id: { type: mongoose.Schema.Types.ObjectId, required: true, refPath: 'item_type' },
-	// index: { type: Number, required: true },
     key: { type: String, required: true },
 	date: { type: dateSchema, required: false },
 	duration: { type: Number, required: false },
@@ -95,7 +94,6 @@ const tripSchema = new mongoose.Schema<TripTypes.Trip>({
 	members: { type: [String], required: true },
 	private: { type: Boolean, required: true, default: true },
 	trip_items: { type: [TripItemSchema], required: true, default: [] },
-	// TODO decide with team what to do, currently array of s3 file keys
 	photos: [{ type: mongoose.Types.ObjectId, ref: 'S3File' }],
 	areas: { type: [mongoose.Types.ObjectId], required: true, default: [] },
 	start: { type: String, required: false }, // The start location of the trip

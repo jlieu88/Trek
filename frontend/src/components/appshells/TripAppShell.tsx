@@ -44,7 +44,6 @@ const TripAppShell = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [location.pathname]);
 
-    /** 💡 @todo Enter the space as soon as it's available 💡 */
 
     /**
      * TripAppShell component navigates to 401 if loggined user is not authorized

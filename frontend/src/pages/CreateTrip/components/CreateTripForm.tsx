@@ -43,9 +43,7 @@ function CreateTripForm() {
             }
 
             if (active === 1) {
-                console.log(values.isMaxBudget);
                 if (values.isMaxBudget) {
-                    console.log(values.maxBudget);
                     return {
                         maxBudget: values.maxBudget.length < 1 ? 'To disable maximum budget, uncheck the checkbox.' : null,
                     };
@@ -68,7 +66,6 @@ function CreateTripForm() {
     const [active, setActive] = useState(0);
 
     const nextStep = () => {
-        console.log(JSON.stringify(form.validate().errors));
         setActive((current) => {
             if (form.validate().hasErrors) {
                 if (form.validate().errors.startLocationOsmId) {
@@ -156,20 +153,16 @@ function CreateTripForm() {
         />
     );
 
-    const { data, isLoading, error, trigger } = useLazyDestinationQuery();
+    const { trigger } = useLazyDestinationQuery();
 
     useEffect(() => {
         trigger();
     }, [checked, trigger]);
 
 
-    useEffect(() => {
-        console.log(data);
-    }, [data, isLoading, error]);
 
     async function handleSubmit() {
         const payload = form.getValues();
-        console.log(payload);
         if (isAuthenticated) {
             dispatch(createTripAsync({token: userContext.token, data: payload}));
         }
@@ -180,7 +173,6 @@ function CreateTripForm() {
     const [pending, setPending] = useState(false);
     const status = useSelector((state: State) => state.trip.status);
     useEffect(() => {
-        console.log(status);
         if (status === 'pending') setPending(true);
         if (status === 'idle' && pending === true) { // check that it WAS pending so it doesnt redirect immediately after loading
             setPending(false);

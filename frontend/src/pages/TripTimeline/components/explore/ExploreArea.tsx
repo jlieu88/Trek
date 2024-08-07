@@ -1,4 +1,4 @@
-import { ActionIcon, Button, Container, em, Flex, Title, useMantineTheme } from "@mantine/core"
+import { ActionIcon, Button, Container, Flex, Title, useMantineTheme } from "@mantine/core"
 import SearchInterface from "./search/SearchInterface"
 import { useEffect, useState } from "react";
 import ChatbotInterface from "./chatbot/ChatbotInterface";
@@ -15,13 +15,9 @@ const ExploreArea = () => {
     const [exploreMode, setExploreMode] = useState("search");
 
     useEffect(() => {
-        console.log(isXs);
-        console.log(em(parseFloat(theme.breakpoints.xs)));
         if (!isXs && (exploreMode === "itinerary")) {
             setExploreMode("search");
-            console.log("inside " + exploreMode);
         }
-        console.log(exploreMode);
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [isXs]);
 

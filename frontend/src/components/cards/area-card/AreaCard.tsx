@@ -9,16 +9,11 @@ export interface AreaCardProps {
 
 const AreaCard = ({ area }: AreaCardProps) => {
 
-    /**
-     * @todo these should be pulled from Redux store
-     * or from the backend.
-     */
     const [isLiked, setIsLiked] = useState(false);
     const [isSaved, setIsSaved] = useState(false);
 
     const uri = import.meta.env.PROD ? window.location.origin : "http://localhost:3000";
     const imageUrl = area.properties.main_photo ? (area.properties.main_photo.sizes?.thumbnail?.url || area.properties.main_photo.url) : undefined;
-    console.log(area.properties.main_photo);
 
     return (
         <Card shadow="sm" padding="lg" radius="md" p={0} h={150} withBorder>
@@ -34,13 +29,9 @@ const AreaCard = ({ area }: AreaCardProps) => {
                         style={{ overflow: "hidden", display: "flex", flexShrink: 0 }}
                         pos={"relative"}>
                         <img
-                            // src={area.properties.main_photo}
                             src={`${uri}${imageUrl}`}
                             alt={area.properties.name}
                             style={{ objectFit:'cover' }}
-                            // width="100%"
-                            // height="100%"
-                            // object-fit="cover"
                         />
                     </Container>}
 

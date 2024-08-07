@@ -21,7 +21,6 @@ const CurrencyAutocomplete: React.FC<CurrencyAutocompleteProps> = ({ label, valu
 
     return (
         <Autocomplete
-            // renderOption={CURRENCY_NAMES}
             label={label}
             value={searchText}
             onOptionSubmit={(option) => {

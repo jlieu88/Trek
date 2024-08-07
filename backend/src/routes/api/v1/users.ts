@@ -61,7 +61,6 @@ router.post('/fetch-user', jwtCheck, async (req, res) => {
         image: req.body.picture,
       });
       user = await newUser.save();
-      console.log("Successfully created new user")
 
       try {
         const SibApiV3Sdk = require('sib-api-v3-sdk');
@@ -104,14 +103,12 @@ router.post('/fetch-user', jwtCheck, async (req, res) => {
       "uploadedProfilePictureURL": imageLink,
     });
   } catch (error) {
-    console.log("Error occurred: ", error);
+    console.error("Error occurred: ", error);
   }
 })
 
-/* TODO: add to api docs after deciding use */
 /* GET a user by id */
 router.get('/id/:userSub', async function (req: Request, res: Response, _next: NextFunction) {
-  console.log("Getting user " + req.params.userSub);
   let data = null;
   try {
     data = await userModel.findOne({ sub: req.params.userSub });
@@ -170,7 +167,6 @@ router.get('/username/:username', async function (req: Request, res: Response, n
     return res.status(404).send();
   }
 
-  // let userData = stringifyUUID(data);
   let userData = data;
   // Removing all fields other than "name", "username", "email", and "image" if the user account is private
   if (userData["settings"]["privateAccount"]) {
@@ -242,12 +238,8 @@ router.get('/', jwtCheck, async function (req: Request, res: Response, _next: Ne
   res.json(await formatUsers(stringifyUUID(data)));
 });
 
-/* TODO: discuss if based off username or authentication */
 /* GET authenticated user settings. */
 router.get('/settings', jwtCheck, async function (req: Request, res: Response, _next: NextFunction) {
-  console.log("Fetching user settings")
-
-
   const token = req.headers.authorization;
   let sub = null;
   if (token) {
@@ -259,7 +251,7 @@ router.get('/settings', jwtCheck, async function (req: Request, res: Response, _
     data = await userModel.findOne({ sub: sub }, "settings");
     return res.status(200).send(data);
   } catch (error) {
-    console.log("error")
+    console.error(error);
     return res.status(500).send(error);
   }
 });
@@ -289,7 +281,6 @@ router.post('/', async function (req: Request, res: Response, _next: NextFunctio
   return res.json(await formatUsers(stringifyUUID(data)));
 });
 
-/* TODO: discuss if based off username or authentication */
 /* PUT (update) a user's settings. */
 router.put('/:subtoken/settings', async function (req: Request, res: Response, _next: NextFunction) {
   let data = null;
@@ -326,7 +317,7 @@ router.put('/:subtoken/settings', async function (req: Request, res: Response, _
         apiInstance.addContactToList(5, contactEmails).then(function (data: any) {
           // nice!
         }, function (error: Error) {
-          // throw new Error("Error adding contact to limited deals list");
+          console.error("Error adding contact to limited deals list");
         });
 
       } else {
@@ -336,7 +327,7 @@ router.put('/:subtoken/settings', async function (req: Request, res: Response, _
         apiInstance.removeContactFromList(5, contactEmails).then(function (data: any) {
           // nice!
         }, function (error: Error) {
-          // throw new Error("Error removing contact from limited deals list");
+          console.error("Error removing contact from limited deals list");
         });
       }
     }
@@ -351,7 +342,7 @@ router.put('/:subtoken/settings', async function (req: Request, res: Response, _
         apiInstance.addContactToList(6, contactEmails).then(function (data: any) {
           // nice!
         }, function (error: Error) {
-          // throw new Error("Error adding contact to newsletter list");
+          console.error("Error adding contact to newsletter list");
         });
 
       } else {
@@ -361,7 +352,7 @@ router.put('/:subtoken/settings', async function (req: Request, res: Response, _
         apiInstance.removeContactFromList(6, contactEmails).then(function (data: any) {
           // nice!
         }, function (error: Error) {
-          // throw new Error("Error removing contact from newsletter list");
+          console.error("Error removing contact from newsletter list");
         });
       }
     }
@@ -460,7 +451,6 @@ router.put('/:subtoken/picture', upload.single("uploadedProfilePicture"), async 
   res.json(await formatUsers(removeFields(userData, ["sub", "name", "username", "image", "email", "description", "links", "interests", "home", "currentlyAt", "settings", "experience", "trips"])));
 });
 
-/* TODO: discuss if based off username or authentication */
 /* PUT (edit) a user's profile information. */
 router.put('/:subtoken', async function (req: Request, res: Response, next: NextFunction) {
   let data = null;
@@ -491,7 +481,6 @@ router.put('/:subtoken', async function (req: Request, res: Response, next: Next
   res.json(await formatUsers(removeFields(userData, ["settings", "experience", "__v"])));
 });
 
-/* TODO: discuss if based off username or authentication */
 /* DELETE a user. */
 router.delete('/:subtoken', async function (req: Request, res: Response, _next: NextFunction) {
   let data = null;

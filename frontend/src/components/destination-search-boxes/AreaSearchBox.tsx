@@ -20,7 +20,6 @@ export const AreaSearchBox = ({ selectedFeature, setSelectedFeature, label, plac
         onDropdownClose: () => combobox.resetSelectedOption(),
     });
 
-    //const [error, setError] = useState<string | null>(errorMsg);
 
     const [searchQuery, setSearchQuery] = useState('');
     const [value, setValue] = useState(selectedFeature?.properties?.name || '');

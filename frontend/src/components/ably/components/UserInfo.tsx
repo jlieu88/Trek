@@ -1,12 +1,8 @@
 import { FunctionComponent } from "react";
-// import dayjs from "dayjs";
-// import * as  relativeTime from "dayjs/plugin/relativeTime";
 
 import { type Member } from "../utils/helpers";
 
 import styles from "./UserInfo.module.css";
-
-// dayjs.extend(relativeTime);
 
 const UserInfo: FunctionComponent<{ user: Member; isSelf?: boolean }> = ({
   user,
@@ -19,7 +15,6 @@ const UserInfo: FunctionComponent<{ user: Member; isSelf?: boolean }> = ({
 
   const statusIndicatorText = user.isConnected
     ? "Online"
-    // : "Last seen " + dayjs().to(user.lastEvent.timestamp);
     : "Offline";
 
   const name = isSelf

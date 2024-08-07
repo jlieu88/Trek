@@ -4,7 +4,6 @@ import { Container, Flex } from "@mantine/core";
 import PaginatedTrips from "./components/PaginatedTrips";
 
 const UserProfileApp = () => {
-  // const windowSize = useSize();
   return (
     <>
       <div className="h-64 bg-trek-green-light">

@@ -1,4 +1,4 @@
-import express, { json, NextFunction, Request, Response } from "express";
+import express, { NextFunction, Request, Response } from "express";
 import { v4 as uuidv4 } from 'uuid';
 import { tripModel } from "../../mongodb/schemas/tripModel";
 import { S3FileModel } from "../../mongodb/schemas/s3FileModel";
@@ -24,8 +24,7 @@ const jwtCheck = auth({
 /* NOTE: these endpoints are all /api/v1/ */
 
 /* GET list of trips. */
-// TODO migrate to users.ts
-router.get('/', jwtCheck, async function (req: Request, res: Response, next: NextFunction) {
+router.get('/', jwtCheck, async function (req: Request, res: Response, _next: NextFunction) {
   const payload = (req as any).auth.payload;
   const sub = payload.sub;
   try {
@@ -36,7 +35,6 @@ router.get('/', jwtCheck, async function (req: Request, res: Response, next: Nex
     if (!user?.trips) {
       return res.status(404).json({ error: { message: "There are no trips found for this user" } });
     }
-    // console.log(JSON.stringify(user));
     const tripUUIDS: string[] = user?.trips ?? [];
     const basicTrips = [];
     for (const uuid of tripUUIDS) {
@@ -44,8 +42,6 @@ router.get('/', jwtCheck, async function (req: Request, res: Response, next: Nex
       if (trip) basicTrips.push(await formatTrips(trip));
     }
 
-    console.log("BASIC TRIPS ====================")
-    console.log(basicTrips);
     return res.json(basicTrips);
   } catch (error) {
     return res.status(500).send("Error occurred: " + error);
@@ -53,7 +49,7 @@ router.get('/', jwtCheck, async function (req: Request, res: Response, next: Nex
 });
 
 /* GET subset of trips for pagination, page number provided as a URL param */
-router.get('/paginated', jwtCheck, async function (req: Request, res: Response, next: NextFunction) {
+router.get('/paginated', jwtCheck, async function (req: Request, res: Response, _next: NextFunction) {
   // Authenticating the user
   const token = req.headers.authorization;
   if (!token) {
@@ -70,7 +66,7 @@ router.get('/paginated', jwtCheck, async function (req: Request, res: Response, 
     const user = await userModel.findOne({ "sub": sub });
     if (user === null) {
       return res.status(404).json({ error: { message: "User not found" } });
-    } 
+    }
 
     let tripUUIDS: string[] = [];
     // Adding all the trips the user is/was an owner of
@@ -87,8 +83,8 @@ router.get('/paginated', jwtCheck, async function (req: Request, res: Response, 
     const tripData = await tripModel.find({ "_id": { "$in": paginatedUUIDS } });
     const basicTrips = await Promise.all(tripData.map(trip => formatTrips(stringifyUUID(trip))));
     return res.json({
-      "trips": basicTrips, 
-      "pages": Math.ceil(tripUUIDS.length / TRIPS_PER_PAGE) 
+      "trips": basicTrips,
+      "pages": Math.ceil(tripUUIDS.length / TRIPS_PER_PAGE)
     });
   } catch (error: any) {
     console.error("Error getting paginated trips:\n" + error);
@@ -147,8 +143,7 @@ router.get('/:uuid', returnTripIfPublic, async function (req: Request, res: Resp
 });
 
 /* GET list of trips. */
-// TODO: migrate to users.ts
-router.get('/', jwtCheck, async function (req: Request, res: Response, next: NextFunction) {
+router.get('/', jwtCheck, async function (req: Request, res: Response, _next: NextFunction) {
   const payload = (req as any).auth.payload;
   const sub = payload.sub;
   try {
@@ -174,12 +169,11 @@ router.get('/', jwtCheck, async function (req: Request, res: Response, next: Nex
 
 /* GET a particular trip's itinerary information (ie. trip_items) given UUID if authorized. */
 router.get('/:uuid/trip_items', async function (req: Request, res: Response, _next: NextFunction) {
-  // TODO: integrate with Auth0
   let data = null;
   try {
     data = await tripModel.findById(req.params.uuid);
   } catch (error: any) {
-    console.log(error);
+    console.error(error);
     return res.status(500).send();
   }
 
@@ -190,11 +184,9 @@ router.get('/:uuid/trip_items', async function (req: Request, res: Response, _ne
   res.json(data["trip_items"]);
 });
 
-/* GET a particular trip's timeline given UUID if authorized. */
-router.get('/:uuid/timeline', async function (req: Request, res: Response, next: NextFunction) {
-  // res.send('Get the timeline information for a given trip.');
-  // TODO: schema work still in progress
-  res.status(404).send();
+/* GET a particular trip's timeline given UUID if authorized. (not implemented) */
+router.get('/:uuid/timeline', async function (req: Request, res: Response, _next: NextFunction) {
+  res.status(501).send();
 });
 
 /* GET a particular trip's picture given UUID if authorized. */
@@ -309,7 +301,6 @@ router.post('/', [upload.single("mainImage"), jwtCheck], async function (req: Re
 
 /* PUT (update) a trip's itinerary information given uuid and if authorized. */
 router.put('/:uuid/trip_items', jwtCheck, async function (req: Request, res: Response, _next: NextFunction) {
-  // TODO: implement alongside sockets?
   // Establishing that the user is logged-in
   const token = req.headers.authorization;
   if (!token) {
@@ -353,7 +344,6 @@ router.put('/:uuid/trip_items', jwtCheck, async function (req: Request, res: Res
 
 /* PUT (update) a trip's budget information given uuid and if authorized. */
 router.put('/:uuid/budget', jwtCheck, async function (req: Request, res: Response, _next: NextFunction) {
-  // TODO: implement alongside sockets?
   // Establishing that the user is logged-in
   const token = req.headers.authorization;
   if (!token) {
@@ -562,14 +552,11 @@ router.put('/:uuid', jwtCheck, async function (req: Request, res: Response, _nex
     ...tripData,
     ...req.body,
     dest: newDests,
-    // WARNING: This breaks the endpoint since areas is sent as an array of object IDs
-    // areas: areas.map(OsmId => new mongoose.Types.ObjectId(OsmId))
   };
   tripData.isNew = false;
   delete tripData["_id"];
 
   try {
-    // await tripData.save();
     tripData = await tripModel.findByIdAndUpdate(req.params.uuid, tripData, {new: true});
   } catch (error: any) {
     console.error(error);

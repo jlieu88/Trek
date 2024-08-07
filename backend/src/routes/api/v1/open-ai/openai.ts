@@ -41,9 +41,7 @@ router.put('/:uuid', jwtCheck, async (req, res, next) => {
 // Endpoint to receive and send back a message and also save messages
 router.put('/:uuid/stream', jwtCheck, async (req: Request, res: Response, next: NextFunction) => {
 
-    // console.log("REQUEST RECIEVED!");
-
-    // // Establishing that the user is logged-in
+    // Establishing that the user is logged-in
     const token = req.headers.authorization;
     if (!token) {
         return res.status(401).send({ "error": "Missing authentication" });
@@ -218,95 +216,9 @@ router.put('/:uuid/stream', jwtCheck, async (req: Request, res: Response, next: 
         res.end();
     });
 
-
-    // // Using Promise.all to send 2 requests in parallel, to lower latency
-    // const promises = [];
-    // // Sending the query to the OpenAI API
-    // promises.push(
-    //     openai.chat.completions.create({
-    //         messages: [
-    //             {
-    //                 "role": "system",
-    //                 "content": SYSTEM_PROMPT
-    //             },
-    //             {
-    //                 "role": "system", "content": "Here are the travel preferences of the user, as well as some other pertinent information about them: \n"
-    //                     + "Travel frequency: " + experience["travelFrequency"] + "; "
-    //                     + "age range for activities: " + experience["ageRange"] + "; "
-    //                     + "occupation: " + experience["occupation"] + "; "
-    //                     + "passports held: " + experience["passports"].join(", ") + "; "
-    //                     + "visas held: " + experience["visas"].join(", ") + "; "
-    //                     + "connectivity needs: " + experience["connectivityNeeds"] + "; "
-    //                     + "favourite activities: " + experience["activities"].join(", ") + "; "
-    //                     + "preferred dining: " + experience["dining"].join(", ") + "; "
-    //                     + "climate preferences: " + experience["climateAndWeather"].join(", ") + "; "
-    //                     + "preferred cultural influences: " + experience["culture"].join(", ") + "; "
-    //                     + "main language of fluency: " + experience["language"] + "; "
-    //                     + "health and accessibility needs are: " + experience["healthAndAccessibility"] + "; "
-    //                     + "safety preferences: " + experience["safety"] + "; "
-    //                     + "travel style preferences: " + experience["travelStyle"].join(", ") + "; "
-    //                     + "trip duration preference: " + experience["tripDuration"] + "; "
-    //                     + "transportation preferences: " + experience["transportPreferences"].join(", ") + "; "
-    //                     + "accomodation budget: between " + experience["accommodationBudget"]["lo"] + " and " + experience["accommodationBudget"]["hi"] + "; "
-    //                     + "dining budget: between " + experience["diningBudget"]["lo"] + " and " + experience["diningBudget"]["hi"] + "; "
-    //                     + "budget for activities: between " + experience["activitiesBudget"]["lo"] + " and " + experience["activitiesBudget"]["hi"] + "."
-    //             },
-    //             ...prevMessages.map(message => ({
-    //                 "role": ((message.sender === "user") ? "user" : "assistant") as "user" | "assistant",
-    //                 "content": (message.text === null) ? "" : message.text,
-    //             })),
-    //             { "role": "user", "content": userInput }
-    //         ],
-    //         model: "gpt-4o-mini",
-    //     })
-    // );
-    // // Creating instances of MongoDB messageModels to store the new back-and-forth between the user and ChatGPT
-    // promises.push(
-    //     messageModel.create({
-    //         "sub": sub,
-    //         "tripUUID": req.params.uuid,
-    //         "text": userInput,
-    //         "sender": "user",
-    //     })
-    // );
-    // const [botMessageRaw, userMessage] = await Promise.all(promises);
-
-    // // Detecting if the message contains any destinations
-    // const textResponse = (botMessageRaw as unknown as OpenAI.Chat.Completions.ChatCompletion).choices[0]["message"]["content"];
-    // const llmResponseObject: { [key: string]: any } = {
-    //     "sub": sub,
-    //     "tripUUID": req.params.uuid,
-    //     "text": textResponse,
-    //     "sender": "assistant",
-    // };
-    // const locations: [string, string][] = findPairsBetweenBrackets((textResponse !== null) ? textResponse : "");
-    // // Mapping all destination names to destination objects
-    // if (locations.length > 0) {
-    //     const promises = [];
-    //     for (const loc of locations) {
-    //         promises.push(findDestination(loc[0], loc[1]));
-    //     }
-    //     const results = await Promise.allSettled(promises);
-    //     const fulfilledResults = results
-    //         .filter(result => result.status === "fulfilled")
-    //         .map(result => (result as PromiseFulfilledResult<any>).value);
-
-    //     llmResponseObject["destinations"] = fulfilledResults;
-    // }
-    // const llmResponse = await messageModel.create(llmResponseObject);
-    // console.log(llmResponse);
-    // res.json({
-    //     "messages": [
-    //         ...prevMessages,
-    //         userMessage,
-    //         llmResponse,
-    //     ]
-    // });
 });
 
 // Endpoint to get message history (ie. for when a user revisits the chatbot page)
-// TODO: on the frontend, this needs to be marked as "already streamed" hence
-// we should not stream it again...
 router.get('/:uuid', jwtCheck, async (req, res, _next) => {
     // Establishing that the user is logged-in
     const token = req.headers.authorization;
@@ -419,17 +331,14 @@ const findDestination = async (name: string, countrycode: string): Promise<any> 
         const features: NominatimResponse = await nominatimResult.json();
 
         if (features.length === 0) {
-            // console.log("Area NOT found in OSM, Nominatim");
             return Promise.reject("Area not found in OSM");
         }
 
         // We pick the first result of the nominatim query
         const feature = features[0];
-        // console.log("Area found in OSM, Nominatim");
 
         // We upsert the destination
         const destination = await upsertDestination(feature);
-        // console.log("Area upserted in DB");
         return destination;
     } catch (error) {
         console.error("Error upserting destination: ", error);
@@ -452,7 +361,6 @@ const photonGeocode = (searchInput: string): Promise<Feature<Geometry, Destinati
             })
             .then(data => {
                 const photonFeatures = data.features;
-                // console.log(photonFeatures);
                 const newData = photonFeatures.map((feature: Feature) => {
                     if (feature.geometry.type === "Point") {
                         return {
@@ -469,7 +377,6 @@ const photonGeocode = (searchInput: string): Promise<Feature<Geometry, Destinati
                     }
                     return feature;
                 });
-                // console.log(newData);
                 resolve(newData);
             })
             .catch(error => {
@@ -481,18 +388,11 @@ const photonGeocode = (searchInput: string): Promise<Feature<Geometry, Destinati
 
 // Function to map Photon API response to Payload CMS schema
 async function mapPhotonToDestination(photonData: any[]) {
-    // console.log(" -- PHOTON DATA -- ");
-    // console.log(photonData);
-    // console.log(" ----------------- ")
     if (!photonData || photonData.length === 0) {
         throw new Error('Invalid Photon data');
     }
 
     const feature = photonData[0];
-    // const createdDestination = await payload.create({
-    //     collection: 'destinations',
-    //     data: destinationData,
-    // });
 
     return await payload.create<'destinations'>({
         collection: 'destinations',

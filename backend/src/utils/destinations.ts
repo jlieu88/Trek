@@ -10,8 +10,6 @@ import { NominatimResponseFeature } from "../types/osm";
  * @returns {mongoose.Types.ObjectId} - The ID of the stored destination.
  */
 export async function upsertDestinationFromOsmID(osm_id: string, osm_type: string): Promise<any> {
-
-    console.log("Hello World");
     osm_type = osm_type.toLowerCase();
 
     const query: Where = {
@@ -36,25 +34,19 @@ export async function upsertDestinationFromOsmID(osm_id: string, osm_type: strin
     });
 
     if ((destination.docs as any).length > 0) {
-        console.log("Area found in DB");
-        console.log(destination.docs.length);
         return destination.docs[0].id;
     }
-
-    console.log("Area not found in DB, looking up in OSM");
 
     /** Look up Area Details in OSM (nominatim) if not found */
     const nominatimResult = await fetch(`https://nominatim.openstreetmap.org/lookup?osm_ids=${osm_type}${osm_id}&format=json&extratags=1&accept-language=en`);
     const features = await nominatimResult.json();
 
     if (features.length === 0) {
-        console.log("Area not found in OSM");
+        console.error("Area not found in OSM");
         throw new Error("Area not found in OSM");
     }
 
     const feature = features[0];
-
-    console.log("Area found in OSM");
 
     /** Look up Timezone and Download Photo */
     const [timezone, photoId] = await Promise.all([
@@ -104,8 +96,6 @@ export async function upsertDestinationFromOsmID(osm_id: string, osm_type: strin
         }
     });
 
-    console.log("Area created in DB");
-
     return newDestination.id;
 }
 
@@ -117,7 +107,7 @@ export async function getTimezone(lat: number, lon: number): Promise<string> {
     const timezone = await timezoneResult.json();
 
     if (!timezone || !timezone.iana_timezone) {
-        console.log("Timezone not found");
+        console.error("Timezone not found");
         return Promise.reject("Timezone not found");
     }
 
@@ -204,8 +194,6 @@ export async function upsertDestination(feature: NominatimResponseFeature): Prom
      * Fast resolve if destination already exists.
      */
     if ((destinationsResult.docs as any).length > 0) {
-        console.log("Area found in DB");
-        console.log(destinationsResult.docs.length);
         return Promise.resolve(destinationsResult.docs[0]);
     }
 

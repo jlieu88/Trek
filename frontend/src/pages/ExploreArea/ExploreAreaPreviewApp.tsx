@@ -1,10 +1,8 @@
 /**
  * @file ExploreAreaPreviewApp.tsx
- * @note This is a work-in-progress
  * @author Matthew Kang
  */
 
-import { useEffect } from "react";
 import { Hero } from "./components/hero";
 import { Text, Grid, Skeleton, Title, Button, Stack, Box } from "@mantine/core";
 import { Carousel } from "@mantine/carousel";
@@ -44,10 +42,6 @@ const AreaGuidePreviewApp: React.FC = () => {
         serverURL: uri,
         depth: 4,
     });
-
-    useEffect(() => {
-        console.log(data);
-    }, [data]);
 
 
     return (

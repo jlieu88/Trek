@@ -1,6 +1,6 @@
 import { Box, Button, Divider, Grid, Modal, TagsInput, TextInput, Title } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
-import classes from "./Forms.module.css";
+import classes from "../components/Forms.module.css";
 import ProfileBanner from "./ProfileBanner.tsx";
 import { useDispatch, useSelector } from "react-redux";
 import { Trip } from "@trek-types/trip.ts";

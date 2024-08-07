@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { Destination, Explore } from "@trek-types/payload-types";
-// import { Destination } from "@trek-types/destination";
 import qs from 'qs'
 import { useGetExploreQuery } from "../../redux/services/payloadApi";
 import TripCard from "@components/trip-card";
@@ -48,7 +47,6 @@ const ExploreAreaApp = () => {
     }
 
     useEffect(() => {
-        console.log(dataFromQuery);
         if (!dataFromQuery || dataFromQuery.docs.length === 0) {
             // whatever
         } else {

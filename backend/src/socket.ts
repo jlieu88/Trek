@@ -19,7 +19,6 @@ export default function addSockets(origApp: Application) {
     const hocusServer = Server.configure({
         async onConnect(data) {
             const id = data.requestParameters.get("id");
-            console.log("New connection with id", id);
             const trip = await tripModel.findById(id);
             if (trip === null) {
                 throw new Error("Could not find trip");
@@ -35,7 +34,6 @@ export default function addSockets(origApp: Application) {
             if (!id) {
                 throw new Error("Missing params");
             }
-            console.log("New auth for id", id);
 
             const trip = await tripModel.findById(id);
             if (trip === null) {

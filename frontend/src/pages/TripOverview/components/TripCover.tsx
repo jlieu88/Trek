@@ -19,7 +19,6 @@ const TripCover = ({ tripName, tripOwner, tripMembers, photoUrl }: TripCoverProp
 
     useEffect(() => {
         (async () => {
-            console.log(tripOwner);
             const response = await fetch(`${uri}/api/v1/users/id/${tripOwner}`, {
                 method:"GET",
             }  );
@@ -37,7 +36,6 @@ const TripCover = ({ tripName, tripOwner, tripMembers, photoUrl }: TripCoverProp
     if (!photoUrl) {
         console.log("No photo url provided, using default");
         photoUrl = DefaultPhoto;
-        console.log(photoUrl);
     }
 
     return (<>
@@ -54,7 +52,6 @@ const TripCover = ({ tripName, tripOwner, tripMembers, photoUrl }: TripCoverProp
 
                     <Group>
                         <Avatar
-                            // TODO: change to amazon s3 link from db once set up
                             src={ownerPfp}
                             radius="xl"
                         />

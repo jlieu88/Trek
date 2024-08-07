@@ -6,7 +6,6 @@ export interface TripItem extends Document {
     item_type: "destination" | "transportation",
     item_id: mongoose.Types.ObjectId,
     /** unique UUID key for each item */
-    //TODO: figure out
     key: string,
     index: number,
     date: DateInterface,
@@ -78,7 +77,6 @@ export interface Trip extends Document {
     private: boolean,
     trip_items: Array<TripItemInterface>,
     map: MapInterface,
-    // TODO decide with team what to do, current s3 file keys
     photos: Array<string>,
     startLocation: string
 }

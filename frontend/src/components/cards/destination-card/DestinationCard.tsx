@@ -12,8 +12,6 @@ const DestinationCard: React.FC<DestinationCardProps> = ({ destination  }) => {
     const imageUrl = destination.properties.main_photo ? (destination.properties.main_photo.sizes?.thumbnail?.url || destination.properties.main_photo.url) : undefined;
     const artist = destination.properties.main_photo?.artist;
 
-    console.log(imageUrl);
-
     return (
         <Card shadow="sm" padding="lg" radius="md" p={0} w={"100%"} withBorder>
             <Flex justify={"flex-start"} p={0}>

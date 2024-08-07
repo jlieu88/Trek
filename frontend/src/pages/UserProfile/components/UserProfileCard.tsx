@@ -18,7 +18,6 @@ function UserProfileCard() {
     const [youtubeLink, setYoutubeLink] = useState<string>("https://youtube.com/");
     const [instagramLink, setInstagramLink] = useState<string>("https://instagram.com/");
     useEffect(() => {
-        console.log("authenticated: " + isAuthenticated);
         (async () => {
             const token = userContext.token;
             const subtoken = userContext.subtoken;
@@ -41,7 +40,6 @@ function UserProfileCard() {
     }, [profile.links])
 
 
-    console.log(profile.links)
     return (
         <Paper radius="md" withBorder p="lg" bg="var(--mantine-color-body)">
             <Flex justify="flex-end" w="100%" gap={2}>

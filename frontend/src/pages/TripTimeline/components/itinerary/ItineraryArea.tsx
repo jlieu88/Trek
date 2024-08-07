@@ -22,22 +22,11 @@ const ItineraryArea: React.FC = () => {
 
 
 
-    // const AddTransportationBtn: React.FC = () => {
-    //     return (
-    //         <div className="relative">
-    //             <div className="opacity-0 hover:opacity-100 w-full h-4 hover:h-16 transition-all duration-300 flex items-center justify-center">
-    //                 <IconRoute />
-    //             </div>
-    //         </div>
-    //     );
-    // };
-
     const { others, self } = useMembers();
     const { update } = useLocations();
     const renderDestinationItem = (item: TripItem, destination: Destination, previousEndTime: Date | undefined, previousTimezone: string | undefined, index: number, cardMembers: Member[]) => (
         <div key={item.key}>
             <Box w={"85%"} m={"auto"}>
-                {/* {index != 0 && <AddTransportationBtn />} */}
                 <Text ml={"xl"} size="sm">
                     {item.date?.start?.toLocaleTimeString('en-US', {
                         hour: 'numeric',

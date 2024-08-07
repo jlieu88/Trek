@@ -45,8 +45,6 @@ const TripOverviewApp = () => {
     const tripMembers: BasicUser[] = (trip?.nonOwnerUsers) ? trip.nonOwnerUsers : [];
     const [modalOpened, { open: modalOpen, close: modalClose }] = useDisclosure(false);
     const autoplay = useRef(Autoplay({ delay: 2000 }));
-    // TODO: fetch areas from trip after destination endpoint is implemented
-    // const tmpAreas = [ar0, ar1, ar2];
     const [areas, setAreas] = useState<SimpleDestination[]>(trip.destObjs);
     const [markers, setMarkers] = useState<Array<{ marker: Marker, key: string }>>([]);
 

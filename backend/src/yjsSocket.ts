@@ -47,8 +47,6 @@ export default function addYjsSocket(origApp: Application) {
 
         userCounts[roomId]++;
 
-        //console.log("YDoc", roomDocuments[roomId]);
-
         const initialData = Y.encodeStateAsUpdate(roomDocuments[roomId]);
         socket.emit('initialList', initialData);
 
@@ -82,8 +80,6 @@ export default function addYjsSocket(origApp: Application) {
           Y.applyUpdate(roomDocuments[roomId], new Uint8Array(update));
           socket.emit('updateList', update);
           socket.to(roomId).emit('updateList', update);
-          // Optionally, persist the updated list to the database
-          // pushTripItemsToDatabase(roomId, roomDocuments[roomId]);
         }
       } catch (error: any) {
         console.error(`Error updating list:`, error.message);
@@ -117,15 +113,10 @@ export default function addYjsSocket(origApp: Application) {
         };
 
         if (roomDocuments[roomId]) {
-          console.log("Adding item to Yjs document");
           const yArray = roomDocuments[roomId].getArray('items');
-          console.log("yArraySize", yArray.length);
           // insert the new item at the specified index
           yArray.insert(index, [newItem]);
-          console.log("yArraySize", yArray.length);
           const update = Y.encodeStateAsUpdate(roomDocuments[roomId]);
-          console.log("updated");
-          // socket.emit('addItem', update);
           socket.emit('addItem', update);
           socket.to(roomId).emit('addItem', update);
         }
@@ -135,16 +126,6 @@ export default function addYjsSocket(origApp: Application) {
 
     });
 
-
-    // Send the current Y.Array state to the client
-    // socket.emit('initialList', Y.encodeStateAsUpdate(ydoc));
-
-    // Handle incoming updates from clients
-    // socket.on('updateList', (update) => {
-    //   Y.applyUpdate(ydoc, new Uint8Array(update));
-    //   // Broadcast the update to all other clients
-    //   socket.broadcast.emit('updateList', update);
-    // });
 
     socket.on('disconnect', async () => {
 

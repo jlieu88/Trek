@@ -107,6 +107,10 @@ const ShareTripModal = (): JSX.Element => {
                 }
             }
         }
+        // Adding the owner in if they haven't been specified
+        if (!members.includes(trip.ownerUser["sub"])) {
+            members.push(trip.ownerUser["sub"]);
+        }
         dispatch(putTripAsync({ token: token, uuid: tripUUID, trip: { ...trip, members } })).unwrap()
             .then(() => setSuccess(true))
             .catch(() => setSuccess(false));

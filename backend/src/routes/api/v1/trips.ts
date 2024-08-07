@@ -70,12 +70,20 @@ router.get('/paginated', jwtCheck, async function (req: Request, res: Response, 
     const user = await userModel.findOne({ "sub": sub });
     if (user === null) {
       return res.status(404).json({ error: { message: "User not found" } });
-    } if (!user?.trips) {
-      return res.status(404).json({ error: { message: "There are no trips found for this user" } });
+    } 
+
+    let tripUUIDS: string[] = [];
+    // Adding all the trips the user is/was an owner of
+    tripUUIDS.concat(user?.trips);
+    // Adding all the trips the user is only a member of
+    for (const uuid of (await tripModel.find( {"members": { "$elemMatch": { "$eq": sub } } } )).map(trip => trip["_id"])) {
+      if (!tripUUIDS.includes(uuid)) {
+        tripUUIDS.push(uuid);
+      }
     }
 
     // Slicing the array to find only the trips in the current page, and querying MongoDB using the $in operator
-    const tripUUIDS: string[] = user?.trips.slice(pageNumber * TRIPS_PER_PAGE, (pageNumber + 1) * TRIPS_PER_PAGE) ?? [];
+    tripUUIDS = tripUUIDS.slice(pageNumber * TRIPS_PER_PAGE, (pageNumber + 1) * TRIPS_PER_PAGE) ?? [];
     const tripData = await tripModel.find({ "_id": { "$in": tripUUIDS } });
     const basicTrips = await Promise.all(tripData.map(trip => formatTrips(stringifyUUID(trip))));
     return res.json({

@@ -1,10 +1,8 @@
 /**
  * @file ExploreAreaPreviewPage.tsx
- * @note This is a work-in-progress
  * @author Matthew Kang
  */
 
-import { useEffect } from "react";
 import { Hero } from "./components/hero";
 import { Text, Grid, Skeleton, Title, Button, Stack, Box } from "@mantine/core";
 import { Carousel } from "@mantine/carousel";

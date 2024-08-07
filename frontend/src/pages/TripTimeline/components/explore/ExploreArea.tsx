@@ -1,4 +1,4 @@
-import { ActionIcon, Button, Container, em, Flex, Title, useMantineTheme } from "@mantine/core"
+import { ActionIcon, Button, Container, Flex, Title, useMantineTheme } from "@mantine/core"
 import SearchInterface from "./search/SearchInterface"
 import { useEffect, useState } from "react";
 import ChatbotInterface from "./chatbot/ChatbotInterface";

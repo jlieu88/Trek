@@ -10,7 +10,7 @@ import {CollaborationCursor} from "@tiptap/extension-collaboration-cursor";
 import {TripItemWithDestination} from "src/hooks/TripItem";
 import "./TripItemInfo.css";
 import {useSelector} from "react-redux";
-import {User} from "src/interfaces";
+import {User} from "@trek-types/user";
 import {UserContext} from "../../../App.tsx";
 import {useParams} from "react-router-dom";
 

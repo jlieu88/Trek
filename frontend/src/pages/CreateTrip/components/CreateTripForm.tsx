@@ -153,7 +153,7 @@ function CreateTripForm() {
         />
     );
 
-    const { data, isLoading, error, trigger } = useLazyDestinationQuery();
+    const { trigger } = useLazyDestinationQuery();
 
     useEffect(() => {
         trigger();

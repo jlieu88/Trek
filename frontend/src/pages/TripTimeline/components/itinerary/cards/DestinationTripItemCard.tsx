@@ -65,7 +65,7 @@ const DestinationTripItemCard: React.FC<DestinationTripItemCardProps> = ({ desti
             shadow="sm"
             padding="lg"
             radius="md"
-            p={0} h={"20%"} w={"100%"}
+            p={0} h={"100%"} w={"100%"}
             withBorder
             style={
                 {

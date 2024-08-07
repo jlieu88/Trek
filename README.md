@@ -23,24 +23,34 @@
 
 [Trekkers](https://ubc-cpsc455-2024s.github.io/trekkers-docs-public/)
 
-</div>
 
-![AWS](https://img.shields.io/badge/AWS-%23FF9900.svg?style=for-the-badge&logo=amazon-aws&logoColor=white)
-![Amazon EC2 Badge](https://img.shields.io/badge/Amazon%20EC2-F90?logo=amazonec2&logoColor=fff&style=for-the-badge)
-![AWS Lambda Badge](https://img.shields.io/badge/AWS%20Lambda-F90?logo=awslambda&logoColor=fff&style=for-the-badge)
 ![Amazon S3 Badge](https://img.shields.io/badge/Amazon%20S3-569A31?logo=amazons3&logoColor=fff&style=for-the-badge)
+![Amazon EC2 Badge](https://img.shields.io/badge/Amazon%20EC2-F90?logo=amazonec2&logoColor=fff&style=for-the-badge)
 ![Auth0 Badge](https://img.shields.io/badge/Auth0-EB5424?logo=auth0&logoColor=fff&style=for-the-badge)
+![AWS](https://img.shields.io/badge/AWS-%23FF9900.svg?style=for-the-badge&logo=amazon-aws&logoColor=white)
+![AWS Lambda Badge](https://img.shields.io/badge/AWS%20Lambda-F90?logo=awslambda&logoColor=fff&style=for-the-badge)
 ![Brevo Badge](https://img.shields.io/badge/Brevo-0B996E?logo=brevo&logoColor=fff&style=for-the-badge)
 ![Cloudflare](https://img.shields.io/badge/Cloudflare-F38020?style=for-the-badge&logo=Cloudflare&logoColor=white)
-![ChatGPT](https://img.shields.io/badge/chatGPT-74aa9c?style=for-the-badge&logo=openai&logoColor=white)
-![Docusaurus Badge](https://img.shields.io/badge/Docusaurus-3ECC5F?logo=docusaurus&logoColor=fff&style=for-the-badge) ![Express Badge](https://img.shields.io/badge/Express-000?logo=express&logoColor=fff&style=for-the-badge) ![Git Badge](https://img.shields.io/badge/Git-F05032?logo=git&logoColor=fff&style=for-the-badge)
-![Socket.io Badge](https://img.shields.io/badge/Socket.io-010101?logo=socketdotio&logoColor=fff&style=for-the-badge)
+![Docusaurus Badge](https://img.shields.io/badge/Docusaurus-3ECC5F?logo=docusaurus&logoColor=fff&style=for-the-badge)
+![Express Badge](https://img.shields.io/badge/Express-000?logo=express&logoColor=fff&style=for-the-badge)
+![Git Badge](https://img.shields.io/badge/Git-F05032?logo=git&logoColor=fff&style=for-the-badge)
+![Mantine Badge](https://img.shields.io/badge/Mantine-339AF0?logo=mantine&logoColor=fff&style=for-the-badge)
+![Mapbox Badge](https://img.shields.io/badge/Mapbox-000?logo=mapbox&logoColor=fff&style=for-the-badge)
+![MongoDB](https://img.shields.io/badge/MongoDB-%234ea94b.svg?style=for-the-badge&logo=mongodb&logoColor=white)
+![Mongoose Badge](https://img.shields.io/badge/Mongoose-800?logo=mongoose&logoColor=fff&style=for-the-badge)
+![Nginx](https://img.shields.io/badge/nginx-%23009639.svg?style=for-the-badge&logo=nginx&logoColor=white)
 ![NodeJS](https://img.shields.io/badge/node.js-6DA55F?style=for-the-badge&logo=node.js&logoColor=white)
 ![Nodemon](https://img.shields.io/badge/NODEMON-%23323330.svg?style=for-the-badge&logo=nodemon&logoColor=%BBDEAD)
-![Nginx](https://img.shields.io/badge/nginx-%23009639.svg?style=for-the-badge&logo=nginx&logoColor=white)
+![OpenAI Badge](https://img.shields.io/badge/OpenAI-412991?logo=openai&logoColor=fff&style=for-the-badge)
+![OpenStreetMap Badge](https://img.shields.io/badge/OpenStreetMap-7EBC6F?logo=openstreetmap&logoColor=fff&style=for-the-badge)
+![Payload CMS Badge](https://img.shields.io/badge/Payload%20CMS-000?logo=payloadcms&logoColor=fff&style=for-the-badge)
 ![Raspberry Pi](https://img.shields.io/badge/-RaspberryPi-C51A4A?style=for-the-badge&logo=Raspberry-Pi)
+![React Badge](https://img.shields.io/badge/React-61DAFB?logo=react&logoColor=000&style=for-the-badge)
+![Redux Badge](https://img.shields.io/badge/Redux-764ABC?logo=redux&logoColor=fff&style=for-the-badge)
+![Socket.io Badge](https://img.shields.io/badge/Socket.io-010101?logo=socketdotio&logoColor=fff&style=for-the-badge)
+![Tailwind CSS Badge](https://img.shields.io/badge/Tailwind%20CSS-06B6D4?logo=tailwindcss&logoColor=fff&style=for-the-badge)
 ![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white)
-![MongoDB](https://img.shields.io/badge/MongoDB-%234ea94b.svg?style=for-the-badge&logo=mongodb&logoColor=white) ![Mongoose Badge](https://img.shields.io/badge/Mongoose-800?logo=mongoose&logoColor=fff&style=for-the-badge)
+</div>
 
 
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
@@ -54,23 +64,25 @@
   - [Standard 👌](#standard-)
   - [Stretch 🔥](#stretch-)
 - [Technology Used 👨‍💻](#technology-used-)
+  - [Trek Architecture Diagram](#trek-architecture-diagram)
   - [Unit 1: HTML/CSS/JavaScript](#unit-1-htmlcssjavascript)
   - [Unit 2: React, Redux](#unit-2-react-redux)
   - [Unit 3: NodeJS, Express](#unit-3-nodejs-express)
   - [Unit 4: MongoDB](#unit-4-mongodb)
   - [Unit 5: GitHub Actions, CI/CD](#unit-5-github-actions-cicd)
 - [Above and Beyond Functionalities 📈🔥](#above-and-beyond-functionalities-)
-  - [Real-Time Collaboration](#real-time-collaboration)
-  - [Extensive use of AWS](#extensive-use-of-aws)
-  - [In-House Geographical Information System (GIS) Database](#in-house-geographical-information-system-gis-database)
-  - [User Email List Management](#user-email-list-management)
-  - [Extensive Documentation](#extensive-documentation)
-  - [Legal, Academic, and Terms of Service Compliance](#legal-academic-and-terms-of-service-compliance)
-  - [Admin Panel Interface](#admin-panel-interface)
-  - [Streaming Responses with Chatbot](#streaming-responses-with-chatbot)
-- [Next Steps](#next-steps)
+  - [Real-Time Collaboration 🛜](#real-time-collaboration-)
+  - [Extensive use of AWS 💸](#extensive-use-of-aws-)
+  - [In-House Geographical Information System (GIS) Database 🌎](#in-house-geographical-information-system-gis-database-)
+  - [Extensive Documentation 📝](#extensive-documentation-)
+  - [Legal, Academic, and Terms of Service Compliance 👮‍♀️](#legal-academic-and-terms-of-service-compliance-️)
+  - [User Email List Management 📧](#user-email-list-management-)
+  - [Admin Panel Interface 👩‍💼](#admin-panel-interface-)
+  - [Streaming Responses with Chatbot 🤖](#streaming-responses-with-chatbot-)
+  - [Secure and Seamless Authentication with Auth0 🔒](#secure-and-seamless-authentication-with-auth0-)
+- [Next Steps 🆙](#next-steps-)
 - [Development Team (Group 4) 🧍](#development-team-group-4-)
-  - [Jacob Zhu :octocat: 📧](#jacob-zhu-octocat-)
+  - [**Jacob Zhu** :octocat: 📧](#jacob-zhu-octocat-)
   - [**Justin Lieu**  :octocat:  📧](#justin-lieu--octocat--)
   - [**Kevin Xu**  :octocat:  📧](#kevin-xu--octocat--)
   - [**Matthew Kang**  :octocat: 📧](#matthew-kang--octocat-)
@@ -153,6 +165,10 @@ Last Updated August 5, 2024
 
 ## Technology Used 👨‍💻
 
+### Trek Architecture Diagram
+
+<img src="/images/Trek Architecture Diagram.drawio.png">
+
 ### Unit 1: HTML/CSS/JavaScript 
 ![HTML5 Badge](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=fff&style=for-the-badge) ![CSS3 Badge](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=fff&style=for-the-badge) ![JavaScript Badge](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=000&style=for-the-badge)
 
@@ -197,54 +213,69 @@ any push to our main project_# (final_project) or project_#-dev
 
 ## Above and Beyond Functionalities 📈🔥
 
-### Real-Time Collaboration
+### Real-Time Collaboration 🛜
 We designed an event-driven system to allow users to collaborate on the trip
 timeline page with an intuitive drag-and-drop system. The event-driven system is
-powered by socket.io, and in addition we integrated the realtime server
-Hocuspocus for a collaborate rich text editor on the trip map page.
+powered by socket.io. In addition, we integrated the realtime server
+Hocuspocus for a collaborate rich text editor on the trip map page, as well as Ably
+Realtime for avatar stacks and member locations, creating a collaborative
+environment where users feel more connected with their co-trip planners.
 
-### Extensive use of AWS
+### Extensive use of AWS 💸
 We integrated AWS into our system far beyond that of the project requirements.
 In addition to a unique deployment using Nginx, Docker and EC2, we integrated
-multiple S3 buckets to store user vs. admin content and have a AWS Lambda setup
-with Amazon EventBridge to automatically fetch currency conversion rates.
+multiple S3 buckets to store user vs. admin content and have an independent (microservice) 
+AWS Lambda setup with Amazon EventBridge to automatically fetch currency conversion 
+rates every 24 hours.
 
-### In-House Geographical Information System (GIS) Database
-To support fast data transfer and support the features, data we get from other
-GIS APIs are added to a Mongo collection when a user looks up a particular
-destination.
+### In-House Geographical Information System (GIS) Database 🌎
+<b>In 2024, Information is Power.</b> Instead of relying on external APIs like
+Google Maps Platform, we decided to build our own GIS database. This approach 
+allows us to store and enrich data for destinations retrieved from open sources 
+like OpenStreetMap and Wikipedia. By maintaining control over critical data, we 
+enhance our operational feasibility and ensure our application remains robust 
+and flexible. Our support admins can add rich, customized content to each destination, 
+providing a more comprehensive and valuable experience for our users.
 
-### User Email List Management
-When a user creates an account, they are added to a mailing list (with the
-ability to unsubscribe in the settings) for unique offers and newsletters. We
-integrated Brevo's API in addition to connecting our domain name to the emails
-to make them more official from Trek.
-
-### Extensive Documentation
+### Extensive Documentation 📝
 We have a documentation site at
 https://ubc-cpsc455-2024s.github.io/trekkers-docs-public/ where we have
 documented every step of our project, including blogposts that discuss our
 development, API specifications, and summaries of every Q&A we have had during
 design reviews.
 
-### Legal, Academic, and Terms of Service Compliance
+### Legal, Academic, and Terms of Service Compliance 👮‍♀️
 Trek is fully compliant with all terms of service agreements from the data we
 use and also supports user privacy. All of our features that require sending
 user data to other sources (e.g. our chatbot's Experience) is documented in our
 Terms of Service and can be tailored by the user to suit their privacy
 preferences.
 
-### Admin Panel Interface
+### User Email List Management 📧
+When a user creates an account, they are added to a mailing list (with the
+ability to unsubscribe in the settings) for unique offers and newsletters. We
+integrated Brevo's API in addition to connecting our domain name to the emails
+to make them more official from Trek.
+
+### Admin Panel Interface 👩‍💼
 We integrated an admin panel powered by PayloadCMS, which allows us to browse
 and modify any data (e.g. destinations, pictures) in a GUI from our site without
 having to log into our MongoDB Atlas instance.
 
-### Streaming Responses with Chatbot
+### Streaming Responses with Chatbot 🤖
 Our chatbot requires no waiting time from the user as we configured Express,
 Nginx, and CloudFlare to support streaming responses. Hence, chatbot responses
 feel interactive as users can watch their questions being answered in real-time.
 
-## Next Steps
+### Secure and Seamless Authentication with Auth0 🔒
+We integrated Auth0 into our system to ensure secure and seamless authentication for our users. 
+Auth0's robust authentication service allows us to handle user logins, sign-ups, and identity management with ease. 
+By leveraging Auth0's extensive security features, including features such as anomaly detection, we ensure that our users'
+data remains protected. The integration also allows for social logins, making it convenient for users to 
+sign in with their existing email accounts. This seamless integration not only enhances security but also 
+improves the overall user experience by simplifying the authentication process across our platform.
+
+## Next Steps 🆙
 We have a lot of places we still want to go with Trek and may continue even
 after CPSC 455!
 
@@ -283,7 +314,7 @@ chatbot.
     </tbody>
 </table>
 
-### Jacob Zhu [:octocat:](https://github.com/JacobZhu-zjc) [📧](mailto:jzhu46@student.ubc.ca)
+### **Jacob Zhu** [:octocat:](https://github.com/JacobZhu-zjc) [📧](mailto:jzhu46@student.ubc.ca)
 
 "Too sleepy for my own good..."
 

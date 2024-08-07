@@ -97,6 +97,8 @@ export const formatTrips = async (data: any): Promise<any> => {
             } else {
                 data["mainImageURL"] = mainImage["url"];
             }
+        } else {
+            data["mainImageURL"] = "";
         }
 
         // Adding a field called "photoURLS", mapping each ObjectID in the "photos" field to their corresponding S3Files' URLs
@@ -111,6 +113,8 @@ export const formatTrips = async (data: any): Promise<any> => {
                 }
             }
             data["photoURLs"] = photos;
+        } else {
+            data["photoURLs"] = [];
         }
 
         if (data.hasOwnProperty("owner")) {
@@ -189,6 +193,8 @@ export const formatUsers = async (data: any): Promise<any> => {
             } else {
                 data["uploadedProfilePictureURL"] = uploadedProfilePicture["url"];
             }
+        } else {
+            data["uploadedProfilePictureURL"] = "";
         }
     } catch (error: any) {
         console.error("Error processing user data for response: " + error);

@@ -154,7 +154,7 @@ router.get('/', jwtCheck, async function (req: Request, res: Response, next: Nex
     const tripUUIDS: string[] = user?.trips ?? [];
     const basicTrips = [];
     for (const uuid of tripUUIDS) {
-      const trip = stringifyUUID(await tripModel.findById(uuid, 'name mainImage photos desc'));
+      const trip = stringifyUUID(await tripModel.findById(uuid, 'name mainImage photos desc members owner'));
       if (trip) basicTrips.push(await formatTrips(trip));
     }
 
@@ -169,7 +169,7 @@ router.get('/:uuid/trip_items', async function (req: Request, res: Response, _ne
   // TODO: integrate with Auth0
   let data = null;
   try {
-    data = await tripModel.findById(req.params.uuid, "trip_items");
+    data = await tripModel.findById(req.params.uuid);
   } catch (error: any) {
     console.log(error);
     return res.status(500).send();
@@ -312,7 +312,7 @@ router.put('/:uuid/trip_items', jwtCheck, async function (req: Request, res: Res
   // Getting trip data to check if trip exists, and to find the members
   let data = null;
   try {
-    data = await tripModel.findById(req.params.uuid, "members trip_items");
+    data = await tripModel.findById(req.params.uuid);
   } catch (error: any) {
     console.error(error);
     return res.status(500).send();
@@ -356,7 +356,7 @@ router.put('/:uuid/budget', jwtCheck, async function (req: Request, res: Respons
   // Getting trip data to check if trip exists, and to find the members
   let data = null;
   try {
-    data = await tripModel.findById(req.params.uuid, "members budget");
+    data = await tripModel.findById(req.params.uuid);
   } catch (error: any) {
     console.error(error);
     return res.status(500).send();
@@ -399,7 +399,7 @@ router.put('/:uuid/management', jwtCheck, async function (req: Request, res: Res
   // Getting trip data to check if trip exists, and to find the members
   let data = null;
   try {
-    data = await tripModel.findById(req.params.uuid, "owner members private");
+    data = await tripModel.findById(req.params.uuid);
   } catch (error: any) {
     console.error(error);
     return res.status(500).send();

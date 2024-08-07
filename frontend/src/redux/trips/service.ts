@@ -74,6 +74,18 @@ const postTrip = async(token: string, data: object) => {
     return await response.json();
 };
 
+const putManagement = async (token: string, tripUUID: string, data: object) => {
+    const response = await fetch(`${API_URL}trips/${tripUUID}/management`, {
+        method: 'PUT',
+        headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${token}`
+        },
+        body: JSON.stringify(data),
+    });
+    return await response.json();
+}
+
 const deleteTrip = async(token: string, tripUUID: string) => {
     const response = await await fetch(`${API_URL}trips/${tripUUID}`, {
         method: 'DELETE',
@@ -132,5 +144,6 @@ export default {
     getPhotos,
     putPhotos,
     postTrip,
+    putManagement,
     deleteTrip,
 }

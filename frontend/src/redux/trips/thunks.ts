@@ -60,6 +60,13 @@ export const putPhotosAsync = createAsyncThunk(
     }
 );
 
+export const putManagementAsync = createAsyncThunk(
+    tripActions.PUT_MANAGEMENT,
+    async (payload: {token: string, tripUUID: string, data: object}) => {
+        return await TripsService.putManagement(payload.token, payload.tripUUID, payload.data);
+    }
+);
+
 export const createTripAsync = createAsyncThunk(
     tripActions.POST_TRIP,
     async (payload: {token: string, data: object}) => {

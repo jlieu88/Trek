@@ -13,4 +13,5 @@ export const tripActions = {
     POPULATE_TRIP_USERS: 'populate_trip_users',
     PUT_PICTURE: 'PUT trips/:uuid/picture',
     GET_PICTURE: 'trips/:uuid/picture',
+    PUT_MANAGEMENT: 'trips/:uuid/management',
 };

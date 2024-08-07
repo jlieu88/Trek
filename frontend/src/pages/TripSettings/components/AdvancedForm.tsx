@@ -7,10 +7,10 @@ import { useDispatch, useSelector } from "react-redux";
 import { useParams, useNavigate } from "react-router-dom";
 import { UserContext } from "../../../App";
 import { AppDispatch } from "../../../redux/store";
-import { deleteTripAsync, putTripAsync } from "../../../redux/trips/thunks";
+import { deleteTripAsync, putManagementAsync, putTripAsync } from "../../../redux/trips/thunks";
 import { Trip } from "@trek-types/trip";
 import { Notifications, notifications } from "@mantine/notifications";
-
+import UsersService from "../../../redux/users/service.ts";
 
 
 const AdvancedForm = (): JSX.Element => {
@@ -107,12 +107,45 @@ const AdvancedForm = (): JSX.Element => {
 
         <Divider my="md" />
 
-        <Group justify={"space-between"} w={"40%"}>
+        <Group justify={"space-between"} w={"70%"}>
             <Title order={5}>Trip Owner</Title>
             
-            <Text>
-                {trip.ownerUser.username}
-            </Text>
+            <Select
+                radius="xl"
+                w="50%"
+                miw="300px"
+                maw="700px"
+                allowDeselect={false}
+                value={trip.ownerUser.username}
+                onChange={async (username) => {
+                    if (username !== null) {
+                        dispatch(putManagementAsync({
+                            token: token, 
+                            tripUUID: trip._id, 
+                            data: { ...trip, "owner": (await UsersService.getUserByUsername(username))["sub"] }
+                        })).unwrap()
+                            .then((json) => {
+                                if (json["error"] !== undefined) {
+                                    throw new Error();
+                                }
+                                notifications.show({
+                                    color: "green",
+                                    title: "Trip Owner Updated",
+                                    message: null,
+                                    radius: 'lg'
+                                })
+                            })
+                            .catch(() =>
+                                notifications.show({
+                                    color: "red",
+                                    title: "Trip Update Failed",
+                                    message: 'Please try again later',
+                                    radius: 'lg'
+                                })
+                            );
+                    }
+                }}
+                data={trip.nonOwnerUsers.map(member => member.username)} />
         </Group>
 
         <Divider my="md" />

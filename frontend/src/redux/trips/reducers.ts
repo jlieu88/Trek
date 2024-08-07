@@ -9,6 +9,7 @@ import {
     getTripsAsync,
     getTripsPaginatedAsync,
     populateTripUsersAsync,
+    putManagementAsync,
     putPhotosAsync,
     putTripAsync
 } from "./thunks.ts";
@@ -147,6 +148,9 @@ const tripsSlice = createSlice({
                 state.current = {...state.current, ...action.payload};
             })
             .addCase(getPhotosAsync.fulfilled, (state, action) => {
+                state.current = {...state.current, ...action.payload};
+            })
+            .addCase(putManagementAsync.fulfilled, (state, action) => {
                 state.current = {...state.current, ...action.payload};
             })
     }

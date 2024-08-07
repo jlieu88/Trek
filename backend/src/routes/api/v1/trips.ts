@@ -399,7 +399,7 @@ router.put('/:uuid/management', jwtCheck, async function (req: Request, res: Res
   // Getting trip data to check if trip exists, and to find the members
   let data = null;
   try {
-    data = await tripModel.findById(req.params.uuid, "owners members private");
+    data = await tripModel.findById(req.params.uuid, "owner members private");
   } catch (error: any) {
     console.error(error);
     return res.status(500).send();
@@ -410,24 +410,18 @@ router.put('/:uuid/management', jwtCheck, async function (req: Request, res: Res
   }
 
   // Checking if the user is authenticated to edit trip data
-  if (!data["members"].includes(sub) && data["owner"] !== sub) {
+  if (data["owner"] !== sub) {
     return res.status(401).send({ "error": "Unauthorized" });
   }
 
-  // Checking if the provided list of settings has any differences to the list in the database
-  if (!isEdited(req.body, data, ["owner", "members", "private"])) {
-    return res.status(304).send();
-  }
-
-  data = { ...data, ...req.body };
   try {
-    await data.save();
+    data = await tripModel.findByIdAndUpdate(req.params.uuid, req.body, {new: true});
   } catch (error: any) {
     console.error(error);
     return res.status(400).send();
   }
 
-  res.json(stringifyUUID(data));
+  res.json(await formatTrips(stringifyUUID(data)));
 });
 
 /* PUT (update) a trip's picture fields given uuid and if authorized. */

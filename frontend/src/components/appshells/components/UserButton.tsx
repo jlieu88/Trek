@@ -1,13 +1,13 @@
 /**
  * Source https://ui.mantine.dev/component/user-button/
  */
-import { UnstyledButton, Group, Avatar, Text } from '@mantine/core';
+import {UnstyledButton, Group, Avatar, Text} from '@mantine/core';
 import classes from './UserButton.module.css';
 import {useSelector} from "react-redux";
-import { BasicUser } from '@trek-types/user';
+import {BasicUser} from '@trek-types/user';
 
 export function UserButton() {
-    const profile = useSelector((state: {user: {self: BasicUser}}) => state.user.self);
+    const profile = useSelector((state: { user: { self: BasicUser } }) => state.user.self);
     const imageLink = (profile.uploadedProfilePictureURL && profile.uploadedProfilePictureURL !== "") ? profile.uploadedProfilePictureURL : profile.image;
 
     return (
@@ -18,7 +18,7 @@ export function UserButton() {
                     radius="xl"
                 />
 
-                <div style={{ flex: 1 }}>
+                <div style={{flex: 1}}>
                     <Text size="sm" fw={500}>
                         {profile.name}
                     </Text>

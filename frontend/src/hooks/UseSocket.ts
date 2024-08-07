@@ -1,11 +1,11 @@
-import { useContext } from 'react';
+import {useContext} from 'react';
 import SocketContext from '@components/socket-provider/TripItemSocketProvider';
 
 export const useSocket = () => {
-  const context = useContext(SocketContext);
-  if (!context) {
-    throw new Error('useSocket must be used within a SocketProvider');
-  }
-  return context;
+    const context = useContext(SocketContext);
+    if (!context) {
+        throw new Error('useSocket must be used within a SocketProvider');
+    }
+    return context;
 };
 

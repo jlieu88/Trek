@@ -1,10 +1,10 @@
-import { Container, Paper, Text } from "@mantine/core";
+import {Container, Paper, Text} from "@mantine/core";
 import DestinationCard from "../../../../../../components/cards/destination-card/DestinationCard";
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import classes from './markdownRenderer.module.css';
-import { Destination } from "@trek-types/destination";
-import { Draggable, Droppable } from "@hello-pangea/dnd";
+import {Destination} from "@trek-types/destination";
+import {Draggable, Droppable} from "@hello-pangea/dnd";
 
 interface BotMessageBubbleProps {
     text: string;
@@ -12,12 +12,13 @@ interface BotMessageBubbleProps {
     id?: number;
 }
 
-const BotMessageBubble: React.FC<BotMessageBubbleProps> = ({ text, destinations, id }) => {
+const BotMessageBubble: React.FC<BotMessageBubbleProps> = ({text, destinations, id}) => {
 
 
     const items = destinations?.map((destination, index) => (
         <div key={index} className="my-3">
-            <Draggable key={`${Date.now().toString()}-${destination.id}-${index}-${id}`} index={index} draggableId={`${destination.id}-${Date.now().toString()}`}>
+            <Draggable key={`${Date.now().toString()}-${destination.id}-${index}-${id}`} index={index}
+                       draggableId={`${destination.id}-${Date.now().toString()}`}>
                 {(provided) => (
                     <div
                         ref={provided.innerRef}
@@ -25,7 +26,7 @@ const BotMessageBubble: React.FC<BotMessageBubbleProps> = ({ text, destinations,
                         {...provided.dragHandleProps}
                         className="my-[30]"
                     >
-                        <DestinationCard destination={destination} />
+                        <DestinationCard destination={destination}/>
                     </div>
                 )}
             </Draggable>
@@ -59,7 +60,7 @@ const BotMessageBubble: React.FC<BotMessageBubbleProps> = ({ text, destinations,
             <Container p={0} mt={10}>
                 <Droppable droppableId={`travy-${Date.now().toString()}-${id}`} direction="vertical">
                     {(provided) => (
-                        <div {...provided.droppableProps} ref={provided.innerRef} style={{ height: "100%" }} >
+                        <div {...provided.droppableProps} ref={provided.innerRef} style={{height: "100%"}}>
                             {items}
                             {provided.placeholder}
                         </div>

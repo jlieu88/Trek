@@ -1,5 +1,5 @@
 import {useEffect} from 'react';
-import { Flex, Stack, Title } from '@mantine/core';
+import {Flex, Stack, Title} from '@mantine/core';
 import ProfileSettingsForm from './components/ProfileSettingsForm';
 import UploadProfilePicture from './components/UploadProfilePicture';
 
@@ -30,11 +30,10 @@ const ProfileSettingsApp = () => {
                     mt={'50px'}>
 
 
-                    <UploadProfilePicture />
+                    <UploadProfilePicture/>
 
-                    <ProfileSettingsForm />
+                    <ProfileSettingsForm/>
                 </Flex>
-
 
 
             </Stack>

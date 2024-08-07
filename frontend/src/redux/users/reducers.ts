@@ -77,5 +77,5 @@ const usersSlice = createSlice({
     }
 });
 
-export const { clearRequested } = usersSlice.actions;
+export const {clearRequested} = usersSlice.actions;
 export default usersSlice.reducer;

@@ -1,17 +1,16 @@
-
 // Mantine component for an image dropbox and image preview
 
-import { Group, Text } from "@mantine/core";
-import { Dropzone } from "@mantine/dropzone";
-import { IconUpload, IconX, IconPhoto } from "@tabler/icons-react";
-import { Trip } from "@trek-types/trip";
-import { useContext } from "react";
-import { useDispatch, useSelector } from "react-redux";
-import { UserContext } from "../../../App";
-import { AppDispatch } from "../../../redux/store";
-import { putPhotosAsync } from "../../../redux/trips/thunks";
+import {Group, Text} from "@mantine/core";
+import {Dropzone} from "@mantine/dropzone";
+import {IconPhoto, IconUpload, IconX} from "@tabler/icons-react";
+import {Trip} from "@trek-types/trip";
+import {useContext} from "react";
+import {useDispatch, useSelector} from "react-redux";
+import {UserContext} from "../../../App";
+import {AppDispatch} from "../../../redux/store";
+import {putPhotosAsync} from "../../../redux/trips/thunks";
 import classes from "./Forms.module.css";
-import { notifications, Notifications } from "@mantine/notifications";
+import {notifications, Notifications} from "@mantine/notifications";
 
 
 // Code attribution: Mantine documentation, https://mantine.dev/x/dropzone/
@@ -53,7 +52,7 @@ const ImageSubmission = (): JSX.Element => {
 
     return (
         <>
-            <Notifications limit={5} />
+            <Notifications limit={5}/>
             <Dropzone
                 onDrop={(files) => handleSubmit(files)}
                 onReject={(files) => console.log("rejected files", files)}
@@ -62,15 +61,15 @@ const ImageSubmission = (): JSX.Element => {
                 multiple={true}
                 className={classes.dropZone}
             >
-                <Group gap="xl" mih={220} style={{ pointerEvents: "none" }}>
+                <Group gap="xl" mih={220} style={{pointerEvents: "none"}}>
                     <Dropzone.Accept>
-                        <IconUpload className={classes.uploadIcon} stroke={1.5} />
+                        <IconUpload className={classes.uploadIcon} stroke={1.5}/>
                     </Dropzone.Accept>
                     <Dropzone.Reject>
-                        <IconX className={classes.rejectIcon} stroke={1.5} />
+                        <IconX className={classes.rejectIcon} stroke={1.5}/>
                     </Dropzone.Reject>
                     <Dropzone.Idle>
-                        <IconPhoto className={classes.photoIcon} stroke={1.5} />
+                        <IconPhoto className={classes.photoIcon} stroke={1.5}/>
                     </Dropzone.Idle>
 
                     <div>

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import {useState} from 'react';
 
 const DeploymentEnv = () => {
 
@@ -15,9 +15,9 @@ const DeploymentEnv = () => {
     if (appEnv === "development") {
         return (
             <div className="fixed bottom-2.5 right-2.5 text-red-600 decoration-8 px-3 py-1.5 rounded z-50 text-right">
-                TREK <b>DEV</b> ENV <br />
+                TREK <b>DEV</b> ENV <br/>
                 <div className="text-sm">
-                    <b>Last Deployed: {deployTime}</b> <br />
+                    <b>Last Deployed: {deployTime}</b> <br/>
                     <b>Do NOT share development environment publicly</b>
                 </div>
             </div>
@@ -38,8 +38,9 @@ const DeploymentEnv = () => {
 
         return (
             <>
-                <div className="fixed bottom-2.5 right-2.5 text-red-600 decoration-8 px-3 py-1.5 rounded z-50 text-right">
-                    TREK <b>BETA</b> v{version}<br />
+                <div
+                    className="fixed bottom-2.5 right-2.5 text-red-600 decoration-8 px-3 py-1.5 rounded z-50 text-right">
+                    TREK <b>BETA</b> v{version}<br/>
                     <div className="text-sm"><b>Unauthorized distribution or reproduction is prohibited</b></div>
                 </div>
             </>

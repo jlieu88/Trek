@@ -1,14 +1,14 @@
-import { IconShare3 } from '@tabler/icons-react';
-import { Card, Image, Text, Group, Button, ActionIcon, Avatar, AspectRatio } from '@mantine/core';
-import { useMediaQuery } from '@mantine/hooks';
+import {IconShare3} from '@tabler/icons-react';
+import {Card, Image, Text, Group, Button, ActionIcon, Avatar, AspectRatio} from '@mantine/core';
+import {useMediaQuery} from '@mantine/hooks';
 import classes from './BadgeCard.module.css';
-import { Link } from 'react-router-dom';
+import {Link} from 'react-router-dom';
 import {useSelector} from "react-redux";
 import {State} from "@trek-types/redux.ts";
 import {notifications} from "@mantine/notifications";
 import DefaultPhoto from "@assets/default-trip-cover.jpg"
 
-function AltTripCard({uuid}: {uuid: string}) {
+function AltTripCard({uuid}: { uuid: string }) {
 
     const trips = useSelector((state: State) => state.trip.basicTrips);
     const trip = trips.find(trip => trip._id === uuid);
@@ -36,10 +36,12 @@ function AltTripCard({uuid}: {uuid: string}) {
     }
 
     return (
-        <Card withBorder radius="md" p="md" className={classes.card} style={{ width: (isPhoneScreen) ? "135px" : "300px", height: "440px" }} miw={300}>
+        <Card withBorder radius="md" p="md" className={classes.card}
+              style={{width: (isPhoneScreen) ? "135px" : "300px", height: "440px"}} miw={300}>
             <Card.Section>
-                <AspectRatio ratio={1080 / 720} w={"100%"} >
-                    <Image src={(trip?.mainImageURL && trip?.mainImageURL !== "") ? trip?.mainImageURL : DefaultPhoto } alt={trip?.name} fit="cover" />
+                <AspectRatio ratio={1080 / 720} w={"100%"}>
+                    <Image src={(trip?.mainImageURL && trip?.mainImageURL !== "") ? trip?.mainImageURL : DefaultPhoto}
+                           alt={trip?.name} fit="cover"/>
                 </AspectRatio>
             </Card.Section>
 
@@ -60,7 +62,7 @@ function AltTripCard({uuid}: {uuid: string}) {
                         firstUsers?.map(user => {
                             const u = user.uploadedProfilePictureURL;
                             const i = user.image;
-                            return <Avatar src={ (u && u != "") ? u : i } />
+                            return <Avatar src={(u && u != "") ? u : i}/>
                         })
                     }
                     {remainingUsersGT0 && (
@@ -71,12 +73,12 @@ function AltTripCard({uuid}: {uuid: string}) {
 
             <Group mt="xs">
                 <Link to={`/trip/${uuid}/overview`}>
-                    <Button radius="md" color='green' style={{ flex: 1 }}>
+                    <Button radius="md" color='green' style={{flex: 1}}>
                         View Trip
                     </Button>
                 </Link>
                 <ActionIcon variant="default" radius="md" size={36} onClick={handleShare}>
-                    <IconShare3 stroke={1.5} />
+                    <IconShare3 stroke={1.5}/>
                 </ActionIcon>
             </Group>
         </Card>

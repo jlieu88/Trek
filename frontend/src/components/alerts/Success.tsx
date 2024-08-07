@@ -2,8 +2,8 @@ import {IconInfoCircle} from "@tabler/icons-react";
 import {Alert} from "@mantine/core";
 import {ReactNode} from "react";
 
-export default function Success({msg}: {msg?: ReactNode}) {
+export default function Success({msg}: { msg?: ReactNode }) {
     return (
-        <Alert icon={<IconInfoCircle />} color={"green"}>{msg ?? "Successfully updated!"}</Alert>
+        <Alert icon={<IconInfoCircle/>} color={"green"}>{msg ?? "Successfully updated!"}</Alert>
     );
 }

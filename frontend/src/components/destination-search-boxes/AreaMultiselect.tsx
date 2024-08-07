@@ -1,10 +1,10 @@
-import { Combobox, Group, Pill, PillsInput, PillsInputProps, useCombobox } from "@mantine/core";
-import { Feature } from 'geojson';
-import { getCountryFlagEmoji } from "@utils/place";
+import {Combobox, Group, Pill, PillsInput, PillsInputProps, useCombobox} from "@mantine/core";
+import {Feature} from 'geojson';
+import {getCountryFlagEmoji} from "@utils/place";
 import debounce from "lodash.debounce";
-import { useState, useMemo, useEffect } from "react";
-import { useLazyGetLocationsQuery } from "../../redux/services/photonApi";
-import { IconCheck } from "@tabler/icons-react";
+import {useState, useMemo, useEffect} from "react";
+import {useLazyGetLocationsQuery} from "../../redux/services/photonApi";
+import {IconCheck} from "@tabler/icons-react";
 
 export interface AreaMultiselectProps {
     /* state setter */
@@ -13,14 +13,14 @@ export interface AreaMultiselectProps {
     pillsInputProps?: PillsInputProps
 }
 
-export const AreaMultiselect = ({ selectedFeatures, setSelectedFeatures, pillsInputProps }: AreaMultiselectProps) => {
+export const AreaMultiselect = ({selectedFeatures, setSelectedFeatures, pillsInputProps}: AreaMultiselectProps) => {
     const combobox = useCombobox({
         onDropdownClose: () => combobox.resetSelectedOption(),
     });
 
     const [searchQuery, setSearchQuery] = useState('');
     const [value, setValue] = useState('');
-    const [trigger, { data, isLoading }] = useLazyGetLocationsQuery();
+    const [trigger, {data, isLoading}] = useLazyGetLocationsQuery();
     const empty = !isLoading && !data?.features?.length;
 
 
@@ -69,7 +69,7 @@ export const AreaMultiselect = ({ selectedFeatures, setSelectedFeatures, pillsIn
         return (
             <Combobox.Option value={String(feature.properties?.osm_id)} key={index}>
                 <Group gap="sm">
-                    {selectedFeatures.some(selected => selected.id === feature.id) ? <IconCheck size={12} /> : null}
+                    {selectedFeatures.some(selected => selected.id === feature.id) ? <IconCheck size={12}/> : null}
                     <span>{flagEmoji}{name}{(province || state) ? (`, ${(province || state)}`) : ""}</span>
                 </Group>
             </Combobox.Option>

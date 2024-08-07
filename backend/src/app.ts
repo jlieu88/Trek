@@ -7,11 +7,7 @@ import cors from 'cors';
 import mongoose from 'mongoose';
 import apiV1 from './routes/api/apiV1';
 import addSockets from "./socket";
-import { upload } from './middlewares/s3';
-import {tripModel} from './routes/mongodb/schemas/tripModel';
 import addYjsSocket from './yjsSocket';
-import {notesModel} from "./routes/mongodb/schemas/notesModel";
-import expressWs from "express-ws";
 
 
 require('dotenv').config();
@@ -23,7 +19,7 @@ app.use('/graphics', express.static(path.resolve(__dirname, './graphics')));
 app.use(cors({origin: '*'}));
 app.use(logger('dev'));
 app.use(express.json());
-app.use(express.urlencoded({ extended: false }));
+app.use(express.urlencoded({extended: false}));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 
@@ -65,7 +61,7 @@ const start = async () => {
     addSockets(collabApp);
 
     collabApp.listen(3001, () => {
-       console.log("Collaboration app listening on port 3001");
+        console.log("Collaboration app listening on port 3001");
     });
 }
 

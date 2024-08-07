@@ -1,21 +1,32 @@
-import { useEffect, useState, useContext } from 'react';
-import { Stepper, Button, Group, TextInput, Checkbox, Text, UnstyledButton, NativeSelect, rem, Loader } from '@mantine/core';
-import { useForm } from '@mantine/form';
+import {useContext, useEffect, useState} from 'react';
+import {
+    Button,
+    Checkbox,
+    Group,
+    Loader,
+    NativeSelect,
+    rem,
+    Stepper,
+    Text,
+    TextInput,
+    UnstyledButton
+} from '@mantine/core';
+import {useForm} from '@mantine/form';
 import classes from './CreateTripForm.module.css';
-import { AreaSearchBox } from '@components/destination-search-boxes/AreaSearchBox';
-import { Feature } from 'geojson';
+import {AreaSearchBox} from '@components/destination-search-boxes/AreaSearchBox';
+import {Feature} from 'geojson';
 import useLazyDestinationQuery from '../../../hooks/DestinationSearch';
-import { useDispatch, useSelector } from 'react-redux';
-import { useAuth0 } from '@auth0/auth0-react';
-import { UserContext } from '../../../App';
-import { createTripAsync } from '../../../redux/trips/thunks';
-import { AppDispatch } from '../../../redux/store';
-import { State } from '@trek-types/redux';
-import { useNavigate } from 'react-router-dom';
+import {useDispatch, useSelector} from 'react-redux';
+import {useAuth0} from '@auth0/auth0-react';
+import {UserContext} from '../../../App';
+import {createTripAsync} from '../../../redux/trips/thunks';
+import {AppDispatch} from '../../../redux/store';
+import {State} from '@trek-types/redux';
+import {useNavigate} from 'react-router-dom';
 
 function CreateTripForm() {
     const dispatch = useDispatch<AppDispatch>();
-    const { isAuthenticated } = useAuth0();
+    const {isAuthenticated} = useAuth0();
     const userContext = useContext(UserContext);
 
     const form = useForm({
@@ -89,9 +100,6 @@ function CreateTripForm() {
     const prevStep = () => setActive((current) => (current > 0 ? current - 1 : current));
 
 
-
-
-
     /** Start Location Setting */
     const [selectedFeature, setSelectedFeature] = useState<Feature | null>(null);
     const [startLocationError, setStartLocationError] = useState<string | null>(null);
@@ -119,7 +127,6 @@ function CreateTripForm() {
     }, [selectedFeatureDestination]);
 
 
-
     /** Budget Input Handling */
     const [checked, setChecked] = useState(form.getValues().isMaxBudget);
 
@@ -131,11 +138,11 @@ function CreateTripForm() {
     }, [checked, form]);
 
     const currency = [
-        { value: 'cad', label: '🇨🇦 CAD' },
-        { value: 'eur', label: '🇪🇺 EUR' },
-        { value: 'usd', label: '🇺🇸 USD' },
-        { value: 'gbp', label: '🇬🇧 GBP' },
-        { value: 'aud', label: '🇦🇺 AUD' },
+        {value: 'cad', label: '🇨🇦 CAD'},
+        {value: 'eur', label: '🇪🇺 EUR'},
+        {value: 'usd', label: '🇺🇸 USD'},
+        {value: 'gbp', label: '🇬🇧 GBP'},
+        {value: 'aud', label: '🇦🇺 AUD'},
     ];
     const currencySelect = (
         <NativeSelect
@@ -153,12 +160,11 @@ function CreateTripForm() {
         />
     );
 
-    const { trigger } = useLazyDestinationQuery();
+    const {trigger} = useLazyDestinationQuery();
 
     useEffect(() => {
         trigger();
     }, [checked, trigger]);
-
 
 
     async function handleSubmit() {
@@ -182,10 +188,16 @@ function CreateTripForm() {
 
     return (
         <>
-            <Stepper active={active} color={"lime"} styles={{ content: { paddingTop: 50, width: "80%", margin: "auto" } }}>
+            <Stepper active={active} color={"lime"} styles={{content: {paddingTop: 50, width: "80%", margin: "auto"}}}>
                 <Stepper.Step label="Trip Locations" description="Where are you going?">
-                    <AreaSearchBox label="Start Location" placeholder="" description="Where are you starting your trip?" selectedFeature={selectedFeature} setSelectedFeature={setSelectedFeature} errorMsg={startLocationError} />
-                    <AreaSearchBox label="Destination" placeholder="" description="If you have multiple destinations you can add them later" selectedFeature={selectedFeatureDestination} setSelectedFeature={setSelectedFeatureDestination} errorMsg={destinationLocationError} />
+                    <AreaSearchBox label="Start Location" placeholder="" description="Where are you starting your trip?"
+                                   selectedFeature={selectedFeature} setSelectedFeature={setSelectedFeature}
+                                   errorMsg={startLocationError}/>
+                    <AreaSearchBox label="Destination" placeholder=""
+                                   description="If you have multiple destinations you can add them later"
+                                   selectedFeature={selectedFeatureDestination}
+                                   setSelectedFeature={setSelectedFeatureDestination}
+                                   errorMsg={destinationLocationError}/>
                 </Stepper.Step>
 
                 <Stepper.Step label="Budgeting" description="How much will you be spending?">
@@ -197,10 +209,10 @@ function CreateTripForm() {
                             tabIndex={-1}
                             size="md"
                             mr="xl"
-                            styles={{ input: { cursor: 'pointer' } }}
+                            styles={{input: {cursor: 'pointer'}}}
                             aria-hidden
                             key={form.key('isMaxBudget')}
-                            {...form.getInputProps('isMaxBudget', { type: 'checkbox' })}
+                            {...form.getInputProps('isMaxBudget', {type: 'checkbox'})}
                         />
 
                         <div>
@@ -244,10 +256,11 @@ function CreateTripForm() {
                     </Button>
                 )}
                 {active !== 2 && <Button variant="filled" color="green" radius="xl" onClick={nextStep}>
-                                    {pending ? <Loader size='xs' color='white' mr={5}></Loader> : <></>}
-                                    {active === 2 ? "Create Trip" : "Next"}
-                                </Button>}
-                {active === 2 && <Button variant="filled" color="green" radius="xl" onClick={handleSubmit}>Create Trip</Button>}
+                    {pending ? <Loader size='xs' color='white' mr={5}></Loader> : <></>}
+                    {active === 2 ? "Create Trip" : "Next"}
+                </Button>}
+                {active === 2 &&
+                    <Button variant="filled" color="green" radius="xl" onClick={handleSubmit}>Create Trip</Button>}
             </Group>
         </>
     );

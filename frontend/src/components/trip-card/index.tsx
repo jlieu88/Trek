@@ -1,4 +1,4 @@
-import { Card, Image, Text, Group, Avatar, Center } from '@mantine/core';
+import {Card, Image, Text, Group, Avatar, Center} from '@mantine/core';
 import classes from './index.module.css';
 
 
@@ -15,13 +15,13 @@ function TripCard() {
         thumbnail: "https://npa.ca/wp-content/uploads/2020/08/Nanimo_HarbourFront.jpg"
     }
 
-    const linkProps = { href: 'https://mantine.dev', target: '_blank', rel: 'noopener noreferrer' };
+    const linkProps = {href: 'https://mantine.dev', target: '_blank', rel: 'noopener noreferrer'};
 
     return (
         <Card withBorder radius="md" className={classes.card} maw={300}>
             <Card.Section>
                 <a {...linkProps}>
-                    <Image src="https://i.imgur.com/Cij5vdL.png" height={180} />
+                    <Image src="https://i.imgur.com/Cij5vdL.png" height={180}/>
                 </a>
             </Card.Section>
 

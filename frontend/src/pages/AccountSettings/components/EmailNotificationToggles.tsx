@@ -1,4 +1,4 @@
-import { Card, Group, Switch, Text } from '@mantine/core';
+import {Card, Group, Switch, Text} from '@mantine/core';
 import classes from './SwitchesCard.module.css';
 import {useDispatch, useSelector} from "react-redux";
 import {useContext, useEffect} from "react";
@@ -37,6 +37,7 @@ const EmailNotificationToggles = () => {
         };
         dispatch(putUserSettingsAsync({token: userContext.token, settings: newSettings}));
     }
+
     if (!settings) {
         return <Text>Loading settings...</Text>;
     }
@@ -50,7 +51,8 @@ const EmailNotificationToggles = () => {
                         {item.description}
                     </Text>
                 </div>
-                <Switch checked={settings[item.stateKey as string]} onLabel="ON" offLabel="OFF" className={classes.switch}
+                <Switch checked={settings[item.stateKey as string]} onLabel="ON" offLabel="OFF"
+                        className={classes.switch}
                         onChange={() => handleSwitchChange(item.stateKey)} size="lg"/>
             </Group>
         );

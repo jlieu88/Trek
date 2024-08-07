@@ -1,4 +1,4 @@
-import { useForm } from '@mantine/form';
+import {useForm} from '@mantine/form';
 import {
     Select,
     MultiSelect,
@@ -32,7 +32,7 @@ const ExperienceSettingsForm = () => {
     const dispatch = useDispatch<AppDispatch>();
     const {user, getAccessTokenSilently, isAuthenticated} = useAuth0()
     const [subtoken, setSubToken] = useState("");
-    const [success, setSuccess] = useState<boolean|null>(null);
+    const [success, setSuccess] = useState<boolean | null>(null);
     if (user && user.sub && subtoken !== user.sub) {
         setSubToken(user?.sub);
     }
@@ -44,7 +44,7 @@ const ExperienceSettingsForm = () => {
                     if (isAuthenticated) {
                         const token = await getAccessTokenSilently();
                         const name = user?.name ?? "";
-                        const email = user?.email?? "";
+                        const email = user?.email ?? "";
                         const picture = user?.picture ?? "";
                         dispatch(getAuthdUserAsync({token, subtoken, name, email, picture}));
                     }
@@ -62,7 +62,7 @@ const ExperienceSettingsForm = () => {
     const [exp, setExp] = useState<ExperienceForm>({
         accommodationBudget: {lo: 0, hi: 1000},
         activities: [],
-        activitiesBudget: {lo:0, hi: 1000},
+        activitiesBudget: {lo: 0, hi: 1000},
         ageRange: 18,
         climateAndWeather: [],
         connectivityNeeds: "",
@@ -85,7 +85,7 @@ const ExperienceSettingsForm = () => {
         budgetDining: [0, 1000]
     });
     useEffect(() => {
-        if(profile && profile.experience) {
+        if (profile && profile.experience) {
             const accommodation = profile.experience.accommodationBudget;
             const activities = profile.experience.activitiesBudget;
             const dining = profile.experience.diningBudget;
@@ -123,7 +123,8 @@ const ExperienceSettingsForm = () => {
             tosAgreement: exp.tosAgreement,
         },
     });
-    async function handleSubmit(values : typeof form.values) {
+
+    async function handleSubmit(values: typeof form.values) {
         const token = await getAccessTokenSilently();
         const experience: UserExperience = {
             travelFrequency: values.travelFrequency,
@@ -142,9 +143,9 @@ const ExperienceSettingsForm = () => {
             travelStyle: values.travelStyle,
             tripDuration: values.tripDuration,
             transportPreferences: values.transportPreferences,
-            accommodationBudget: { lo: values.budgetAccommodation[0], hi: values.budgetAccommodation[1] },
-            diningBudget: { lo: values.budgetDining[0], hi: values.budgetDining[1]},
-            activitiesBudget: { lo: values.budgetDining[0], hi: values.budgetActivities[1] },
+            accommodationBudget: {lo: values.budgetAccommodation[0], hi: values.budgetAccommodation[1]},
+            diningBudget: {lo: values.budgetDining[0], hi: values.budgetDining[1]},
+            activitiesBudget: {lo: values.budgetDining[0], hi: values.budgetActivities[1]},
             tosAgreement: values.tosAgreement,
         };
         window.scrollTo(0, 0);
@@ -153,11 +154,12 @@ const ExperienceSettingsForm = () => {
             .then(() => setSuccess(true))
             .catch(() => setSuccess(false));
     }
+
     return (
         <>
             <Box mt="lg"></Box>
-            {success && <Success />}
-            {success === false && <Failure />}
+            {success && <Success/>}
+            {success === false && <Failure/>}
             <form onSubmit={form.onSubmit(handleSubmit)}>
                 <Stack
                     bg="var(--mantine-color-body)"
@@ -206,10 +208,10 @@ const ExperienceSettingsForm = () => {
                         label="Work and Connectivity Needs"
                         placeholder="Select connectivity needs"
                         data={[
-                            { value: 'No connectivity needed', label: 'No connectivity needed' },
-                            { value: 'Occasional connectivity', label: 'Occasional connectivity' },
-                            { value: 'Frequent connectivity', label: 'Frequent connectivity' },
-                            { value: 'High connectivity', label: 'High connectivity' },
+                            {value: 'No connectivity needed', label: 'No connectivity needed'},
+                            {value: 'Occasional connectivity', label: 'Occasional connectivity'},
+                            {value: 'Frequent connectivity', label: 'Frequent connectivity'},
+                            {value: 'High connectivity', label: 'High connectivity'},
                         ]}
                         {...form.getInputProps('connectivityNeeds')}
                     />
@@ -287,15 +289,15 @@ const ExperienceSettingsForm = () => {
                         {...form.getInputProps('transportPreferences')}
                     />
                 </Stack>
-                <Box style={{ width: 500 }}>
-                <Title order={6} mt="lg">Accommodation Budget Range</Title>
+                <Box style={{width: 500}}>
+                    <Title order={6} mt="lg">Accommodation Budget Range</Title>
                     <Text c="dimmed">How much do you typically spend on accomodations per night?</Text>
                     <RangeSlider
                         min={0}
                         max={1000}
                         marks={[
-                            { value: 0, label: '$0' },
-                            { value: 1000, label: '$1000' },
+                            {value: 0, label: '$0'},
+                            {value: 1000, label: '$1000'},
                         ]}
                         value={exp.budgetAccommodation}
                         onChange={(value) => {
@@ -310,8 +312,8 @@ const ExperienceSettingsForm = () => {
                         min={0}
                         max={1000}
                         marks={[
-                            { value: 0, label: '$0' },
-                            { value: 1000, label: '$1000' },
+                            {value: 0, label: '$0'},
+                            {value: 1000, label: '$1000'},
                         ]}
                         value={exp.budgetDining}
                         onChange={(value) => {
@@ -327,8 +329,8 @@ const ExperienceSettingsForm = () => {
                         min={0}
                         max={1000}
                         marks={[
-                            { value: 0, label: '$0' },
-                            { value: 1000, label: '$1000' },
+                            {value: 0, label: '$0'},
+                            {value: 1000, label: '$1000'},
                         ]}
                         value={exp.budgetActivities}
                         onChange={(value) => {
@@ -340,20 +342,22 @@ const ExperienceSettingsForm = () => {
                 </Box>
 
 
-                <Box style={{ width: 600 }}>
+                <Box style={{width: 600}}>
 
-                <Title order={4} mt="xl" mb={2}>Terms of Service</Title>
+                    <Title order={4} mt="xl" mb={2}>Terms of Service</Title>
 
-                <Text c="dimmed">Trek uses advanced ML/AI technologies and third-party APIs to analyze your preferences and provide tailored travel recommendations and enhance your trip planning experience</Text>
+                    <Text c="dimmed">Trek uses advanced ML/AI technologies and third-party APIs to analyze your
+                        preferences and provide tailored travel recommendations and enhance your trip planning
+                        experience</Text>
 
 
-                <Checkbox
-                    mt="md"
-                    label="I agree to the use of my preferences for personalized experiences and recommendations"
-                    key={form.key('tosAgreement')}
-                    checked={exp.tosAgreement}
-                    {...form.getInputProps('tosAgreement', { type: 'checkbox' })}
-                />
+                    <Checkbox
+                        mt="md"
+                        label="I agree to the use of my preferences for personalized experiences and recommendations"
+                        key={form.key('tosAgreement')}
+                        checked={exp.tosAgreement}
+                        {...form.getInputProps('tosAgreement', {type: 'checkbox'})}
+                    />
                 </Box>
 
                 <Button type="submit" mt="xl">Submit</Button>

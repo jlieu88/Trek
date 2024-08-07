@@ -1,9 +1,9 @@
-import { IconRoute, IconPointer, IconSparkles } from "@tabler/icons-react";
-import { motion } from "framer-motion";
+import {IconPointer, IconRoute, IconSparkles} from "@tabler/icons-react";
+import {motion} from "framer-motion";
 
 const LandingPageTitle = () => {
     const container = {
-        hidden: { opacity: 0 },
+        hidden: {opacity: 0},
         show: {
             opacity: 1,
             transition: {
@@ -13,7 +13,7 @@ const LandingPageTitle = () => {
     };
 
     const leftItem = {
-        hidden: { opacity: 0, x: -30 },
+        hidden: {opacity: 0, x: -30},
         show: {
             opacity: 1,
             x: 0,
@@ -25,16 +25,16 @@ const LandingPageTitle = () => {
     };
 
     const rightItem = {
-        hidden: { opacity: 0, x: 50 },
+        hidden: {opacity: 0, x: 50},
         show: {
             opacity: 1,
             x: 0,
-            transition: { duration: 0.3 },
+            transition: {duration: 0.3},
         },
     };
 
     const topItem = {
-        hidden: { opacity: 0, y: -30 },
+        hidden: {opacity: 0, y: -30},
         show: {
             opacity: 1,
             y: 0,
@@ -46,7 +46,7 @@ const LandingPageTitle = () => {
     };
 
     const diagnalItem = {
-        hidden: { opacity: 0, x: 30, y: 30 },
+        hidden: {opacity: 0, x: 30, y: 30},
         show: {
             opacity: 1,
             x: 0,
@@ -59,7 +59,7 @@ const LandingPageTitle = () => {
     };
 
     const bottomRotateItem = {
-        hidden: { opacity: 0, y: 30, rotate: -45 },
+        hidden: {opacity: 0, y: 30, rotate: -45},
         show: {
             opacity: 1,
             y: 0,
@@ -91,7 +91,7 @@ const LandingPageTitle = () => {
                         variants={topItem}
                         className="inline-flex items-center text-[#7AEA9F] ml-4"
                     >
-                        <IconRoute strokeWidth={2} size={40} />
+                        <IconRoute strokeWidth={2} size={40}/>
                     </motion.span>
                     <motion.p
                         variants={leftItem}
@@ -111,7 +111,7 @@ const LandingPageTitle = () => {
                         variants={diagnalItem}
                         className="inline-flex items-center text-[#7AEA9F] ml-2"
                     >
-                        <IconPointer strokeWidth={2} size={40} />
+                        <IconPointer strokeWidth={2} size={40}/>
                     </motion.span>
                 </div>
                 <div className="flex items-center -mt-8">
@@ -119,7 +119,7 @@ const LandingPageTitle = () => {
                         variants={bottomRotateItem}
                         className="inline-flex items-center text-[#7AEA9F]"
                     >
-                        <IconSparkles strokeWidth={2} size={40} />
+                        <IconSparkles strokeWidth={2} size={40}/>
                     </motion.span>
                     <motion.p
                         variants={leftItem}

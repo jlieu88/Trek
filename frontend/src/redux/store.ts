@@ -1,8 +1,8 @@
-import { configureStore } from "@reduxjs/toolkit";
+import {configureStore} from "@reduxjs/toolkit";
 import rootReducer from "./rootReducer.ts";
-import { payloadApi } from "./services/payloadApi.ts";
-import { photonApi } from "./services/photonApi.ts";
-import { tripApi } from "./services/tripApi.ts";
+import {payloadApi} from "./services/payloadApi.ts";
+import {photonApi} from "./services/photonApi.ts";
+import {tripApi} from "./services/tripApi.ts";
 import {createReduxMiddleware, defaultOptions} from "@karmaniverous/serify-deserify";
 
 const serifyMiddleware = createReduxMiddleware(defaultOptions);

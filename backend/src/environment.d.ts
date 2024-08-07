@@ -21,4 +21,4 @@ declare global {
 }
 
 // Converting the file into a module using an empty export statement
-export { };
+export {};

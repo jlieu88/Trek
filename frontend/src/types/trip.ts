@@ -1,7 +1,6 @@
-import { Area, Destination, SimpleDestination } from "./destination";
-import { BasicUser } from "./user";
-import { UserUploadedImage } from "./userUploadedImage";
-
+import {Area, Destination, SimpleDestination} from "./destination";
+import {BasicUser} from "./user";
+import {UserUploadedImage} from "./userUploadedImage";
 
 
 export interface BasicTrip {
@@ -85,7 +84,13 @@ export interface TripItem {
     photos?: UserUploadedImage[];
 }
 
-export type BudgetCategory = "Activities" | "Accommodation" | "Food and Restaurants" | "Transportation" | "Gifts and Souvenirs" | "Other";
+export type BudgetCategory =
+    "Activities"
+    | "Accommodation"
+    | "Food and Restaurants"
+    | "Transportation"
+    | "Gifts and Souvenirs"
+    | "Other";
 
 export interface Budget {
     /** Currency Code defined by ISO 4217 */

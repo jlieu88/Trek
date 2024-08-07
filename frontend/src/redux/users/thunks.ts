@@ -5,14 +5,14 @@ import {User, Settings, UserExperience} from "@trek-types/user.ts";
 
 export const getAuthdUserAsync = createAsyncThunk(
     userActions.GET_AUTHD_USER,
-    async (args: {token: string, subtoken: string, name: string, email: string, picture: string}) => {
+    async (args: { token: string, subtoken: string, name: string, email: string, picture: string }) => {
         return await UsersService.getAuthdUser(args.token, args.subtoken, args.name, args.email, args.picture);
     }
 )
 
 export const getUserAsync = createAsyncThunk(
     userActions.GET_USER,
-    async (payload: {token: string}) => {
+    async (payload: { token: string }) => {
         return await UsersService.getAuthorizedUserAsync(payload.token);
     }
 )
@@ -40,7 +40,7 @@ export const putUserAsync = createAsyncThunk(
 
 export const putUserSettingsAsync = createAsyncThunk(
     userActions.PUT_SETTINGS,
-    async (payload: {token: string, settings: Settings}) => {
+    async (payload: { token: string, settings: Settings }) => {
         return await UsersService.putUserSettings(payload.token, payload.settings);
     }
 )
@@ -54,21 +54,21 @@ export const getUserBySubAsync = createAsyncThunk(
 
 export const putUserExperienceAsync = createAsyncThunk(
     userActions.PUT_USER_EXPERIENCE,
-    async (payload: {token: string, exp: UserExperience}) => {
+    async (payload: { token: string, exp: UserExperience }) => {
         return await UsersService.putUserExperience(payload.token, payload.exp);
     }
 )
 
 export const getUserPictureAsync = createAsyncThunk(
     userActions.GET_USER_PICTURE,
-    async (payload: {token: string}) => {
+    async (payload: { token: string }) => {
         return await UsersService.getUserPicture(payload.token);
     }
 );
 
 export const putUserPictureAsync = createAsyncThunk(
     userActions.PUT_USER_PICTURE,
-    async (payload: {token: string, data: FormData}) => {
+    async (payload: { token: string, data: FormData }) => {
         return await UsersService.putUserPicture(payload.token, payload.data);
     }
 );

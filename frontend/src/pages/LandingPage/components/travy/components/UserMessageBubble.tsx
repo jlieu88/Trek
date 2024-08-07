@@ -1,13 +1,13 @@
-import { Box, Text } from "@mantine/core";
+import {Box, Text} from "@mantine/core";
 import React from "react";
 
 
-const UserMessageBubble = ({ message }: { message: string }) => {
+const UserMessageBubble = ({message}: { message: string }) => {
 
     const messageWithLineBreaks = message.split("\\n").map((part, index, array) => (
         <React.Fragment key={index}>
             {part}
-            {index < array.length - 1 && <br />}
+            {index < array.length - 1 && <br/>}
         </React.Fragment>
     ));
 

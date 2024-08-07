@@ -15,11 +15,10 @@ import {UserContext} from "../../../App.tsx";
 import {useParams} from "react-router-dom";
 
 
-
 const uri = import.meta.env.PROD ? "wss://" + window.location.hostname : "ws://localhost:3001";
 
-const TripItemInfo = ({selectedWithDest}: {selectedWithDest: TripItemWithDestination}) => {
-    const profile = useSelector((state: {user: {self: User}}) => state.user.self);
+const TripItemInfo = ({selectedWithDest}: { selectedWithDest: TripItemWithDestination }) => {
+    const profile = useSelector((state: { user: { self: User } }) => state.user.self);
 
     const [tab, setTab] = useState<string | null>("location");
 
@@ -29,19 +28,22 @@ const TripItemInfo = ({selectedWithDest}: {selectedWithDest: TripItemWithDestina
     const userContext = useContext(UserContext);
     const tripId = useParams().uuid;
 
-    const provider = useMemo(() => {console.log("trying token", userContext.token); return new HocuspocusProvider({
-        name: item?.key ?? "",
-        url: `${uri}/collaboration`,
-        token: userContext.token,
-        parameters: {
-            id: tripId
-        }
-    })}, [item, userContext.token]);
+    const provider = useMemo(() => {
+        console.log("trying token", userContext.token);
+        return new HocuspocusProvider({
+            name: item?.key ?? "",
+            url: `${uri}/collaboration`,
+            token: userContext.token,
+            parameters: {
+                id: tripId
+            }
+        })
+    }, [item, userContext.token]);
 
     const editor = useEditor({
         extensions: [
             StarterKit,
-            Collaboration.configure({ document: provider.document, }),
+            Collaboration.configure({document: provider.document,}),
             CollaborationCursor.configure({
                 provider: provider,
                 user: {

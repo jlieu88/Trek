@@ -6,15 +6,13 @@
 import axios from "axios";
 import * as fs from 'fs';
 import * as path from 'path';
-import { convert } from "html-to-text";
+import {convert} from "html-to-text";
 import payload from "payload";
-import { randomUUID } from "crypto";
-
-
+import {randomUUID} from "crypto";
 
 
 /**
- * 
+ *
  * @param name wikipedia name (e.g. "en:New York City")
  * @returns the object id of the photo stored in the database
  */
@@ -42,7 +40,7 @@ export async function downloadImageFromWikipedia(name: string): Promise<string |
             return Promise.reject("Error downloading image from Wikipedia");
         }
 
-        const { artist, license, licenseUrl } = imageAttributes;
+        const {artist, license, licenseUrl} = imageAttributes;
 
         const photo = await payload.create({
             collection: 'media',
@@ -195,7 +193,11 @@ export const downloadImage = async (url: string): Promise<string> => {
  * @param imageName the name of the image (excluding "File:")
  * @returns a promise that resolves to an object containing the artist, license, and license url (if available)
  */
-export async function getAdditionalImageAttributes(imageName: string, wikipediaInstance: string): Promise<{ artist: string | undefined, license: string | undefined, licenseUrl: string | undefined }> {
+export async function getAdditionalImageAttributes(imageName: string, wikipediaInstance: string): Promise<{
+    artist: string | undefined,
+    license: string | undefined,
+    licenseUrl: string | undefined
+}> {
 
     const url = `https://${wikipediaInstance}.wikipedia.org/w/api.php`;
     const username = 'REDACTED';
@@ -258,14 +260,14 @@ export async function getAdditionalImageAttributes(imageName: string, wikipediaI
         artist = parseHtmlString(imageInfo.Artist.value);
     }
 
-    return Promise.resolve({ artist, license, licenseUrl });
+    return Promise.resolve({artist, license, licenseUrl});
 }
 
 
 export function parseHtmlString(htmlString: string): string {
     const options = {
         selectors: [
-            { selector: 'a', options: { ignoreHref: true } },
+            {selector: 'a', options: {ignoreHref: true}},
         ]
     };
     const text = convert(htmlString, options);

@@ -2,7 +2,7 @@
  * Destinations Examples
  */
 
-import { Address, Area, Place, Destination } from "../destination";
+import {Address, Area, Place, Destination} from "../destination";
 
 
 export const p0: Place = {

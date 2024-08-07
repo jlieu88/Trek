@@ -1,4 +1,4 @@
-import { Container } from "@mantine/core";
+import {Container} from "@mantine/core";
 import MapboxMap from "@components/map/MapboxMap";
 
 const SearchInterface = () => {
@@ -7,7 +7,7 @@ const SearchInterface = () => {
 
             {/** Map Area */}
             <Container pt={25} h={"100%"}>
-                <MapboxMap />
+                <MapboxMap/>
             </Container>
         </>
     )

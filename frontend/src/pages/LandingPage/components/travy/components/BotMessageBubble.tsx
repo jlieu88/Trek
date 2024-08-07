@@ -1,9 +1,9 @@
-import { useEffect, useState } from "react";
-import { motion, useMotionValue, useTransform, animate } from "framer-motion";
-import { Container, Paper, Stack, Text } from "@mantine/core";
+import {useEffect, useState} from "react";
+import {animate, motion, useMotionValue, useTransform} from "framer-motion";
+import {Container, Paper, Stack, Text} from "@mantine/core";
 import DestinationCard from "../../../../../components/cards/destination-card/DestinationCard";
 import classes from './markdownRenderer.module.css';
-import { d1, d2, d3 } from "@trek-types/examples/destinationExamples";
+import {d1, d2, d3} from "@trek-types/examples/destinationExamples";
 
 interface BotMessageBubbleProps {
     stream: string;
@@ -11,7 +11,7 @@ interface BotMessageBubbleProps {
     setIsScrollable: (isScrollable: boolean) => void;
 }
 
-const BotMessageBubble: React.FC<BotMessageBubbleProps> = ({ stream, setIsInputDisabled, setIsScrollable }) => {
+const BotMessageBubble: React.FC<BotMessageBubbleProps> = ({stream, setIsInputDisabled, setIsScrollable}) => {
     const [currentCardIndex, setCurrentCardIndex] = useState<number>(-1); // State for managing card display
     const count = useMotionValue(0);
     const rounded = useTransform(count, (latest) => Math.round(latest));
@@ -60,7 +60,7 @@ const BotMessageBubble: React.FC<BotMessageBubbleProps> = ({ stream, setIsInputD
                 <Container p={0} mt={10}>
                     <Stack>
                         {destinations.slice(0, currentCardIndex + 1).map((destination, index) => (
-                            <DestinationCard key={index} destination={destination} />
+                            <DestinationCard key={index} destination={destination}/>
                         ))}
                     </Stack>
                 </Container>

@@ -1,15 +1,15 @@
-import { useContext, useEffect } from "react";
+import {useContext, useEffect} from "react";
 import PageHero from "../../components/PageHero.tsx";
 import AvatarStack from "@components/ably/components/AvatarStack.tsx";
-import { useDispatch, useSelector } from "react-redux";
-import { useParams } from "react-router-dom";
-import { AppDispatch } from "../../redux/store.ts";
-import { UserContext } from "../../App.tsx";
-import { getTripAsync } from "../../redux/trips/thunks.ts";
-import { State } from "@trek-types/redux.ts";
+import {useDispatch, useSelector} from "react-redux";
+import {useParams} from "react-router-dom";
+import {AppDispatch} from "../../redux/store.ts";
+import {UserContext} from "../../App.tsx";
+import {getTripAsync} from "../../redux/trips/thunks.ts";
+import {State} from "@trek-types/redux.ts";
 import GeneralForm from "./components/GeneralForm.tsx";
 import AdvancedForm from "./components/AdvancedForm.tsx";
-import { Box } from "@mantine/core";
+import {Box} from "@mantine/core";
 import PeopleForm from "./components/PeopleForm.tsx";
 
 // React component for Trip Settings (Details) page
@@ -31,9 +31,8 @@ const TripSettingsApp = (): JSX.Element => {
         if (trip && trip._id === tripUUID) {
             return;
         }
-        dispatch(getTripAsync({ uuid: tripUUID, token: token }));
+        dispatch(getTripAsync({uuid: tripUUID, token: token}));
     }, [dispatch, token]);
-
 
 
     if (trip) {
@@ -41,21 +40,21 @@ const TripSettingsApp = (): JSX.Element => {
             <>
                 <PageHero>
                     Trip Settings
-                    <AvatarStack />
+                    <AvatarStack/>
                 </PageHero>
                 <Box m={"xl"}>
                     <Box pt={"lg"}>
-                        <GeneralForm />
+                        <GeneralForm/>
                     </Box>
 
 
                     <Box pt={"lg"}>
-                        <PeopleForm />
+                        <PeopleForm/>
                     </Box>
 
 
                     <Box pt={"lg"}>
-                        <AdvancedForm />
+                        <AdvancedForm/>
                     </Box>
                 </Box>
             </>

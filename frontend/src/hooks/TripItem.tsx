@@ -14,9 +14,6 @@ export const useFetchMultipleDestinations = (tripItems: TripItem[]) => {
     const cacheRef = useRef<Map<string, Destination | null>>(new Map());
 
     useEffect(() => {
-
-        console.log("!! tripItems: ", tripItems);
-
         if (tripItems.length >= 0) {
             setIsLoading(true);
             Promise.all(tripItems.map(async (item) => {

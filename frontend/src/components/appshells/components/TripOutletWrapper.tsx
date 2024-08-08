@@ -14,8 +14,6 @@ const TripOutletWrapper = ({tripError}: { tripError: any }) => {
     /** 💡 Enter the space as soon as it's available 💡 */
     const name = userContext.name;
     useEffect(() => {
-        console.log(name);
-        console.log(space);
         if (!tripError)
             space?.enter({name, memberColor});
     }, [space]);

@@ -19,7 +19,6 @@ export const tripApi = createApi({
                 console.log(error);
             }
             if (accessToken) {
-                console.log(accessToken);
                 headers.set('Authorization', `Bearer ${accessToken}`);
             } else {
                 console.log("!!! No token found in state");
